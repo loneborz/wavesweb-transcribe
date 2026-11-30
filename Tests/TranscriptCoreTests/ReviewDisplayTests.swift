@@ -11,6 +11,14 @@ final class ReviewDisplayTests: XCTestCase {
         XCTAssertEqual(ReviewDisplay.gutterTemplate(for: []), "0:00")
     }
 
+    // LTR-102: minute headings drop the leading "00:" hours below one hour.
+    func testHeadingLabelUsesTheReaderFormat() {
+        XCTAssertEqual(ReviewDisplay.headingLabel("00:00:00"), "0:00")
+        XCTAssertEqual(ReviewDisplay.headingLabel("00:01:15"), "1:15")
+        XCTAssertEqual(ReviewDisplay.headingLabel("01:02:06"), "1:02:06")
+        XCTAssertEqual(ReviewDisplay.headingLabel("Intro"), "Intro")
+    }
+
     func testApprovedSizesAndDefaults() {
         XCTAssertEqual(ReviewTextSize.allCases.map(\.rawValue), ["small", "medium", "large"])
         XCTAssertEqual(ReviewTextSize.allCases.map(\.pointSize), [12, 14, 17])

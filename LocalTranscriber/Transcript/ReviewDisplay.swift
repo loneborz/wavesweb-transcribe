@@ -13,6 +13,12 @@ nonisolated enum ReviewDisplay {
         let widest = timestamps.compactMap { $0 }.max { $0.count < $1.count } ?? "0:00"
         return String(widest.map { $0.isNumber ? "0" : $0 })
     }
+
+    // A minute heading ("00:01:15") in the reader's own format ("1:15"), so untimed
+    // transcripts read like timed ones (LTR-102). Any other heading is shown as written.
+    static func headingLabel(_ heading: String) -> String {
+        TranscriptMarkdown.clock(heading).map(TimestampFormat.string) ?? heading
+    }
 }
 
 nonisolated enum ReviewTextSize: String, CaseIterable {
