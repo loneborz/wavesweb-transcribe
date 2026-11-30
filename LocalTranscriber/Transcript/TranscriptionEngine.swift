@@ -31,6 +31,16 @@ nonisolated enum TranscriptionEngine: String, Sendable, CaseIterable, Identifiab
         }
     }
 
+    // The name a transcript header's Transcriber line is shown with (LTR-101): the
+    // engine's own title for a known recognizer, else the recorded text as it is.
+    static func displayName(forTranscriber recorded: String) -> String {
+        switch TranscriptTranscriber(rawValue: recorded) {
+        case .whisperLargeV3Turbo?: TranscriptionEngine.whisper.title
+        case .speechTranscriber?, .dictationTranscriber?: TranscriptionEngine.appleSpeech.title
+        case nil: recorded
+        }
+    }
+
     // Picks this engine's own transcriber; BatchQueue calls only the one picked,
     // so a Whisper failure fails the job instead of reaching Apple Speech.
     func transcriber<T>(appleSpeech: T, whisper: T) -> T {

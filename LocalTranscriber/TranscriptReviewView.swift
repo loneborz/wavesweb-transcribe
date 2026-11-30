@@ -53,7 +53,6 @@ struct TranscriptReviewView: View {
                 Text("Could not copy the transcript to the clipboard.")
                     .font(.caption)
                     .foregroundStyle(.red)
-                    .padding(.horizontal, 4)
             }
 
             audioStatus
@@ -69,7 +68,6 @@ struct TranscriptReviewView: View {
                 }
                 .font(.caption)
                 .foregroundStyle(.secondary)
-                .padding(.horizontal, 4)
             }
 
             transcript
@@ -163,7 +161,8 @@ struct TranscriptReviewView: View {
             .help("Show the Markdown file in Finder (⇧⌘R)")
             .accessibilityLabel("Reveal transcript in Finder")
         }
-        .padding(.horizontal, 4)
+        // Calm, bezel-free actions that leave the title the strongest thing in the row.
+        .buttonStyle(QuietButtonStyle())
     }
 
     // "Created <date>" when the entry records one; otherwise "Saved <date>" with the
@@ -176,7 +175,7 @@ struct TranscriptReviewView: View {
         if let language = header.language {
             parts.append(Locale.current.localizedString(forIdentifier: language) ?? language)
         }
-        if let transcriber = header.transcriber { parts.append(transcriber) }
+        if let transcriber = header.transcriber { parts.append(TranscriptionEngine.displayName(forTranscriber: transcriber)) }
         return parts.joined(separator: " · ")
     }
 
@@ -198,23 +197,33 @@ struct TranscriptReviewView: View {
                 .padding(24)
         case .loaded(let review):
             ScrollViewReader { proxy in
-                VStack(spacing: 10) {
-                    searchBar(proxy: proxy)
+                let placed = placedBookmarks(in: review)
+                let unanchored = placed.filter { $0.line == nil }
+                // One card (LTR-101): the transcript pane opens with a flat toolbar whose
+                // height and hairline continue the Notes bar beside it.
+                HSplitView {
+                    VStack(spacing: 0) {
+                        searchBar(proxy: proxy)
+                            .frame(height: NotesPane.barHeight)
+                        Theme.rule.frame(height: 1).accessibilityHidden(true)
 
-                    let placed = placedBookmarks(in: review)
-                    let unanchored = placed.filter { $0.line == nil }
-                    if !unanchored.isEmpty {
-                        BookmarkStrip(title: "Bookmarks", placed: unanchored, canPlay: canSeek) { seek(to: $0, proxy: proxy) }
+                        if !unanchored.isEmpty || review.bookmarks == .unreadable {
+                            VStack(alignment: .leading, spacing: 6) {
+                                if !unanchored.isEmpty {
+                                    BookmarkStrip(title: "Bookmarks", placed: unanchored, canPlay: canSeek) { seek(to: $0, proxy: proxy) }
+                                }
+                                if review.bookmarks == .unreadable {
+                                    Text("This recording’s bookmarks can’t be read.")
+                                        .font(.caption)
+                                        .foregroundStyle(.secondary)
+                                }
+                            }
                             .frame(maxWidth: .infinity, alignment: .leading)
-                    }
-                    if review.bookmarks == .unreadable {
-                        Text("This recording’s bookmarks can’t be read.")
-                            .font(.caption)
-                            .foregroundStyle(.secondary)
-                            .frame(maxWidth: .infinity, alignment: .leading)
-                    }
+                            .padding(.horizontal, 12)
+                            .padding(.vertical, 8)
+                            Theme.rule.frame(height: 1).opacity(0.6).accessibilityHidden(true)
+                        }
 
-                    HSplitView {
                         ScrollView {
                             LazyVStack(alignment: .leading, spacing: 0) {
                                 switch review.body {
@@ -273,7 +282,7 @@ struct TranscriptReviewView: View {
                         .onChange(of: player.isPlaying) { _, playing in
                             if playing { following = true }
                         }
-                        .frame(minWidth: 280, maxWidth: .infinity, maxHeight: .infinity)
+                        .frame(maxWidth: .infinity, maxHeight: .infinity)
                         .overlay(alignment: .bottom) {
                             if showsJump {
                                 Button {
@@ -289,17 +298,18 @@ struct TranscriptReviewView: View {
                                 .help("Scroll to the line being played and follow it again")
                             }
                         }
-
-                        // An iTerm-style split inside the reader's surface: the transcript
-                        // keeps its own scrolling, search and playback on the left.
-                        if showsNotes {
-                            NotesPane(editor: notes)
-                                .frame(minWidth: 240, idealWidth: 340, maxWidth: .infinity, maxHeight: .infinity)
-                        }
                     }
-                    .background(Theme.raised)
-                    .surface()
+                    .frame(minWidth: 280, maxWidth: .infinity, maxHeight: .infinity)
+
+                    // An iTerm-style split inside the reader's surface: the transcript
+                    // keeps its own scrolling, search and playback on the left.
+                    if showsNotes {
+                        NotesPane(editor: notes)
+                            .frame(minWidth: 240, idealWidth: 340, maxWidth: .infinity, maxHeight: .infinity)
+                    }
                 }
+                .background(Theme.raised)
+                .surface()
             }
         }
     }
@@ -353,16 +363,13 @@ struct TranscriptReviewView: View {
                     .accessibilityLabel("Clear search")
                 }
             }
-            .padding(.horizontal, 10)
-            .padding(.vertical, 6)
-            .background(Theme.raised)
-            .surface()
 
             Button {
                 selectMatch(forward: false, proxy: proxy)
             } label: {
                 Image(systemName: "chevron.up").frame(width: 14, height: 14)
             }
+            .buttonStyle(QuietButtonStyle())
             .keyboardShortcut("g", modifiers: [.command, .shift])
             .disabled(matches.isEmpty)
             .help("Previous match (⇧⌘G)")
@@ -373,10 +380,13 @@ struct TranscriptReviewView: View {
             } label: {
                 Image(systemName: "chevron.down").frame(width: 14, height: 14)
             }
+            .buttonStyle(QuietButtonStyle())
             .keyboardShortcut("g", modifiers: .command)
             .disabled(matches.isEmpty)
             .help("Next match (⌘G)")
             .accessibilityLabel("Next match")
+
+            Theme.rule.frame(width: 1, height: 14).accessibilityHidden(true)
 
             Menu("View Options") {
                 Picker("Text Size", selection: $textSize) {
@@ -388,6 +398,8 @@ struct TranscriptReviewView: View {
                 Divider()
                 Toggle("Notes", isOn: $showsNotes)
             }
+            .menuStyle(.button)
+            .buttonStyle(QuietButtonStyle())
             .fixedSize()
             // A quiet dot while this transcript has saved notes, so closed notes are not forgotten.
             .overlay(alignment: .topTrailing) {
@@ -403,6 +415,7 @@ struct TranscriptReviewView: View {
             .help(notes.hasSavedNotes ? "This transcript has notes" : "")
             .accessibilityValue(notes.hasSavedNotes ? "Has notes" : "")
         }
+        .padding(.horizontal, 12)
     }
 
     private func isBlank(_ text: String) -> Bool { text.allSatisfy(\.isWhitespace) }
@@ -486,7 +499,6 @@ struct TranscriptReviewView: View {
                 }
                 .font(.caption)
                 .foregroundStyle(.secondary)
-                .padding(.horizontal, 4)
             case .unavailable(let availability):
                 if let statement = availability.statement {
                     Label {
@@ -496,7 +508,6 @@ struct TranscriptReviewView: View {
                     }
                     .font(.caption)
                     .foregroundStyle(.secondary)
-                    .padding(.horizontal, 4)
                 }
             case .ready:
                 playerBar
@@ -505,7 +516,6 @@ struct TranscriptReviewView: View {
                 Text(error)
                     .font(.caption)
                     .foregroundStyle(.red)
-                    .padding(.horizontal, 4)
             }
         }
     }
@@ -518,6 +528,7 @@ struct TranscriptReviewView: View {
                 Image(systemName: player.isPlaying ? "pause.fill" : (player.hasFinished ? "arrow.counterclockwise" : "play.fill"))
                     .frame(width: 16, height: 16)
             }
+            .buttonStyle(QuietButtonStyle())
             .keyboardShortcut("p", modifiers: [.command, .option])
             .help(player.isPlaying ? "Pause (⌥⌘P)" : "Play (⌥⌘P)")
             .accessibilityLabel(player.isPlaying ? "Pause" : (player.hasFinished ? "Play from start" : "Play"))
@@ -550,10 +561,9 @@ struct TranscriptReviewView: View {
                 .foregroundStyle(.secondary)
                 .frame(minWidth: 40, alignment: .leading)
         }
-        .padding(.horizontal, 12)
-        .padding(.vertical, 6)
-        .background(Theme.raised)
-        .surface()
+        // A borderless strip under the header (LTR-101); the play button's inset is
+        // pulled back so its glyph lines up with the title.
+        .padding(.leading, -6)
     }
 
     // Where each bookmark is shown (doc-3 Addendum 12 B.2). Playability needs this

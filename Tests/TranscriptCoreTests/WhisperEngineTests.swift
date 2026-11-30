@@ -22,6 +22,14 @@ final class WhisperEngineTests: XCTestCase {
         XCTAssertEqual(TranscriptionEngine.allCases.map(\.title), ["Apple Speech", "Whisper Large V3 Turbo"])
     }
 
+    // LTR-101: the review header shows engine names, never raw model ids.
+    func testRecordedTranscribersAreShownByEngineName() {
+        XCTAssertEqual(TranscriptionEngine.displayName(forTranscriber: "openai_whisper-large-v3-v20240930_turbo"), "Whisper Large V3 Turbo")
+        XCTAssertEqual(TranscriptionEngine.displayName(forTranscriber: "SpeechTranscriber"), "Apple Speech")
+        XCTAssertEqual(TranscriptionEngine.displayName(forTranscriber: "DictationTranscriber"), "Apple Speech")
+        XCTAssertEqual(TranscriptionEngine.displayName(forTranscriber: "Some Future Model"), "Some Future Model")
+    }
+
     func testManifestIsThePinnedModel() {
         XCTAssertEqual(WhisperModelManifest.files.count, 24)
         XCTAssertEqual(WhisperModelManifest.totalBytes, 1_638_464_446)

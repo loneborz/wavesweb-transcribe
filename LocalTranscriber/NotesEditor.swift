@@ -259,6 +259,9 @@ final class NotesTextView: NSTextView {
 
 // The right side of the split: a quiet B / I / U bar over the text.
 struct NotesPane: View {
+    // Shared with the transcript pane's toolbar, so both bars and their hairlines line up (LTR-101).
+    static let barHeight: CGFloat = 32
+
     let editor: NotesEditor
 
     var body: some View {
@@ -274,7 +277,9 @@ struct NotesPane: View {
                 styleButton(.underline, active: editor.format.underline, help: "Underline (⌘U)") { Text("U").underline() }
             }
             .padding(.horizontal, 12)
-            .padding(.vertical, 6)
+            .frame(height: Self.barHeight)
+
+            Theme.rule.frame(height: 1).accessibilityHidden(true)
 
             if let error = editor.saveError {
                 Text(error)
@@ -282,10 +287,8 @@ struct NotesPane: View {
                     .foregroundStyle(.red)
                     .frame(maxWidth: .infinity, alignment: .leading)
                     .padding(.horizontal, 12)
-                    .padding(.bottom, 4)
+                    .padding(.vertical, 4)
             }
-
-            Theme.rule.frame(height: 1).accessibilityHidden(true)
 
             NotesTextHost(editor: editor)
                 .overlay(alignment: .topLeading) {
@@ -311,7 +314,7 @@ struct NotesPane: View {
                 .font(.system(size: 12, design: .serif))
                 .frame(width: 22, height: 20)
                 .foregroundStyle(active ? Theme.emphasis : .secondary)
-                .background(active ? Theme.rule.opacity(0.6) : .clear, in: RoundedRectangle(cornerRadius: 5))
+                .background(active ? Theme.rule.opacity(0.6) : .clear, in: RoundedRectangle(cornerRadius: QuietButtonStyle.cornerRadius))
                 .contentShape(Rectangle())
         }
         .buttonStyle(.plain)

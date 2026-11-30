@@ -92,3 +92,29 @@ enum AppAppearance: String, CaseIterable, Identifiable {
         }
     }
 }
+
+// Secondary chrome (LTR-101): no bezel, secondary ink, a soft rule-tinted fill on
+// hover and press. One corner radius for every small control in the review.
+struct QuietButtonStyle: ButtonStyle {
+    static let cornerRadius: CGFloat = 6
+
+    func makeBody(configuration: Configuration) -> some View { QuietButton(configuration: configuration) }
+
+    private struct QuietButton: View {
+        let configuration: Configuration
+        @Environment(\.isEnabled) private var isEnabled
+        @State private var hovering = false
+
+        var body: some View {
+            let shape = RoundedRectangle(cornerRadius: QuietButtonStyle.cornerRadius)
+            configuration.label
+                .foregroundStyle(hovering && isEnabled ? .primary : .secondary)
+                .padding(.horizontal, 6)
+                .padding(.vertical, 3)
+                .background(Theme.rule.opacity(configuration.isPressed ? 0.7 : (hovering && isEnabled ? 0.4 : 0)), in: shape)
+                .opacity(isEnabled ? 1 : 0.4)
+                .contentShape(shape)
+                .onHover { hovering = $0 }
+        }
+    }
+}
