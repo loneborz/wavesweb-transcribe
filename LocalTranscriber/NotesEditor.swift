@@ -277,6 +277,8 @@ struct NotesPane: View {
                 styleButton(.underline, active: editor.format.underline, help: "Underline (⌘U)") { Text("U").underline() }
             }
             .padding(.horizontal, 12)
+            // Trailing at the header's inset, so B I U ends under Reveal in Finder (LTR-102).
+            .padding(.trailing, TranscriptReviewView.inset - 12)
             .frame(height: Self.barHeight)
 
             Theme.rule.frame(height: 1).accessibilityHidden(true)
