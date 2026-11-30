@@ -81,9 +81,7 @@ struct WaveformPlayer: View {
         GeometryReader { geometry in
             let width = max(geometry.size.width, 1)
             let played = duration > 0 ? min(max(time / duration, 0), 1) : 0
-            Canvas { context, size in
-                draw(in: &context, size: size, played: played)
-            }
+            WaveformCanvas(peaks: peaks, played: played, bookmarks: bookmarks, duration: duration, showsNeedle: isReady)
             .contentShape(Rectangle())
             .gesture(
                 DragGesture(minimumDistance: 0)
@@ -106,10 +104,24 @@ struct WaveformPlayer: View {
             player.seek(to: player.currentTime + (direction == .increment ? 5 : -5))
         }
     }
+}
 
-    // Bars to the playhead in wine, the rest quiet; a flat line while decoding or when
-    // the audio can't be read or is silent.
-    private func draw(in context: inout GraphicsContext, size: CGSize, played: Double) {
+// A waveform's bars (LTR-106): up to `played` in wine, the rest quiet; a flat line
+// while decoding or when the audio can't be read or is silent. Bookmarks are short
+// wine ticks at the top; the needle marks the playhead.
+struct WaveformCanvas: View {
+    let peaks: [Float]?
+    let played: Double
+    var bookmarks: [Double] = []
+    var duration: Double = 0
+    var showsNeedle = false
+
+    var body: some View {
+        Canvas { context, size in draw(in: &context, size: size) }
+            .accessibilityHidden(true)
+    }
+
+    private func draw(in context: inout GraphicsContext, size: CGSize) {
         let mid = size.height / 2
         let playedX = size.width * played
         let quiet = GraphicsContext.Shading.color(Theme.secondaryWave.opacity(0.4))
@@ -130,17 +142,176 @@ struct WaveformPlayer: View {
             context.fill(Path(CGRect(x: 0, y: mid - 0.5, width: size.width, height: 1)), with: quiet)
             context.fill(Path(CGRect(x: 0, y: mid - 0.5, width: playedX, height: 1)), with: wine)
         }
-        // Bookmarks: short wine ticks at the top edge.
         if duration > 0 {
             for seconds in bookmarks where seconds >= 0 && seconds <= duration {
                 let x = size.width * seconds / duration
                 context.fill(Path(roundedRect: CGRect(x: x - 1, y: 0, width: 2, height: 7), cornerRadius: 1), with: wine)
             }
         }
-        // The playhead needle, whenever the audio is ready.
-        if isReady {
+        if showsNeedle {
             let x = min(max(playedX, 1), size.width - 1)
             context.fill(Path(roundedRect: CGRect(x: x - 1, y: 4, width: 2, height: size.height - 8), cornerRadius: 1), with: wine)
+        }
+    }
+}
+
+// A job on its own page (LTR-106), in the staging view's three zones: its title and
+// one metadata line; a calm center with the dimmed waveform (the recognized part in
+// wine), the stage, a wine progress bar and the elapsed time; and a dock with Next
+// waiting (while inputs wait for a language) and the job's own actions.
+struct TranscribingView: View {
+    let job: TranscriptionJob
+    // The library folder the transcript goes to, when not the top level.
+    let folderName: String?
+    let actions: ProcessingActions
+    let nextWaiting: (() -> Void)?
+
+    @State private var peaks: [Float]?
+
+    var body: some View {
+        VStack(spacing: 0) {
+            VStack(alignment: .leading, spacing: 3) {
+                Text(job.title)
+                    .font(.title3.bold())
+                    .lineLimit(2)
+                    .truncationMode(.middle)
+                    .textSelection(.enabled)
+                    .accessibilityAddTraits(.isHeader)
+                Text(ReviewDisplay.metadataLine([job.languageTitle, job.engine.title, folderName]))
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
+                    .lineLimit(2)
+            }
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .padding(.horizontal, TranscriptReviewView.inset)
+            .padding(.top, 12)
+            .padding(.bottom, 10)
+
+            Theme.rule.frame(height: 1).accessibilityHidden(true)
+
+            VStack(spacing: 14) {
+                Spacer(minLength: 12)
+                WaveformCanvas(peaks: peaks, played: job.progress?.coverage ?? 0)
+                    .opacity(0.6)
+                    .frame(minHeight: 40, idealHeight: 110, maxHeight: 110)
+                status
+                Spacer(minLength: 12)
+            }
+            .padding(.horizontal, 40)
+            .frame(maxWidth: .infinity, maxHeight: .infinity)
+
+            Theme.rule.frame(height: 1).accessibilityHidden(true)
+
+            HStack(spacing: 12) {
+                if let nextWaiting {
+                    Button("Next waiting", action: nextWaiting)
+                        .buttonStyle(QuietButtonStyle())
+                        .help("Choose the language for the next waiting item")
+                }
+                Spacer(minLength: 8)
+                dockActions
+                    .buttonStyle(.bordered)
+                    .buttonBorderShape(.roundedRectangle(radius: 10))
+                    .controlSize(.large)
+            }
+            .padding(.horizontal, TranscriptReviewView.inset)
+            .padding(.vertical, 10)
+            // The dock keeps its height whether or not it has a button.
+            .frame(minHeight: 52)
+        }
+        .frame(maxWidth: .infinity, maxHeight: .infinity)
+        .task(id: job.id) {
+            peaks = nil
+            if case .file(let url) = job.source {
+                let result = await WaveformLoader.peaks(of: url, bins: 160)
+                if !Task.isCancelled { peaks = result }
+            }
+        }
+    }
+
+    @ViewBuilder
+    private var status: some View {
+        VStack(spacing: 8) {
+            Text(job.stage)
+                .font(.headline)
+                .foregroundStyle(job.isFailure ? Color.red : Color.primary)
+            switch job.state {
+            case .waiting:
+                Text("Starts when the job before it is done.")
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
+            case .transcribing:
+                Group {
+                    if let progress = job.progress {
+                        ProgressView(value: progress.coverage)
+                    } else {
+                        ProgressView().progressViewStyle(.linear)
+                    }
+                }
+                .controlSize(.small)
+                .tint(Theme.wine)
+                .frame(maxWidth: 320)
+                .accessibilityLabel("Transcription progress")
+                HStack(spacing: 10) {
+                    if let startedAt = job.startedAt {
+                        TimelineView(.periodic(from: startedAt, by: 1)) { context in
+                            Text("Elapsed \(TimestampFormat.string(context.date.timeIntervalSince(startedAt)))")
+                        }
+                    }
+                    if let progress = job.progress {
+                        Text("·").accessibilityHidden(true)
+                        Text("\(TimestampFormat.string(progress.position)) / \(TimestampFormat.string(progress.total)) recognized")
+                            .help("Audio recognized so far. This is coverage of the audio, not an estimate of the time left.")
+                    }
+                }
+                .font(.caption.monospacedDigit())
+                .foregroundStyle(.secondary)
+            case .failed(let stage, let reason):
+                message("\(stage.failureTitle): \(reason)", color: .red)
+            case .cancelled:
+                message("Nothing was saved; Retry starts again from the beginning.", color: .secondary)
+            case .complete(let transcript, let processingDuration):
+                message(MetricsFormat.completion(for: transcript, processingDuration: processingDuration), color: .secondary)
+                if job.savedTranscriptURL == nil, let saveError = job.saveError {
+                    message("Not saved: \(saveError)", color: .red)
+                }
+                if let warning = job.sidecarWarning {
+                    message(warning, color: .orange)
+                }
+            }
+        }
+        .multilineTextAlignment(.center)
+    }
+
+    private func message(_ text: String, color: Color) -> some View {
+        Text(text)
+            .font(.caption)
+            .foregroundStyle(color)
+            .textSelection(.enabled)
+            .lineLimit(6)
+            .fixedSize(horizontal: false, vertical: true)
+    }
+
+    @ViewBuilder
+    private var dockActions: some View {
+        if case .complete = job.state {
+            Button("Copy") { _ = actions.copy(job) }
+                .help("Copy transcript as Markdown")
+            if job.saveError != nil, job.savedTranscriptURL == nil {
+                Button("Save Transcript…") { actions.save(job) }
+            }
+        }
+        if job.canRetry {
+            Button("Retry") { actions.retry(job) }
+        }
+        if job.status.canDismiss {
+            Button("Dismiss") { actions.dismiss(job) }
+                .help("Remove this job from the queue")
+        }
+        if job.status.canCancel {
+            Button("Cancel") { actions.cancel(job) }
+                .disabled(job.cancelRequested)
+                .help("Stop transcribing. Nothing is saved.")
         }
     }
 }

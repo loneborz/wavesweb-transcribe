@@ -78,6 +78,8 @@ struct ContentView: View {
     @State private var recordedSources: [String: String] = [:]
     // Space plays the staging view's audio unless the title is being typed (LTR-106).
     @FocusState private var isStagingTitleFocused: Bool
+    // The transcript of the job this window was showing, opened once the library lists it.
+    @State private var followedTranscript: URL?
     // The title typed while recording, for the card of the recording it named.
     @State private var recordedTitle: (folderKey: String, title: String)?
     // Read only here: Settings > Models is the one place that changes it.
@@ -108,7 +110,7 @@ struct ContentView: View {
                 processing: processingActions,
                 isRecording: !recorder.isIdle,
                 // Not beside the composer, which has the full controls (LTR-95).
-                recordingBanner: recorder.isIdle || (selectedTranscript == nil && stagedInput == nil) ? nil : AnyView(sidebarRecordingStatus),
+                recordingBanner: recorder.isIdle || selection == .newTranscription ? nil : AnyView(sidebarRecordingStatus),
                 library: library,
                 destination: destination.status,
                 selection: sidebarSelection,
@@ -127,6 +129,11 @@ struct ContentView: View {
                 .onChange(of: queue.pending.map(\.id)) { old, new in
                     guard case .pending(let id) = selection, !new.contains(id) else { return }
                     selection = PendingFocus.successor(of: id, old: old, remaining: new).map { .pending($0) } ?? .newTranscription
+                }
+                // The shown job left the queue: its saved transcript opens, else the composer (LTR-106).
+                .onChange(of: queue.jobs.map(\.id)) { _, new in
+                    guard case .job(let id) = selection, !new.contains(id) else { return }
+                    jobLeft(id)
                 }
         }
         // The title bar says where the user is (see `contextTitle`).
@@ -193,11 +200,14 @@ struct ContentView: View {
             if let job = queue.lastSaved, job.requester == windowID, let url = job.savedTranscriptURL {
                 autoOpen.saved(url)
             }
+            // Saved with a warning, the job stays listed: its transcript opens all the same.
+            if case .job(let id) = selection, id == queue.lastSaved?.id { jobLeft(id) }
             openFinishedTranscript()
         }
         .onChange(of: queue.isQuiet) { openFinishedTranscript() }
         .onChange(of: library.revision) {
             queue.offer(library.untranscribed)
+            openFollowedTranscript()
             openFinishedTranscript()
         }
         // A transcript is new until it is opened: opening it (and only that) clears the badge.
@@ -288,6 +298,13 @@ struct ContentView: View {
 
     // The window's player while it previews this waiting input.
     private static func previewID(_ input: PendingInput.ID) -> String { "pending:" + input.uuidString }
+
+    // The library folder a job's transcript goes to, when it isn't the top level.
+    private func folderName(of job: TranscriptionJob) -> String? {
+        guard let parent = job.recording?.folder.deletingLastPathComponent(),
+              parent.libraryKey != destination.readyFolder?.libraryKey else { return nil }
+        return parent.lastPathComponent
+    }
 
     // Its preview stops before the input is transcribed, kept, trashed or its files move.
     private func stopPreview(of input: PendingInput) {
@@ -404,8 +421,29 @@ struct ContentView: View {
 
     // A move the user made: a job finishing later must not take the window elsewhere.
     private func userSelects(_ chosen: SidebarSelection) {
-        if chosen != selection { autoOpen.userNavigated() }
+        if chosen != selection {
+            autoOpen.userNavigated()
+            followedTranscript = nil
+        }
         selection = chosen
+    }
+
+    // The job shown in its Transcribing view left the queue or was saved (LTR-106): a
+    // saved transcript opens as soon as the library lists it; anything else returns to
+    // the composer.
+    private func jobLeft(_ id: UUID) {
+        if let job = queue.lastSaved, job.id == id, let url = job.savedTranscriptURL {
+            followedTranscript = url
+            openFollowedTranscript()
+        } else {
+            selection = .newTranscription
+        }
+    }
+
+    private func openFollowedTranscript() {
+        guard let url = followedTranscript, library.items.contains(where: { $0.id == url.libraryKey }) else { return }
+        followedTranscript = nil
+        selection = .transcript(url.libraryKey)
     }
 
     // Opens the transcript of this window's settled request once the library lists it.
@@ -419,7 +457,7 @@ struct ContentView: View {
     private var contextTitle: String {
         switch selection {
         case .newTranscription, nil: return "New Transcription"
-        case .pending: return "Queue"
+        case .pending, .job: return "Queue"
         case .folder: return "Library"
         case .pinned: return "Library / Pinned"
         case .transcript:
@@ -493,6 +531,14 @@ struct ContentView: View {
             TranscriptReviewView(item: item, player: player)
         } else if let input = stagedInput {
             stagingView(input)
+        } else if case .job(let id) = selection {
+            // Empty while a finished job's transcript is on its way into the library.
+            if let job = queue.jobs.first(where: { $0.id == id }) {
+                TranscribingView(job: job, folderName: folderName(of: job), actions: processingActions,
+                                 nextWaiting: queue.pending.first.map { next in { userSelects(.pending(next.id)) } })
+            } else {
+                Color.clear
+            }
         } else {
             content
         }
@@ -512,7 +558,8 @@ struct ContentView: View {
             gap
 
             VStack(spacing: 0) {
-                importZone
+                // Waiting inputs open in the staging view, jobs in their Transcribing view (LTR-106).
+                dropZone
                 Theme.rule.frame(height: 1).accessibilityHidden(true)
                 recordBar
                     .background(Theme.raised)
@@ -553,76 +600,6 @@ struct ContentView: View {
                     .fixedSize(horizontal: false, vertical: true)
             }
         }
-    }
-
-    // The drop area and file picker, or the running job in its place (LTR-100). Inputs
-    // that wait for their language open in the staging view (LTR-106).
-    @ViewBuilder
-    private var importZone: some View {
-        if recorder.isIdle, let job = queue.jobs.first(where: { $0.status == .running }) {
-            transcribingZone(job)
-        } else {
-            dropZone
-        }
-    }
-
-    // The running job in the drop area's place (LTR-100), as calm as the sidebar's row.
-    // Drops on the window still queue more: the card only lights up like the drop area.
-    private func transcribingZone(_ job: TranscriptionJob) -> some View {
-        VStack(spacing: 6) {
-            Text(job.cancelRequested ? "Cancelling…" : "Transcribing")
-                .font(.caption)
-                .foregroundStyle(.secondary)
-            Text(job.displayName)
-                .font(.headline)
-                .multilineTextAlignment(.center)
-                .lineLimit(2)
-                .truncationMode(.middle)
-                .help(job.displayName)
-            Text(job.languageLabel)
-                .font(.caption)
-                .foregroundStyle(.secondary)
-
-            Group {
-                if let progress = job.progress {
-                    ProgressView(value: progress.coverage)
-                } else {
-                    ProgressView().progressViewStyle(.linear)
-                }
-            }
-            .controlSize(.small)
-            .tint(Theme.wine)
-            .frame(maxWidth: 260)
-            .padding(.vertical, 4)
-            .accessibilityLabel("Transcription progress")
-
-            HStack(spacing: 10) {
-                if let progress = job.progress {
-                    Text("\(RecognitionProgress.clock(progress.position)) / \(RecognitionProgress.clock(progress.total))")
-                        .help("Audio recognized so far. This is coverage of the audio, not an estimate of the time left.")
-                } else if let startedAt = job.startedAt {
-                    HStack(spacing: 4) {
-                        Text("Elapsed")
-                        Text(startedAt, style: .timer)
-                    }
-                }
-                Theme.rule.frame(width: 1, height: 12).accessibilityHidden(true)
-                Button("Cancel") { queue.cancel(job) }
-                    .disabled(job.cancelRequested)
-                    .help("Stop this transcription. Nothing is saved; Retry in the sidebar starts again.")
-                let waiting = queue.jobs.filter(\.isWaiting).count
-                if waiting > 0 {
-                    Text("\(waiting) more waiting")
-                }
-            }
-            .buttonStyle(.borderless)
-            .font(.caption.monospacedDigit())
-            .foregroundStyle(.secondary)
-        }
-        .padding(.vertical, 16)
-        .padding(.horizontal, 16)
-        .frame(maxWidth: .infinity)
-        .background(importBackground)
     }
 
     private var importBackground: AnyShapeStyle {
@@ -1332,6 +1309,8 @@ struct ContentView: View {
         guard let input = filed(input), let job = queue.start(input, language: language, requester: windowID) else { return }
         // Armed only for a job that exists; the runner cannot save before this returns.
         autoOpen.languageChosen()
+        // The job opens in its Transcribing view (LTR-106).
+        selection = .job(job.id)
         if case .file(let url) = job.source {
             Task { job.mediaInfo = await loadMediaInfo(for: url) }
         }
