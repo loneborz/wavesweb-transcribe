@@ -98,12 +98,37 @@ final class AudioReviewPlayer {
         }
     }
 
+    // A waiting input's own audio in the staging view (LTR-106): there is no transcript
+    // whose length it must match. `id` is the staging view's key. Never plays.
+    func preview(_ url: URL, id: String) async {
+        teardown()
+        generation += 1
+        let mine = generation
+        itemID = id
+        timeline = LineTimeline(lines: [])
+        phase = .loading
+        fileName = url.lastPathComponent
+        let outcome = await Task.detached(priority: .userInitiated) {
+            await Self.inspect(url, transcriptDuration: nil, checksDuration: false)
+        }.value
+        guard mine == generation, !Task.isCancelled else { return }
+        switch outcome {
+        case .unavailable(let availability):
+            phase = .unavailable(availability)
+        case .ready(let seconds):
+            install(url: url, duration: seconds)
+            phase = .ready
+        }
+    }
+
     private enum Inspection: Sendable {
         case ready(Double)
         case unavailable(AudioAvailability)
     }
 
-    private nonisolated static func inspect(_ url: URL, transcriptDuration: Double?) async -> Inspection {
+    private nonisolated static func inspect(
+        _ url: URL, transcriptDuration: Double?, checksDuration: Bool = true
+    ) async -> Inspection {
         let name = url.lastPathComponent
         guard FileManager.default.fileExists(atPath: url.path) else { return .unavailable(.missing(name)) }
         let asset = AVURLAsset(url: url)
@@ -111,6 +136,7 @@ final class AudioReviewPlayer {
             let (seconds, playable) = try await asset.load(.duration, .isPlayable)
             guard playable else { return .unavailable(.unreadable(name)) }
             let length = CMTimeGetSeconds(seconds)
+            guard checksDuration else { return length.isFinite && length > 0 ? .ready(length) : .unavailable(.unreadable(name)) }
             return AudioResolution.durationsAgree(audio: length, transcript: transcriptDuration)
                 ? .ready(length) : .unavailable(.mismatch(name))
         } catch {
