@@ -26,15 +26,16 @@ struct ProcessingSection: View {
     @State private var openJob: UUID?
 
     var body: some View {
-        Section(isExpanded: $isExpanded) {
+        SidebarDisclosureHeader(isExpanded: $isExpanded) { header }
+        if isExpanded {
             ForEach(jobs) { job in
                 ProcessingRow(
                     job: job,
                     actions: actions,
                     isDetailOpen: Binding(get: { openJob == job.id }, set: { openJob = $0 ? job.id : nil }))
+                    // Lined up with the text in the pills (LTR-103).
+                    .padding(SidebarPill.contentInsets)
             }
-        } header: {
-            header
         }
     }
 
