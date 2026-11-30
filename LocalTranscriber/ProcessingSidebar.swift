@@ -103,7 +103,7 @@ private struct ProcessingRow: View {
                     .lineLimit(1)
                     .truncationMode(.middle)
                 // The language and engine this job was accepted with, not the current preference.
-                Text("\(language) · \(Text(stage).foregroundStyle(isFailure ? Color.red : Color.secondary))")
+                Text("\(job.languageLabel) · \(Text(stage).foregroundStyle(isFailure ? Color.red : Color.secondary))")
                     .font(.caption)
                     .foregroundStyle(.secondary)
                     .lineLimit(isFailure ? 2 : 1)
@@ -249,12 +249,6 @@ private struct ProcessingRow: View {
         .padding(.vertical, 2)
         // Show whole messages (errors, metrics) instead of cutting them to one line.
         .fixedSize(horizontal: false, vertical: true)
-    }
-
-    // The language and engine (short name) the job was accepted with.
-    private var language: String {
-        let title = TranscriptionLanguage.allCases.first { $0.locale == job.locale }?.title ?? job.locale.identifier
-        return "\(title) · \(job.engine == .whisper ? "Whisper" : "Apple Speech")"
     }
 
     private var buttons: some View {

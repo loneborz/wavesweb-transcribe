@@ -133,7 +133,7 @@ struct WorkspaceSidebar: View {
             // Also without folders, so New Folder stays one click away.
             if !sections.folders.isEmpty || canAddFolder {
                 Section {
-                    ForEach(sections.folders, id: \.folder.id) { folderRow($0) }
+                    ForEach(sections.folders, id: \.folder.id) { folderRows($0) }
                 } header: {
                     // The section's action at the trailing edge, quiet like the header (LTR-96).
                     HStack(spacing: 8) {
@@ -198,7 +198,9 @@ struct WorkspaceSidebar: View {
     @ViewBuilder
     private func row(_ item: LibraryTranscript, showsFolder: Bool, tag: SidebarSelection, isIndented: Bool = false) -> some View {
         let base = SidebarTranscriptRow(item: item, showsFolder: showsFolder)
-            .modifier(SidebarPill(isActive: selection == tag, isIndented: isIndented))
+            // Inside a folder: indented within the row, so the pill keeps the full width.
+            .padding(.leading, isIndented ? Self.folderIndent : 0)
+            .modifier(SidebarPill(isActive: selection == tag))
             .tag(tag)
             .contextMenu { entryMenu(item) }
         // The entry's id (its path) is the payload. Legacy v0.6 layouts are never
@@ -217,39 +219,58 @@ struct WorkspaceSidebar: View {
         } else { base }
     }
 
+    // Transcripts inside a folder start below the folder's name.
+    private static let folderIndent: CGFloat = 18
+
     // The whole row is one target (LTR-93): the chevron selects the folder and opens or
     // closes it at once; a click on the icon or name selects an unselected folder and
     // leaves it as it is, and opens or closes the selected one (so a double-click
-    // on an unselected folder toggles it too).
-    private func folderRow(_ group: LibrarySections.Group) -> some View {
+    // on an unselected folder toggles it too). Flat rows with their own chevron, not an
+    // outline: the system draws its chevron white on the selected row, which is lost on
+    // the light pill (LTR-100).
+    @ViewBuilder
+    private func folderRows(_ group: LibrarySections.Group) -> some View {
         let id = group.folder.id
         let isOpen = expandedFolders.contains(id) || !collapsedFolders.contains(id) && !group.entries.isEmpty
-        return DisclosureGroup(isExpanded: Binding(
-            get: { isOpen },
-            set: { open in
-                setOpen(id, open)
+        HStack(spacing: 4) {
+            Button {
+                setOpen(id, !isOpen)
                 selection = .folder(id)
-            })
-        ) {
-            if group.entries.isEmpty {
-                Text("No transcripts")
-                    .font(.caption)
-                    .foregroundStyle(.tertiary)
-                    .selectionDisabled()
+            } label: {
+                Image(systemName: "chevron.right")
+                    .font(.system(size: 10, weight: .semibold))
+                    .foregroundStyle(.secondary)
+                    .rotationEffect(.degrees(isOpen ? 90 : 0))
+                    .frame(width: 14, height: 20)
+                    .contentShape(Rectangle())
             }
-            ForEach(group.entries) { row($0, showsFolder: false, tag: .transcript($0.id), isIndented: true) }
-        } label: {
+            .buttonStyle(.plain)
+            .accessibilityHidden(true)
+
             folderLabel(group.folder, icon: library.folder.flatMap {
                 FolderIconStore(data: iconData).icon(for: group.folder.url, in: $0)
             })
-                .modifier(SidebarPill(isActive: selection == .folder(id), isIndented: true))
-                .tag(SidebarSelection.folder(id))
                 // Simultaneous, so the List still selects the row on the same click. The
                 // List applies that selection after the tap ends, so `selection` still
                 // says whether the folder was selected before this click.
                 .simultaneousGesture(TapGesture().onEnded {
                     if selection == .folder(id) { setOpen(id, !isOpen) }
                 })
+        }
+        .modifier(SidebarPill(isActive: selection == .folder(id)))
+        .tag(SidebarSelection.folder(id))
+        .accessibilityValue(isOpen ? "Expanded" : "Collapsed")
+        .accessibilityAction(named: isOpen ? "Collapse" : "Expand") { setOpen(id, !isOpen) }
+
+        if isOpen {
+            if group.entries.isEmpty {
+                Text("No transcripts")
+                    .font(.caption)
+                    .foregroundStyle(.tertiary)
+                    .padding(.leading, Self.folderIndent)
+                    .selectionDisabled()
+            }
+            ForEach(group.entries) { row($0, showsFolder: false, tag: .transcript($0.id), isIndented: true) }
         }
     }
 
@@ -354,13 +375,11 @@ struct WorkspaceSidebar: View {
 // faint accent pill while selected, an optional hover fill otherwise. The List still
 // selects the row (click, arrow keys, VoiceOver); its full accent highlight is covered
 // by the sidebar ground, drawn over the row's whole selection area. Rows stretch to the
-// full width, so the trailing edge matches on every row.
+// full width, so the trailing edge matches on every row; no row is an outline row, so
+// every row has the same geometry.
 private struct SidebarPill: ViewModifier {
     let isActive: Bool
     var isHovered = false
-    // Folder rows (after their chevron) and the transcripts inside a folder start further
-    // in; their cover reaches back to the sidebar's edge, where the list's clip view stops it.
-    var isIndented = false
     @Environment(\.colorSchemeContrast) private var contrast
 
     // ponytail: the native selection area around the row's content, measured at the
@@ -370,16 +389,14 @@ private struct SidebarPill: ViewModifier {
     private static let coverInsets = EdgeInsets(top: -9, leading: -18, bottom: -9, trailing: -10)
 
     func body(content: Content) -> some View {
-        var cover = Self.coverInsets
-        if isIndented { cover.leading = -80 }
-        return content
+        content
             .frame(maxWidth: .infinity, alignment: .leading)
             // The row's own colours also on the selected row, which would turn them white.
             .foregroundStyle(Color(nsColor: .labelColor))
             .environment(\.backgroundProminence, .standard)
             .background {
                 ZStack {
-                    Theme.sidebar.padding(cover)
+                    Theme.sidebar.padding(Self.coverInsets)
                     RoundedRectangle(cornerRadius: 8, style: .continuous)
                         .fill(fill)
                         .overlay {
