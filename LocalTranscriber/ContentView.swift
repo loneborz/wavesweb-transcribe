@@ -653,16 +653,23 @@ struct ContentView: View {
     // preselected and there is no Start button. Drops and ⌘V still add more.
     private func pendingZone(_ input: PendingInput) -> some View {
         VStack(spacing: 6) {
+            // The stored state, for drawing. Admission checks the files themselves.
+            let needsModel = !engine.canStartJob(whisperInstalled: WhisperModelStore.shared.isInstalled)
             if let recording = input.recording {
-                // A recording is named by its editable title, framed as one control
-                // with its folder (LTR-105): no second, static copy of the name.
-                filingRow(title: $pendingTitle, placeholder: recording.folder.lastPathComponent, folder: $pendingFolder)
+                // The action leads; the recording is named by its editable title, framed
+                // as one control with its folder (LTR-105), with no static copy of the name.
+                languageMenu(for: input, disabled: needsModel)
+                metadataLine(input)
+                if needsModel { modelMissingNotice }
+                filingRow(title: $pendingTitle, placeholder: recording.folder.lastPathComponent,
+                          folder: $pendingFolder, plainFolder: true)
                     .padding(.leading, 10)
-                    .padding(.trailing, 4)
+                    .padding(.trailing, 6)
                     .padding(.vertical, 4)
                     .background(Theme.raised, in: RoundedRectangle(cornerRadius: 8))
                     .overlay(RoundedRectangle(cornerRadius: 8).strokeBorder(Theme.rule))
                     .frame(maxWidth: 370)
+                    .padding(.vertical, 4)
             } else {
                 Text("Which language is spoken in")
                     .font(.caption)
@@ -674,51 +681,10 @@ struct ContentView: View {
                     .lineLimit(2)
                     .truncationMode(.middle)
                     .help(input.name)
+                metadataLine(input)
+                if needsModel { modelMissingNotice }
+                languageMenu(for: input, disabled: needsModel)
             }
-            // One quiet line. Static text: VoiceOver reads it, and it adds no Tab stop.
-            Text(metadata(input))
-                .font(.caption)
-                .foregroundStyle(.secondary)
-
-            // The stored state, for drawing. Admission checks the files themselves.
-            let needsModel = !engine.canStartJob(whisperInstalled: WhisperModelStore.shared.isInstalled)
-            if needsModel {
-                HStack(spacing: 6) {
-                    Text("Whisper Large V3 Turbo isn’t installed.")
-                        .foregroundStyle(.secondary)
-                    Button("Open Settings › Models") {
-                        settingsPage = .models
-                        openSettings()
-                    }
-                    .buttonStyle(.link)
-                }
-                .font(.caption)
-            }
-
-            // Prominent like Home: this is the one thing to do here. A recent language
-            // is listed once, under Recent. Only languages the chosen engine supports.
-            Menu("Choose Language") {
-                let usable = { (language: TranscriptionLanguage) in
-                    engine == .appleSpeech || WhisperTranscriptionService.supports(language)
-                }
-                let recent = queue.recentLanguages.filter(usable)
-                let others = TranscriptionLanguage.byTitle.filter { !recent.contains($0) && usable($0) }
-                if recent.isEmpty {
-                    languageButtons(others, for: input)
-                } else {
-                    Section("Recent") { languageButtons(recent, for: input) }
-                    Section("All Languages") { languageButtons(others, for: input) }
-                }
-            }
-            .menuStyle(.button)
-            .buttonStyle(.borderedProminent)
-            .tint(Theme.wine)
-            .buttonBorderShape(.roundedRectangle(radius: 10))   // Home's shape
-            .controlSize(.large)
-            .fixedSize()
-            .padding(.vertical, 2)
-            .accessibilityLabel("Choose the language spoken in \(input.name)")
-            .disabled(needsModel)
 
             HStack(spacing: 10) {
                 let discard = {
@@ -758,10 +724,59 @@ struct ContentView: View {
         }
     }
 
+    // One quiet line. Static text: VoiceOver reads it, and it adds no Tab stop.
+    private func metadataLine(_ input: PendingInput) -> some View {
+        Text(metadata(input))
+            .font(.caption)
+            .foregroundStyle(.secondary)
+    }
+
+    private var modelMissingNotice: some View {
+        HStack(spacing: 6) {
+            Text("Whisper Large V3 Turbo isn’t installed.")
+                .foregroundStyle(.secondary)
+            Button("Open Settings › Models") {
+                settingsPage = .models
+                openSettings()
+            }
+            .buttonStyle(.link)
+        }
+        .font(.caption)
+    }
+
+    private func languageMenu(for input: PendingInput, disabled: Bool) -> some View {
+        // Prominent like Home: this is the one thing to do here. A recent language
+        // is listed once, under Recent. Only languages the chosen engine supports.
+        Menu("Choose Language") {
+            let usable = { (language: TranscriptionLanguage) in
+                engine == .appleSpeech || WhisperTranscriptionService.supports(language)
+            }
+            let recent = queue.recentLanguages.filter(usable)
+            let others = TranscriptionLanguage.byTitle.filter { !recent.contains($0) && usable($0) }
+            if recent.isEmpty {
+                languageButtons(others, for: input)
+            } else {
+                Section("Recent") { languageButtons(recent, for: input) }
+                Section("All Languages") { languageButtons(others, for: input) }
+            }
+        }
+        .menuStyle(.button)
+        .buttonStyle(.borderedProminent)
+        .tint(Theme.wine)
+        .buttonBorderShape(.roundedRectangle(radius: 10))   // Home's shape
+        .controlSize(.large)
+        .fixedSize()
+        .padding(.vertical, 2)
+        .accessibilityLabel("Choose the language spoken in \(input.name)")
+        .disabled(disabled)
+    }
+
     // Optional title and folder for a recording (LTR-105), one quiet row: a blank
     // title keeps the placeholder's name, Recent is the default folder. Return only
     // ends editing; ⌘V pastes text while the field edits (MyApp's Paste).
-    private func filingRow(title: Binding<String>, placeholder: String, folder: Binding<URL?>) -> some View {
+    private func filingRow(
+        title: Binding<String>, placeholder: String, folder: Binding<URL?>, plainFolder: Bool = false
+    ) -> some View {
         HStack(spacing: 8) {
             TextField("Title", text: title, prompt: Text(placeholder))
                 .textFieldStyle(.plain)
@@ -769,16 +784,30 @@ struct ContentView: View {
                 .help("Optional title. Leave blank to keep “\(placeholder)”.")
                 .accessibilityLabel("Title")
             Theme.rule.frame(width: 1, height: 12).accessibilityHidden(true)
-            Picker("Folder", selection: Binding(
+            let selection = Binding<LibraryFolder.ID?>(
                 get: { folder.wrappedValue.map(\.libraryKey).flatMap { key in library.folders.contains { $0.id == key } ? key : nil } },
                 set: { id in folder.wrappedValue = library.folders.first { $0.id == id }?.url }
-            )) {
+            )
+            let picker = Picker("Folder", selection: selection) {
                 Text("Recent").tag(String?.none)
                 if !library.folders.isEmpty { Divider() }
                 ForEach(library.folders) { Text($0.name).tag(String?.some($0.id)) }
             }
             .labelsHidden()
-            .pickerStyle(.menu)
+            Group {
+                if plainFolder {
+                    // Text and chevron only, inside a frame that is already the control.
+                    Menu {
+                        picker.pickerStyle(.inline)
+                    } label: {
+                        Text(library.folders.first { $0.id == selection.wrappedValue }?.name ?? "Recent")
+                    }
+                    .menuStyle(.button)
+                    .buttonStyle(.borderless)
+                } else {
+                    picker.pickerStyle(.menu)
+                }
+            }
             .fixedSize()
             .help("Folder in your library")
         }
