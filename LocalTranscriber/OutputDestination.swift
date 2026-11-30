@@ -195,18 +195,33 @@ final class OutputDestination {
 
     // Moves a finished recording out of app-local staging into a new entry
     // folder of its own, where its transcript is added later. Returns the audio.
-    func saveRecording(_ stagedFile: URL, baseName: String, startedAt: Date) throws -> URL {
+    // Into `chosen` (an organization folder) while it exists, else the top level (LTR-105).
+    func saveRecording(_ stagedFile: URL, baseName: String, in chosen: URL? = nil, startedAt: Date) throws -> URL {
         guard case .ready(let folder) = status else { throw OutputError.notConfigured }
 
         let didStart = folder.startAccessingSecurityScopedResource()
         defer { if didStart { folder.stopAccessingSecurityScopedResource() } }
 
         do {
-            return try LibraryOperations.saveRecording(stagedFile, baseName: baseName, in: folder, startedAt: startedAt)
+            return try LibraryOperations.saveRecording(
+                stagedFile, baseName: baseName, in: LibraryOperations.recordingParent(chosen, root: folder),
+                startedAt: startedAt)
         } catch {
             refresh()
             throw error
         }
+    }
+
+    // Renames and moves a saved recording that waits for its language (LTR-105).
+    // Returns the audio's new URL.
+    func fileRecording(_ audio: URL, title: String, in chosen: URL?) throws -> URL {
+        guard case .ready(let folder) = status else { throw OutputError.notConfigured }
+
+        let didStart = folder.startAccessingSecurityScopedResource()
+        defer { if didStart { folder.stopAccessingSecurityScopedResource() } }
+
+        return try LibraryOperations.fileRecording(
+            audio: audio, title: title, in: LibraryOperations.recordingParent(chosen, root: folder))
     }
 
     @discardableResult

@@ -94,6 +94,47 @@ nonisolated enum LibraryOperations {
         }
     }
 
+    // MARK: naming and filing a recording (LTR-105)
+
+    // Where a recording is filed: the chosen organization folder while it is still
+    // a folder directly in the library, else the top level (Recent).
+    static func recordingParent(_ chosen: URL?, root: URL) -> URL {
+        guard let chosen, isSame(chosen.deletingLastPathComponent(), root), isDirectory(chosen) else { return root }
+        return chosen
+    }
+
+    // Renames and moves a saved recording that waits for its language (audio,
+    // entry.json, bookmarks; no transcript yet). The folder goes into `parent` as the
+    // title made safe, or "<title> 2", … when that is taken; a blank title keeps the
+    // current name. The audio inside takes the folder's name. Nothing changes when
+    // both already match; a failed audio rename moves the folder back.
+    static func fileRecording(audio: URL, title: String, in parent: URL) throws -> URL {
+        let folder = audio.deletingLastPathComponent()
+        let name = EntryName.sanitized(title, fallback: folder.lastPathComponent)
+        guard isDirectory(folder) else { throw LibraryError.missing(folder.lastPathComponent) }
+        guard isDirectory(parent) else { throw LibraryError.missing(parent.lastPathComponent) }
+        if isSame(parent, folder.deletingLastPathComponent()), folder.lastPathComponent == name { return audio }
+
+        var target: URL?
+        for attempt in 1...9999 {
+            let candidate = parent.appendingPathComponent(attempt == 1 ? name : "\(name) \(attempt)", isDirectory: true)
+            if !exists(candidate) || isSame(candidate, folder) { target = candidate; break }
+        }
+        guard let target else { throw LibraryError.tooManyCollisions }
+        if target.standardizedFileURL.path != folder.standardizedFileURL.path { try rename(folder, to: target) }
+
+        let moved = target.appendingPathComponent(audio.lastPathComponent)
+        let renamed = target.appendingPathComponent(target.lastPathComponent + "." + audio.pathExtension)
+        guard moved.lastPathComponent != renamed.lastPathComponent else { return moved }
+        do {
+            try rename(moved, to: renamed)
+        } catch {
+            try? rename(target, to: folder)
+            throw error
+        }
+        return renamed
+    }
+
     // MARK: organization folders
 
     static func createOrganizationFolder(named raw: String, in root: URL) throws -> LibraryFolder {

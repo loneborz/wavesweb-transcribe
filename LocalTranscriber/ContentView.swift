@@ -69,6 +69,11 @@ struct ContentView: View {
     @State private var windowID = UUID()
     // Opens the transcript this window asked for once the request settles (LTR-72).
     @State private var autoOpen = ReviewAutoOpen()
+    // The waiting recording's title and folder in the language card (LTR-105); nil is Recent.
+    @State private var pendingTitle = ""
+    @State private var pendingFolder: URL?
+    // The title typed while recording, for the card of the recording it named.
+    @State private var recordedTitle: (folderKey: String, title: String)?
     // Read only here: Settings > Models is the one place that changes it.
     @AppStorage(TranscriptionEngine.preferenceKey) private var engine = TranscriptionEngine.appleSpeech
     @AppStorage(LiveLevel.preferenceKey) private var showsLiveWaveform = true
@@ -663,6 +668,12 @@ struct ContentView: View {
                 .font(.caption)
                 .foregroundStyle(.secondary)
 
+            if let recording = input.recording {
+                filingRow(title: $pendingTitle, placeholder: recording.folder.lastPathComponent, folder: $pendingFolder)
+                    .frame(maxWidth: 360)
+                    .padding(.vertical, 4)
+            }
+
             // The stored state, for drawing. Admission checks the files themselves.
             let needsModel = !engine.canStartJob(whisperInstalled: WhisperModelStore.shared.isInstalled)
             if needsModel {
@@ -705,6 +716,7 @@ struct ContentView: View {
 
             HStack(spacing: 10) {
                 let discard = {
+                    guard let input = filed(input) else { return }
                     attempt("“\(input.name)” will be offered again next time") { try queue.discard(input) }
                 }
                 if input.recording != nil {
@@ -731,6 +743,53 @@ struct ContentView: View {
         .padding(.horizontal, 16)
         .frame(maxWidth: .infinity)
         .background(importBackground)
+        // Prefilled per recording with what was typed while it recorded and where it was filed.
+        .task(id: input.id) {
+            let folder = input.recording?.folder
+            pendingTitle = folder.flatMap { recordedTitle?.folderKey == $0.libraryKey ? recordedTitle?.title : nil } ?? ""
+            let parent = folder?.deletingLastPathComponent()
+            pendingFolder = parent?.libraryKey == destination.readyFolder?.libraryKey ? nil : parent
+        }
+    }
+
+    // Optional title and folder for a recording (LTR-105), one quiet row: a blank
+    // title keeps the placeholder's name, Recent is the default folder. Return only
+    // ends editing; ⌘V pastes text while the field edits (MyApp's Paste).
+    private func filingRow(title: Binding<String>, placeholder: String, folder: Binding<URL?>) -> some View {
+        HStack(spacing: 8) {
+            TextField("Title", text: title, prompt: Text(placeholder))
+                .textFieldStyle(.plain)
+                .lineLimit(1)
+                .help("Optional title. Leave blank to keep “\(placeholder)”.")
+                .accessibilityLabel("Title")
+            Theme.rule.frame(width: 1, height: 12).accessibilityHidden(true)
+            Picker("Folder", selection: Binding(
+                get: { folder.wrappedValue.map(\.libraryKey).flatMap { key in library.folders.contains { $0.id == key } ? key : nil } },
+                set: { id in folder.wrappedValue = library.folders.first { $0.id == id }?.url }
+            )) {
+                Text("Recent").tag(String?.none)
+                if !library.folders.isEmpty { Divider() }
+                ForEach(library.folders) { Text($0.name).tag(String?.some($0.id)) }
+            }
+            .labelsHidden()
+            .pickerStyle(.menu)
+            .fixedSize()
+            .help("Folder in your library")
+        }
+        .font(.callout)
+    }
+
+    // Applies the card's title and folder to a waiting recording before it is
+    // transcribed or kept (LTR-105). Nil, with a notice, when its files couldn't move.
+    private func filed(_ input: PendingInput) -> PendingInput? {
+        guard input.recording != nil, case .file(let audio) = input.source else { return input }
+        do {
+            let moved = try destination.fileRecording(audio, title: pendingTitle, in: pendingFolder)
+            return moved == audio ? input : queue.relocate(input, to: moved)
+        } catch {
+            notice = "“\(input.name)” couldn’t be renamed or moved (\(error.localizedDescription)). It still waits."
+            return nil
+        }
     }
 
     // "Saved in Library · Apple Speech · 2 bookmarks" for a recording; the engine for a file.
@@ -754,6 +813,19 @@ struct ContentView: View {
     // inline; nothing is captured or requested before Record.
     // One row: the label, the sources together, Record apart at the trailing edge.
     private var recordBar: some View {
+        VStack(spacing: 0) {
+            recordRow
+            // Name and file the meeting while it records (LTR-105); applied at Stop.
+            if isRecording {
+                Theme.rule.frame(height: 1).accessibilityHidden(true)
+                filingRow(title: $recorder.title, placeholder: recorder.baseName, folder: $recorder.targetFolder)
+                    .padding(.horizontal, 16)
+                    .padding(.vertical, 8)
+            }
+        }
+    }
+
+    private var recordRow: some View {
         HStack(spacing: 12) {
             Text(isRecording ? "Recording" : "Record audio")
                 .font(.headline)
@@ -1000,6 +1072,7 @@ struct ContentView: View {
     // is chosen, the transcript is written into that same folder. Until then (and if
     // the app quits first) the audio stays there, an entry the library skips.
     private func addRecording(_ url: URL, startedAt: Date) {
+        recordedTitle = (url.deletingLastPathComponent().libraryKey, recorder.title)
         _ = addInput([url], recording: (url.deletingLastPathComponent(), startedAt))
     }
 
@@ -1133,7 +1206,7 @@ struct ContentView: View {
     // The language was chosen for this input: it becomes a job and starts, or waits
     // for the jobs before it. This window opens the transcript when the request settles.
     private func start(_ input: PendingInput, in language: TranscriptionLanguage) {
-        guard let job = queue.start(input, language: language, requester: windowID) else { return }
+        guard let input = filed(input), let job = queue.start(input, language: language, requester: windowID) else { return }
         // Armed only for a job that exists; the runner cannot save before this returns.
         autoOpen.languageChosen()
         if case .file(let url) = job.source {
