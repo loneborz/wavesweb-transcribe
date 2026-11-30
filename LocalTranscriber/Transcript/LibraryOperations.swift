@@ -140,7 +140,7 @@ nonisolated enum LibraryOperations {
     }
 
     // An entry folder holding only the files the app writes into one: its Markdown
-    // and sidecar, entry.json, bookmarks.json and audio, or a legacy YouTube
+    // and sidecar, entry.json, bookmarks.json, notes.rtf and audio, or a legacy YouTube
     // package's source.json (written up to v0.9, doc-3 Addendum 14). Foreign files inside are
     // reported as "Entry/name" in `unmanaged` (and the entry still counts, so the
     // folder is not trashed).
@@ -156,7 +156,7 @@ nonisolated enum LibraryOperations {
             let name = child.lastPathComponent
             let lower = name.lowercased()
             let known = name == ".DS_Store" || name == EntryMetadata.fileName || name == SourcePackageFile.manifestName
-                || name == BookmarksFile.fileName
+                || name == BookmarksFile.fileName || name == NotesFile.fileName
                 || lower.hasSuffix(".md") || lower.hasSuffix("." + TranscriptSidecar.fileExtension)
                 || AudioResolution.supportedExtensions.contains((name as NSString).pathExtension.lowercased())
             if !known || isDirectory(child) { unmanaged.append(folder.lastPathComponent + "/" + name) }

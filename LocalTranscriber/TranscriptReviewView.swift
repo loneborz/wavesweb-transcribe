@@ -3,7 +3,8 @@ import SwiftUI
 
 // A saved transcript, read-only, in the detail pane. The Markdown file is the
 // authority for the text; timestamps appear only when its timing sidecar is
-// valid for these exact bytes (see TranscriptReview). Nothing here writes.
+// valid for these exact bytes (see TranscriptReview). Nothing here writes the
+// transcript; only the user's notes beside it are saved (NotesFile, LTR-99).
 struct TranscriptReviewView: View {
     let item: LibraryTranscript
     // The window's one player; it shows state for this transcript only while it
@@ -38,6 +39,9 @@ struct TranscriptReviewView: View {
     @State private var copiedWithBookmarks = false
     @AppStorage(ReviewDisplay.textSizeKey) private var textSize = ReviewDisplay.defaultTextSize
     @AppStorage(ReviewDisplay.timestampsKey) private var showsLineTimestamps = ReviewDisplay.showsTimestampsByDefault
+    // The notes pane beside the transcript (LTR-99); the notes themselves are files (NotesFile).
+    @AppStorage("reviewShowsNotes") private var showsNotes = false
+    @State private var notes = NotesEditor()
 
     private var transcriptFont: Font { .system(size: CGFloat(textSize.pointSize)) }
 
@@ -70,13 +74,21 @@ struct TranscriptReviewView: View {
 
             transcript
         }
-        .frame(maxWidth: 720, maxHeight: .infinity, alignment: .top)
+        // Room for the notes beside the reader when they are open.
+        .frame(maxWidth: showsNotes ? 1240 : 720, maxHeight: .infinity, alignment: .top)
         .padding(.horizontal, 16)
         .padding(.top, 12)
         // Reloads when another transcript is chosen or the file changed on disk, not
         // when only its library state (pinned, archived) changed: that must not stop playback.
         .task(id: ReloadKey(url: item.markdownURL, savedAt: item.savedAt)) { await load() }
         .onChange(of: query) { updateMatches() }
+        // Notes follow the transcript: unsaved edits are written before another one
+        // opens, when the pane closes, the view goes away, or the app is left or quit.
+        .onChange(of: NotesFile.url(for: item), initial: true) { _, url in notes.open(url) }
+        .onChange(of: showsNotes) { _, shown in if !shown { notes.save() } }
+        .onDisappear { notes.save() }
+        .onReceive(NotificationCenter.default.publisher(for: NSApplication.willResignActiveNotification)) { _ in notes.save() }
+        .onReceive(NotificationCenter.default.publisher(for: NSApplication.willTerminateNotification)) { _ in notes.save() }
     }
 
     private var loaded: TranscriptReview? {
@@ -202,81 +214,91 @@ struct TranscriptReviewView: View {
                             .frame(maxWidth: .infinity, alignment: .leading)
                     }
 
-                    ScrollView {
-                        LazyVStack(alignment: .leading, spacing: 0) {
-                            switch review.body {
-                            case .timed(let lines):
-                                let anchored = Dictionary(grouping: placed.filter { $0.line != nil }) { $0.line! }
-                                let gutter = ReviewDisplay.gutterTemplate(for: lines.map { $0.start.map(TimestampFormat.string) })
-                                ForEach(Array(lines.enumerated()), id: \.offset) { index, line in
-                                    // Bookmarks above their line, outside the row's tap area and
-                                    // independent of the timestamp gutter (LTR-53).
-                                    if let marks = anchored[index] {
-                                        // Starts where the line's text starts (LTR-92).
-                                        HStack(spacing: TimedLineRow.spacing) {
-                                            if showsLineTimestamps { TimedLineRow.gutter(gutter) }
-                                            BookmarkStrip(title: nil, placed: marks, canPlay: canSeek) { seek(to: $0, proxy: proxy) }
+                    HSplitView {
+                        ScrollView {
+                            LazyVStack(alignment: .leading, spacing: 0) {
+                                switch review.body {
+                                case .timed(let lines):
+                                    let anchored = Dictionary(grouping: placed.filter { $0.line != nil }) { $0.line! }
+                                    let gutter = ReviewDisplay.gutterTemplate(for: lines.map { $0.start.map(TimestampFormat.string) })
+                                    ForEach(Array(lines.enumerated()), id: \.offset) { index, line in
+                                        // Bookmarks above their line, outside the row's tap area and
+                                        // independent of the timestamp gutter (LTR-53).
+                                        if let marks = anchored[index] {
+                                            // Starts where the line's text starts (LTR-92).
+                                            HStack(spacing: TimedLineRow.spacing) {
+                                                if showsLineTimestamps { TimedLineRow.gutter(gutter) }
+                                                BookmarkStrip(title: nil, placed: marks, canPlay: canSeek) { seek(to: $0, proxy: proxy) }
+                                            }
+                                            .padding(.leading, TimedLineRow.leadingInset)
                                         }
-                                        .padding(.leading, TimedLineRow.leadingInset)
+                                        TimedLineRow(
+                                            text: highlighted(line.text, row: index) ?? AttributedString(line.text),
+                                            font: transcriptFont,
+                                            timestamp: ReviewLineTimestamp(line, playableDuration: canSeek ? player.duration : nil),
+                                            showsTimestamp: showsLineTimestamps,
+                                            gutter: gutter,
+                                            isActive: ownsPlayer && player.activeLine == index,
+                                            onSeek: { seek(to: line, proxy: proxy) }
+                                        )
+                                        .id(index)
+                                        .onScrollVisibilityChange(threshold: 0.5) { visible in
+                                            noteVisibility(of: index, visible)
+                                        }
                                     }
-                                    TimedLineRow(
-                                        text: highlighted(line.text, row: index) ?? AttributedString(line.text),
-                                        font: transcriptFont,
-                                        timestamp: ReviewLineTimestamp(line, playableDuration: canSeek ? player.duration : nil),
-                                        showsTimestamp: showsLineTimestamps,
-                                        gutter: gutter,
-                                        isActive: ownsPlayer && player.activeLine == index,
-                                        onSeek: { seek(to: line, proxy: proxy) }
-                                    )
-                                    .id(index)
-                                    .onScrollVisibilityChange(threshold: 0.5) { visible in
-                                        noteVisibility(of: index, visible)
+                                case .markdown(let blocks):
+                                    if blocks.isEmpty {
+                                        emptyTranscript
                                     }
-                                }
-                            case .markdown(let blocks):
-                                if blocks.isEmpty {
-                                    emptyTranscript
-                                }
-                                ForEach(Array(blocks.enumerated()), id: \.offset) { index, block in
-                                    MarkdownBlockRow(
-                                        block: block, text: highlighted(block.text, row: index), font: transcriptFont
-                                    )
-                                    .id(index)
+                                    ForEach(Array(blocks.enumerated()), id: \.offset) { index, block in
+                                        MarkdownBlockRow(
+                                            block: block, text: highlighted(block.text, row: index), font: transcriptFont
+                                        )
+                                        .id(index)
+                                    }
                                 }
                             }
+                            .padding(12)
                         }
-                        .padding(12)
-                    }
-                    // A phase of .interacting or .decelerating is the user's own scrolling;
-                    // scrollTo from here reports .animating (or nothing), so it never
-                    // turns follow-along off by mistake.
-                    .onScrollPhaseChange { _, phase in
-                        if phase == .interacting || phase == .decelerating { following = false }
-                    }
-                    .onChange(of: player.activeLine) { _, line in
-                        visibilityChanged()
-                        if following, player.isPlaying, let line { scroll(to: line, proxy: proxy) }
-                    }
-                    .onChange(of: player.isPlaying) { _, playing in
-                        if playing { following = true }
+                        // A phase of .interacting or .decelerating is the user's own scrolling;
+                        // scrollTo from here reports .animating (or nothing), so it never
+                        // turns follow-along off by mistake.
+                        .onScrollPhaseChange { _, phase in
+                            if phase == .interacting || phase == .decelerating { following = false }
+                        }
+                        .onChange(of: player.activeLine) { _, line in
+                            visibilityChanged()
+                            if following, player.isPlaying, let line { scroll(to: line, proxy: proxy) }
+                        }
+                        .onChange(of: player.isPlaying) { _, playing in
+                            if playing { following = true }
+                        }
+                        .frame(minWidth: 280, maxWidth: .infinity, maxHeight: .infinity)
+                        .overlay(alignment: .bottom) {
+                            if showsJump {
+                                Button {
+                                    following = true
+                                    if let line = player.activeLine { scroll(to: line, proxy: proxy) }
+                                } label: {
+                                    Label("Jump to Playing", systemImage: "arrow.down.to.line")
+                                }
+                                .controlSize(.small)
+                                .buttonStyle(.bordered)
+                                .background(.regularMaterial, in: Capsule())
+                                .padding(.bottom, 10)
+                                .help("Scroll to the line being played and follow it again")
+                            }
+                        }
+
+                        // An iTerm-style split inside the reader's surface: the transcript
+                        // keeps its own scrolling, search and playback on the left.
+                        if showsNotes {
+                            NotesPane(editor: notes)
+                                .frame(minWidth: 240, idealWidth: 340, maxWidth: .infinity, maxHeight: .infinity)
+                        }
                     }
                     .background(Theme.raised)
                     .surface()
-                    .overlay(alignment: .bottom) {
-                        if showsJump {
-                            Button {
-                                following = true
-                                if let line = player.activeLine { scroll(to: line, proxy: proxy) }
-                            } label: {
-                                Label("Jump to Playing", systemImage: "arrow.down.to.line")
-                            }
-                            .controlSize(.small)
-                            .buttonStyle(.bordered)
-                            .background(.regularMaterial, in: Capsule())
-                            .padding(.bottom, 10)
-                            .help("Scroll to the line being played and follow it again")
-                        }
-                    }
                 }
             }
         }
@@ -363,8 +385,23 @@ struct TranscriptReviewView: View {
                     }
                 }
                 Toggle("Show Line Timestamps", isOn: $showsLineTimestamps)
+                Divider()
+                Toggle("Notes", isOn: $showsNotes)
             }
             .fixedSize()
+            // A quiet dot while this transcript has saved notes, so closed notes are not forgotten.
+            .overlay(alignment: .topTrailing) {
+                if notes.hasSavedNotes {
+                    Circle()
+                        .fill(Theme.emphasis)
+                        .frame(width: 6, height: 6)
+                        .offset(x: 2, y: -2)
+                        .allowsHitTesting(false)
+                        .accessibilityHidden(true)
+                }
+            }
+            .help(notes.hasSavedNotes ? "This transcript has notes" : "")
+            .accessibilityValue(notes.hasSavedNotes ? "Has notes" : "")
         }
     }
 
