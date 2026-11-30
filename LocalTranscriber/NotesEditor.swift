@@ -52,6 +52,9 @@ final class NotesEditor {
         scroll.autohidesScrollers = true
         scroll.drawsBackground = false
         scroll.borderType = .noBorder
+        // No automatic insets: line 1 sits exactly ReviewDisplay.firstLineTop below the hairline.
+        scroll.automaticallyAdjustsContentInsets = false
+        scroll.contentInsets = NSEdgeInsetsZero
 
         let text = NotesTextView(frame: .zero)
         text.minSize = .zero
@@ -60,7 +63,8 @@ final class NotesEditor {
         text.isHorizontallyResizable = false
         text.autoresizingMask = [.width]
         text.textContainer?.widthTracksTextView = true
-        text.textContainerInset = NSSize(width: 10, height: 12)
+        text.textContainer?.lineFragmentPadding = NotesTextView.lineFragmentPadding
+        text.textContainerInset = NSSize(width: NotesTextView.horizontalInset, height: ReviewDisplay.firstLineTop)
         text.isRichText = true
         text.allowsUndo = true
         text.drawsBackground = false
@@ -77,6 +81,18 @@ final class NotesEditor {
         scrollView = scroll
         load()
         return scroll
+    }
+
+    // The transcript's text size changed: the notes follow it (LTR-104). Only how
+    // they look changes, so nothing is marked for saving.
+    func applyTextSize() {
+        guard let textView, let storage = textView.textStorage else { return }
+        storage.beginEditing()
+        storage.enumerateAttributes(in: NSRange(location: 0, length: storage.length)) { attributes, run, _ in
+            storage.setAttributes(NotesTextView.styled(attributes), range: run)
+        }
+        storage.endEditing()
+        textView.typingAttributes = NotesTextView.styled(textView.typingAttributes)
     }
 
     func toggle(_ style: NotesTextView.Style) {
@@ -154,20 +170,30 @@ final class NotesEditor {
 final class NotesTextView: NSTextView {
     enum Style { case bold, italic, underline }
 
-    static let baseSize: CGFloat = 14
+    // Line 1's top is textContainerInset.height down; its text starts inset + padding in.
+    static let horizontalInset: CGFloat = 10
+    static let lineFragmentPadding: CGFloat = 5
+    // The transcript's typography (ReviewDisplay, LTR-104): its text size and line spacing.
+    static var baseSize: CGFloat {
+        let stored = UserDefaults.standard.string(forKey: ReviewDisplay.textSizeKey) ?? ""
+        return CGFloat((ReviewTextSize(rawValue: stored) ?? ReviewDisplay.defaultTextSize).pointSize)
+    }
     static var baseAttributes: [NSAttributedString.Key: Any] {
-        [.font: font(bold: false, italic: false), .foregroundColor: NSColor.labelColor]
+        let paragraph = NSMutableParagraphStyle()
+        paragraph.lineSpacing = ReviewDisplay.lineSpacing
+        return [.font: font(bold: false, italic: false), .foregroundColor: NSColor.labelColor, .paragraphStyle: paragraph]
     }
 
     var onTextChange: (() -> Void)?
     var onFormatChange: (() -> Void)?
 
     static func font(bold: Bool, italic: Bool) -> NSFont {
-        let base = NSFont.systemFont(ofSize: baseSize)
+        let size = baseSize
+        let base = NSFont.systemFont(ofSize: size)
         var traits: NSFontDescriptor.SymbolicTraits = []
         if bold { traits.insert(.bold) }
         if italic { traits.insert(.italic) }
-        return NSFont(descriptor: base.fontDescriptor.withSymbolicTraits(traits), size: baseSize) ?? base
+        return NSFont(descriptor: base.fontDescriptor.withSymbolicTraits(traits), size: size) ?? base
     }
 
     // Keeps only what the editor offers: the app's font and ink, plus bold,
@@ -180,7 +206,7 @@ final class NotesTextView: NSTextView {
         return result
     }
 
-    private static func styled(_ attributes: [NSAttributedString.Key: Any]) -> [NSAttributedString.Key: Any] {
+    static func styled(_ attributes: [NSAttributedString.Key: Any]) -> [NSAttributedString.Key: Any] {
         let traits = (attributes[.font] as? NSFont)?.fontDescriptor.symbolicTraits ?? []
         var result = baseAttributes
         result[.font] = font(bold: traits.contains(.bold), italic: traits.contains(.italic))
@@ -263,6 +289,7 @@ struct NotesPane: View {
     static let barHeight: CGFloat = 32
 
     let editor: NotesEditor
+    let textSize: ReviewTextSize
 
     var body: some View {
         VStack(spacing: 0) {
@@ -277,7 +304,7 @@ struct NotesPane: View {
                 styleButton(.underline, active: editor.format.underline, help: "Underline (⌘U)") { Text("U").underline() }
             }
             .padding(.horizontal, 12)
-            // Trailing at the header's inset, so B I U ends under Reveal in Finder (LTR-102).
+            // Trailing at the header's inset (LTR-102).
             .padding(.trailing, TranscriptReviewView.inset - 12)
             .frame(height: Self.barHeight)
 
@@ -297,14 +324,15 @@ struct NotesPane: View {
                     if editor.isEmpty {
                         // Where the text view draws its first line: inset plus line padding.
                         Text("Notes…")
-                            .font(.system(size: NotesTextView.baseSize))
+                            .font(.system(size: CGFloat(textSize.pointSize)))
                             .foregroundStyle(.tertiary)
-                            .padding(.leading, 15)
-                            .padding(.top, 12)
+                            .padding(.leading, NotesTextView.horizontalInset + NotesTextView.lineFragmentPadding)
+                            .padding(.top, ReviewDisplay.firstLineTop)
                             .allowsHitTesting(false)
                             .accessibilityHidden(true)
                     }
                 }
+                .onChange(of: textSize) { editor.applyTextSize() }
         }
     }
 

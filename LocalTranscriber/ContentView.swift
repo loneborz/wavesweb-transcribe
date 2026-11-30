@@ -116,6 +116,10 @@ struct ContentView: View {
         .navigationTitle(contextTitle)
         // The paper continues under the title bar.
         .containerBackground(Theme.paper, for: .window)
+        // Fullscreen moves the toolbar into a window of its own with the system's
+        // opaque bar; the same paper keeps it seamless there too (LTR-104).
+        .toolbarBackground(Theme.paper, for: .windowToolbar)
+        .toolbarBackgroundVisibility(.visible, for: .windowToolbar)
         .contentShape(Rectangle())
         // Closing the window while it records asks first (RecordingCloseGuard).
         .background(RecordingCloseGuard(recorder: recorder))
