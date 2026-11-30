@@ -11,8 +11,9 @@ nonisolated enum JobSource {
 // It has no engine: its job takes the saved preference when it is enqueued (LTR-82).
 nonisolated struct PendingInput: Identifiable {
     let id = UUID()
-    let source: JobSource
-    let recording: (folder: URL, startedAt: Date)?
+    // Var for a recording renamed or moved while it waits (LTR-105).
+    var source: JobSource
+    var recording: (folder: URL, startedAt: Date)?
 
     var name: String {
         switch source { case .file(let url): url.lastPathComponent }

@@ -133,7 +133,12 @@ final class Recorder {
         if case .recording = state, sessionStart != nil, markClock != nil { return true }
         return false
     }
-    private var baseName = ""
+    // The timestamped default name; the title field's placeholder while recording.
+    private(set) var baseName = ""
+    // Optional, typed while recording (LTR-105): applied at Stop. Blank keeps
+    // `baseName`; nil `targetFolder` files the recording in Recent.
+    var title = ""
+    var targetFolder: URL?
     private var lastSoundAt: Date?
     private var silenceTask: Task<Void, Never>?
     private var destination: OutputDestination?
@@ -212,6 +217,9 @@ final class Recorder {
         let id = session
         handOff = true
         lastSavedAudio = nil
+        // Each recording starts unnamed in Recent, whatever the sidebar shows.
+        title = ""
+        targetFolder = nil
 
         let app = selectedApp
         let withMicrophone = includesMicrophone
@@ -361,6 +369,7 @@ final class Recorder {
             // Only a file that opens as audio and has content goes any further.
             let audio = try AVAudioFile(forReading: file)
             guard audio.length > 0 else { throw RecorderError.noAudio }
+            baseName = EntryName.sanitized(title, fallback: baseName)
             // A capture that ended with an error keeps what it wrote, under a name
             // that says it is incomplete (LTR-81).
             if let interrupted {
@@ -449,7 +458,7 @@ final class Recorder {
             } catch {
                 interruption = [interruption, "The bookmarks couldn’t be written (\(error.localizedDescription)); the audio is saved without them."].compactMap { $0 }.joined(separator: " ")
             }
-            let saved = try destination.saveRecording(file, baseName: baseName, startedAt: startedAt)
+            let saved = try destination.saveRecording(file, baseName: baseName, in: targetFolder, startedAt: startedAt)
             try? FileManager.default.removeItem(at: file.deletingLastPathComponent())
             unsavedRecording = nil
             lastSavedAudio = saved

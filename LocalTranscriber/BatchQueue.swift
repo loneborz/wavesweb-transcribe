@@ -181,6 +181,16 @@ final class BatchQueue {
         try LibraryOperations.dismissRecording(at: recording.folder)
     }
 
+    // A waiting recording was renamed or moved (LTR-105): it waits in the same place
+    // with its new audio. Nil when it is no longer pending.
+    func relocate(_ input: PendingInput, to audio: URL) -> PendingInput? {
+        guard let index = pending.firstIndex(where: { $0.id == input.id }),
+              let recording = pending[index].recording else { return nil }
+        pending[index].source = .file(audio)
+        pending[index].recording = (audio.deletingLastPathComponent(), recording.startedAt)
+        return pending[index]
+    }
+
     // Moves a waiting recording's entry folder to the Trash (LTR-91; the caller asks
     // first). Refused, with the input still waiting, unless the folder holds only what
     // the app wrote for the recording.
