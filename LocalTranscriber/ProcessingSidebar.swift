@@ -14,30 +14,29 @@ struct ProcessingActions {
 }
 
 // The sidebar's Queue section (LTR-106): the inputs that wait for their language
-// (`waiting`, drawn by the sidebar as selectable rows), then the job the app is working
-// on, the jobs that wait their turn (their language is chosen, LTR-72) and those that
-// need attention, with stage, real progress where the recognizer gives it, elapsed
-// time, and the recovery actions. The section is there only while any of these are.
+// (`waiting`, drawn by the sidebar), then the job the app is working on, the jobs that
+// wait their turn (their language is chosen, LTR-72) and those that need attention.
+// Every job is one selectable row that opens its Transcribing view; its actions are
+// also in the row's context menu. The section is there only while any of these are.
 struct ProcessingSection<Waiting: View>: View {
     let queue: BatchQueue
     let jobs: [TranscriptionJob]
     let actions: ProcessingActions
     @Binding var isExpanded: Bool
+    let selection: SidebarSelection?
+    let select: (SidebarSelection) -> Void
     @ViewBuilder let waiting: Waiting
-
-    @State private var openJob: UUID?
 
     var body: some View {
         SidebarDisclosureHeader(isExpanded: $isExpanded) { header }
         if isExpanded {
             waiting
             ForEach(jobs) { job in
-                ProcessingRow(
-                    job: job,
-                    actions: actions,
-                    isDetailOpen: Binding(get: { openJob == job.id }, set: { openJob = $0 ? job.id : nil }))
-                    // Lined up with the text in the pills (LTR-103).
-                    .padding(SidebarPill.contentInsets)
+                let tag = SidebarSelection.job(job.id)
+                ProcessingRow(job: job)
+                    .modifier(SidebarPill(isActive: selection == tag) { select(tag) })
+                    .contextMenu { JobActionsMenu(job: job, actions: actions) }
+                    .id(tag)
             }
         }
     }
@@ -56,7 +55,9 @@ struct ProcessingSection<Waiting: View>: View {
                 .font(.caption)
                 .foregroundStyle(.secondary)
                 .textCase(nil)
+                .lineLimit(2)
         }
+        .frame(minWidth: 0, alignment: .leading)
     }
 
     private var summary: String {
@@ -77,96 +78,75 @@ struct ProcessingSection<Waiting: View>: View {
     }
 }
 
-private struct ProcessingRow: View {
+// A job's actions, for its row's context menu (the Transcribing view has the same).
+private struct JobActionsMenu: View {
     let job: TranscriptionJob
     let actions: ProcessingActions
-    @Binding var isDetailOpen: Bool
-
-    // Confirmation lives only in this row; every click restarts the reset task.
-    @State private var copied = false
-    @State private var copyClicks = 0
 
     var body: some View {
-        DisclosureGroup(isExpanded: $isDetailOpen) {
-            details
-        } label: {
-            summary
+        if case .complete = job.state {
+            Button("Copy Transcript") { _ = actions.copy(job) }
+            if job.saveError != nil, job.savedTranscriptURL == nil {
+                Button("Save Transcript…") { actions.save(job) }
+            }
+        }
+        if job.status.canCancel {
+            Button("Cancel") { actions.cancel(job) }.disabled(job.cancelRequested)
+        }
+        if job.canRetry {
+            Button("Retry") { actions.retry(job) }
+        }
+        switch job.source {
+        case .file(let url):
+            Button("Show Original") { NSWorkspace.shared.activateFileViewerSelecting([url]) }
+        }
+        if job.status.canDismiss {
+            Divider()
+            Button("Dismiss") { actions.dismiss(job) }
         }
     }
+}
 
-    // MARK: collapsed row
+// One job in the Queue: status, name, language and stage, and a wine progress bar while
+// it runs. Every part truncates, so the sidebar never grows past its width.
+private struct ProcessingRow: View {
+    let job: TranscriptionJob
 
-    private var summary: some View {
+    var body: some View {
         HStack(alignment: .top, spacing: 8) {
             statusIcon
                 .frame(width: 14, height: 14)
                 .padding(.top, 2)
                 .accessibilityHidden(true)
 
-            VStack(alignment: .leading, spacing: 2) {
-                Text(job.displayName)
+            VStack(alignment: .leading, spacing: 3) {
+                Text(job.title)
                     .font(.callout)
                     .lineLimit(1)
                     .truncationMode(.middle)
-                // The language and engine this job was accepted with, not the current preference.
-                Text("\(job.languageLabel) · \(Text(stage).foregroundStyle(isFailure ? Color.red : Color.secondary))")
+                Text("\(job.languageTitle) · \(Text(job.stage).foregroundStyle(job.isFailure ? Color.red : Color.secondary))")
                     .font(.caption)
                     .foregroundStyle(.secondary)
-                    .lineLimit(isFailure ? 2 : 1)
-                progress
-            }
-        }
-        .accessibilityElement(children: .combine)
-    }
-
-    @ViewBuilder
-    private var progress: some View {
-        switch job.state {
-        case .transcribing:
-            if let progress = job.progress {
-                ProgressView(value: progress.coverage)
-                    .controlSize(.small)
-                Text("\(RecognitionProgress.clock(progress.position)) / \(RecognitionProgress.clock(progress.total))")
-                    .font(.caption.monospacedDigit())
-                    .foregroundStyle(.secondary)
-                    .help("Audio recognized so far. This is coverage of the audio, not an estimate of the time left.")
-            } else {
-                ProgressView()
-                    .progressViewStyle(.linear)
-                    .controlSize(.small)
-                if let startedAt = job.startedAt {
-                    HStack(spacing: 4) {
-                        Text("Elapsed")
-                        Text(startedAt, style: .timer)
+                    .lineLimit(1)
+                    .truncationMode(.tail)
+                if case .transcribing = job.state {
+                    Group {
+                        if let progress = job.progress {
+                            ProgressView(value: progress.coverage)
+                        } else {
+                            ProgressView().progressViewStyle(.linear)
+                        }
                     }
-                    .font(.caption.monospacedDigit())
-                    .foregroundStyle(.secondary)
+                    .controlSize(.small)
+                    .tint(Theme.wine)
+                    .frame(minWidth: 0, maxWidth: .infinity)
                 }
             }
-        default:
-            EmptyView()
+            .frame(minWidth: 0, maxWidth: .infinity, alignment: .leading)
         }
-    }
-
-    private var isFailure: Bool {
-        switch job.state {
-        case .failed: true
-        case .complete: job.savedTranscriptURL == nil
-        default: false
-        }
-    }
-
-    // The accurate stage, in the words of the processing steps.
-    private var stage: String {
-        if job.cancelRequested && job.status == .running { return "Cancelling…" }
-        return switch job.state {
-        case .waiting: "Waiting"
-        case .transcribing(let phase): phase?.label ?? "Transcribing…"
-        case .complete:
-            job.savedTranscriptURL == nil ? "Not saved" : "Saved, with a warning"
-        case .failed(let stage, let message): "\(stage.failureTitle) · \(message)"
-        case .cancelled: "Cancelled"
-        }
+        .frame(minWidth: 0, maxWidth: .infinity, alignment: .leading)
+        .help(job.displayName)
+        .accessibilityElement(children: .combine)
     }
 
     @ViewBuilder
@@ -175,7 +155,7 @@ private struct ProcessingRow: View {
         case .waiting:
             Image(systemName: "clock").foregroundStyle(.secondary)
         case .transcribing:
-            Image(systemName: "waveform").foregroundStyle(Color.accentColor)
+            Image(systemName: "waveform").foregroundStyle(Theme.wine)
         case .complete:
             job.savedTranscriptURL == nil
                 ? Image(systemName: "exclamationmark.triangle.fill").foregroundStyle(.orange)
@@ -186,153 +166,55 @@ private struct ProcessingRow: View {
             Image(systemName: "stop.circle").foregroundStyle(.secondary)
         }
     }
+}
 
-    // MARK: details
-
-    private var details: some View {
-        VStack(alignment: .leading, spacing: 6) {
-            if let mediaInfo = job.mediaInfo {
-                Text("\(mediaInfo.type) · \(mediaInfo.duration) · \(mediaInfo.fileSize)")
-                    .font(.caption.monospacedDigit())
-                    .foregroundStyle(.secondary)
-            }
-
-            if case .failed(let stage, let reason) = job.state {
-                let message = "\(stage.failureTitle): \(reason)"
-                Text(message)
-                    .font(.caption)
-                    .foregroundStyle(.red)
-                    .textSelection(.enabled)
-                    .help(message)
-                    .lineLimit(8)
-                    .fixedSize(horizontal: false, vertical: true)
-            }
-
-            if case .cancelled = job.state {
-                Text("Cancelled. Nothing was saved; Retry starts again from the beginning.")
-                    .font(.caption)
-                    .foregroundStyle(.secondary)
-                    .lineLimit(4)
-                    .fixedSize(horizontal: false, vertical: true)
-            }
-
-            if case .complete(let transcript, let processingDuration) = job.state {
-                Text("\(transcript.characterCount) characters · \(Self.completionMetrics(for: transcript, processingDuration: processingDuration))")
-                    .font(.caption)
-                    .foregroundStyle(.secondary)
-                    .fixedSize(horizontal: false, vertical: true)
-                if job.savedTranscriptURL == nil, let saveError = job.saveError {
-                    Text("Not saved: \(saveError)")
-                        .font(.caption)
-                        .foregroundStyle(.red)
-                        .textSelection(.enabled)
-                        .fixedSize(horizontal: false, vertical: true)
-                }
-                if let sidecarWarning = job.sidecarWarning {
-                    Text(sidecarWarning)
-                        .font(.caption)
-                        .foregroundStyle(.orange)
-                        .textSelection(.enabled)
-                        .fixedSize(horizontal: false, vertical: true)
-                }
-                if let saved = job.savedTranscriptURL {
-                    Button {
-                        NSWorkspace.shared.activateFileViewerSelecting([saved])
-                    } label: {
-                        Text("Saved · \(saved.deletingPathExtension().lastPathComponent)")
-                            .font(.caption)
-                            .underline(true, color: Theme.emphasis.opacity(0.55))
-                            .lineLimit(1)
-                            .truncationMode(.middle)
-                    }
-                    .buttonStyle(.plain)
-                    .help("Show \(saved.lastPathComponent) in Finder")
-                }
-            }
-
-            buttons
-        }
-        .padding(.vertical, 2)
-        // Show whole messages (errors, metrics) instead of cutting them to one line.
-        .fixedSize(horizontal: false, vertical: true)
+// How a job is named and described in the Queue and its Transcribing view.
+extension TranscriptionJob {
+    // A recording by its entry's name, without ".m4a"; a file by its own name.
+    var title: String {
+        recording != nil ? (displayName as NSString).deletingPathExtension : displayName
     }
 
-    private var buttons: some View {
-        ViewThatFits(in: .horizontal) {
-            HStack(spacing: 6) { buttonItems }
-            VStack(alignment: .leading, spacing: 6) { buttonItems }
-        }
-        .controlSize(.small)
+    var languageTitle: String {
+        TranscriptionLanguage.allCases.first { $0.locale == locale }?.title ?? locale.identifier
     }
 
-    @ViewBuilder
-    private var buttonItems: some View {
-        if case .complete = job.state {
-            Button {
-                copied = actions.copy(job)
-                copyClicks += 1
-            } label: {
-                ZStack {
-                    Text("Copied").hidden()
-                    Text(copied ? "Copied" : "Copy")
-                }
-            }
-            .help("Copy transcript as Markdown")
-            .accessibilityLabel("Copy transcript as Markdown")
-            .accessibilityValue(copied ? "Copied" : "")
-            .task(id: copyClicks) {
-                guard copied else { return }
-                try? await Task.sleep(for: .milliseconds(1500))
-                if !Task.isCancelled { copied = false }
-            }
-            if job.saveError != nil, job.savedTranscriptURL == nil {
-                Button("Save Transcript…") { actions.save(job) }
-            }
-        }
-        if job.status.canCancel {
-            Button("Cancel") { actions.cancel(job) }
-                .disabled(job.cancelRequested)
-                .help("Stop transcribing this file. Nothing is saved.")
-        }
-        if job.canRetry {
-            Button("Retry") { actions.retry(job) }
-        }
-        // The original, as the queue page's job name offered.
-        switch job.source {
-        case .file(let url):
-            Button("Show Original") { NSWorkspace.shared.activateFileViewerSelecting([url]) }
-                .help("Reveal the original file in Finder")
-        }
-        // Removes a job that has not started, failed or was not saved (the window asks
-        // before an unsaved transcript is dropped).
-        if job.status.canDismiss {
-            Button("Dismiss") { actions.dismiss(job) }
-                .help("Remove this job from the queue")
+    var isFailure: Bool {
+        switch state {
+        case .failed: true
+        case .complete: savedTranscriptURL == nil
+        default: false
         }
     }
 
-    // MARK: formatting
-
-    static func completionMetrics(for transcript: Transcript, processingDuration: Duration) -> String {
-        let processingTime = MetricsFormat.processingDuration(processingDuration)
-        var text = "Processed in \(processingTime)"
-
-        if let mediaDuration = transcript.duration.flatMap(MetricsFormat.mediaDuration) {
-            text = "\(mediaDuration) processed in \(processingTime)"
+    // The accurate stage, in the words of the processing steps.
+    var stage: String {
+        if cancelRequested && status == .running { return "Cancelling…" }
+        return switch state {
+        case .waiting: "Waiting"
+        case .transcribing(let phase): phase?.label ?? "Transcribing…"
+        case .complete: savedTranscriptURL == nil ? "Not saved" : "Saved, with a warning"
+        case .failed(let stage, _): stage.failureTitle
+        case .cancelled: "Cancelled"
         }
-
-        if let realtimeSpeed = transcript.duration.flatMap({
-            MetricsFormat.realtimeSpeed(mediaDuration: $0, processingDuration: processingDuration)
-        }) {
-            text += " · \(realtimeSpeed) realtime"
-        }
-
-        return text
     }
 }
 
 // Shared by the per-job details so every figure is formatted one way.
 enum MetricsFormat {
+    // "12m processed in 1m 4s · 11.3× realtime".
+    static func completion(for transcript: Transcript, processingDuration: Duration) -> String {
+        let processingTime = Self.processingDuration(processingDuration)
+        var text = "Processed in \(processingTime)"
+        if let media = transcript.duration.flatMap(mediaDuration) {
+            text = "\(media) processed in \(processingTime)"
+        }
+        if let speed = transcript.duration.flatMap({ realtimeSpeed(mediaDuration: $0, processingDuration: processingDuration) }) {
+            text += " · \(speed) realtime"
+        }
+        return text
+    }
+
     static func mediaDuration(_ seconds: TimeInterval) -> String? {
         guard seconds.isFinite, seconds > 0 else { return nil }
 

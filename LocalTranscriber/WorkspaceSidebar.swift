@@ -7,10 +7,12 @@ import SwiftUI
 // `.pinned` only says which row carries the highlight. A folder row can be
 // selected too (LTR-93), but only in the sidebar: the detail pane keeps showing
 // what it showed (ContentView keeps that apart from the folder highlight).
-// A waiting input (LTR-106) opens in the staging view; New Transcription is the composer.
+// A waiting input (LTR-106) opens in the staging view and a job in its Transcribing
+// view; New Transcription is the composer.
 enum SidebarSelection: Hashable {
     case newTranscription
     case pending(PendingInput.ID)
+    case job(UUID)
     case transcript(LibraryTranscript.ID)
     case pinned(LibraryTranscript.ID)
     case folder(LibraryFolder.ID)
@@ -18,7 +20,7 @@ enum SidebarSelection: Hashable {
     var transcriptID: LibraryTranscript.ID? {
         switch self {
         case .transcript(let id), .pinned(let id): id
-        case .newTranscription, .pending, .folder: nil
+        case .newTranscription, .pending, .job, .folder: nil
         }
     }
 
@@ -110,7 +112,8 @@ struct WorkspaceSidebar: View {
 
                     // Inputs waiting for their language, then the jobs (LTR-106).
                     if !jobs.isEmpty || !queue.pending.isEmpty {
-                        ProcessingSection(queue: queue, jobs: jobs, actions: processing, isExpanded: $queueExpanded) {
+                        ProcessingSection(queue: queue, jobs: jobs, actions: processing, isExpanded: $queueExpanded,
+                                          selection: selection, select: select) {
                             ForEach(queue.pending) { pendingRow($0) }
                         }
                     }
@@ -153,6 +156,8 @@ struct WorkspaceSidebar: View {
                         }
                     }
                 }
+                // Never wider than the sidebar: a wide row truncates instead of shifting the list.
+                .frame(minWidth: 0, maxWidth: .infinity, alignment: .leading)
                 // Headers and pills share these edges (LTR-103).
                 .padding(.horizontal, 10)
                 .padding(.vertical, 6)
@@ -230,7 +235,7 @@ struct WorkspaceSidebar: View {
     private var visibleRows: [SidebarSelection] {
         let sections = library.sections
         var rows: [SidebarSelection] = [.newTranscription]
-        if queueExpanded { rows += queue.pending.map { .pending($0.id) } }
+        if queueExpanded { rows += queue.pending.map { .pending($0.id) } + jobs.map { .job($0.id) } }
         rows += sections.pinned.map { .pinned($0.id) }
         rows += sections.recent.map { .transcript($0.id) }
         for group in sections.folders {
