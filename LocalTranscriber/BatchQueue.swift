@@ -62,6 +62,12 @@ final class TranscriptionJob: Identifiable {
         switch source { case .file(let url): url.lastPathComponent }
     }
 
+    // "English · Apple Speech": what this job was accepted with, not the current preference.
+    var languageLabel: String {
+        let title = TranscriptionLanguage.allCases.first { $0.locale == locale }?.title ?? locale.identifier
+        return "\(title) · \(engine == .whisper ? "Whisper" : "Apple Speech")"
+    }
+
     // The entry folder's name: the media file's name.
     func entryName(mediaURL: URL) -> String {
         mediaURL.deletingPathExtension().lastPathComponent

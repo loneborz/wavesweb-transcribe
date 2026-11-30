@@ -511,9 +511,70 @@ struct ContentView: View {
     private var importZone: some View {
         if let input = queue.pending.first, recorder.isIdle {
             pendingZone(input)
+        } else if recorder.isIdle, let job = queue.jobs.first(where: { $0.status == .running }) {
+            transcribingZone(job)
         } else {
             dropZone
         }
+    }
+
+    // The running job in the drop area's place (LTR-100), as calm as the sidebar's row.
+    // Drops on the window still queue more: the card only lights up like the drop area.
+    private func transcribingZone(_ job: TranscriptionJob) -> some View {
+        VStack(spacing: 6) {
+            Text(job.cancelRequested ? "Cancelling…" : "Transcribing")
+                .font(.caption)
+                .foregroundStyle(.secondary)
+            Text(job.displayName)
+                .font(.headline)
+                .multilineTextAlignment(.center)
+                .lineLimit(2)
+                .truncationMode(.middle)
+                .help(job.displayName)
+            Text(job.languageLabel)
+                .font(.caption)
+                .foregroundStyle(.secondary)
+
+            Group {
+                if let progress = job.progress {
+                    ProgressView(value: progress.coverage)
+                } else {
+                    ProgressView().progressViewStyle(.linear)
+                }
+            }
+            .controlSize(.small)
+            .tint(Theme.wine)
+            .frame(maxWidth: 260)
+            .padding(.vertical, 4)
+            .accessibilityLabel("Transcription progress")
+
+            HStack(spacing: 10) {
+                if let progress = job.progress {
+                    Text("\(RecognitionProgress.clock(progress.position)) / \(RecognitionProgress.clock(progress.total))")
+                        .help("Audio recognized so far. This is coverage of the audio, not an estimate of the time left.")
+                } else if let startedAt = job.startedAt {
+                    HStack(spacing: 4) {
+                        Text("Elapsed")
+                        Text(startedAt, style: .timer)
+                    }
+                }
+                Theme.rule.frame(width: 1, height: 12).accessibilityHidden(true)
+                Button("Cancel") { queue.cancel(job) }
+                    .disabled(job.cancelRequested)
+                    .help("Stop this transcription. Nothing is saved; Retry in the sidebar starts again.")
+                let waiting = queue.jobs.filter(\.isWaiting).count
+                if waiting > 0 {
+                    Text("\(waiting) more waiting")
+                }
+            }
+            .buttonStyle(.borderless)
+            .font(.caption.monospacedDigit())
+            .foregroundStyle(.secondary)
+        }
+        .padding(.vertical, 16)
+        .padding(.horizontal, 16)
+        .frame(maxWidth: .infinity)
+        .background(importBackground)
     }
 
     private var importBackground: AnyShapeStyle {
@@ -538,8 +599,8 @@ struct ContentView: View {
                     .font(.caption)
                     .foregroundStyle(.secondary)
             }
-            // Hidden, not removed, under the waveform: the card keeps its size (LTR-98).
-            .opacity(showsWaveform ? 0 : 1)
+            // Hidden, not removed, under the waveform or the saving state: the card keeps its size (LTR-98).
+            .opacity(showsWaveform || isFinishing ? 0 : 1)
             .padding(.vertical, 20)
             .padding(.horizontal, 16)
             .frame(maxWidth: .infinity)
@@ -564,6 +625,15 @@ struct ContentView: View {
             if showsWaveform {
                 LiveWaveform(recorder: recorder)
                     .allowsHitTesting(false)
+            } else if isFinishing {
+                // From Stop until the saved recording asks for its language (LTR-100).
+                VStack(spacing: 8) {
+                    ProgressView().controlSize(.small)
+                    Text("Saving recording…")
+                        .font(.caption)
+                        .foregroundStyle(.secondary)
+                }
+                .allowsHitTesting(false)
             }
         }
         .accessibilityLabel("Choose files")
@@ -650,6 +720,8 @@ struct ContentView: View {
             }
             .buttonStyle(.borderless)
             .font(.caption)
+            // Equally calm actions; Move to Trash… turns wine only on hover (LTR-100).
+            .foregroundStyle(.secondary)
         }
         .padding(.vertical, 16)
         .padding(.horizontal, 16)
@@ -711,6 +783,10 @@ struct ContentView: View {
     }
 
     private var showsWaveform: Bool { showsLiveWaveform && isRecording }
+
+    private var isFinishing: Bool {
+        if case .finishing = recorder.state { true } else { false }
+    }
 
     private var appPicker: some View {
         Picker("App audio", selection: $recorder.selectedAppID) {
@@ -1192,7 +1268,7 @@ private struct TrashRecordingButton: View {
 
     var body: some View {
         Button("Move to Trash…", action: action)
-            .foregroundStyle(isHovered ? Theme.emphasis : Color(nsColor: .controlTextColor))
+            .foregroundStyle(isHovered ? AnyShapeStyle(Theme.emphasis) : AnyShapeStyle(.secondary))
             .onHover { isHovered = $0 }
             .help("Move the recording’s folder to the Trash. You can restore it from the Trash.")
     }
