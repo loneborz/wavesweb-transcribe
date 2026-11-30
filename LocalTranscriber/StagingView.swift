@@ -1,9 +1,10 @@
 import SwiftUI
 
-// The staging view's player (LTR-106): Play/Pause, the time, a waveform to click or
-// drag through, the length, and the recording's bookmarks as wine ticks. It loads its
-// input's audio into the window's one player; the window stops it when the selection
-// leaves the input. Space plays and pauses unless the title is being typed.
+// The staging view's hero (LTR-106): a tall waveform to click or drag through, with
+// played bars in wine, the rest quiet, a wine playhead needle and the recording's
+// bookmarks as wine ticks; below it a centered transport (Play/Pause, time / length).
+// It loads its input's audio into the window's one player; the window stops it when
+// the selection leaves the input. Space plays and pauses unless the title is edited.
 struct WaveformPlayer: View {
     let url: URL
     // The player's item id for this input.
@@ -16,41 +17,20 @@ struct WaveformPlayer: View {
     @State private var peaks: [Float]?
     // Where a drag is, as a fraction of the width; the seek happens on release.
     @State private var dragFraction: Double?
+    @State private var isPlayHovered = false
 
     private var owns: Bool { player.itemID == playerID }
     private var isReady: Bool { owns && player.isReady }
+    private var isPlaying: Bool { owns && player.isPlaying }
     private var duration: Double { isReady ? player.duration : 0 }
     private var time: Double { dragFraction.map { $0 * duration } ?? (isReady ? player.currentTime : 0) }
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 6) {
-            HStack(spacing: 10) {
-                Button {
-                    player.togglePlayPause()
-                } label: {
-                    Image(systemName: owns && player.isPlaying ? "pause.fill"
-                          : (owns && player.hasFinished ? "arrow.counterclockwise" : "play.fill"))
-                        .frame(width: 16, height: 16)
-                }
-                .buttonStyle(QuietButtonStyle())
-                .keyboardShortcut(spaceToggles ? KeyboardShortcut(.space, modifiers: []) : nil)
-                .disabled(!isReady)
-                .help(owns && player.isPlaying ? "Pause (Space)" : "Play (Space)")
-                .accessibilityLabel(owns && player.isPlaying ? "Pause" : "Play")
-
-                Text(TimestampFormat.string(time))
-                    .frame(minWidth: 40, alignment: .trailing)
-
-                scrubber
-
-                Text(isReady ? TimestampFormat.string(duration) : TimestampFormat.unavailable)
-                    .frame(minWidth: 40, alignment: .leading)
-            }
-            .font(.caption.monospacedDigit())
-            .foregroundStyle(.secondary)
-            // The play glyph lines up with the title, as in the Review view's player.
-            .padding(.leading, -6)
-
+        VStack(spacing: 14) {
+            scrubber
+                // Tall when the window allows, never clipping at its minimum height.
+                .frame(minHeight: 48, idealHeight: 140, maxHeight: 140)
+            transport
             if owns, case .unavailable(let availability) = player.phase, let statement = availability.statement {
                 Label(statement, systemImage: "speaker.slash")
                     .font(.caption)
@@ -69,6 +49,31 @@ struct WaveformPlayer: View {
             await player.preview(url, id: playerID)
             let result = await decoded
             if !Task.isCancelled { peaks = result }
+        }
+    }
+
+    private var transport: some View {
+        HStack(spacing: 12) {
+            Button {
+                player.togglePlayPause()
+            } label: {
+                Image(systemName: isPlaying ? "pause.fill" : (owns && player.hasFinished ? "arrow.counterclockwise" : "play.fill"))
+                    .font(.system(size: 14, weight: .semibold))
+                    .foregroundStyle(isReady ? Theme.wine : Color.secondary)
+                    .frame(width: 36, height: 36)
+                    .background(Circle().fill(Color.primary.opacity(isPlayHovered && isReady ? 0.1 : 0.06)))
+                    .contentShape(Circle())
+            }
+            .buttonStyle(.plain)
+            .onHover { isPlayHovered = $0 }
+            .keyboardShortcut(spaceToggles ? KeyboardShortcut(.space, modifiers: []) : nil)
+            .disabled(!isReady)
+            .help(isPlaying ? "Pause (Space)" : "Play (Space)")
+            .accessibilityLabel(isPlaying ? "Pause" : "Play")
+
+            Text("\(TimestampFormat.string(time)) / \(isReady ? TimestampFormat.string(duration) : TimestampFormat.unavailable)")
+                .font(.callout.monospacedDigit())
+                .foregroundStyle(.secondary)
         }
     }
 
@@ -93,7 +98,6 @@ struct WaveformPlayer: View {
                     }
             )
         }
-        .frame(height: 40)
         .accessibilityElement()
         .accessibilityLabel("Playback position")
         .accessibilityValue("\(TimestampFormat.string(time)) of \(TimestampFormat.string(duration))")
@@ -108,14 +112,16 @@ struct WaveformPlayer: View {
     private func draw(in context: inout GraphicsContext, size: CGSize, played: Double) {
         let mid = size.height / 2
         let playedX = size.width * played
-        let quiet = GraphicsContext.Shading.color(Theme.secondaryWave.opacity(0.45))
+        let quiet = GraphicsContext.Shading.color(Theme.secondaryWave.opacity(0.4))
         let wine = GraphicsContext.Shading.color(Theme.wine)
+        // Room above for the bookmark ticks.
+        let barArea = max(size.height - 16, 2)
         if let peaks, peaks.contains(where: { $0 > 0 }) {
             let step = size.width / CGFloat(peaks.count)
             let barWidth = max(step * 0.6, 1)
             for (index, peak) in peaks.enumerated() {
                 let x = CGFloat(index) * step
-                let height = max(CGFloat(peak) * (size.height - 8), 2)
+                let height = max(CGFloat(peak) * barArea, 2)
                 let bar = Path(roundedRect: CGRect(x: x + (step - barWidth) / 2, y: mid - height / 2, width: barWidth, height: height),
                                cornerRadius: barWidth / 2)
                 context.fill(bar, with: x + step / 2 <= playedX ? wine : quiet)
@@ -128,12 +134,41 @@ struct WaveformPlayer: View {
         if duration > 0 {
             for seconds in bookmarks where seconds >= 0 && seconds <= duration {
                 let x = size.width * seconds / duration
-                context.fill(Path(roundedRect: CGRect(x: x - 1, y: 0, width: 2, height: 6), cornerRadius: 1), with: wine)
+                context.fill(Path(roundedRect: CGRect(x: x - 1, y: 0, width: 2, height: 7), cornerRadius: 1), with: wine)
             }
         }
-        // The playhead, once something has played or been chosen.
-        if played > 0 {
-            context.fill(Path(CGRect(x: playedX - 0.5, y: 2, width: 1, height: size.height - 4)), with: wine)
+        // The playhead needle, whenever the audio is ready.
+        if isReady {
+            let x = min(max(playedX, 1), size.width - 1)
+            context.fill(Path(roundedRect: CGRect(x: x - 1, y: 4, width: 2, height: size.height - 8), cornerRadius: 1), with: wine)
         }
+    }
+}
+
+// The staging view's title (LTR-106): editorial type, flush with the metadata, with a
+// faint fill on hover and while editing so it reads as editable without a box.
+// Return only ends editing; a blank title keeps the placeholder's name (LTR-105).
+struct StagingTitleField: View {
+    @Binding var title: String
+    let placeholder: String
+    var isFocused: FocusState<Bool>.Binding
+    @State private var isHovered = false
+
+    var body: some View {
+        TextField("Title", text: $title, prompt: Text(placeholder))
+            .textFieldStyle(.plain)
+            .font(.title3.bold())
+            .lineLimit(1)
+            .focused(isFocused)
+            .padding(.horizontal, 6)
+            .padding(.vertical, 3)
+            .background(
+                RoundedRectangle(cornerRadius: 6)
+                    .fill(Color.primary.opacity(isFocused.wrappedValue ? 0.06 : (isHovered ? 0.04 : 0))))
+            // The text stays flush with the metadata below.
+            .padding(.horizontal, -6)
+            .onHover { isHovered = $0 }
+            .help("Optional title. Leave blank to keep “\(placeholder)”.")
+            .accessibilityLabel("Title")
     }
 }

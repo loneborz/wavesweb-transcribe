@@ -688,23 +688,18 @@ struct ContentView: View {
         .accessibilityHint("Or drop media, or press Command V to paste a media file")
     }
 
-    // A waiting input on its own page (LTR-106), in the Review view's editorial layout:
-    // its title (editable for a recording) and one metadata line, its audio as a waveform
-    // to play, then where it goes and what to do with it. No language is preselected and
-    // there is no Start button: the menu's choice starts it.
+    // A waiting input on its own page (LTR-106), in three zones: the Review view's
+    // editorial header (title, editable for a recording, and one metadata line); the
+    // waveform as the flexible hero; and a dock anchored at the bottom with where it goes
+    // and what to do with it. Removal is the window toolbar's trailing item. No language
+    // is preselected and there is no Start button: the menu's choice starts it.
     private func stagingView(_ input: PendingInput) -> some View {
         let needsModel = !engine.canStartJob(whisperInstalled: WhisperModelStore.shared.isInstalled)
-        return VStack(alignment: .leading, spacing: 16) {
+        return VStack(spacing: 0) {
             VStack(alignment: .leading, spacing: 3) {
                 if let recording = input.recording {
-                    // Return only ends editing; a blank title keeps the shown name (LTR-105).
-                    TextField("Title", text: $pendingTitle, prompt: Text(recording.folder.lastPathComponent))
-                        .textFieldStyle(.plain)
-                        .font(.title3.bold())
-                        .lineLimit(1)
-                        .focused($isStagingTitleFocused)
-                        .help("Optional title. Leave blank to keep “\(recording.folder.lastPathComponent)”.")
-                        .accessibilityLabel("Title")
+                    StagingTitleField(title: $pendingTitle, placeholder: recording.folder.lastPathComponent,
+                                      isFocused: $isStagingTitleFocused)
                 } else {
                     Text(input.name)
                         .font(.title3.bold())
@@ -718,47 +713,77 @@ struct ContentView: View {
                     .foregroundStyle(.secondary)
                     .lineLimit(2)
             }
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .padding(.horizontal, TranscriptReviewView.inset)
+            .padding(.top, 12)
+            .padding(.bottom, 10)
 
-            if case .file(let url) = input.source {
-                WaveformPlayer(url: url, playerID: Self.previewID(input.id), player: player,
-                               bookmarks: bookmarkTimes(input), spaceToggles: !isStagingTitleFocused)
+            Theme.rule.frame(height: 1).accessibilityHidden(true)
+
+            VStack(spacing: 12) {
+                Spacer(minLength: 12)
+                if case .file(let url) = input.source {
+                    WaveformPlayer(url: url, playerID: Self.previewID(input.id), player: player,
+                                   bookmarks: bookmarkTimes(input), spaceToggles: !isStagingTitleFocused)
+                }
+                if needsModel { modelMissingNotice }
+                if let notice {
+                    Text(notice)
+                        .font(.caption)
+                        .foregroundStyle(.red)
+                        .multilineTextAlignment(.center)
+                        .textSelection(.enabled)
+                        .fixedSize(horizontal: false, vertical: true)
+                }
+                Spacer(minLength: 12)
             }
+            .padding(.horizontal, 40)
+            .frame(maxWidth: .infinity, maxHeight: .infinity)
+
+            Theme.rule.frame(height: 1).accessibilityHidden(true)
 
             HStack(spacing: 12) {
                 if input.recording != nil {
-                    folderPicker($pendingFolder)
+                    HStack(spacing: 6) {
+                        Image(systemName: "folder")
+                            .accessibilityHidden(true)
+                        Text("Save to")
+                        folderMenu($pendingFolder)
+                    }
+                    .font(.callout)
+                    .foregroundStyle(.secondary)
+                }
+                Spacer(minLength: 8)
+                if input.recording != nil {
+                    Button("Keep Audio") { discardPending(input) }
+                        .buttonStyle(.bordered)
+                        .buttonBorderShape(.roundedRectangle(radius: 10))
+                        .controlSize(.large)
+                        .help("Don’t transcribe it. The .m4a stays in your library folder and isn’t offered again.")
                 }
                 languageMenu(for: input, disabled: needsModel)
-                Spacer(minLength: 8)
-                HStack(spacing: 10) {
-                    if input.recording != nil {
-                        Button("Keep Audio") { discardPending(input) }
-                            .help("Don’t transcribe it. The .m4a stays in your library folder and isn’t offered again.")
-                        Theme.rule.frame(width: 1, height: 12).accessibilityHidden(true)
-                        TrashRecordingButton { prompt = .trashRecording(input) }
-                    } else {
-                        Button("Remove from Queue") { discardPending(input) }
-                            .help("Don’t transcribe it. The original is not changed.")
-                    }
-                }
-                .buttonStyle(.borderless)
-                .font(.caption)
-                // Equally calm actions; Move to Trash… turns wine only on hover (LTR-100).
-                .foregroundStyle(.secondary)
             }
-
-            if needsModel { modelMissingNotice }
-            if let notice {
-                Text(notice)
-                    .font(.caption)
-                    .foregroundStyle(.red)
-                    .textSelection(.enabled)
-                    .fixedSize(horizontal: false, vertical: true)
+            .padding(.horizontal, TranscriptReviewView.inset)
+            .padding(.vertical, 10)
+        }
+        .frame(maxWidth: .infinity, maxHeight: .infinity)
+        // Trailing window toolbar item, as Copy and Reveal in Finder are for a transcript (LTR-104).
+        .toolbar {
+            ToolbarItemGroup(placement: .primaryAction) {
+                if input.recording != nil {
+                    Button { prompt = .trashRecording(input) } label: {
+                        Label("Move to Trash…", systemImage: "trash")
+                    }
+                    .help("Move to Trash…")
+                    .accessibilityHint("Moves the recording’s folder to the Trash. You can restore it from the Trash.")
+                } else {
+                    Button { discardPending(input) } label: {
+                        Label("Remove from Queue", systemImage: "minus.circle")
+                    }
+                    .help("Remove from Queue. The original is not changed.")
+                }
             }
         }
-        .padding(.horizontal, TranscriptReviewView.inset)
-        .padding(.top, 12)
-        .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
         // Prefilled per recording with what was typed while it recorded and where it was filed.
         .task(id: input.id) {
             cardInput = input.id
@@ -844,20 +869,42 @@ struct ContentView: View {
     }
 
     // Recent (nil) or one of the library's folders.
-    private func folderPicker(_ folder: Binding<URL?>) -> some View {
-        let selection = Binding<LibraryFolder.ID?>(
+    private func folderSelection(_ folder: Binding<URL?>) -> Binding<LibraryFolder.ID?> {
+        Binding(
             get: { folder.wrappedValue.map(\.libraryKey).flatMap { key in library.folders.contains { $0.id == key } ? key : nil } },
             set: { id in folder.wrappedValue = library.folders.first { $0.id == id }?.url }
         )
-        return Picker("Folder", selection: selection) {
+    }
+
+    private func folderChoices(_ selection: Binding<LibraryFolder.ID?>) -> some View {
+        Picker("Folder", selection: selection) {
             Text("Recent").tag(String?.none)
             if !library.folders.isEmpty { Divider() }
             ForEach(library.folders) { Text($0.name).tag(String?.some($0.id)) }
         }
         .labelsHidden()
-        .pickerStyle(.menu)
+    }
+
+    private func folderPicker(_ folder: Binding<URL?>) -> some View {
+        folderChoices(folderSelection(folder))
+            .pickerStyle(.menu)
+            .fixedSize()
+            .help("Folder in your library")
+    }
+
+    // The staging dock's quiet variant: the folder's name and a chevron, no bezel (LTR-106).
+    private func folderMenu(_ folder: Binding<URL?>) -> some View {
+        let selection = folderSelection(folder)
+        return Menu {
+            folderChoices(selection).pickerStyle(.inline)
+        } label: {
+            Text(library.folders.first { $0.id == selection.wrappedValue }?.name ?? "Recent")
+        }
+        .menuStyle(.button)
+        .buttonStyle(.borderless)
         .fixedSize()
         .help("Folder in your library")
+        .accessibilityLabel("Save to folder")
     }
 
     // Applies the card's title and folder to a waiting recording before it is
@@ -1414,19 +1461,6 @@ struct ContentView: View {
 // the left. Microphone and app audio are metered apart; with both, the microphone is
 // wine and app audio taupe, with a small legend. It exists only while shown, so its
 // sampling task stops with it: idle, toggle off, or a transcript open instead.
-// Move to Trash… on the language card: quiet until hovered, then wine (LTR-100).
-private struct TrashRecordingButton: View {
-    let action: () -> Void
-    @State private var isHovered = false
-
-    var body: some View {
-        Button("Move to Trash…", action: action)
-            .foregroundStyle(isHovered ? AnyShapeStyle(Theme.emphasis) : AnyShapeStyle(.secondary))
-            .onHover { isHovered = $0 }
-            .help("Move the recording’s folder to the Trash. You can restore it from the Trash.")
-    }
-}
-
 private struct LiveWaveform: View {
     let recorder: Recorder
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
