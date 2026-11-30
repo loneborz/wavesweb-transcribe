@@ -19,6 +19,12 @@ final class ReviewDisplayTests: XCTestCase {
         XCTAssertEqual(ReviewDisplay.headingLabel("Intro"), "Intro")
     }
 
+    // LTR-104: a blank or missing part never leaves "· ·" in the subtitle.
+    func testMetadataLineSkipsBlankParts() {
+        XCTAssertEqual(ReviewDisplay.metadataLine(["Saved 1 Dec", "1:05", "Dutch (Netherlands)", ""]), "Saved 1 Dec · 1:05 · Dutch (Netherlands)")
+        XCTAssertEqual(ReviewDisplay.metadataLine(["Saved 1 Dec", nil, "  ", "Whisper"]), "Saved 1 Dec · Whisper")
+    }
+
     func testApprovedSizesAndDefaults() {
         XCTAssertEqual(ReviewTextSize.allCases.map(\.rawValue), ["small", "medium", "large"])
         XCTAssertEqual(ReviewTextSize.allCases.map(\.pointSize), [12, 14, 17])

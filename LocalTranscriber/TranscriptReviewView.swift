@@ -36,7 +36,6 @@ struct TranscriptReviewView: View {
     @State private var currentMatch: Int?
     @FocusState private var searchFocused: Bool
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
-    @State private var copiedWithBookmarks = false
     @AppStorage(ReviewDisplay.textSizeKey) private var textSize = ReviewDisplay.defaultTextSize
     @AppStorage(ReviewDisplay.timestampsKey) private var showsLineTimestamps = ReviewDisplay.showsTimestampsByDefault
     // The notes pane beside the transcript (LTR-99); the notes themselves are files (NotesFile).
@@ -73,6 +72,13 @@ struct TranscriptReviewView: View {
         // when only its library state (pinned, archived) changed: that must not stop playback.
         .task(id: ReloadKey(url: item.markdownURL, savedAt: item.savedAt)) { await load() }
         .onChange(of: query) { updateMatches() }
+        .toolbar { actions }
+        // Each copy restarts the checkmark's reset.
+        .task(id: copyClicks) {
+            guard copied else { return }
+            try? await Task.sleep(for: .milliseconds(1500))
+            if !Task.isCancelled { copied = false }
+        }
         // Notes follow the transcript: unsaved edits are written before another one
         // opens, when the pane closes, the view goes away, or the app is left or quit.
         .onChange(of: NotesFile.url(for: item), initial: true) { _, url in notes.open(url) }
@@ -101,97 +107,81 @@ struct TranscriptReviewView: View {
 
     // MARK: header
 
+    // Pure editorial typography: title and metadata. Copy and Reveal in Finder are
+    // window toolbar items (LTR-104, see `actions`).
     private var header: some View {
-        HStack(alignment: .top, spacing: 12) {
-            VStack(alignment: .leading, spacing: 3) {
-                Text(item.title)
-                    .font(.title3.bold())
+        VStack(alignment: .leading, spacing: 3) {
+            Text(item.title)
+                .font(.title3.bold())
+                .lineLimit(2)
+                .truncationMode(.middle)
+                .textSelection(.enabled)
+                .accessibilityAddTraits(.isHeader)
+            HStack(alignment: .firstTextBaseline, spacing: 4) {
+                Text(metadata)
                     .lineLimit(2)
-                    .truncationMode(.middle)
                     .textSelection(.enabled)
-                    .accessibilityAddTraits(.isHeader)
-                HStack(alignment: .firstTextBaseline, spacing: 4) {
-                    Text(metadata)
-                        .lineLimit(2)
-                        .textSelection(.enabled)
-                    if let note = statusNote {
-                        Text("·").accessibilityHidden(true)
-                        Label(note.label, systemImage: "info.circle")
-                            .labelStyle(.titleAndIcon)
-                            .imageScale(.small)
-                            .fixedSize()
-                            .help(note.detail)
-                            .accessibilityHint(note.detail)
-                    }
+                if let note = statusNote {
+                    Text("·").accessibilityHidden(true)
+                    Label(note.label, systemImage: "info.circle")
+                        .labelStyle(.titleAndIcon)
+                        .imageScale(.small)
+                        .fixedSize()
+                        .help(note.detail)
+                        .accessibilityHint(note.detail)
                 }
-                .font(.caption.monospacedDigit())
-                .foregroundStyle(.secondary)
             }
-            .frame(maxWidth: .infinity, alignment: .leading)
+            .font(.caption.monospacedDigit())
+            .foregroundStyle(.secondary)
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+    }
 
-            Button {
-                copy()
-            } label: {
-                // The hidden "Copied" reserves its width so the button does not shift.
-                ZStack {
-                    Text("Copied").hidden()
-                    Text(copied ? "Copied" : "Copy")
+    // Trailing window toolbar items, opposite the context title, only while a
+    // transcript is shown (LTR-104). Copy turns into a checkmark for a moment; with
+    // bookmarks (LTR-36) its menu adds Copy with Bookmarks, standard Copy unchanged.
+    @ToolbarContentBuilder
+    private var actions: some ToolbarContent {
+        ToolbarItemGroup(placement: .primaryAction) {
+            let label = Label(copied ? "Copied" : "Copy", systemImage: copied ? "checkmark" : "doc.on.doc")
+                .contentTransition(.symbolEffect(.replace))
+            Group {
+                if loaded?.bookmarks.bookmarks.isEmpty ?? true {
+                    Button(action: copy) { label }
+                } else {
+                    Menu {
+                        Button("Copy", action: copy)
+                        Button("Copy with Bookmarks", action: copyWithBookmarks)
+                    } label: { label } primaryAction: { copy() }
                 }
             }
             .keyboardShortcut("c", modifiers: [.command, .shift])
             .help("Copy the transcript as Markdown (⇧⌘C)")
             .accessibilityLabel("Copy transcript as Markdown")
             .accessibilityValue(copied ? "Copied" : "")
-            .task(id: copyClicks) {
-                guard copied else { return }
-                try? await Task.sleep(for: .milliseconds(1500))
-                if !Task.isCancelled { copied = false }
-            }
 
-            // Only for a recording with bookmarks (LTR-36): the standard Copy text plus a
-            // timestamp appendix. Standard Copy above is unchanged.
-            if !(loaded?.bookmarks.bookmarks.isEmpty ?? true) {
-                Button {
-                    copyWithBookmarks()
-                } label: {
-                    ZStack {
-                        Text("Copied").hidden()
-                        Text(copiedWithBookmarks ? "Copied" : "Copy with Bookmarks")
-                    }
-                }
-                .help("Copy the transcript as Markdown followed by its bookmarks")
-                .accessibilityLabel("Copy transcript with bookmarks")
-                .accessibilityValue(copiedWithBookmarks ? "Copied" : "")
-                .task(id: copiedWithBookmarks) {
-                    guard copiedWithBookmarks else { return }
-                    try? await Task.sleep(for: .milliseconds(1500))
-                    if !Task.isCancelled { copiedWithBookmarks = false }
-                }
-            }
-
-            Button("Reveal in Finder") {
+            Button {
                 NSWorkspace.shared.activateFileViewerSelecting([item.markdownURL])
+            } label: {
+                Label("Reveal in Finder", systemImage: "folder")
             }
             .keyboardShortcut("r", modifiers: [.command, .shift])
-            .help("Show the Markdown file in Finder (⇧⌘R)")
+            .help("Reveal in Finder")
             .accessibilityLabel("Reveal transcript in Finder")
         }
-        // Calm, bezel-free actions that leave the title the strongest thing in the row.
-        .buttonStyle(QuietButtonStyle())
     }
 
     // "Created <date>" when the entry records one; otherwise "Saved <date>" with the
     // file's save date. Then length, language and transcriber, from the header.
     private var metadata: String {
         let header = loaded?.header ?? item.header
-        var parts = [item.createdAt.map { "Created \($0.formatted(date: .abbreviated, time: .shortened))" }
-                     ?? "Saved \(item.savedAt.formatted(date: .abbreviated, time: .shortened))"]
-        if let duration = header.duration { parts.append(TimestampFormat.string(duration)) }
-        if let language = header.language {
-            parts.append(Locale.current.localizedString(forIdentifier: language) ?? language)
-        }
-        if let transcriber = header.transcriber { parts.append(TranscriptionEngine.displayName(forTranscriber: transcriber)) }
-        return parts.joined(separator: " · ")
+        return ReviewDisplay.metadataLine([
+            item.createdAt.map { "Created \($0.formatted(date: .abbreviated, time: .shortened))" }
+                ?? "Saved \(item.savedAt.formatted(date: .abbreviated, time: .shortened))",
+            header.duration.map(TimestampFormat.string),
+            header.language.map { Locale.current.localizedString(forIdentifier: $0) ?? $0 },
+            header.transcriber.map(TranscriptionEngine.displayName(forTranscriber:)),
+        ])
     }
 
     // MARK: body
@@ -287,11 +277,13 @@ struct TranscriptReviewView: View {
                                         }
                                     }
                                 }
-                                // Row text starts at the header's inset; room below the last line.
+                                // Row text starts at the header's inset; line 1's top sits
+                                // ReviewDisplay.firstLineTop under the hairline, level with
+                                // the Notes' first line (LTR-104); room below the last line.
                                 .padding(.leading, Self.inset - TimedLineRow.leadingInset)
                                 .padding(.trailing, Self.inset)
-                                .padding(.vertical, 12)
-                                .padding(.bottom, 24)
+                                .padding(.top, ReviewDisplay.firstLineTop - review.body.rowTopPadding)
+                                .padding(.bottom, 36)
                             }
                             // A phase of .interacting or .decelerating is the user's own scrolling;
                             // scrollTo from here reports .animating (or nothing), so it never
@@ -328,7 +320,7 @@ struct TranscriptReviewView: View {
                         // An iTerm-style split inside the reader's surface: the transcript
                         // keeps its own scrolling, search and playback on the left.
                         if showsNotes {
-                            NotesPane(editor: notes)
+                            NotesPane(editor: notes, textSize: textSize)
                                 .frame(minWidth: 240, idealWidth: 340, maxWidth: .infinity, maxHeight: .infinity)
                         }
                     }
@@ -667,10 +659,11 @@ struct TranscriptReviewView: View {
     // Standard Copy's text with the bookmarks appended (BookmarkExport); the file on
     // disk is read as for Copy and never changed.
     private func copyWithBookmarks() {
+        copyClicks += 1
         guard let review = loaded,
               let data = try? Data(contentsOf: item.markdownURL),
               let text = String(data: data, encoding: .utf8) else {
-            copiedWithBookmarks = false
+            copied = false
             copyFailed = true
             return
         }
@@ -678,8 +671,8 @@ struct TranscriptReviewView: View {
             markdown: text, bookmarks: review.bookmarks.bookmarks, audioDuration: canSeek ? player.duration : nil)
         let pasteboard = NSPasteboard.general
         pasteboard.clearContents()
-        copiedWithBookmarks = pasteboard.setString(output, forType: .string)
-        copyFailed = !copiedWithBookmarks
+        copied = pasteboard.setString(output, forType: .string)
+        copyFailed = !copied
     }
 
     private func load() async {
@@ -768,6 +761,7 @@ private struct TimedLineRow: View {
     // Clear of the active line's leading bar; also where text starts without timestamps.
     static let leadingInset: CGFloat = 10
     static let spacing: CGFloat = 12
+    static let verticalPadding: CGFloat = 4
     static let timestampFont = Font.caption.monospacedDigit()
 
     // The column's width: the widest timestamp, drawn but never shown or read.
@@ -797,6 +791,7 @@ private struct TimedLineRow: View {
             }
             Text(text)
                 .font(font)
+                .lineSpacing(ReviewDisplay.lineSpacing)
                 .textSelection(.enabled)
                 .frame(maxWidth: .infinity, alignment: .leading)
             if !showsTimestamp, let label = timestamp.seekLabel {
@@ -808,7 +803,7 @@ private struct TimedLineRow: View {
                 .foregroundStyle(.primary)
             }
         }
-        .padding(.vertical, 4)
+        .padding(.vertical, Self.verticalPadding)
         .padding(.leading, Self.leadingInset)
         .padding(.trailing, 4)
         // A click anywhere on a seekable line plays from it. Dragging to select
@@ -871,6 +866,8 @@ private struct MarkdownBlockRow: View {
     let showsHeading: Bool
     let gutter: String
 
+    static let verticalPadding: CGFloat = 8
+
     var body: some View {
         HStack(alignment: .firstTextBaseline, spacing: TimedLineRow.spacing) {
             if showsHeading {
@@ -886,13 +883,23 @@ private struct MarkdownBlockRow: View {
             }
             Text(text ?? AttributedString(block.text))
                 .font(font)
-                .lineSpacing(4)
+                .lineSpacing(ReviewDisplay.lineSpacing)
                 .textSelection(.enabled)
                 .frame(maxWidth: .infinity, alignment: .leading)
         }
-        .padding(.vertical, 8)
+        .padding(.vertical, Self.verticalPadding)
         .padding(.leading, TimedLineRow.leadingInset)
         .padding(.trailing, 4)
+    }
+}
+
+private extension TranscriptReview.Body {
+    // The space a row keeps above its text, taken off the list's top padding.
+    var rowTopPadding: CGFloat {
+        switch self {
+        case .timed: TimedLineRow.verticalPadding
+        case .markdown: MarkdownBlockRow.verticalPadding
+        }
     }
 }
 
