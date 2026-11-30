@@ -653,26 +653,32 @@ struct ContentView: View {
     // preselected and there is no Start button. Drops and ⌘V still add more.
     private func pendingZone(_ input: PendingInput) -> some View {
         VStack(spacing: 6) {
-            Text("Which language is spoken in")
-                .font(.caption)
-                .foregroundStyle(.secondary)
-            // Two lines: a recording is told apart by the time in its long name.
-            Text(input.name)
-                .font(.headline)
-                .multilineTextAlignment(.center)
-                .lineLimit(2)
-                .truncationMode(.middle)
-                .help(input.name)
+            if let recording = input.recording {
+                // A recording is named by its editable title, framed as one control
+                // with its folder (LTR-105): no second, static copy of the name.
+                filingRow(title: $pendingTitle, placeholder: recording.folder.lastPathComponent, folder: $pendingFolder)
+                    .padding(.leading, 10)
+                    .padding(.trailing, 4)
+                    .padding(.vertical, 4)
+                    .background(Theme.raised, in: RoundedRectangle(cornerRadius: 8))
+                    .overlay(RoundedRectangle(cornerRadius: 8).strokeBorder(Theme.rule))
+                    .frame(maxWidth: 370)
+            } else {
+                Text("Which language is spoken in")
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
+                // Two lines: a long name keeps its distinguishing end.
+                Text(input.name)
+                    .font(.headline)
+                    .multilineTextAlignment(.center)
+                    .lineLimit(2)
+                    .truncationMode(.middle)
+                    .help(input.name)
+            }
             // One quiet line. Static text: VoiceOver reads it, and it adds no Tab stop.
             Text(metadata(input))
                 .font(.caption)
                 .foregroundStyle(.secondary)
-
-            if let recording = input.recording {
-                filingRow(title: $pendingTitle, placeholder: recording.folder.lastPathComponent, folder: $pendingFolder)
-                    .frame(maxWidth: 360)
-                    .padding(.vertical, 4)
-            }
 
             // The stored state, for drawing. Admission checks the files themselves.
             let needsModel = !engine.canStartJob(whisperInstalled: WhisperModelStore.shared.isInstalled)
@@ -792,10 +798,10 @@ struct ContentView: View {
         }
     }
 
-    // "Saved in Library · Apple Speech · 2 bookmarks" for a recording; the engine for a file.
+    // "Apple Speech · 2 bookmarks" for a recording (its folder shows in the picker); the engine for a file.
     private func metadata(_ input: PendingInput) -> String {
         guard let folder = input.recording?.folder else { return "Engine: \(engine.title)" }
-        var parts = ["Saved in Library", engine.title]
+        var parts = [engine.title]
         let data = try? Data(contentsOf: folder.appendingPathComponent(BookmarksFile.fileName))
         let marks = BookmarkState.read(data).bookmarks.count
         if marks > 0 { parts.append(marks == 1 ? "1 bookmark" : "\(marks) bookmarks") }
