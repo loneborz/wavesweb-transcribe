@@ -100,7 +100,7 @@ nonisolated enum TranscriptMarkdown {
     // "01:02:06" -> seconds. Nil for anything that is not a non-negative
     // duration an Int can hold: the text is untrusted, so the arithmetic must
     // not trap (a hand-edited "9223372036854775807:00:00" would).
-    private static func clock(_ value: String) -> TimeInterval? {
+    static func clock(_ value: String) -> TimeInterval? {
         let parts = value.split(separator: ":").map { Int($0) }
         guard parts.count == 3, let h = parts[0], let m = parts[1], let s = parts[2],
               h >= 0, m >= 0, s >= 0 else { return nil }

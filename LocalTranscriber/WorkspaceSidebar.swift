@@ -376,20 +376,22 @@ struct WorkspaceSidebar: View {
 // selects the row (click, arrow keys, VoiceOver); its own highlight is switched off
 // (LTR-102), so no flat full-width rectangle shows around the pill. Rows stretch to the
 // full width, so the trailing edge matches on every row; no row is an outline row, so
-// every row has the same geometry.
+// every row has the same geometry: one explicit row inset (LTR-102), with the pill
+// drawn inside the row, so Transcribe, folders and transcripts get the same pill.
 private struct SidebarPill: ViewModifier {
     let isActive: Bool
     var isHovered = false
     @Environment(\.colorSchemeContrast) private var contrast
 
-    // ponytail: the native selection area around the row's content, measured at the
-    // default sidebar icon size (pill x 10–180 around content x 25–173, 8 pt above and
-    // below). A larger system sidebar size keeps these insets, so the pill may sit tighter.
-    private static let pillInsets = EdgeInsets(top: -8, leading: -15, bottom: -8, trailing: -7)
+    // The pill 10 pt in from both sidebar edges (Transcribe's LTR-96 geometry), the
+    // content 15 pt inside it on the leading side; a 2 pt gap between neighbouring pills.
+    private static let rowInsets = EdgeInsets(top: 1, leading: 10, bottom: 1, trailing: 10)
+    private static let contentInsets = EdgeInsets(top: 6, leading: 15, bottom: 6, trailing: 7)
 
     func body(content: Content) -> some View {
         content
             .frame(maxWidth: .infinity, alignment: .leading)
+            .padding(Self.contentInsets)
             // The row's own colours also on the selected row, which would turn them white.
             .foregroundStyle(Color(nsColor: .labelColor))
             .environment(\.backgroundProminence, .standard)
@@ -404,9 +406,9 @@ private struct SidebarPill: ViewModifier {
                                     .strokeBorder(Color.accentColor, lineWidth: 1)
                             }
                         }
-                        .padding(Self.pillInsets)
                 }
             }
+            .listRowInsets(Self.rowInsets)
     }
 
     private var fill: Color {

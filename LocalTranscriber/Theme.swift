@@ -5,8 +5,9 @@ import AppKit
 // Local Transcriber website design systems; nothing else is introduced. Each
 // color has light, dark and Increase Contrast variants.
 enum Theme {
-    // Window ground, continued under the title bar.
-    static let paper = color(light: 0xF3F0EA, dark: 0x171214)
+    // Window ground, continued under the title bar. In Light one warm cream with the
+    // sidebar and the review surfaces, separated by hairlines only (LTR-102).
+    static let paper = color(light: 0xEAE5DC, dark: 0x171214)
     // The sidebar: the same warm ground as the window, one step lighter in Dark
     // and one step darker in Light, so both appearances keep the same relation
     // between sidebar and content instead of the system's cool, wallpaper-tinted material.
@@ -14,9 +15,9 @@ enum Theme {
     // The import zone.
     static let recessed = color(light: 0xE8E2D9, dark: 0x171214)
     // The composer's record toolbar and the Review surfaces.
-    static let raised = color(light: 0xFAF8F4, dark: 0x251E20)
-    // Surface borders and dividers.
-    static let rule = color(light: 0xD4C9BD, dark: 0x3A3133, highContrastLight: 0xA89D96, highContrastDark: 0x605855)
+    static let raised = color(light: 0xEAE5DC, dark: 0x251E20)
+    // Surface borders and dividers; one step deeper in Light to stay crisp on the cream.
+    static let rule = color(light: 0xC9BDB0, dark: 0x3A3133, highContrastLight: 0xA89D96, highContrastDark: 0x605855)
     // The one italic brand word and the underline of output links.
     static let emphasis = color(light: 0x762F3D, dark: 0xD7A3AD)
     // The one prominent action's fill (Choose Language, LTR-100): deep enough for white text.

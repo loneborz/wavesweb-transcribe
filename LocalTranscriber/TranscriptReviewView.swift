@@ -62,19 +62,6 @@ struct TranscriptReviewView: View {
                 }
 
                 audioStatus
-
-                if let notice {
-                    Label {
-                        Text(notice)
-                            .textSelection(.enabled)
-                            .fixedSize(horizontal: false, vertical: true)
-                    } icon: {
-                        Image(systemName: "info.circle")
-                            .accessibilityHidden(true)
-                    }
-                    .font(.caption)
-                    .foregroundStyle(.secondary)
-                }
             }
             .padding(.horizontal, Self.inset)
 
@@ -99,7 +86,18 @@ struct TranscriptReviewView: View {
         if case .loaded(let review) = phase { review } else { nil }
     }
 
-    private var notice: String? { loaded?.state.notice }
+    // One quiet note in the subtitle when the audio or exact timing is missing (LTR-102):
+    // a short label, with the full reasons in its tooltip. An audio file that is
+    // there but cannot be played keeps its own line under the header.
+    private var statusNote: (label: String, detail: String)? {
+        var audio: String?
+        if loaded != nil, ownsPlayer, case .unavailable(let availability) = player.phase {
+            if case .unreadable = availability {} else { audio = availability.statement }
+        }
+        let timing = loaded?.state.notice
+        guard audio != nil || timing != nil else { return nil }
+        return (audio != nil ? "No audio" : "Approximate timing", [audio, timing].compactMap { $0 }.joined(separator: "\n"))
+    }
 
     // MARK: header
 
@@ -112,11 +110,22 @@ struct TranscriptReviewView: View {
                     .truncationMode(.middle)
                     .textSelection(.enabled)
                     .accessibilityAddTraits(.isHeader)
-                Text(metadata)
-                    .font(.caption.monospacedDigit())
-                    .foregroundStyle(.secondary)
-                    .lineLimit(2)
-                    .textSelection(.enabled)
+                HStack(alignment: .firstTextBaseline, spacing: 4) {
+                    Text(metadata)
+                        .lineLimit(2)
+                        .textSelection(.enabled)
+                    if let note = statusNote {
+                        Text("·").accessibilityHidden(true)
+                        Label(note.label, systemImage: "info.circle")
+                            .labelStyle(.titleAndIcon)
+                            .imageScale(.small)
+                            .fixedSize()
+                            .help(note.detail)
+                            .accessibilityHint(note.detail)
+                    }
+                }
+                .font(.caption.monospacedDigit())
+                .foregroundStyle(.secondary)
             }
             .frame(maxWidth: .infinity, alignment: .leading)
 
@@ -268,9 +277,11 @@ struct TranscriptReviewView: View {
                                         if blocks.isEmpty {
                                             emptyTranscript
                                         }
+                                        let gutter = ReviewDisplay.gutterTemplate(for: blocks.map { $0.heading.map(ReviewDisplay.headingLabel) })
                                         ForEach(Array(blocks.enumerated()), id: \.offset) { index, block in
                                             MarkdownBlockRow(
-                                                block: block, text: highlighted(block.text, row: index), font: transcriptFont
+                                                block: block, text: highlighted(block.text, row: index), font: transcriptFont,
+                                                showsHeading: showsLineTimestamps, gutter: gutter
                                             )
                                             .id(index)
                                         }
@@ -348,7 +359,8 @@ struct TranscriptReviewView: View {
                 .help("Search this transcript (⌘F)")
                 .accessibilityHidden(true)
 
-                TextField("Search transcript", text: $query)
+                // Short, so it never clips beside the Notes pane (LTR-102).
+                TextField("Search…", text: $query)
                     .textFieldStyle(.plain)
                     .focused($searchFocused)
                     .onSubmit { selectMatch(forward: true, proxy: proxy) }
@@ -513,7 +525,8 @@ struct TranscriptReviewView: View {
                 .font(.caption)
                 .foregroundStyle(.secondary)
             case .unavailable(let availability):
-                if let statement = availability.statement {
+                // Missing audio is the subtitle's note; only a file that won't play gets a line.
+                if case .unreadable = availability, let statement = availability.statement {
                     Label {
                         Text(statement).textSelection(.enabled)
                     } icon: {
@@ -847,30 +860,39 @@ private final class VisibleLines {
     var rows = Set<Int>()
 }
 
-// The Markdown as saved. A minute heading is shown as a heading, never as a
-// sentence time.
+// The Markdown as saved, in the timed rows' two columns (LTR-102): the minute heading
+// in the quiet timestamp column, the block's text beside it with a little more air.
+// A minute heading marks the block's minute, never a sentence time, so it is no button.
 private struct MarkdownBlockRow: View {
     let block: TranscriptMarkdown.Block
     // The text with search highlights; nil when the block has no match.
     let text: AttributedString?
     let font: Font
+    let showsHeading: Bool
+    let gutter: String
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 4) {
-            if let heading = block.heading {
-                Text(heading)
-                    .font(.subheadline.weight(.semibold).monospacedDigit())
-                    .foregroundStyle(.secondary)
-                    .accessibilityAddTraits(.isHeader)
+        HStack(alignment: .firstTextBaseline, spacing: TimedLineRow.spacing) {
+            if showsHeading {
+                ZStack(alignment: .trailing) {
+                    TimedLineRow.gutter(gutter)
+                    if let heading = block.heading {
+                        Text(ReviewDisplay.headingLabel(heading))
+                            .foregroundStyle(.secondary)
+                            .accessibilityAddTraits(.isHeader)
+                    }
+                }
+                .font(TimedLineRow.timestampFont)
             }
-            if !block.text.isEmpty {
-                Text(text ?? AttributedString(block.text))
-                    .font(font)
-                    .textSelection(.enabled)
-                    .frame(maxWidth: .infinity, alignment: .leading)
-            }
+            Text(text ?? AttributedString(block.text))
+                .font(font)
+                .lineSpacing(4)
+                .textSelection(.enabled)
+                .frame(maxWidth: .infinity, alignment: .leading)
         }
-        .padding(.vertical, 6)
+        .padding(.vertical, 8)
+        .padding(.leading, TimedLineRow.leadingInset)
+        .padding(.trailing, 4)
     }
 }
 
