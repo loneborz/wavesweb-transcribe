@@ -74,6 +74,10 @@ struct ContentView: View {
     @State private var pendingFolder: URL?
     // The input that title and folder were filled in for (the card shows it or last showed it).
     @State private var cardInput: PendingInput.ID?
+    // What each recording of this window captured ("Safari + Microphone"), by entry folder.
+    @State private var recordedSources: [String: String] = [:]
+    // Space plays the staging view's audio unless the title is being typed (LTR-106).
+    @FocusState private var isStagingTitleFocused: Bool
     // The title typed while recording, for the card of the recording it named.
     @State private var recordedTitle: (folderKey: String, title: String)?
     // Read only here: Settings > Models is the one place that changes it.
@@ -104,7 +108,7 @@ struct ContentView: View {
                 processing: processingActions,
                 isRecording: !recorder.isIdle,
                 // Not beside the composer, which has the full controls (LTR-95).
-                recordingBanner: recorder.isIdle || selectedTranscript == nil ? nil : AnyView(sidebarRecordingStatus),
+                recordingBanner: recorder.isIdle || (selectedTranscript == nil && stagedInput == nil) ? nil : AnyView(sidebarRecordingStatus),
                 library: library,
                 destination: destination.status,
                 selection: sidebarSelection,
@@ -211,6 +215,8 @@ struct ContentView: View {
         // Audio belongs to the open transcript only: any other selection silences it.
         .onChange(of: selection) { _, new in
             if let id = new?.transcriptID, player.itemID == id || player.isCarrying(to: id) { return }
+            // The staging view loads its input's audio, which replaces any other (LTR-106).
+            if case .pending = new { return }
             player.stop()
         }
     }
@@ -269,14 +275,23 @@ struct ContentView: View {
     // Keep Audio or Remove (LTR-72, LTR-91): the input is no longer offered. The card's
     // title and folder apply to the recording they were filled in for (LTR-105).
     private func discardPending(_ input: PendingInput) {
+        stopPreview(of: input)
         guard let input = input.id == cardInput ? filed(input) : input else { return }
         attempt("“\(input.name)” will be offered again next time") { try queue.discard(input) }
     }
 
-    // The input in the language card: the one selected in the Queue, else the first.
-    private var shownPending: PendingInput? {
-        if case .pending(let id) = selection, let input = queue.pending.first(where: { $0.id == id }) { return input }
-        return queue.pending.first
+    // The input selected in the Queue, shown in the staging view (LTR-106).
+    private var stagedInput: PendingInput? {
+        guard case .pending(let id) = selection else { return nil }
+        return queue.pending.first { $0.id == id }
+    }
+
+    // The window's player while it previews this waiting input.
+    private static func previewID(_ input: PendingInput.ID) -> String { "pending:" + input.uuidString }
+
+    // Its preview stops before the input is transcribed, kept, trashed or its files move.
+    private func stopPreview(of input: PendingInput) {
+        if player.itemID == Self.previewID(input.id) { player.stop() }
     }
 
     private func commit(_ prompt: LibraryPrompt) {
@@ -306,6 +321,7 @@ struct ContentView: View {
             queue.dismiss(job)
         case .trashRecording(let input):
             attempt("Couldn’t move “\(input.name)” to the Trash") {
+                stopPreview(of: input)
                 try queue.trashRecording(input)
                 refreshLibrary(recheckFolder: false)
             }
@@ -402,7 +418,8 @@ struct ContentView: View {
     // The native title bar says where the user is.
     private var contextTitle: String {
         switch selection {
-        case .newTranscription, .pending, nil: return "New Transcription"
+        case .newTranscription, nil: return "New Transcription"
+        case .pending: return "Queue"
         case .folder: return "Library"
         case .pinned: return "Library / Pinned"
         case .transcript:
@@ -474,6 +491,8 @@ struct ContentView: View {
     private var detail: some View {
         if let id = selection?.transcriptID, let item = library.items.first(where: { $0.id == id }) {
             TranscriptReviewView(item: item, player: player)
+        } else if let input = stagedInput {
+            stagingView(input)
         } else {
             content
         }
@@ -505,10 +524,8 @@ struct ContentView: View {
             // Beside the drop area and while recording it keeps a line for the bookmark
             // confirmation, so neither Record nor the first bookmark moves anything (LTR-95).
             // The taller language question shows only real messages, to fit the minimum height.
-            if queue.pending.isEmpty || !recorder.isIdle || hasMessages {
-                messages(alignment: .center)
-                    .multilineTextAlignment(.center)
-            }
+            messages(alignment: .center)
+                .multilineTextAlignment(.center)
             gap
         }
         .frame(maxWidth: 560, maxHeight: .infinity)
@@ -538,14 +555,11 @@ struct ContentView: View {
         }
     }
 
-    // The drop area and file picker, or, while an input waits for its language,
-    // that question in the same place (LTR-72). While recording the drop area and its
-    // live waveform take the place back; the question returns when recording stops (LTR-100).
+    // The drop area and file picker, or the running job in its place (LTR-100). Inputs
+    // that wait for their language open in the staging view (LTR-106).
     @ViewBuilder
     private var importZone: some View {
-        if let input = shownPending, recorder.isIdle {
-            pendingZone(input)
-        } else if recorder.isIdle, let job = queue.jobs.first(where: { $0.status == .running }) {
+        if recorder.isIdle, let job = queue.jobs.first(where: { $0.status == .running }) {
             transcribingZone(job)
         } else {
             dropZone
@@ -674,66 +688,77 @@ struct ContentView: View {
         .accessibilityHint("Or drop media, or press Command V to paste a media file")
     }
 
-    // Which input waits, and one menu whose choice starts it: no language is
-    // preselected and there is no Start button. Drops and ⌘V still add more.
-    private func pendingZone(_ input: PendingInput) -> some View {
-        VStack(spacing: 6) {
-            // The stored state, for drawing. Admission checks the files themselves.
-            let needsModel = !engine.canStartJob(whisperInstalled: WhisperModelStore.shared.isInstalled)
-            if let recording = input.recording {
-                // The action leads; the recording is named by its editable title, framed
-                // as one control with its folder (LTR-105), with no static copy of the name.
-                languageMenu(for: input, disabled: needsModel)
-                metadataLine(input)
-                if needsModel { modelMissingNotice }
-                filingRow(title: $pendingTitle, placeholder: recording.folder.lastPathComponent,
-                          folder: $pendingFolder, plainFolder: true)
-                    .padding(.leading, 10)
-                    .padding(.trailing, 6)
-                    .padding(.vertical, 4)
-                    .background(Theme.raised, in: RoundedRectangle(cornerRadius: 8))
-                    .overlay(RoundedRectangle(cornerRadius: 8).strokeBorder(Theme.rule))
-                    .frame(maxWidth: 370)
-                    .padding(.vertical, 4)
-            } else {
-                Text("Which language is spoken in")
-                    .font(.caption)
+    // A waiting input on its own page (LTR-106), in the Review view's editorial layout:
+    // its title (editable for a recording) and one metadata line, its audio as a waveform
+    // to play, then where it goes and what to do with it. No language is preselected and
+    // there is no Start button: the menu's choice starts it.
+    private func stagingView(_ input: PendingInput) -> some View {
+        let needsModel = !engine.canStartJob(whisperInstalled: WhisperModelStore.shared.isInstalled)
+        return VStack(alignment: .leading, spacing: 16) {
+            VStack(alignment: .leading, spacing: 3) {
+                if let recording = input.recording {
+                    // Return only ends editing; a blank title keeps the shown name (LTR-105).
+                    TextField("Title", text: $pendingTitle, prompt: Text(recording.folder.lastPathComponent))
+                        .textFieldStyle(.plain)
+                        .font(.title3.bold())
+                        .lineLimit(1)
+                        .focused($isStagingTitleFocused)
+                        .help("Optional title. Leave blank to keep “\(recording.folder.lastPathComponent)”.")
+                        .accessibilityLabel("Title")
+                } else {
+                    Text(input.name)
+                        .font(.title3.bold())
+                        .lineLimit(2)
+                        .truncationMode(.middle)
+                        .textSelection(.enabled)
+                        .accessibilityAddTraits(.isHeader)
+                }
+                Text(stagingMetadata(input))
+                    .font(.caption.monospacedDigit())
                     .foregroundStyle(.secondary)
-                // Two lines: a long name keeps its distinguishing end.
-                Text(input.name)
-                    .font(.headline)
-                    .multilineTextAlignment(.center)
                     .lineLimit(2)
-                    .truncationMode(.middle)
-                    .help(input.name)
-                metadataLine(input)
-                if needsModel { modelMissingNotice }
-                languageMenu(for: input, disabled: needsModel)
             }
 
-            // Every waiting input is listed in the sidebar's Queue (LTR-106).
-            HStack(spacing: 10) {
-                let discard = { discardPending(input) }
-                if input.recording != nil {
-                    Button("Keep Audio", action: discard)
-                        .help("Don’t transcribe it. The .m4a stays in your library folder and isn’t offered again.")
-                    Theme.rule.frame(width: 1, height: 12).accessibilityHidden(true)
-                    TrashRecordingButton { prompt = .trashRecording(input) }
-                } else {
-                    Button("Remove", action: discard)
-                        .help("Don’t transcribe it. The original is not changed.")
-                    Button("Add Files…", action: chooseFiles)
-                }
+            if case .file(let url) = input.source {
+                WaveformPlayer(url: url, playerID: Self.previewID(input.id), player: player,
+                               bookmarks: bookmarkTimes(input), spaceToggles: !isStagingTitleFocused)
             }
-            .buttonStyle(.borderless)
-            .font(.caption)
-            // Equally calm actions; Move to Trash… turns wine only on hover (LTR-100).
-            .foregroundStyle(.secondary)
+
+            HStack(spacing: 12) {
+                if input.recording != nil {
+                    folderPicker($pendingFolder)
+                }
+                languageMenu(for: input, disabled: needsModel)
+                Spacer(minLength: 8)
+                HStack(spacing: 10) {
+                    if input.recording != nil {
+                        Button("Keep Audio") { discardPending(input) }
+                            .help("Don’t transcribe it. The .m4a stays in your library folder and isn’t offered again.")
+                        Theme.rule.frame(width: 1, height: 12).accessibilityHidden(true)
+                        TrashRecordingButton { prompt = .trashRecording(input) }
+                    } else {
+                        Button("Remove from Queue") { discardPending(input) }
+                            .help("Don’t transcribe it. The original is not changed.")
+                    }
+                }
+                .buttonStyle(.borderless)
+                .font(.caption)
+                // Equally calm actions; Move to Trash… turns wine only on hover (LTR-100).
+                .foregroundStyle(.secondary)
+            }
+
+            if needsModel { modelMissingNotice }
+            if let notice {
+                Text(notice)
+                    .font(.caption)
+                    .foregroundStyle(.red)
+                    .textSelection(.enabled)
+                    .fixedSize(horizontal: false, vertical: true)
+            }
         }
-        .padding(.vertical, 16)
-        .padding(.horizontal, 16)
-        .frame(maxWidth: .infinity)
-        .background(importBackground)
+        .padding(.horizontal, TranscriptReviewView.inset)
+        .padding(.top, 12)
+        .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
         // Prefilled per recording with what was typed while it recorded and where it was filed.
         .task(id: input.id) {
             cardInput = input.id
@@ -744,11 +769,22 @@ struct ContentView: View {
         }
     }
 
-    // One quiet line. Static text: VoiceOver reads it, and it adds no Tab stop.
-    private func metadataLine(_ input: PendingInput) -> some View {
-        Text(metadata(input))
-            .font(.caption)
-            .foregroundStyle(.secondary)
+    // "30 Nov 2026 at 21:11 · 12:34 · Safari + Microphone · Whisper Large V3 Turbo", skipping what isn't known.
+    private func stagingMetadata(_ input: PendingInput) -> String {
+        let previewing = player.itemID == Self.previewID(input.id) && player.isReady
+        return ReviewDisplay.metadataLine([
+            input.recording?.startedAt.formatted(date: .abbreviated, time: .shortened),
+            previewing ? TimestampFormat.string(player.duration) : nil,
+            input.recording.flatMap { recordedSources[$0.folder.libraryKey] },
+            engine.title,
+        ])
+    }
+
+    // A recording's bookmarks, in seconds, for the waveform's ticks.
+    private func bookmarkTimes(_ input: PendingInput) -> [Double] {
+        guard let folder = input.recording?.folder else { return [] }
+        let data = try? Data(contentsOf: folder.appendingPathComponent(BookmarksFile.fileName))
+        return BookmarkState.read(data).bookmarks.map(\.seconds)
     }
 
     private var modelMissingNotice: some View {
@@ -794,9 +830,7 @@ struct ContentView: View {
     // Optional title and folder for a recording (LTR-105), one quiet row: a blank
     // title keeps the placeholder's name, Recent is the default folder. Return only
     // ends editing; ⌘V pastes text while the field edits (MyApp's Paste).
-    private func filingRow(
-        title: Binding<String>, placeholder: String, folder: Binding<URL?>, plainFolder: Bool = false
-    ) -> some View {
+    private func filingRow(title: Binding<String>, placeholder: String, folder: Binding<URL?>) -> some View {
         HStack(spacing: 8) {
             TextField("Title", text: title, prompt: Text(placeholder))
                 .textFieldStyle(.plain)
@@ -804,34 +838,26 @@ struct ContentView: View {
                 .help("Optional title. Leave blank to keep “\(placeholder)”.")
                 .accessibilityLabel("Title")
             Theme.rule.frame(width: 1, height: 12).accessibilityHidden(true)
-            let selection = Binding<LibraryFolder.ID?>(
-                get: { folder.wrappedValue.map(\.libraryKey).flatMap { key in library.folders.contains { $0.id == key } ? key : nil } },
-                set: { id in folder.wrappedValue = library.folders.first { $0.id == id }?.url }
-            )
-            let picker = Picker("Folder", selection: selection) {
-                Text("Recent").tag(String?.none)
-                if !library.folders.isEmpty { Divider() }
-                ForEach(library.folders) { Text($0.name).tag(String?.some($0.id)) }
-            }
-            .labelsHidden()
-            Group {
-                if plainFolder {
-                    // Text and chevron only, inside a frame that is already the control.
-                    Menu {
-                        picker.pickerStyle(.inline)
-                    } label: {
-                        Text(library.folders.first { $0.id == selection.wrappedValue }?.name ?? "Recent")
-                    }
-                    .menuStyle(.button)
-                    .buttonStyle(.borderless)
-                } else {
-                    picker.pickerStyle(.menu)
-                }
-            }
-            .fixedSize()
-            .help("Folder in your library")
+            folderPicker(folder)
         }
         .font(.callout)
+    }
+
+    // Recent (nil) or one of the library's folders.
+    private func folderPicker(_ folder: Binding<URL?>) -> some View {
+        let selection = Binding<LibraryFolder.ID?>(
+            get: { folder.wrappedValue.map(\.libraryKey).flatMap { key in library.folders.contains { $0.id == key } ? key : nil } },
+            set: { id in folder.wrappedValue = library.folders.first { $0.id == id }?.url }
+        )
+        return Picker("Folder", selection: selection) {
+            Text("Recent").tag(String?.none)
+            if !library.folders.isEmpty { Divider() }
+            ForEach(library.folders) { Text($0.name).tag(String?.some($0.id)) }
+        }
+        .labelsHidden()
+        .pickerStyle(.menu)
+        .fixedSize()
+        .help("Folder in your library")
     }
 
     // Applies the card's title and folder to a waiting recording before it is
@@ -845,16 +871,6 @@ struct ContentView: View {
             notice = "“\(input.name)” couldn’t be renamed or moved (\(error.localizedDescription)). It still waits."
             return nil
         }
-    }
-
-    // "Apple Speech · 2 bookmarks" for a recording (its folder shows in the picker); the engine for a file.
-    private func metadata(_ input: PendingInput) -> String {
-        guard let folder = input.recording?.folder else { return "Engine: \(engine.title)" }
-        var parts = [engine.title]
-        let data = try? Data(contentsOf: folder.appendingPathComponent(BookmarksFile.fileName))
-        let marks = BookmarkState.read(data).bookmarks.count
-        if marks > 0 { parts.append(marks == 1 ? "1 bookmark" : "\(marks) bookmarks") }
-        return parts.joined(separator: " · ")
     }
 
     private func languageButtons(_ languages: [TranscriptionLanguage], for input: PendingInput) -> some View {
@@ -1128,6 +1144,7 @@ struct ContentView: View {
     // the app quits first) the audio stays there, an entry the library skips.
     private func addRecording(_ url: URL, startedAt: Date) {
         recordedTitle = (url.deletingLastPathComponent().libraryKey, recorder.title)
+        recordedSources[url.deletingLastPathComponent().libraryKey] = recorder.recordingLabel
         _ = addInput([url], recording: (url.deletingLastPathComponent(), startedAt))
     }
 
@@ -1254,13 +1271,17 @@ struct ContentView: View {
             return false
         }
 
+        // The first new input opens in the staging view (LTR-106).
+        let waiting = Set(queue.pending.map(\.id))
         for source in sources { queue.stage(source, recording: recording) }
+        if let first = queue.pending.first(where: { !waiting.contains($0.id) }) { selection = .pending(first.id) }
         return true
     }
 
     // The language was chosen for this input: it becomes a job and starts, or waits
     // for the jobs before it. This window opens the transcript when the request settles.
     private func start(_ input: PendingInput, in language: TranscriptionLanguage) {
+        stopPreview(of: input)
         guard let input = filed(input), let job = queue.start(input, language: language, requester: windowID) else { return }
         // Armed only for a job that exists; the runner cannot save before this returns.
         autoOpen.languageChosen()

@@ -7,7 +7,7 @@ import SwiftUI
 // `.pinned` only says which row carries the highlight. A folder row can be
 // selected too (LTR-93), but only in the sidebar: the detail pane keeps showing
 // what it showed (ContentView keeps that apart from the folder highlight).
-// A waiting input (LTR-106) is New Transcription with that input in the language card.
+// A waiting input (LTR-106) opens in the staging view; New Transcription is the composer.
 enum SidebarSelection: Hashable {
     case newTranscription
     case pending(PendingInput.ID)
@@ -269,30 +269,11 @@ struct WorkspaceSidebar: View {
         } else { base }
     }
 
-    // An input waiting for its language (LTR-106): a click shows it in the language card.
+    // An input waiting for its language (LTR-106): a click opens it in the staging view.
     private func pendingRow(_ input: PendingInput) -> some View {
         let tag = SidebarSelection.pending(input.id)
-        // A recording by its entry's name; a file by its own.
-        let title = input.recording?.folder.lastPathComponent ?? input.name
-        return HStack(alignment: .top, spacing: 8) {
-            Image(systemName: input.recording == nil ? "doc" : "mic")
-                .foregroundStyle(.secondary)
-                .frame(width: 14, height: 14)
-                .padding(.top, 2)
-                .accessibilityHidden(true)
-            VStack(alignment: .leading, spacing: 2) {
-                Text(title)
-                    .font(.callout)
-                    .lineLimit(1)
-                    .truncationMode(.middle)
-                Text("Choose language")
-                    .font(.caption)
-                    .foregroundStyle(.secondary)
-            }
-        }
-        .help(input.name)
-        .accessibilityElement(children: .combine)
-        .modifier(SidebarPill(isActive: selection == tag) { select(tag) })
+        return PendingQueueRow(input: input)
+            .modifier(SidebarPill(isActive: selection == tag) { select(tag) })
         .contextMenu {
             if input.recording != nil {
                 Button("Keep Audio") { onRequest(.discardPending(input)) }
@@ -599,6 +580,58 @@ private struct SidebarTranscriptRow: View {
         parts.append(item.sortDate.formatted(date: .abbreviated, time: .shortened))
         if let duration = item.header.duration { parts.append(TimestampFormat.string(duration)) }
         return parts.joined(separator: " · ")
+    }
+}
+
+// A waiting input in the Queue (LTR-106): its name, then when it was recorded (or the
+// file's type) and its length, loaded off the main thread, so a short test and a long
+// meeting tell apart at a glance.
+private struct PendingQueueRow: View {
+    let input: PendingInput
+    @State private var duration: Double?
+
+    var body: some View {
+        HStack(alignment: .top, spacing: 8) {
+            Image(systemName: input.recording == nil ? "doc" : "mic")
+                .foregroundStyle(.secondary)
+                .frame(width: 14, height: 14)
+                .padding(.top, 2)
+                .accessibilityHidden(true)
+            VStack(alignment: .leading, spacing: 1) {
+                // A recording by its entry's name; a file by its own.
+                Text(input.recording?.folder.lastPathComponent ?? input.name)
+                    .font(.callout)
+                    .lineLimit(1)
+                    .truncationMode(.middle)
+                Text(detail)
+                    .font(.caption.monospacedDigit())
+                    .foregroundStyle(.secondary)
+                    .lineLimit(1)
+            }
+        }
+        .help(input.name)
+        .accessibilityElement(children: .combine)
+        .task(id: url) {
+            duration = nil
+            if let url { duration = await WaveformLoader.duration(of: url) }
+        }
+    }
+
+    private var url: URL? {
+        switch input.source { case .file(let url): url }
+    }
+
+    // "21:11 · 0:08" today, "28 Nov, 21:11 · 42:15" before; "MP4 · 3:02" for a file.
+    private var detail: String {
+        let when = input.recording.map { recording in
+            Calendar.current.isDateInToday(recording.startedAt)
+                ? recording.startedAt.formatted(date: .omitted, time: .shortened)
+                : recording.startedAt.formatted(.dateTime.day().month().hour().minute())
+        }
+        return ReviewDisplay.metadataLine([
+            when ?? url?.pathExtension.uppercased(),
+            duration.map(TimestampFormat.string),
+        ])
     }
 }
 
