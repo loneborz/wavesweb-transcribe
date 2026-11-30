@@ -7,8 +7,10 @@ import SwiftUI
 // `.pinned` only says which row carries the highlight. A folder row can be
 // selected too (LTR-93), but only in the sidebar: the detail pane keeps showing
 // what it showed (ContentView keeps that apart from the folder highlight).
+// A waiting input (LTR-106) is New Transcription with that input in the language card.
 enum SidebarSelection: Hashable {
     case newTranscription
+    case pending(PendingInput.ID)
     case transcript(LibraryTranscript.ID)
     case pinned(LibraryTranscript.ID)
     case folder(LibraryFolder.ID)
@@ -16,7 +18,7 @@ enum SidebarSelection: Hashable {
     var transcriptID: LibraryTranscript.ID? {
         switch self {
         case .transcript(let id), .pinned(let id): id
-        case .newTranscription, .folder: nil
+        case .newTranscription, .pending, .folder: nil
         }
     }
 
@@ -39,6 +41,10 @@ enum LibraryRequest {
     case renameFolder(LibraryFolder)
     case editFolderIcon(LibraryFolder)
     case trashFolder(LibraryFolder)
+    // A waiting input leaves the queue untranscribed (Keep Audio / Remove from Queue),
+    // or a waiting recording goes to the Trash (LTR-106).
+    case discardPending(PendingInput)
+    case trashRecording(PendingInput)
 }
 
 // What the Transcript menu can act on: the open transcript, if any. Equal when the
@@ -84,6 +90,7 @@ struct WorkspaceSidebar: View {
     // Folder icons (LTR-94), stored in the app's preferences; any window's change shows here.
     @AppStorage(FolderIconStore.defaultsKey) private var iconData = Data()
     @State private var archiveExpanded = false
+    @State private var queueExpanded = true
     // The folder a drag is currently over, for the quiet highlight.
     @State private var dropTarget: String?
     // Keys (↑/↓, Delete) go to the sidebar once a row is clicked.
@@ -101,13 +108,16 @@ struct WorkspaceSidebar: View {
                     }
                     .id(SidebarSelection.newTranscription)
 
+                    // Inputs waiting for their language, then the jobs (LTR-106).
+                    if !jobs.isEmpty || !queue.pending.isEmpty {
+                        ProcessingSection(queue: queue, jobs: jobs, actions: processing, isExpanded: $queueExpanded) {
+                            ForEach(queue.pending) { pendingRow($0) }
+                        }
+                    }
+
                     if let recordingBanner {
                         Text("Recording").sidebarHeader()
                         recordingBanner.padding(SidebarPill.contentInsets)
-                    }
-
-                    if !jobs.isEmpty {
-                        ProcessingSection(queue: queue, jobs: jobs, actions: processing)
                     }
 
                     if !sections.pinned.isEmpty {
@@ -220,6 +230,7 @@ struct WorkspaceSidebar: View {
     private var visibleRows: [SidebarSelection] {
         let sections = library.sections
         var rows: [SidebarSelection] = [.newTranscription]
+        if queueExpanded { rows += queue.pending.map { .pending($0.id) } }
         rows += sections.pinned.map { .pinned($0.id) }
         rows += sections.recent.map { .transcript($0.id) }
         for group in sections.folders {
@@ -256,6 +267,42 @@ struct WorkspaceSidebar: View {
                     .background(.regularMaterial, in: RoundedRectangle(cornerRadius: 6))
             }
         } else { base }
+    }
+
+    // An input waiting for its language (LTR-106): a click shows it in the language card.
+    private func pendingRow(_ input: PendingInput) -> some View {
+        let tag = SidebarSelection.pending(input.id)
+        // A recording by its entry's name; a file by its own.
+        let title = input.recording?.folder.lastPathComponent ?? input.name
+        return HStack(alignment: .top, spacing: 8) {
+            Image(systemName: input.recording == nil ? "doc" : "mic")
+                .foregroundStyle(.secondary)
+                .frame(width: 14, height: 14)
+                .padding(.top, 2)
+                .accessibilityHidden(true)
+            VStack(alignment: .leading, spacing: 2) {
+                Text(title)
+                    .font(.callout)
+                    .lineLimit(1)
+                    .truncationMode(.middle)
+                Text("Choose language")
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
+            }
+        }
+        .help(input.name)
+        .accessibilityElement(children: .combine)
+        .modifier(SidebarPill(isActive: selection == tag) { select(tag) })
+        .contextMenu {
+            if input.recording != nil {
+                Button("Keep Audio") { onRequest(.discardPending(input)) }
+                Divider()
+                Button("Move to Trash…", role: .destructive) { onRequest(.trashRecording(input)) }
+            } else {
+                Button("Remove from Queue") { onRequest(.discardPending(input)) }
+            }
+        }
+        .id(tag)
     }
 
     // Transcripts inside a folder start below the folder's name.
