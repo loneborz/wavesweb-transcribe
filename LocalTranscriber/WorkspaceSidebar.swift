@@ -373,8 +373,8 @@ struct WorkspaceSidebar: View {
 
 // The calm selection of Transcribe (LTR-96), on every selectable row (LTR-100): a
 // faint accent pill while selected, an optional hover fill otherwise. The List still
-// selects the row (click, arrow keys, VoiceOver); its full accent highlight is covered
-// by the sidebar ground, drawn over the row's whole selection area. Rows stretch to the
+// selects the row (click, arrow keys, VoiceOver); its own highlight is switched off
+// (LTR-102), so no flat full-width rectangle shows around the pill. Rows stretch to the
 // full width, so the trailing edge matches on every row; no row is an outline row, so
 // every row has the same geometry.
 private struct SidebarPill: ViewModifier {
@@ -384,9 +384,8 @@ private struct SidebarPill: ViewModifier {
 
     // ponytail: the native selection area around the row's content, measured at the
     // default sidebar icon size (pill x 10–180 around content x 25–173, 8 pt above and
-    // below). A larger system sidebar size may show the native highlight's edges.
+    // below). A larger system sidebar size keeps these insets, so the pill may sit tighter.
     private static let pillInsets = EdgeInsets(top: -8, leading: -15, bottom: -8, trailing: -7)
-    private static let coverInsets = EdgeInsets(top: -9, leading: -18, bottom: -9, trailing: -10)
 
     func body(content: Content) -> some View {
         content
@@ -396,7 +395,7 @@ private struct SidebarPill: ViewModifier {
             .environment(\.backgroundProminence, .standard)
             .background {
                 ZStack {
-                    Theme.sidebar.padding(Self.coverInsets)
+                    NativeSelectionOff()
                     RoundedRectangle(cornerRadius: 8, style: .continuous)
                         .fill(fill)
                         .overlay {
@@ -413,6 +412,23 @@ private struct SidebarPill: ViewModifier {
     private var fill: Color {
         if isActive { return Color.accentColor.opacity(contrast == .increased ? 0.24 : 0.15) }
         return isHovered ? Color.primary.opacity(0.06) : .clear
+    }
+}
+
+// Turns off the sidebar table's own selection drawing (LTR-102). Covering it with the
+// sidebar colour left a flat full-width rectangle wherever that colour and the drawn
+// sidebar ground differ; with it off, only SidebarPill marks the selection.
+private struct NativeSelectionOff: NSViewRepresentable {
+    func makeNSView(context: Context) -> NSView { Probe() }
+    func updateNSView(_ view: NSView, context: Context) {}
+
+    private final class Probe: NSView {
+        override func viewDidMoveToWindow() {
+            super.viewDidMoveToWindow()
+            var view = superview
+            while let current = view, !(current is NSTableView) { view = current.superview }
+            (view as? NSTableView)?.selectionHighlightStyle = .none
+        }
     }
 }
 

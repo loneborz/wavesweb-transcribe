@@ -45,36 +45,42 @@ struct TranscriptReviewView: View {
 
     private var transcriptFont: Font { .system(size: CGFloat(textSize.pointSize)) }
 
+    // The one leading and trailing inset of header, toolbar and reader (LTR-102).
+    static let inset: CGFloat = 16
+
     var body: some View {
         VStack(alignment: .leading, spacing: 10) {
-            header
+            // Header, notices and player sit on the window ground at the reader's inset;
+            // the reader below runs edge-to-edge (LTR-102).
+            VStack(alignment: .leading, spacing: 10) {
+                header
 
-            if copyFailed {
-                Text("Could not copy the transcript to the clipboard.")
-                    .font(.caption)
-                    .foregroundStyle(.red)
-            }
-
-            audioStatus
-
-            if let notice {
-                Label {
-                    Text(notice)
-                        .textSelection(.enabled)
-                        .fixedSize(horizontal: false, vertical: true)
-                } icon: {
-                    Image(systemName: "info.circle")
-                        .accessibilityHidden(true)
+                if copyFailed {
+                    Text("Could not copy the transcript to the clipboard.")
+                        .font(.caption)
+                        .foregroundStyle(.red)
                 }
-                .font(.caption)
-                .foregroundStyle(.secondary)
+
+                audioStatus
+
+                if let notice {
+                    Label {
+                        Text(notice)
+                            .textSelection(.enabled)
+                            .fixedSize(horizontal: false, vertical: true)
+                    } icon: {
+                        Image(systemName: "info.circle")
+                            .accessibilityHidden(true)
+                    }
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
+                }
             }
+            .padding(.horizontal, Self.inset)
 
             transcript
         }
-        // Room for the notes beside the reader when they are open.
-        .frame(maxWidth: showsNotes ? 1240 : 720, maxHeight: .infinity, alignment: .top)
-        .padding(.horizontal, 16)
+        .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
         .padding(.top, 12)
         // Reloads when another transcript is chosen or the file changed on disk, not
         // when only its library state (pinned, archived) changed: that must not stop playback.
@@ -199,117 +205,124 @@ struct TranscriptReviewView: View {
             ScrollViewReader { proxy in
                 let placed = placedBookmarks(in: review)
                 let unanchored = placed.filter { $0.line == nil }
-                // One card (LTR-101): the transcript pane opens with a flat toolbar whose
-                // height and hairline continue the Notes bar beside it.
-                HSplitView {
-                    VStack(spacing: 0) {
-                        searchBar(proxy: proxy)
-                            .frame(height: NotesPane.barHeight)
-                        Theme.rule.frame(height: 1).accessibilityHidden(true)
+                // Edge-to-edge (LTR-102): a full-width hairline under the player, then the
+                // transcript pane's flat toolbar continuing the Notes bar beside it (LTR-101).
+                // The window clips the bottom corners; there is no card of its own.
+                VStack(spacing: 0) {
+                    Theme.rule.frame(height: 1).accessibilityHidden(true)
+                    HSplitView {
+                        VStack(spacing: 0) {
+                            searchBar(proxy: proxy)
+                                .frame(height: NotesPane.barHeight)
+                            Theme.rule.frame(height: 1).accessibilityHidden(true)
 
-                        if !unanchored.isEmpty || review.bookmarks == .unreadable {
-                            VStack(alignment: .leading, spacing: 6) {
-                                if !unanchored.isEmpty {
-                                    BookmarkStrip(title: "Bookmarks", placed: unanchored, canPlay: canSeek) { seek(to: $0, proxy: proxy) }
+                            if !unanchored.isEmpty || review.bookmarks == .unreadable {
+                                VStack(alignment: .leading, spacing: 6) {
+                                    if !unanchored.isEmpty {
+                                        BookmarkStrip(title: "Bookmarks", placed: unanchored, canPlay: canSeek) { seek(to: $0, proxy: proxy) }
+                                    }
+                                    if review.bookmarks == .unreadable {
+                                        Text("This recording’s bookmarks can’t be read.")
+                                            .font(.caption)
+                                            .foregroundStyle(.secondary)
+                                    }
                                 }
-                                if review.bookmarks == .unreadable {
-                                    Text("This recording’s bookmarks can’t be read.")
-                                        .font(.caption)
-                                        .foregroundStyle(.secondary)
-                                }
+                                .frame(maxWidth: .infinity, alignment: .leading)
+                                .padding(.horizontal, Self.inset)
+                                .padding(.vertical, 8)
+                                Theme.rule.frame(height: 1).opacity(0.6).accessibilityHidden(true)
                             }
-                            .frame(maxWidth: .infinity, alignment: .leading)
-                            .padding(.horizontal, 12)
-                            .padding(.vertical, 8)
-                            Theme.rule.frame(height: 1).opacity(0.6).accessibilityHidden(true)
-                        }
 
-                        ScrollView {
-                            LazyVStack(alignment: .leading, spacing: 0) {
-                                switch review.body {
-                                case .timed(let lines):
-                                    let anchored = Dictionary(grouping: placed.filter { $0.line != nil }) { $0.line! }
-                                    let gutter = ReviewDisplay.gutterTemplate(for: lines.map { $0.start.map(TimestampFormat.string) })
-                                    ForEach(Array(lines.enumerated()), id: \.offset) { index, line in
-                                        // Bookmarks above their line, outside the row's tap area and
-                                        // independent of the timestamp gutter (LTR-53).
-                                        if let marks = anchored[index] {
-                                            // Starts where the line's text starts (LTR-92).
-                                            HStack(spacing: TimedLineRow.spacing) {
-                                                if showsLineTimestamps { TimedLineRow.gutter(gutter) }
-                                                BookmarkStrip(title: nil, placed: marks, canPlay: canSeek) { seek(to: $0, proxy: proxy) }
+                            ScrollView {
+                                LazyVStack(alignment: .leading, spacing: 0) {
+                                    switch review.body {
+                                    case .timed(let lines):
+                                        let anchored = Dictionary(grouping: placed.filter { $0.line != nil }) { $0.line! }
+                                        let gutter = ReviewDisplay.gutterTemplate(for: lines.map { $0.start.map(TimestampFormat.string) })
+                                        ForEach(Array(lines.enumerated()), id: \.offset) { index, line in
+                                            // Bookmarks above their line, outside the row's tap area and
+                                            // independent of the timestamp gutter (LTR-53).
+                                            if let marks = anchored[index] {
+                                                // Starts where the line's text starts (LTR-92).
+                                                HStack(spacing: TimedLineRow.spacing) {
+                                                    if showsLineTimestamps { TimedLineRow.gutter(gutter) }
+                                                    BookmarkStrip(title: nil, placed: marks, canPlay: canSeek) { seek(to: $0, proxy: proxy) }
+                                                }
+                                                .padding(.leading, TimedLineRow.leadingInset)
                                             }
-                                            .padding(.leading, TimedLineRow.leadingInset)
+                                            TimedLineRow(
+                                                text: highlighted(line.text, row: index) ?? AttributedString(line.text),
+                                                font: transcriptFont,
+                                                timestamp: ReviewLineTimestamp(line, playableDuration: canSeek ? player.duration : nil),
+                                                showsTimestamp: showsLineTimestamps,
+                                                gutter: gutter,
+                                                isActive: ownsPlayer && player.activeLine == index,
+                                                onSeek: { seek(to: line, proxy: proxy) }
+                                            )
+                                            .id(index)
+                                            .onScrollVisibilityChange(threshold: 0.5) { visible in
+                                                noteVisibility(of: index, visible)
+                                            }
                                         }
-                                        TimedLineRow(
-                                            text: highlighted(line.text, row: index) ?? AttributedString(line.text),
-                                            font: transcriptFont,
-                                            timestamp: ReviewLineTimestamp(line, playableDuration: canSeek ? player.duration : nil),
-                                            showsTimestamp: showsLineTimestamps,
-                                            gutter: gutter,
-                                            isActive: ownsPlayer && player.activeLine == index,
-                                            onSeek: { seek(to: line, proxy: proxy) }
-                                        )
-                                        .id(index)
-                                        .onScrollVisibilityChange(threshold: 0.5) { visible in
-                                            noteVisibility(of: index, visible)
+                                    case .markdown(let blocks):
+                                        if blocks.isEmpty {
+                                            emptyTranscript
                                         }
-                                    }
-                                case .markdown(let blocks):
-                                    if blocks.isEmpty {
-                                        emptyTranscript
-                                    }
-                                    ForEach(Array(blocks.enumerated()), id: \.offset) { index, block in
-                                        MarkdownBlockRow(
-                                            block: block, text: highlighted(block.text, row: index), font: transcriptFont
-                                        )
-                                        .id(index)
+                                        ForEach(Array(blocks.enumerated()), id: \.offset) { index, block in
+                                            MarkdownBlockRow(
+                                                block: block, text: highlighted(block.text, row: index), font: transcriptFont
+                                            )
+                                            .id(index)
+                                        }
                                     }
                                 }
+                                // Row text starts at the header's inset; room below the last line.
+                                .padding(.leading, Self.inset - TimedLineRow.leadingInset)
+                                .padding(.trailing, Self.inset)
+                                .padding(.vertical, 12)
+                                .padding(.bottom, 24)
                             }
-                            .padding(12)
-                        }
-                        // A phase of .interacting or .decelerating is the user's own scrolling;
-                        // scrollTo from here reports .animating (or nothing), so it never
-                        // turns follow-along off by mistake.
-                        .onScrollPhaseChange { _, phase in
-                            if phase == .interacting || phase == .decelerating { following = false }
-                        }
-                        .onChange(of: player.activeLine) { _, line in
-                            visibilityChanged()
-                            if following, player.isPlaying, let line { scroll(to: line, proxy: proxy) }
-                        }
-                        .onChange(of: player.isPlaying) { _, playing in
-                            if playing { following = true }
-                        }
-                        .frame(maxWidth: .infinity, maxHeight: .infinity)
-                        .overlay(alignment: .bottom) {
-                            if showsJump {
-                                Button {
-                                    following = true
-                                    if let line = player.activeLine { scroll(to: line, proxy: proxy) }
-                                } label: {
-                                    Label("Jump to Playing", systemImage: "arrow.down.to.line")
+                            // A phase of .interacting or .decelerating is the user's own scrolling;
+                            // scrollTo from here reports .animating (or nothing), so it never
+                            // turns follow-along off by mistake.
+                            .onScrollPhaseChange { _, phase in
+                                if phase == .interacting || phase == .decelerating { following = false }
+                            }
+                            .onChange(of: player.activeLine) { _, line in
+                                visibilityChanged()
+                                if following, player.isPlaying, let line { scroll(to: line, proxy: proxy) }
+                            }
+                            .onChange(of: player.isPlaying) { _, playing in
+                                if playing { following = true }
+                            }
+                            .frame(maxWidth: .infinity, maxHeight: .infinity)
+                            .overlay(alignment: .bottom) {
+                                if showsJump {
+                                    Button {
+                                        following = true
+                                        if let line = player.activeLine { scroll(to: line, proxy: proxy) }
+                                    } label: {
+                                        Label("Jump to Playing", systemImage: "arrow.down.to.line")
+                                    }
+                                    .controlSize(.small)
+                                    .buttonStyle(.bordered)
+                                    .background(.regularMaterial, in: Capsule())
+                                    .padding(.bottom, 10)
+                                    .help("Scroll to the line being played and follow it again")
                                 }
-                                .controlSize(.small)
-                                .buttonStyle(.bordered)
-                                .background(.regularMaterial, in: Capsule())
-                                .padding(.bottom, 10)
-                                .help("Scroll to the line being played and follow it again")
                             }
                         }
-                    }
-                    .frame(minWidth: 280, maxWidth: .infinity, maxHeight: .infinity)
+                        .frame(minWidth: 280, maxWidth: .infinity, maxHeight: .infinity)
 
-                    // An iTerm-style split inside the reader's surface: the transcript
-                    // keeps its own scrolling, search and playback on the left.
-                    if showsNotes {
-                        NotesPane(editor: notes)
-                            .frame(minWidth: 240, idealWidth: 340, maxWidth: .infinity, maxHeight: .infinity)
+                        // An iTerm-style split inside the reader's surface: the transcript
+                        // keeps its own scrolling, search and playback on the left.
+                        if showsNotes {
+                            NotesPane(editor: notes)
+                                .frame(minWidth: 240, idealWidth: 340, maxWidth: .infinity, maxHeight: .infinity)
+                        }
                     }
+                    .background(Theme.raised)
                 }
-                .background(Theme.raised)
-                .surface()
             }
         }
     }
@@ -415,7 +428,7 @@ struct TranscriptReviewView: View {
             .help(notes.hasSavedNotes ? "This transcript has notes" : "")
             .accessibilityValue(notes.hasSavedNotes ? "Has notes" : "")
         }
-        .padding(.horizontal, 12)
+        .padding(.horizontal, Self.inset)
     }
 
     private func isBlank(_ text: String) -> Bool { text.allSatisfy(\.isWhitespace) }
