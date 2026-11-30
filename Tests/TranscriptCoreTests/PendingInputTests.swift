@@ -134,3 +134,24 @@ final class PendingInputTests: XCTestCase {
 }
 
 private final class Calls: @unchecked Sendable { var apple = 0; var whisper = 0 }
+
+// The language card advances through the queue in order (LTR-106).
+final class PendingFocusTests: XCTestCase {
+    func testAdvancesToTheNextWaitingInput() {
+        XCTAssertEqual(PendingFocus.successor(of: 2, old: [1, 2, 3, 4], remaining: [1, 3, 4]), 3)
+        // The next one left too (another window): the one after it.
+        XCTAssertEqual(PendingFocus.successor(of: 2, old: [1, 2, 3, 4], remaining: [1, 4]), 4)
+    }
+
+    func testFallsBackToTheNearestEarlierInput() {
+        XCTAssertEqual(PendingFocus.successor(of: 4, old: [1, 2, 3, 4], remaining: [1, 3]), 3)
+    }
+
+    func testNothingLeft() {
+        XCTAssertNil(PendingFocus.successor(of: 1, old: [1], remaining: [Int]()))
+    }
+
+    func testUnknownInputShowsTheFirst() {
+        XCTAssertEqual(PendingFocus.successor(of: 9, old: [1, 2], remaining: [2]), 2)
+    }
+}

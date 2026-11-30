@@ -72,6 +72,8 @@ struct ContentView: View {
     // The waiting recording's title and folder in the language card (LTR-105); nil is Recent.
     @State private var pendingTitle = ""
     @State private var pendingFolder: URL?
+    // The input that title and folder were filled in for (the card shows it or last showed it).
+    @State private var cardInput: PendingInput.ID?
     // The title typed while recording, for the card of the recording it named.
     @State private var recordedTitle: (folderKey: String, title: String)?
     // Read only here: Settings > Models is the one place that changes it.
@@ -116,6 +118,12 @@ struct ContentView: View {
             detail
                 .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
                 .frame(minWidth: 640, minHeight: 368)
+                // The selected waiting input was transcribed, kept or trashed: the card moves on
+                // to the next one, or back to New Transcription when none is left (LTR-106).
+                .onChange(of: queue.pending.map(\.id)) { old, new in
+                    guard case .pending(let id) = selection, !new.contains(id) else { return }
+                    selection = PendingFocus.successor(of: id, old: old, remaining: new).map { .pending($0) } ?? .newTranscription
+                }
         }
         // The title bar says where the user is (see `contextTitle`).
         .navigationTitle(contextTitle)
@@ -251,7 +259,24 @@ struct ContentView: View {
             } catch {
                 prompt = .failure(title: "Couldn’t check the folder “\(folder.name)”", reason: error.localizedDescription)
             }
+        case .discardPending(let input):
+            discardPending(input)
+        case .trashRecording(let input):
+            prompt = .trashRecording(input)
         }
+    }
+
+    // Keep Audio or Remove (LTR-72, LTR-91): the input is no longer offered. The card's
+    // title and folder apply to the recording they were filled in for (LTR-105).
+    private func discardPending(_ input: PendingInput) {
+        guard let input = input.id == cardInput ? filed(input) : input else { return }
+        attempt("“\(input.name)” will be offered again next time") { try queue.discard(input) }
+    }
+
+    // The input in the language card: the one selected in the Queue, else the first.
+    private var shownPending: PendingInput? {
+        if case .pending(let id) = selection, let input = queue.pending.first(where: { $0.id == id }) { return input }
+        return queue.pending.first
     }
 
     private func commit(_ prompt: LibraryPrompt) {
@@ -377,7 +402,7 @@ struct ContentView: View {
     // The native title bar says where the user is.
     private var contextTitle: String {
         switch selection {
-        case .newTranscription, nil: return "New Transcription"
+        case .newTranscription, .pending, nil: return "New Transcription"
         case .folder: return "Library"
         case .pinned: return "Library / Pinned"
         case .transcript:
@@ -518,7 +543,7 @@ struct ContentView: View {
     // live waveform take the place back; the question returns when recording stops (LTR-100).
     @ViewBuilder
     private var importZone: some View {
-        if let input = queue.pending.first, recorder.isIdle {
+        if let input = shownPending, recorder.isIdle {
             pendingZone(input)
         } else if recorder.isIdle, let job = queue.jobs.first(where: { $0.status == .running }) {
             transcribingZone(job)
@@ -686,11 +711,9 @@ struct ContentView: View {
                 languageMenu(for: input, disabled: needsModel)
             }
 
+            // Every waiting input is listed in the sidebar's Queue (LTR-106).
             HStack(spacing: 10) {
-                let discard = {
-                    guard let input = filed(input) else { return }
-                    attempt("“\(input.name)” will be offered again next time") { try queue.discard(input) }
-                }
+                let discard = { discardPending(input) }
                 if input.recording != nil {
                     Button("Keep Audio", action: discard)
                         .help("Don’t transcribe it. The .m4a stays in your library folder and isn’t offered again.")
@@ -700,10 +723,6 @@ struct ContentView: View {
                     Button("Remove", action: discard)
                         .help("Don’t transcribe it. The original is not changed.")
                     Button("Add Files…", action: chooseFiles)
-                }
-                if queue.pending.count > 1 {
-                    Text("\(queue.pending.count - 1) more waiting")
-                        .foregroundStyle(.secondary)
                 }
             }
             .buttonStyle(.borderless)
@@ -717,6 +736,7 @@ struct ContentView: View {
         .background(importBackground)
         // Prefilled per recording with what was typed while it recorded and where it was filed.
         .task(id: input.id) {
+            cardInput = input.id
             let folder = input.recording?.folder
             pendingTitle = folder.flatMap { recordedTitle?.folderKey == $0.libraryKey ? recordedTitle?.title : nil } ?? ""
             let parent = folder?.deletingLastPathComponent()

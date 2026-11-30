@@ -33,3 +33,14 @@ nonisolated extension [PendingInput] {
         return (remove(at: index), engine)
     }
 }
+
+// Which waiting input the language card shows next (LTR-106) once the shown one left
+// the queue (transcribed, kept or trashed): the next one after it that still waits,
+// else the nearest one before it; nil when none is left.
+nonisolated enum PendingFocus {
+    static func successor<ID: Equatable>(of shown: ID, old: [ID], remaining: [ID]) -> ID? {
+        guard let index = old.firstIndex(of: shown) else { return remaining.first }
+        return old[(index + 1)...].first(where: remaining.contains)
+            ?? old[..<index].last(where: remaining.contains)
+    }
+}

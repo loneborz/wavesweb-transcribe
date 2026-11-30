@@ -13,21 +13,24 @@ struct ProcessingActions {
     var cancel: (TranscriptionJob) -> Void
 }
 
-// The sidebar's Processing section: the job the app is working on, the jobs that
-// wait their turn (their language is chosen, LTR-72) and those that need attention,
-// with stage, real progress where the recognizer gives it, elapsed time, and the
-// recovery actions. The section is there only while there are jobs.
-struct ProcessingSection: View {
+// The sidebar's Queue section (LTR-106): the inputs that wait for their language
+// (`waiting`, drawn by the sidebar as selectable rows), then the job the app is working
+// on, the jobs that wait their turn (their language is chosen, LTR-72) and those that
+// need attention, with stage, real progress where the recognizer gives it, elapsed
+// time, and the recovery actions. The section is there only while any of these are.
+struct ProcessingSection<Waiting: View>: View {
     let queue: BatchQueue
     let jobs: [TranscriptionJob]
     let actions: ProcessingActions
+    @Binding var isExpanded: Bool
+    @ViewBuilder let waiting: Waiting
 
-    @State private var isExpanded = true
     @State private var openJob: UUID?
 
     var body: some View {
         SidebarDisclosureHeader(isExpanded: $isExpanded) { header }
         if isExpanded {
+            waiting
             ForEach(jobs) { job in
                 ProcessingRow(
                     job: job,
@@ -42,7 +45,7 @@ struct ProcessingSection: View {
     private var header: some View {
         VStack(alignment: .leading, spacing: 1) {
             HStack(spacing: 6) {
-                Text("Processing")
+                Text("Queue")
                 if queue.isProcessing {
                     ProgressView()
                         .controlSize(.mini)
@@ -58,6 +61,8 @@ struct ProcessingSection: View {
 
     private var summary: String {
         var parts: [String] = []
+        let choosing = queue.pending.count
+        if choosing > 0 { parts.append(choosing == 1 ? "1 needs a language" : "\(choosing) need a language") }
         if jobs.contains(where: { !$0.isWaiting && !$0.isSettled }) { parts.append("1 running") }
         let waiting = jobs.filter(\.isWaiting).count
         if waiting > 0 { parts.append("\(waiting) waiting") }
@@ -302,7 +307,7 @@ private struct ProcessingRow: View {
         // before an unsaved transcript is dropped).
         if job.status.canDismiss {
             Button("Dismiss") { actions.dismiss(job) }
-                .help("Remove this job from Processing")
+                .help("Remove this job from the queue")
         }
     }
 
