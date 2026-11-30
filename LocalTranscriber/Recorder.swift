@@ -120,7 +120,7 @@ final class Recorder {
     // capturing stream's synchronization clock at the action minus the writer's
     // session start (the first accepted sample's timestamp).
     private(set) var bookmarks: BookmarksFile?
-    // The last mark's confirmation ("Bookmark 3 · 00:12:04"), until the next Record.
+    // The last mark's confirmation ("Bookmark 3 · 00:12:04"), until recording stops (LTR-100).
     private(set) var lastBookmark: RecordingBookmark?
     private var sessionStart: CMTime?
     @ObservationIgnored private var markClock: CMClock?
@@ -349,6 +349,7 @@ final class Recorder {
         guard case .recording = state, let capture else { return }
         let id = session
         state = .finishing
+        lastBookmark = nil
         silenceTask?.cancel()
         silenceTask = nil
         silenceWarning = nil

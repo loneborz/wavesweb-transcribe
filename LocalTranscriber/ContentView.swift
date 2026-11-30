@@ -105,14 +105,12 @@ struct ContentView: View {
                 onRequest: handle
             )
             .navigationSplitViewColumnWidth(min: 190, ideal: 230, max: 340)
+            // Fixed under the list, so the composer never shares its height (LTR-100).
+            .safeAreaInset(edge: .bottom, spacing: 0) { footer }
         } detail: {
-            VStack(spacing: 0) {
-                detail
-                    .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
-
-                footer
-            }
-            .frame(minWidth: 640, minHeight: 368)
+            detail
+                .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
+                .frame(minWidth: 640, minHeight: 368)
         }
         // The title bar says where the user is (see `contextTitle`).
         .navigationTitle(contextTitle)
@@ -451,11 +449,14 @@ struct ContentView: View {
     // drop area on top and a compact record toolbar below it (LTR-55). Heights come
     // from the content. The work itself is listed in the sidebar's Processing section.
     private var content: some View {
-        VStack(spacing: 20) {
+        // Gaps shrink from 20 to 8 before anything clips at the minimum height (LTR-100).
+        VStack(spacing: 0) {
+            gap
             VStack(spacing: 12) {
                 BrandMark()
                 BrandLine()
             }
+            gap
 
             VStack(spacing: 0) {
                 importZone
@@ -465,6 +466,7 @@ struct ContentView: View {
             }
             .surface()
             .frame(maxWidth: 480)
+            gap
 
             // Beside the drop area and while recording it keeps a line for the bookmark
             // confirmation, so neither Record nor the first bookmark moves anything (LTR-95).
@@ -473,11 +475,14 @@ struct ContentView: View {
                 messages(alignment: .center)
                     .multilineTextAlignment(.center)
             }
+            gap
         }
         .frame(maxWidth: 560, maxHeight: .infinity)
-        // Less vertical padding, so the footer stays in view at the minimum height.
         .padding(.horizontal, 40)
-        .padding(.vertical, 24)
+    }
+
+    private var gap: some View {
+        Spacer(minLength: 8).frame(maxHeight: 20)
     }
 
     private var hasMessages: Bool {
@@ -500,10 +505,11 @@ struct ContentView: View {
     }
 
     // The drop area and file picker, or, while an input waits for its language,
-    // that question in the same place (LTR-72).
+    // that question in the same place (LTR-72). While recording the drop area and its
+    // live waveform take the place back; the question returns when recording stops (LTR-100).
     @ViewBuilder
     private var importZone: some View {
-        if let input = queue.pending.first {
+        if let input = queue.pending.first, recorder.isIdle {
             pendingZone(input)
         } else {
             dropZone
@@ -578,14 +584,8 @@ struct ContentView: View {
                 .lineLimit(2)
                 .truncationMode(.middle)
                 .help(input.name)
-            if input.recording != nil {
-                Text("Saved in your library folder")
-                    .font(.caption)
-                    .foregroundStyle(.secondary)
-            }
-
-            // Static text: VoiceOver reads it, and it adds no Tab stop.
-            Text("Engine: \(engine.title)")
+            // One quiet line. Static text: VoiceOver reads it, and it adds no Tab stop.
+            Text(metadata(input))
                 .font(.caption)
                 .foregroundStyle(.secondary)
 
@@ -621,6 +621,7 @@ struct ContentView: View {
             }
             .menuStyle(.button)
             .buttonStyle(.borderedProminent)
+            .tint(Theme.wine)
             .buttonBorderShape(.roundedRectangle(radius: 10))   // Home's shape
             .controlSize(.large)
             .fixedSize()
@@ -629,17 +630,19 @@ struct ContentView: View {
             .disabled(needsModel)
 
             HStack(spacing: 10) {
-                Button("Remove") {
+                let discard = {
                     attempt("“\(input.name)” will be offered again next time") { try queue.discard(input) }
                 }
-                .help(input.recording != nil
-                      ? "Don’t transcribe it. The recording stays in your library folder and isn’t offered again."
-                      : "Don’t transcribe it. The original is not changed.")
                 if input.recording != nil {
-                    Button("Move to Trash…") { prompt = .trashRecording(input) }
-                        .help("Move the recording’s folder to the Trash. You can restore it from the Trash.")
+                    Button("Keep Audio", action: discard)
+                        .help("Don’t transcribe it. The .m4a stays in your library folder and isn’t offered again.")
+                    Theme.rule.frame(width: 1, height: 12).accessibilityHidden(true)
+                    TrashRecordingButton { prompt = .trashRecording(input) }
+                } else {
+                    Button("Remove", action: discard)
+                        .help("Don’t transcribe it. The original is not changed.")
+                    Button("Add Files…", action: chooseFiles)
                 }
-                Button("Add Files…", action: chooseFiles)
                 if queue.pending.count > 1 {
                     Text("\(queue.pending.count - 1) more waiting")
                         .foregroundStyle(.secondary)
@@ -652,6 +655,16 @@ struct ContentView: View {
         .padding(.horizontal, 16)
         .frame(maxWidth: .infinity)
         .background(importBackground)
+    }
+
+    // "Saved in Library · Apple Speech · 2 bookmarks" for a recording; the engine for a file.
+    private func metadata(_ input: PendingInput) -> String {
+        guard let folder = input.recording?.folder else { return "Engine: \(engine.title)" }
+        var parts = ["Saved in Library", engine.title]
+        let data = try? Data(contentsOf: folder.appendingPathComponent(BookmarksFile.fileName))
+        let marks = BookmarkState.read(data).bookmarks.count
+        if marks > 0 { parts.append(marks == 1 ? "1 bookmark" : "\(marks) bookmarks") }
+        return parts.joined(separator: " · ")
     }
 
     private func languageButtons(_ languages: [TranscriptionLanguage], for input: PendingInput) -> some View {
@@ -920,26 +933,32 @@ struct ContentView: View {
         _ = addInput(panel.urls)
     }
 
-    // Status, not controls: the destination reads quietly here, and preferences
-    // live in Settings. The language belongs to each input (LTR-72), not here.
+    // Status, not controls: the destination reads quietly at the sidebar's foot, and
+    // preferences live in Settings. Compact enough for the 190 pt sidebar (LTR-100).
     private var footer: some View {
-        HStack(spacing: 16) {
+        HStack(spacing: 8) {
             destinationStatus
 
-            Spacer()
+            Spacer(minLength: 0)
 
             // Opens the same window as Settings… in the app menu and ⌘,. Never
             // disabled: the controls inside lock themselves while work runs.
             SettingsLink {
-                Label("Settings", systemImage: "gearshape")
+                Image(systemName: "gearshape")
             }
-            .buttonStyle(.plain)
+            .buttonStyle(.borderless)
+            .help("Settings (⌘,)")
+            .accessibilityLabel("Settings")
         }
         .font(.subheadline)
         .foregroundStyle(.secondary)
         .controlSize(.small)
-        .padding(.horizontal, 16)
+        .padding(.horizontal, 12)
         .padding(.vertical, 8)
+        .background(Theme.sidebar)
+        .overlay(alignment: .top) {
+            Theme.rule.frame(height: 1).accessibilityHidden(true)
+        }
     }
 
     private var folderLockReason: String {
@@ -955,17 +974,23 @@ struct ContentView: View {
                     destination.choose()
                 }
                 .buttonStyle(.link)
+                .lineLimit(1)
                 .disabled(!destination.canChangeFolder)
             case .ready(let url):
                 let path = url.path(percentEncoded: false)
                 Button {
                     destination.choose()
                 } label: {
-                    Text("Saves to \(url.lastPathComponent)…")
-                        .lineLimit(1)
-                        .truncationMode(.middle)
+                    HStack(spacing: 4) {
+                        Image(systemName: "folder")
+                        Text(url.lastPathComponent)
+                            .lineLimit(1)
+                            .truncationMode(.tail)
+                    }
+                    .contentShape(Rectangle())
                 }
-                .buttonStyle(.link)
+                .buttonStyle(.plain)
+                .accessibilityLabel("Output folder")
                 .disabled(!destination.canChangeFolder)
                 .help(destination.canChangeFolder ? "\(path)\nClick to choose another folder." : "\(path)\n\(folderLockReason)")
                 .accessibilityValue(path)
@@ -981,6 +1006,7 @@ struct ContentView: View {
                     .foregroundStyle(.red)
                     .lineLimit(1)
                     .truncationMode(.middle)
+                    .help(message)
                 Button("Choose…") {
                     destination.choose()
                 }
@@ -1159,6 +1185,19 @@ struct ContentView: View {
 // the left. Microphone and app audio are metered apart; with both, the microphone is
 // wine and app audio taupe, with a small legend. It exists only while shown, so its
 // sampling task stops with it: idle, toggle off, or a transcript open instead.
+// Move to Trash… on the language card: quiet until hovered, then wine (LTR-100).
+private struct TrashRecordingButton: View {
+    let action: () -> Void
+    @State private var isHovered = false
+
+    var body: some View {
+        Button("Move to Trash…", action: action)
+            .foregroundStyle(isHovered ? Theme.emphasis : Color(nsColor: .controlTextColor))
+            .onHover { isHovered = $0 }
+            .help("Move the recording’s folder to the Trash. You can restore it from the Trash.")
+    }
+}
+
 private struct LiveWaveform: View {
     let recorder: Recorder
     @Environment(\.accessibilityReduceMotion) private var reduceMotion

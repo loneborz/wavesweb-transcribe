@@ -56,7 +56,8 @@ struct LibraryCommands: Equatable {
 }
 
 // One sidebar for the live queue and the saved transcripts (doc-3). Native list
-// and sidebar styling; sentence-case section headers; no custom selection colour.
+// and sidebar styling; sentence-case section headers; selected rows wear the calm
+// Transcribe pill instead of the system highlight (LTR-100, see SidebarPill).
 // Library: Pinned, Folders (real folders), Recent (not in a folder), Archive.
 struct WorkspaceSidebar: View {
     let queue: BatchQueue
@@ -195,8 +196,9 @@ struct WorkspaceSidebar: View {
     }
 
     @ViewBuilder
-    private func row(_ item: LibraryTranscript, showsFolder: Bool, tag: SidebarSelection) -> some View {
+    private func row(_ item: LibraryTranscript, showsFolder: Bool, tag: SidebarSelection, isIndented: Bool = false) -> some View {
         let base = SidebarTranscriptRow(item: item, showsFolder: showsFolder)
+            .modifier(SidebarPill(isActive: selection == tag, isIndented: isIndented))
             .tag(tag)
             .contextMenu { entryMenu(item) }
         // The entry's id (its path) is the payload. Legacy v0.6 layouts are never
@@ -235,11 +237,12 @@ struct WorkspaceSidebar: View {
                     .foregroundStyle(.tertiary)
                     .selectionDisabled()
             }
-            ForEach(group.entries) { row($0, showsFolder: false, tag: .transcript($0.id)) }
+            ForEach(group.entries) { row($0, showsFolder: false, tag: .transcript($0.id), isIndented: true) }
         } label: {
             folderLabel(group.folder, icon: library.folder.flatMap {
                 FolderIconStore(data: iconData).icon(for: group.folder.url, in: $0)
             })
+                .modifier(SidebarPill(isActive: selection == .folder(id), isIndented: true))
                 .tag(SidebarSelection.folder(id))
                 // Simultaneous, so the List still selects the row on the same click. The
                 // List applies that selection after the tap ends, so `selection` still
@@ -347,14 +350,17 @@ struct WorkspaceSidebar: View {
     }
 }
 
-// Transcribe as a calm navigation item (LTR-96): a faint accent pill while New
-// Transcription is shown, a hover fill otherwise. The List still selects the row
-// (click, arrow keys, VoiceOver); its full accent highlight is covered by the sidebar
-// ground, drawn over the row's whole selection area.
-private struct TranscribeRow: View {
+// The calm selection of Transcribe (LTR-96), on every selectable row (LTR-100): a
+// faint accent pill while selected, an optional hover fill otherwise. The List still
+// selects the row (click, arrow keys, VoiceOver); its full accent highlight is covered
+// by the sidebar ground, drawn over the row's whole selection area. Rows stretch to the
+// full width, so the trailing edge matches on every row.
+private struct SidebarPill: ViewModifier {
     let isActive: Bool
-    let isRecording: Bool
-    @State private var isHovered = false
+    var isHovered = false
+    // Folder rows (after their chevron) and the transcripts inside a folder start further
+    // in; their cover reaches back to the sidebar's edge, where the list's clip view stops it.
+    var isIndented = false
     @Environment(\.colorSchemeContrast) private var contrast
 
     // ponytail: the native selection area around the row's content, measured at the
@@ -362,6 +368,42 @@ private struct TranscribeRow: View {
     // below). A larger system sidebar size may show the native highlight's edges.
     private static let pillInsets = EdgeInsets(top: -8, leading: -15, bottom: -8, trailing: -7)
     private static let coverInsets = EdgeInsets(top: -9, leading: -18, bottom: -9, trailing: -10)
+
+    func body(content: Content) -> some View {
+        var cover = Self.coverInsets
+        if isIndented { cover.leading = -80 }
+        return content
+            .frame(maxWidth: .infinity, alignment: .leading)
+            // The row's own colours also on the selected row, which would turn them white.
+            .foregroundStyle(Color(nsColor: .labelColor))
+            .environment(\.backgroundProminence, .standard)
+            .background {
+                ZStack {
+                    Theme.sidebar.padding(cover)
+                    RoundedRectangle(cornerRadius: 8, style: .continuous)
+                        .fill(fill)
+                        .overlay {
+                            if isActive && contrast == .increased {
+                                RoundedRectangle(cornerRadius: 8, style: .continuous)
+                                    .strokeBorder(Color.accentColor, lineWidth: 1)
+                            }
+                        }
+                        .padding(Self.pillInsets)
+                }
+            }
+    }
+
+    private var fill: Color {
+        if isActive { return Color.accentColor.opacity(contrast == .increased ? 0.24 : 0.15) }
+        return isHovered ? Color.primary.opacity(0.06) : .clear
+    }
+}
+
+// Transcribe as a calm navigation item (LTR-96), with a hover fill when not shown.
+private struct TranscribeRow: View {
+    let isActive: Bool
+    let isRecording: Bool
+    @State private var isHovered = false
 
     var body: some View {
         HStack(spacing: 6) {
@@ -381,30 +423,10 @@ private struct TranscribeRow: View {
             }
         }
         .font(.callout)
-        // The row's own colour also on the selected row, which would turn it white.
-        .foregroundStyle(Color(nsColor: .labelColor))
-        .background {
-            ZStack {
-                Theme.sidebar.padding(Self.coverInsets)
-                RoundedRectangle(cornerRadius: 8, style: .continuous)
-                    .fill(fill)
-                    .overlay {
-                        if isActive && contrast == .increased {
-                            RoundedRectangle(cornerRadius: 8, style: .continuous)
-                                .strokeBorder(Color.accentColor, lineWidth: 1)
-                        }
-                    }
-                    .padding(Self.pillInsets)
-            }
-        }
+        .modifier(SidebarPill(isActive: isActive, isHovered: isHovered))
         .onHover { isHovered = $0 }
         .accessibilityElement(children: .combine)
         .accessibilityValue(isRecording ? "Recording" : "")
-    }
-
-    private var fill: Color {
-        if isActive { return Color.accentColor.opacity(contrast == .increased ? 0.24 : 0.15) }
-        return isHovered ? Color.primary.opacity(0.06) : .clear
     }
 }
 
@@ -442,8 +464,8 @@ private struct SidebarTranscriptRow: View {
     }
 }
 
-// "New": saved by a transcription and not opened yet. Small and quiet; on a selected
-// row it turns white so it stays readable on the selection colour.
+// "New": saved by a transcription and not opened yet. Small and quiet; on a row with
+// the system highlight it turns white so it stays readable on the selection colour.
 private struct NewBadge: View {
     @Environment(\.backgroundProminence) private var prominence
 
