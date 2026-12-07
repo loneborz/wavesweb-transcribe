@@ -871,129 +871,85 @@ kbd {
 .head p { color: var(--muted); }
 .head p + p { margin-top: 1rem; }
 
-/* How it works: a real four-step sequence. */
-.steps {
-  display: grid;
-  gap: 1.5rem 2rem;
-  margin-top: 3.5rem;
-  padding: 0;
-  list-style: none;
+/* How it works: the four steps beside one capture of the app. Steps 01 and
+   02 pick the capture (the whole row is the target); 03 and 04 are text.
+   Wide: copy left, the window right at about 62%. Narrow: copy, window,
+   steps, the plate edge to edge on phones. */
+.flow-grid { display: grid; gap: 2.5rem; }
+.flow-copy { display: contents; }
+.flow-copy .head { order: 0; }
+.flow-stage { order: 1; }
+.flow { order: 2; }
+
+.flow { display: grid; margin: 0; padding: 0; list-style: none; }
+.flow li {
+  position: relative;
+  padding: 0.8rem 0 0.8rem 1.25rem;
+  border-left: 2px solid var(--rule);
+  transition: border-color 0.15s ease;
 }
-/* Rules only between steps: stacked, above each later step; side by side, left of each later column. */
-.steps li + li {
-  padding-top: 1.5rem;
-  border-top: 1px solid var(--rule);
+.flow li.is-on { border-left-color: var(--wine); }
+.flow h3 {
+  display: flex;
+  align-items: baseline;
+  gap: 0.7rem;
+  margin-bottom: 0.3rem;
+  font-size: 1.06rem;
+  font-weight: 750;
+  letter-spacing: -0.01em;
 }
 .num {
-  display: block;
-  margin-bottom: 0.75rem;
+  flex: none;
   color: var(--muted);
-  font-size: 0.8rem;
-  font-weight: 600;
-  letter-spacing: 0.04em;
-  line-height: 1.35;
+  font: 500 0.75rem/1 var(--mono);
   font-variant-numeric: tabular-nums;
 }
-.steps h3 { font-size: 1.15rem; font-weight: 750; letter-spacing: -0.01em; margin-bottom: 0.5rem; }
-.steps p { color: var(--muted); font-size: 0.98rem; }
-.mono-note {
-  margin-top: 0.75rem;
-  font: 0.75rem/1.5 var(--mono) !important;
-  word-spacing: 0.2em;
-}
-
-@media (min-width: 640px) {
-  .steps { grid-template-columns: repeat(2, 1fr); gap: 0; }
-  .steps li + li { padding-top: 0; border-top: 0; }
-  .steps li:nth-child(odd) { padding-right: 2rem; }
-  .steps li:nth-child(even) { padding-left: 2rem; border-left: 1px solid var(--rule); }
-  .steps li:nth-child(n + 3) { padding-top: 2.5rem; border-top: 1px solid var(--rule); }
-  .steps li:nth-child(-n + 2) { padding-bottom: 2.5rem; }
-}
-@media (min-width: 1000px) {
-  .steps { grid-template-columns: repeat(4, 1fr); }
-  .steps li:nth-child(n) { padding: 0 2rem; }
-  .steps li:first-child { padding-left: 0; }
-  .steps li:last-child { padding-right: 0; }
-  .steps li:nth-child(n + 2) { border-left: 1px solid var(--rule); }
-  .steps li:nth-child(n + 3) { border-top: 0; }
-}
-
-/* Showcase: steps 01 and 02 in the real app, one capture at a time on one
-   plate. The captures are the bare window (transparent corners), so the plate
-   is the only frame and its padding the only margin. */
-.steps .step-show {
+.flow li.is-on .num { color: var(--wine); }
+.flow p { color: var(--muted); font-size: 0.95rem; line-height: 1.5; text-wrap: pretty; }
+.flow-pick {
   padding: 0; border: 0; background: none;
   color: inherit; font: inherit; letter-spacing: inherit; text-align: left;
-}
-.js .steps .step-show { cursor: pointer; }
-@media (hover: hover) {
-  .js .steps .step-show:hover { color: var(--wine); }
-}
-.steps li.is-shown .num { color: var(--wine); }
-.steps li.is-shown .step-show { text-decoration: underline 2px var(--wine); text-underline-offset: 0.3em; }
-
-.sc {
-  display: grid;
-  gap: 1.25rem;
-  margin-top: 3rem;
-  padding: clamp(1rem, 3.5vw, 2.5rem);
-  border-radius: clamp(16px, 2.5vw, 28px);
-  scroll-margin: calc(3.75rem + 1px + 1rem) 0 1rem;
-}
-.sc-tabs { display: none; }
-.js .sc-tabs {
-  display: inline-flex;
-  justify-self: start;
-  padding: 3px;
-  border-radius: 10px;
-  background: var(--tab-bg);
-}
-.sc-tabs button {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-  min-height: 36px;
-  padding: 0 0.95rem;
-  border: 0;
-  border-radius: 7px;
-  background: transparent;
-  color: var(--muted);
-  font: 600 0.875rem/1 var(--sans);
   cursor: pointer;
 }
-.sc-num { font: 500 0.72rem/1 var(--mono); }
-.sc-tabs button[aria-selected="true"] {
-  background: var(--tab-on);
-  color: var(--ink);
-  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.12), 0 0 0 0.5px rgba(0, 0, 0, 0.06);
+.flow-pick::after { content: ""; position: absolute; inset: 0; }
+html:not(.js) .flow-pick { pointer-events: none; }
+@media (hover: hover) {
+  .js .flow li:not(.is-on):has(.flow-pick):hover { border-left-color: var(--muted); }
 }
-.sc-tabs button[aria-selected="true"] .sc-num { color: var(--wine); }
-.sc-tabs button:focus-visible { outline-offset: 1px; }
 
-.sc-panels { display: grid; gap: 2rem; }
-.js .sc-panels { gap: 0; }
-.js .sc-panels > * { grid-area: 1 / 1; min-width: 0; }
-.js .sc-panels > [hidden] { display: grid; visibility: hidden; }
-html:not(.js) .sc-panels > [hidden] { display: grid; }
-.sc-shot { margin: 0; display: grid; gap: 1rem; align-content: start; }
-.sc-shot img {
+/* The plate is the only frame: the captures are the bare window. */
+.flow-stage {
+  display: grid;
+  padding: clamp(1rem, 2.4vw, 2rem);
+  border-radius: clamp(18px, 2vw, 28px);
+  scroll-margin: calc(3.75rem + 1px + 1rem) 0 1rem;
+}
+.flow-shot { grid-area: 1 / 1; min-width: 0; margin: 0; }
+.js .flow-shot[hidden] { display: block; visibility: hidden; }
+html:not(.js) .flow-shot { grid-area: auto; }
+html:not(.js) .flow-shot + .flow-shot { margin-top: 1.5rem; }
+.flow-shot img {
   width: 100%;
   /* The window's corner radius (36 px of 2158 x 1358) as a share of the box. */
   border-radius: 1.67% / 2.65%;
   box-shadow: var(--win-shadow);
 }
-.sc-dark { display: none; }
-:root[data-theme="dark"] .sc-light { display: none; }
-:root[data-theme="dark"] .sc-dark { display: block; }
-.sc-shot figcaption { font-size: 0.875rem; line-height: 1.45; color: var(--muted); }
-/* Phones: edge to edge like the hero's plate, so the window gets the width. */
+.flow-dark { display: none; }
+:root[data-theme="dark"] .flow-light { display: none; }
+:root[data-theme="dark"] .flow-dark { display: block; }
+
 @media (max-width: 767px) {
-  .sc { margin-inline: calc(-1 * var(--gutter)); padding: 0.875rem 12px 1.1rem; border-radius: 0; gap: 0.875rem; }
-  .sc-shot { gap: 0.75rem; }
-  .sc-shot figcaption { padding-inline: calc(var(--gutter) - 12px); }
-  .js .sc-tabs { display: flex; justify-self: stretch; }
-  .sc-tabs button { flex: 1 1 0; justify-content: center; min-height: 44px; }
+  .flow-grid { gap: 2rem; }
+  .flow-stage { margin-inline: calc(-1 * var(--gutter)); padding: 0.875rem 12px; border-radius: 0; }
+}
+@media (min-width: 1100px) {
+  .flow-grid {
+    grid-template-columns: minmax(0, 0.6fr) minmax(0, 1fr);
+    align-items: center;
+    gap: 4.5rem;
+  }
+  .flow-copy { display: block; }
+  .flow { margin-top: 2.25rem; }
 }
 
 /* Output */
