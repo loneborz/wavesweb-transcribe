@@ -1,18 +1,18 @@
-# Local Transcriber
+# Wavesweb Transcribe
 
-**Media in. Markdown out.**
+**Voice in. Text out.**
 
-Local Transcriber is a native macOS app that turns audio, video, YouTube links and your own recordings into timestamped Markdown transcripts. I built it because the media was already on my Mac and I didn't want to send it somewhere else to get text back. Speech recognition runs locally on your Mac. The 0.9.0 download uses Apple's on-device speech stack; a second engine, a locally running Whisper model, is in development for a future release (see below). Transcription needs no cloud service and no account.
+Wavesweb Transcribe is a native macOS app that turns audio, video, YouTube links and your own recordings into timestamped Markdown transcripts. I built it because the media was already on my Mac and I didn't want to send it somewhere else to get text back. Speech recognition runs locally on your Mac. The 0.9.0 download uses Apple's on-device speech stack; a second engine, a locally running Whisper model, is in development for a future release (see below). Transcription needs no cloud service and no account.
 
-<img src="website/assets/library-light.webp" alt="The Local Transcriber window: Transcribe is selected in the sidebar, Processing shows a long file being transcribed in English with its progress, the Library lists pinned and recent transcripts and folders, and New Transcription asks which language is spoken in Interview Lisbon.m4a." width="1920" height="1272">
+<img src="website/assets/library-light.webp" alt="The Wavesweb Transcribe window: Transcribe is selected in the sidebar, Processing shows a long file being transcribed in English with its progress, the Library lists pinned and recent transcripts and folders, and New Transcription asks which language is spoken in Interview Lisbon.m4a." width="1920" height="1272">
 
 *One file is transcribing in the background (Processing, near the top of the sidebar) while the next one waits for its language: New Transcription shows its name and a Choose Language menu above the recording row. The Library below Processing holds pinned and recent transcripts, New badges and folders; each transcript is a Markdown file you keep.*
 
 ## Download
 
-[Local Transcriber 0.9.0](https://github.com/loneborz/local-transcriber/releases/download/v0.9.0/LocalTranscriber-0.9.0.dmg) (DMG, 15.9 MB), from the [v0.9.0 release](https://github.com/loneborz/local-transcriber/releases/tag/v0.9.0).
+[Version 0.9.0](https://github.com/loneborz/wavesweb-transcribe/releases/download/v0.9.0/LocalTranscriber-0.9.0.dmg) (DMG, 15.9 MB, released under the earlier name Local Transcriber), from the [v0.9.0 release](https://github.com/loneborz/wavesweb-transcribe/releases/tag/v0.9.0).
 
-It needs macOS 26 or later on a Mac with Apple silicon. There is no Intel or universal build. The DMG and the app are signed with Developer ID and notarized by Apple. Open the DMG, drag Local Transcriber to Applications and open it from there. The first time, macOS asks you to confirm opening an app downloaded from the Internet.
+It needs macOS 26 or later on a Mac with Apple silicon. There is no Intel or universal build. The DMG and the app are signed with Developer ID and notarized by Apple. Open the DMG, drag the app to Applications and open it from there. The first time, macOS asks you to confirm opening an app downloaded from the Internet.
 
 SHA-256: `95fc26962fb3f2a47472dc2b89c9e5fa516e8946a4169dca3fd17037adae0659`. Check it with `shasum -a 256 LocalTranscriber-0.9.0.dmg`; the release also has a `.sha256` file.
 
@@ -132,13 +132,13 @@ The app does not summarize, edit or correct transcripts, it does not search acro
 You need a Mac running macOS 26 or later and Xcode. I have only used Apple silicon with Xcode 27.
 
 ```bash
-git clone https://github.com/loneborz/local-transcriber.git
-cd local-transcriber
+git clone https://github.com/loneborz/wavesweb-transcribe.git
+cd wavesweb-transcribe
 scripts/dev.sh        # build only
 scripts/dev.sh run    # build, install and launch the development app
 ```
 
-`scripts/dev.sh` builds the Debug configuration, which is a separate app, Local Transcriber Dev (bundle id `nl.wavesweb.LocalTranscriberDev`, with a DEV icon). It never replaces or shares settings and permissions with an installed Local Transcriber. `run` installs the one development copy at `~/Applications/Local Transcriber Dev.app`, quits a running copy first and opens it. A build phase copies the YouTube helper into the app and signs it.
+`scripts/dev.sh` builds the Debug configuration, which is a separate app, Wavesweb Transcribe Dev (bundle id `nl.wavesweb.LocalTranscriberDev`, with a DEV icon). It never replaces or shares settings and permissions with an installed Wavesweb Transcribe. `run` installs the one development copy at `~/Applications/Wavesweb Transcribe Dev.app`, quits a running copy first and opens it. A build phase copies the YouTube helper into the app and signs it.
 
 Debug is signed manually with an Apple Development certificate of the project's team (`JZ9667QFWA`). To build with a different team you need a matching Apple Development certificate and changes to the Debug signing settings (`DEVELOPMENT_TEAM`, `CODE_SIGN_IDENTITY`). Distribution builds use `scripts/release.sh` and Developer ID. `swift test` at the repository root runs the automated tests for the transcript, timing, sidecar, library and review logic without building the app; the app itself, including the views and audio playback, is checked by running it.
 
@@ -146,11 +146,11 @@ The app is SwiftUI. It uses Apple's `SpeechAnalyzer` for recognition (and, after
 
 ## About the project
 
-Local Transcriber is a free, open-source [Wavesweb](https://wavesweb.nl/) Labs project that I develop and maintain independently. It started with a practical need, turning media into local Markdown transcripts without unnecessary complexity, and that is still the point. It is an early, working project, and I work on it when I have time rather than to a roadmap or release schedule. The [Journal](https://transcribe.wavesweb.nl/journal/) tells how each release came about, and the [website](https://transcribe.wavesweb.nl/) has the screenshots.
+Wavesweb Transcribe is a free, open-source [Wavesweb](https://wavesweb.nl/) Labs project that I develop and maintain independently. It started with a practical need, turning media into local Markdown transcripts without unnecessary complexity, and that is still the point. It is an early, working project, and I work on it when I have time rather than to a roadmap or release schedule. The [Journal](https://transcribe.wavesweb.nl/journal/) tells how each release came about, and the [website](https://transcribe.wavesweb.nl/) has the screenshots.
 
-Bug reports, ideas and feature requests are welcome, by email at [info@wavesweb.nl](mailto:info@wavesweb.nl) or as a [GitHub issue](https://github.com/loneborz/local-transcriber/issues). I read them as time allows, but I can't promise a reply or that a request will be built. New features are considered when they add real value and stay within what the app does: turn media or a link into a local transcript.
+Bug reports, ideas and feature requests are welcome, by email at [info@wavesweb.nl](mailto:info@wavesweb.nl) or as a [GitHub issue](https://github.com/loneborz/wavesweb-transcribe/issues). I read them as time allows, but I can't promise a reply or that a request will be built. New features are considered when they add real value and stay within what the app does: turn media or a link into a local transcript.
 
-Local Transcriber is released under the [MIT License](LICENSE), without guaranteed support or service-level commitments. Bundled third-party components keep their own licences:
+Wavesweb Transcribe is released under the [MIT License](LICENSE), without guaranteed support or service-level commitments. Bundled third-party components keep their own licences:
 
 - [yt-dlp](https://github.com/yt-dlp/yt-dlp) (Unlicense; the zipapp also contains ISC- and MIT-licensed code).
 - [CPython](https://www.python.org/) 3.13 from [python-build-standalone](https://github.com/astral-sh/python-build-standalone) (Python Software Foundation licence), which statically links OpenSSL.
