@@ -27,7 +27,7 @@
 <link rel="icon" href="favicon.png" type="image/png" sizes="32x32">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="styles.css?v=2026-12-07-stage">
+<link rel="stylesheet" href="styles.css?v=2026-12-07-showcase">
 <script>
   // Light unless the visitor explicitly saved dark. The OS appearance is ignored.
   (function () {
@@ -106,53 +106,12 @@
       </ul>
     </div>
 
-    <!-- The product stage: three steps in one plate, all panels in one grid
-         cell so switching never moves the page. 01 and 02 are real captures
-         of the app (demo library); 03 is a working web version of the reader.
-         Synthetic voice: Kokoro-82M (Apache-2.0), voice af_heart. Every start
-         and end in 03 is measured from assets/weekly-product-review.m4a. -->
-    <div class="stage lr-stage ps" data-steps>
-      <div class="ps-tabs" role="tablist" aria-label="The app, step by step">
-        <button type="button" role="tab" id="ps-tab-record" aria-controls="ps-record" aria-selected="true"><span class="ps-num" aria-hidden="true">01</span>Record</button>
-        <button type="button" role="tab" id="ps-tab-queue" aria-controls="ps-queue" aria-selected="false" tabindex="-1"><span class="ps-num" aria-hidden="true">02</span>Queue</button>
-        <button type="button" role="tab" id="ps-tab-read" aria-controls="ps-read" aria-selected="false" tabindex="-1"><span class="ps-num" aria-hidden="true">03</span>Read &amp; Play</button>
-      </div>
-
-      <div class="ps-panels">
-      <figure class="ps-shot" id="ps-record" role="tabpanel" aria-labelledby="ps-tab-record">
-        <span class="ps-frame">
-          <img class="ps-light" src="assets/app/record-light.webp" width="1600" height="1007" fetchpriority="high"
-               alt="Wavesweb Transcribe recording the microphone and Spotify at once: a live line for each source, the timer at 0:26, one bookmark and Stop, with the title Design Review with Lisbon Team and the folder Meetings.">
-          <img class="ps-dark" src="assets/app/record-dark.webp" width="1600" height="1007" loading="lazy" alt="Wavesweb Transcribe recording the microphone and Spotify at once: a live line for each source, the timer at 0:26, one bookmark and Stop, with the title Design Review with Lisbon Team and the folder Meetings.">
-        </span>
-        <figcaption>Your microphone and one app at once, each with its own live line. Bookmark a moment while you record.</figcaption>
-        <ul class="ps-points">
-          <li>Microphone, one app, or both</li>
-          <li>A live line for each source</li>
-          <li>Closing or quitting asks first</li>
-        </ul>
-        <button type="button" class="ps-next" data-next="ps-tab-queue">Next: Queue</button>
-      </figure>
-
-      <figure class="ps-shot" id="ps-queue" role="tabpanel" aria-labelledby="ps-tab-queue" hidden>
-        <span class="ps-frame">
-          <img class="ps-light" src="assets/app/queue-light.webp" width="1600" height="1007" loading="lazy"
-               alt="The Queue in Wavesweb Transcribe: Weekly Product Review.m4a waits with a large waveform, a play button at 0:00 of 0:34 and Choose Language, on Whisper Large V3 Turbo.">
-          <img class="ps-dark" src="assets/app/queue-dark.webp" width="1600" height="1007" loading="lazy" alt="The Queue in Wavesweb Transcribe: Weekly Product Review.m4a waits with a large waveform, a play button at 0:00 of 0:34 and Choose Language, on Whisper Large V3 Turbo.">
-        </span>
-        <figcaption>Each file waits with a waveform you can play and scrub. Choose the language spoken, and it starts.</figcaption>
-        <ul class="ps-points">
-          <li>MP4, MOV, M4A, MP3 and WAV</li>
-          <li>Your three recent languages first</li>
-          <li>One job at a time while you work</li>
-        </ul>
-        <button type="button" class="ps-next" data-next="ps-tab-read">Next: Read &amp; Play</button>
-      </figure>
-
-      <div class="ps-read" id="ps-read" role="tabpanel" aria-labelledby="ps-tab-read" hidden>
+    <!-- The stage carries the Live Reader, a working web version of the app's
+         reader. Synthetic voice: Kokoro-82M (Apache-2.0), voice af_heart. Every
+         start and end is measured from assets/weekly-product-review.m4a. -->
+    <div class="stage lr-stage">
       <figure class="lr" data-reader>
-        <figcaption class="lr-note">Web demo with a synthetic voice. <span class="lr-hint">Choose a line to play it.</span></figcaption>
-        <div class="lr-tabs" role="tablist" aria-label="Show the transcript">
+      <div class="lr-tabs" role="tablist" aria-label="Show the transcript">
           <button type="button" role="tab" id="lr-tab-reader" aria-controls="lr-reader" aria-selected="true">In the app</button>
           <button type="button" role="tab" id="lr-tab-file" aria-controls="lr-file" aria-selected="false" tabindex="-1">As Markdown</button>
         </div>
@@ -219,46 +178,8 @@ Okay, let's start the weekly product review. The goal this week was to get the l
         </div>
 
       </figure>
-      </div>
-      </div>
     </div>
   </div>
-  <script>
-    // Product stage: selection follows focus; Left/Right, Home and End move
-    // through the steps. Leaving Read & Play pauses the demo audio.
-    (function () {
-      var root = document.querySelector("[data-steps]");
-      if (!root) return;
-      var tabs = Array.prototype.slice.call(root.querySelectorAll('.ps-tabs [role="tab"]'));
-      var audio = root.querySelector("[data-audio]");
-      var calm = matchMedia("(prefers-reduced-motion: reduce)");
-      function select(tab, focus) {
-        tabs.forEach(function (t) {
-          var on = t === tab, pane = document.getElementById(t.getAttribute("aria-controls"));
-          t.setAttribute("aria-selected", on ? "true" : "false");
-          t.tabIndex = on ? 0 : -1;
-          if (on && pane.hidden && !calm.matches && pane.animate) {
-            pane.animate({ opacity: [0, 1], transform: ["translateY(6px)", "none"] }, { duration: 220, easing: "ease-out" });
-          }
-          pane.hidden = !on;
-        });
-        if (tab.id !== "ps-tab-read" && audio) audio.pause();
-        if (focus) tab.focus();
-      }
-      root.querySelectorAll("[data-next]").forEach(function (b) {
-        b.addEventListener("click", function () { select(document.getElementById(b.dataset.next), true); });
-      });
-      tabs.forEach(function (t, i) {
-        t.addEventListener("click", function () { select(t); });
-        t.addEventListener("keydown", function (e) {
-          var n = { ArrowRight: i + 1, ArrowLeft: i - 1, Home: 0, End: tabs.length - 1 }[e.key];
-          if (n == null) return;
-          e.preventDefault();
-          select(tabs[(n + tabs.length) % tabs.length], true);
-        });
-      });
-    })();
-  </script>
 </section>
 
 <section class="section" id="how">
@@ -271,13 +192,13 @@ Okay, let's start the weekly product review. The goal this week was to get the l
     <ol class="steps">
       <li>
         <span class="num" aria-hidden="true">01</span>
-        <h3>Record or add</h3>
+        <h3><button type="button" class="step-show" data-show="sc-tab-record">Record or add</button></h3>
         <p>Press Record to capture your microphone, one app’s audio, or both, with a live line per source and bookmarks as you go. Or drag files onto the window, click to choose them, or paste with <kbd>&#8984;V</kbd>.</p>
         <p class="mono-note">MP4 MOV M4A MP3 WAV</p>
       </li>
       <li>
         <span class="num" aria-hidden="true">02</span>
-        <h3>Queue</h3>
+        <h3><button type="button" class="step-show" data-show="sc-tab-queue">Queue</button></h3>
         <p>Each file waits in the Queue with a waveform you can play and scrub. Choose the language spoken and it starts; your three most recent languages come first. One job runs at a time while you keep working.</p>
       </li>
       <li>
@@ -291,6 +212,72 @@ Okay, let's start the weekly product review. The goal this week was to get the l
         <p>Timestamped Markdown lands in a folder of its own, next to the recording. Click any line to play from there. Existing files are never overwritten.</p>
       </li>
     </ol>
+
+    <!-- Steps 01 and 02 in the real app (demo library), one at a time on one
+         plate; both captures share one grid cell, so switching keeps the height. -->
+    <div class="stage sc" data-showcase>
+      <div class="sc-tabs" role="tablist" aria-label="The app at steps 01 and 02">
+        <button type="button" role="tab" id="sc-tab-record" aria-controls="sc-record" aria-selected="true"><span class="sc-num" aria-hidden="true">01</span>Record</button>
+        <button type="button" role="tab" id="sc-tab-queue" aria-controls="sc-queue" aria-selected="false" tabindex="-1"><span class="sc-num" aria-hidden="true">02</span>Queue</button>
+      </div>
+      <div class="sc-panels">
+        <figure class="sc-shot" id="sc-record" role="tabpanel" aria-labelledby="sc-tab-record">
+          <img class="sc-light" src="assets/app/record-light.webp" width="2158" height="1358" loading="lazy" alt="Wavesweb Transcribe recording the microphone and Spotify at once: a live line for each source, the timer at 0:26, one bookmark and Stop, with the title Design Review with Lisbon Team and the folder Meetings.">
+          <img class="sc-dark" src="assets/app/record-dark.webp" width="2158" height="1358" loading="lazy" alt="Wavesweb Transcribe recording the microphone and Spotify at once: a live line for each source, the timer at 0:26, one bookmark and Stop, with the title Design Review with Lisbon Team and the folder Meetings.">
+          <figcaption>Your microphone and one app at once, each with its own live line.</figcaption>
+        </figure>
+        <figure class="sc-shot" id="sc-queue" role="tabpanel" aria-labelledby="sc-tab-queue" hidden>
+          <img class="sc-light" src="assets/app/queue-light.webp" width="2158" height="1358" loading="lazy" alt="The Queue in Wavesweb Transcribe: Weekly Product Review.m4a waits with a large waveform, a play button at 0:00 of 0:34 and Choose Language, on Whisper Large V3 Turbo.">
+          <img class="sc-dark" src="assets/app/queue-dark.webp" width="2158" height="1358" loading="lazy" alt="The Queue in Wavesweb Transcribe: Weekly Product Review.m4a waits with a large waveform, a play button at 0:00 of 0:34 and Choose Language, on Whisper Large V3 Turbo.">
+          <figcaption>Each file waits with a waveform you can play before you choose its language.</figcaption>
+        </figure>
+      </div>
+    </div>
+    <script>
+      // Showcase: the tabs and steps 01 and 02 pick the capture; selection
+      // follows focus, and Left/Right, Home and End move between the tabs.
+      (function () {
+        var root = document.querySelector("[data-showcase]");
+        if (!root) return;
+        var tabs = Array.prototype.slice.call(root.querySelectorAll('[role="tab"]'));
+        var steps = Array.prototype.slice.call(document.querySelectorAll("[data-show]"));
+        var calm = matchMedia("(prefers-reduced-motion: reduce)");
+        function select(tab, focus) {
+          tabs.forEach(function (t) {
+            var on = t === tab, pane = document.getElementById(t.getAttribute("aria-controls"));
+            t.setAttribute("aria-selected", on ? "true" : "false");
+            t.tabIndex = on ? 0 : -1;
+            if (on && pane.hidden && !calm.matches && pane.animate) {
+              pane.animate({ opacity: [0, 1] }, { duration: 200, easing: "ease-out" });
+            }
+            pane.hidden = !on;
+          });
+          steps.forEach(function (b) {
+            var on = b.dataset.show === tab.id;
+            b.setAttribute("aria-pressed", on ? "true" : "false");
+            b.closest("li").classList.toggle("is-shown", on);
+          });
+          if (focus) tab.focus();
+        }
+        tabs.forEach(function (t, i) {
+          t.addEventListener("click", function () { select(t); });
+          t.addEventListener("keydown", function (e) {
+            var n = { ArrowRight: i + 1, ArrowLeft: i - 1, Home: 0, End: tabs.length - 1 }[e.key];
+            if (n == null) return;
+            e.preventDefault();
+            select(tabs[(n + tabs.length) % tabs.length], true);
+          });
+        });
+        steps.forEach(function (b) {
+          b.addEventListener("click", function () {
+            select(document.getElementById(b.dataset.show));
+            root.scrollIntoView({ block: "nearest", behavior: calm.matches ? "auto" : "smooth" });
+          });
+        });
+        select(tabs[0]);
+      })();
+    </script>
+
   </div>
 </section>
 

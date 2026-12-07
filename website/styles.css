@@ -321,7 +321,7 @@ kbd {
 /* Hero ------------------------------------------------------------------
    The copy beside a stage plate that carries the Live Reader, a working web
    version of the app's reader (below). From 1200 px the plate sits beside the
-   copy and runs off the right edge; below that it sits under the copy.
+   copy as a closed card inside the page edge; below that it sits under the copy.
    overflow-x only: the shadows must not be clipped at the bottom. */
 
 .hero { padding: 1.75rem 0 2.75rem; overflow-x: clip; }
@@ -372,127 +372,6 @@ kbd {
 .stage { position: relative; background: var(--stage); }
 
 
-/* Product stage ----------------------------------------------------------
-   Three steps on one plate: two captures of the app and the Live Reader.
-   With script every panel shares one grid cell, so switching never changes
-   the height; without it the tabs hide and the panels stack. */
-
-.ps { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1rem; align-content: start; }
-
-.ps-tabs { display: none; }
-.js .ps-tabs {
-  display: inline-flex;
-  justify-self: start;
-  max-width: 100%;
-  padding: 3px;
-  border-radius: 12px;
-  background: var(--tab-bg);
-}
-.ps-tabs button {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-  min-height: 40px;
-  padding: 0 1rem;
-  border: 0;
-  border-radius: 9px;
-  background: transparent;
-  color: var(--muted);
-  font: 650 0.9rem/1 var(--sans);
-  white-space: nowrap;
-  cursor: pointer;
-}
-.ps-num { font: 500 0.72rem/1 var(--mono); letter-spacing: 0.02em; }
-.ps-tabs button[aria-selected="true"] {
-  background: var(--tab-on);
-  color: var(--ink);
-  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.12), 0 0 0 0.5px rgba(0, 0, 0, 0.06);
-}
-.ps-tabs button[aria-selected="true"] .ps-num { color: var(--wine); }
-@media (hover: hover) {
-  .ps-tabs button:not([aria-selected="true"]):hover { color: var(--ink); }
-}
-.ps-tabs button:focus-visible { outline-offset: 1px; }
-
-.ps-panels { display: grid; gap: 2rem; }
-.js .ps-panels { gap: 0; }
-.js .ps-panels > * { grid-area: 1 / 1; min-width: 0; }
-.js .ps-panels > [hidden] { display: block; visibility: hidden; }
-html:not(.js) .ps-panels > [hidden] { display: block; }
-
-/* A capture: the real window (transparent corners), framed by the reader's
-   own window shadow so all three steps sit on the plate the same way. */
-.ps-shot { margin: 0; display: grid; align-content: start; gap: 0.9rem; }
-.ps-frame { display: block; }
-.ps-frame img {
-  width: 100%;
-  /* The window's corner radius (36 px of 2158 x 1358) as a share of the box. */
-  border-radius: 1.67% / 2.65%;
-  box-shadow: var(--win-shadow);
-}
-.ps-dark { display: none !important; }
-:root[data-theme="dark"] .ps-light { display: none !important; }
-:root[data-theme="dark"] .ps-dark { display: block !important; }
-.ps-shot figcaption {
-  max-width: 34rem;
-  font-size: 0.875rem;
-  line-height: 1.45;
-  color: var(--muted);
-  text-wrap: pretty;
-}
-
-/* The reader keeps its own layout inside the third panel; only its height
-   gives way to the step tabs above it. */
-@media (min-width: 1200px) {
-  .ps { grid-template-columns: minmax(0, 760px); }
-  .ps .lr { max-height: calc(100vh - 3.75rem - 1px - 6rem - 4rem - 3.5rem); }
-}
-@media (min-width: 768px) and (max-width: 1199px) {
-  .ps { grid-template-columns: minmax(0, 760px); justify-content: center; }
-}
-/* Phones: the reader is far taller than a capture here, so each capture also
-   lists its step's essentials and leads on to the next step. */
-.ps-points, .ps-next { display: none; }
-@media (max-width: 767px) {
-  .ps { gap: 0.85rem; }
-  .js .ps-tabs { display: flex; justify-self: stretch; }
-  .ps-tabs button { flex: 1 1 auto; justify-content: center; gap: 0.4rem; min-height: 44px; padding: 0 0.6rem; font-size: 0.875rem; }
-  .ps-points {
-    display: grid;
-    gap: 0.55rem;
-    margin: 0.35rem 0 0;
-    padding: 0.1rem 0 0.1rem 1rem;
-    border-left: 2px solid var(--wine);
-    list-style: none;
-    font-size: 0.95rem;
-    line-height: 1.4;
-  }
-  .js .ps-next {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.45rem;
-    justify-self: start;
-    min-height: 44px;
-    margin-top: 0.4rem;
-    padding: 0;
-    border: 0;
-    border-bottom: 2px solid var(--wine);
-    background: none;
-    color: var(--ink);
-    font: 700 0.95rem/1 var(--sans);
-    cursor: pointer;
-  }
-  .ps-next::after {
-    content: "";
-    width: 0.42em; height: 0.42em;
-    border: solid currentColor;
-    border-width: 1.5px 1.5px 0 0;
-    transform: rotate(45deg);
-  }
-}
-@media (max-width: 400px) {
-  .ps-num { display: none; }
-}
 /* The smallest phones: brand and toggles stay on one line in the pill. */
 @media (max-width: 359px) {
   .nav { padding-left: 8px; padding-right: 8px; }
@@ -509,17 +388,13 @@ html:not(.js) .ps-panels > [hidden] { display: block; }
 @media (min-width: 1200px) {
   .hero { padding: 2.5rem 0 3.5rem; }
   .hero-grid {
-    grid-template-columns: var(--edge) minmax(0, clamp(22rem, 30vw, 27rem)) clamp(2.5rem, 4vw, 3.5rem) minmax(0, 1fr);
+    grid-template-columns: var(--edge) minmax(0, clamp(22rem, 30vw, 27rem)) clamp(2.5rem, 4vw, 3.5rem) minmax(0, 1fr) var(--edge);
     align-items: center;
     gap: 0;
   }
   .hero-copy { grid-column: 2; padding: 0; }
   .hero h1 { font-size: clamp(3.2rem, 4.1vw, 3.75rem); }
-  .stage {
-    grid-column: 4;
-    padding: 2.75rem 2rem 2.75rem 3rem;
-    border-radius: 28px 0 0 28px;
-  }
+  .lr-stage { grid-column: 4; border-radius: 28px; }
 }
 
 /* Live Reader ------------------------------------------------------------
@@ -807,33 +682,15 @@ html:not(.js) .ps-panels > [hidden] { display: block; }
   white-space: pre-wrap;
 }
 
-/* The disclosure: this is a web demo, not the app. It sits in the switch's row. */
-.lr-note {
-  grid-column: 2;
-  grid-row: 1;
-  align-self: center;
-  justify-self: end;
-  max-width: 24rem;
-  font-size: 0.8125rem;
-  line-height: 1.35;
-  color: var(--muted);
-  text-align: right;
-  text-wrap: pretty;
-}
-.lr-hint { display: block; }
-html:not(.js) .lr-note { grid-column: 1 / -1; justify-self: start; text-align: left; }
-html:not(.js) .lr-hint { display: none; }
-
 /* Layouts ---------------------------------------------------------------- */
 
 /* Desktop: the window on the stage plate, beside the copy (grid from styles.css). */
 @media (min-width: 1200px) {
-  .lr-stage { padding: 2rem 2.5rem 2rem 2.75rem; }
+  .lr-stage { padding: 2rem; }
   .lr {
-    max-width: 760px;
     max-height: calc(100vh - 3.75rem - 1px - 6rem - 4rem);
     min-height: 480px;
-    grid-template-rows: auto minmax(0, 1fr) auto;
+    grid-template-rows: auto minmax(0, 1fr);
   }
   .lr-panels { min-height: 0; }
   .lr-window, .lr-file { min-height: 0; }
@@ -867,8 +724,6 @@ html:not(.js) .lr-hint { display: none; }
   .lr-stage { margin: 0; padding: 0.875rem var(--gutter) 1.25rem; }
   .lr { gap: 0.75rem 0.9rem; }
   .lr-tabs button { min-height: 40px; padding: 0 0.85rem; font-size: 0.9375rem; }
-  .lr-note { max-width: 9.5rem; font-size: 0.8125rem; line-height: 1.3; }
-  .lr-hint { display: none; }
   /* Each view at its own height here: the file is much longer than five lines. */
   .lr-panels > [hidden] { display: none; }
 
@@ -978,8 +833,6 @@ html:not(.js) .lr-hint { display: none; }
     grid-template-rows: auto minmax(0, 1fr);
   }
   .lr-panels { grid-column: 1 / -1; grid-row: 2; }
-  .lr-note { grid-column: 2; grid-row: 1; justify-self: end; text-align: right; line-height: 1.3; }
-  .lr-hint { display: none; }
   .js .lr-tabs { justify-self: start; display: inline-flex; }
   .lr-tabs button { flex: none; min-height: 32px; font-size: 0.8125rem; padding: 0 0.8rem; }
   .lr-panels { min-height: 0; }
@@ -998,7 +851,6 @@ html:not(.js) .lr-hint { display: none; }
   .lr-body[data-collapsed] .lr-lines li:nth-child(n+6) { display: grid; }
   .lr-body[data-collapsed] .lr-more { display: none; }
   .lr-lines li { padding: 0.35rem 0.5rem 0.35rem 0; font-size: 0.95rem; }
-  .lr-note { font-size: 0.75rem; }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -1065,6 +917,83 @@ html:not(.js) .lr-hint { display: none; }
   .steps li:last-child { padding-right: 0; }
   .steps li:nth-child(n + 2) { border-left: 1px solid var(--rule); }
   .steps li:nth-child(n + 3) { border-top: 0; }
+}
+
+/* Showcase: steps 01 and 02 in the real app, one capture at a time on one
+   plate. The captures are the bare window (transparent corners), so the plate
+   is the only frame and its padding the only margin. */
+.steps .step-show {
+  padding: 0; border: 0; background: none;
+  color: inherit; font: inherit; letter-spacing: inherit; text-align: left;
+}
+.js .steps .step-show { cursor: pointer; }
+@media (hover: hover) {
+  .js .steps .step-show:hover { color: var(--wine); }
+}
+.steps li.is-shown .num { color: var(--wine); }
+.steps li.is-shown .step-show { text-decoration: underline 2px var(--wine); text-underline-offset: 0.3em; }
+
+.sc {
+  display: grid;
+  gap: 1.25rem;
+  margin-top: 3rem;
+  padding: clamp(1rem, 3.5vw, 2.5rem);
+  border-radius: clamp(16px, 2.5vw, 28px);
+  scroll-margin: calc(3.75rem + 1px + 1rem) 0 1rem;
+}
+.sc-tabs { display: none; }
+.js .sc-tabs {
+  display: inline-flex;
+  justify-self: start;
+  padding: 3px;
+  border-radius: 10px;
+  background: var(--tab-bg);
+}
+.sc-tabs button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 36px;
+  padding: 0 0.95rem;
+  border: 0;
+  border-radius: 7px;
+  background: transparent;
+  color: var(--muted);
+  font: 600 0.875rem/1 var(--sans);
+  cursor: pointer;
+}
+.sc-num { font: 500 0.72rem/1 var(--mono); }
+.sc-tabs button[aria-selected="true"] {
+  background: var(--tab-on);
+  color: var(--ink);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.12), 0 0 0 0.5px rgba(0, 0, 0, 0.06);
+}
+.sc-tabs button[aria-selected="true"] .sc-num { color: var(--wine); }
+.sc-tabs button:focus-visible { outline-offset: 1px; }
+
+.sc-panels { display: grid; gap: 2rem; }
+.js .sc-panels { gap: 0; }
+.js .sc-panels > * { grid-area: 1 / 1; min-width: 0; }
+.js .sc-panels > [hidden] { display: grid; visibility: hidden; }
+html:not(.js) .sc-panels > [hidden] { display: grid; }
+.sc-shot { margin: 0; display: grid; gap: 1rem; align-content: start; }
+.sc-shot img {
+  width: 100%;
+  /* The window's corner radius (36 px of 2158 x 1358) as a share of the box. */
+  border-radius: 1.67% / 2.65%;
+  box-shadow: var(--win-shadow);
+}
+.sc-dark { display: none; }
+:root[data-theme="dark"] .sc-light { display: none; }
+:root[data-theme="dark"] .sc-dark { display: block; }
+.sc-shot figcaption { font-size: 0.875rem; line-height: 1.45; color: var(--muted); }
+/* Phones: edge to edge like the hero's plate, so the window gets the width. */
+@media (max-width: 767px) {
+  .sc { margin-inline: calc(-1 * var(--gutter)); padding: 0.875rem 12px 1.1rem; border-radius: 0; gap: 0.875rem; }
+  .sc-shot { gap: 0.75rem; }
+  .sc-shot figcaption { padding-inline: calc(var(--gutter) - 12px); }
+  .js .sc-tabs { display: flex; justify-self: stretch; }
+  .sc-tabs button { flex: 1 1 0; justify-content: center; min-height: 44px; }
 }
 
 /* Output */
