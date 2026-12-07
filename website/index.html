@@ -27,7 +27,7 @@
 <link rel="icon" href="favicon.png" type="image/png" sizes="32x32">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="styles.css?v=2026-12-07-flow">
+<link rel="stylesheet" href="styles.css?v=2026-12-07-float">
 <script>
   // Light unless the visitor explicitly saved dark. The OS appearance is ignored.
   (function () {
@@ -211,16 +211,17 @@ Okay, let's start the weekly product review. The goal this week was to get the l
       </ol>
     </div>
 
-    <!-- Real captures of the app (demo library). Both share one grid cell,
-         so switching never changes the height. -->
-    <div class="stage flow-stage">
+    <!-- Real captures of the app (demo library), free on the page. Both share
+         one grid cell, so switching never changes the height. All four load
+         up front at low priority, so a theme switch never shows an empty box. -->
+    <div class="flow-stage">
       <figure class="flow-shot" id="flow-record">
-        <img class="flow-light" src="assets/app/record-light.webp" width="2158" height="1358" loading="lazy" alt="Wavesweb Transcribe recording the microphone and Spotify at once: a live line for each source, the timer at 0:26, one bookmark and Stop, with the title Design Review with Lisbon Team and the folder Meetings.">
-        <img class="flow-dark" src="assets/app/record-dark.webp" width="2158" height="1358" loading="lazy" alt="Wavesweb Transcribe recording the microphone and Spotify at once: a live line for each source, the timer at 0:26, one bookmark and Stop, with the title Design Review with Lisbon Team and the folder Meetings.">
+        <img class="flow-light" src="assets/app/record-light.webp" width="2158" height="1358" loading="eager" fetchpriority="low" decoding="async" alt="Wavesweb Transcribe recording the microphone and Spotify at once: a live line for each source, the timer at 0:26, one bookmark and Stop, with the title Design Review with Lisbon Team and the folder Meetings.">
+        <img class="flow-dark" src="assets/app/record-dark.webp" width="2158" height="1358" loading="eager" fetchpriority="low" decoding="async" alt="Wavesweb Transcribe recording the microphone and Spotify at once: a live line for each source, the timer at 0:26, one bookmark and Stop, with the title Design Review with Lisbon Team and the folder Meetings.">
       </figure>
       <figure class="flow-shot" id="flow-queue" hidden>
-        <img class="flow-light" src="assets/app/queue-light.webp" width="2158" height="1358" loading="lazy" alt="The Queue in Wavesweb Transcribe: Weekly Product Review.m4a waits with a large waveform, a play button at 0:00 of 0:34 and Choose Language, on Whisper Large V3 Turbo.">
-        <img class="flow-dark" src="assets/app/queue-dark.webp" width="2158" height="1358" loading="lazy" alt="The Queue in Wavesweb Transcribe: Weekly Product Review.m4a waits with a large waveform, a play button at 0:00 of 0:34 and Choose Language, on Whisper Large V3 Turbo.">
+        <img class="flow-light" src="assets/app/queue-light.webp" width="2158" height="1358" loading="eager" fetchpriority="low" decoding="async" alt="The Queue in Wavesweb Transcribe: Weekly Product Review.m4a waits with a large waveform, a play button at 0:00 of 0:34 and Choose Language, on Whisper Large V3 Turbo.">
+        <img class="flow-dark" src="assets/app/queue-dark.webp" width="2158" height="1358" loading="eager" fetchpriority="low" decoding="async" alt="The Queue in Wavesweb Transcribe: Weekly Product Review.m4a waits with a large waveform, a play button at 0:00 of 0:34 and Choose Language, on Whisper Large V3 Turbo.">
       </figure>
     </div>
   </div>

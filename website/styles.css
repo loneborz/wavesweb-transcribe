@@ -917,22 +917,33 @@ html:not(.js) .flow-pick { pointer-events: none; }
   .js .flow li:not(.is-on):has(.flow-pick):hover { border-left-color: var(--muted); }
 }
 
-/* The plate is the only frame: the captures are the bare window. */
-.flow-stage {
-  display: grid;
-  padding: clamp(1rem, 2.4vw, 2rem);
-  border-radius: clamp(18px, 2vw, 28px);
-  scroll-margin: calc(3.75rem + 1px + 1rem) 0 1rem;
-}
+/* No plate: the window floats on the page, lifted by its own shadow and a
+   hairline ring that follow the macOS corner radius. Nothing above it clips. */
+.flow-stage { display: grid; scroll-margin: calc(3.75rem + 1px + 1rem) 0 1rem; }
 .flow-shot { grid-area: 1 / 1; min-width: 0; margin: 0; }
 .js .flow-shot[hidden] { display: block; visibility: hidden; }
 html:not(.js) .flow-shot { grid-area: auto; }
-html:not(.js) .flow-shot + .flow-shot { margin-top: 1.5rem; }
+html:not(.js) .flow-shot + .flow-shot { margin-top: 2rem; }
 .flow-shot img {
   width: 100%;
+  height: auto;
+  aspect-ratio: 2158 / 1358;
   /* The window's corner radius (36 px of 2158 x 1358) as a share of the box. */
   border-radius: 1.67% / 2.65%;
-  box-shadow: var(--win-shadow);
+  box-shadow:
+    0 0 0 1px rgba(45, 32, 35, 0.11),
+    0 1px 2px rgba(45, 32, 35, 0.06),
+    0 6px 16px -4px rgba(45, 32, 35, 0.10),
+    0 24px 48px -12px rgba(45, 32, 35, 0.16),
+    0 56px 96px -32px rgba(45, 32, 35, 0.22);
+}
+:root[data-theme="dark"] .flow-shot img {
+  box-shadow:
+    0 0 0 1px rgba(235, 229, 220, 0.09),
+    0 1px 2px rgba(0, 0, 0, 0.40),
+    0 6px 16px -4px rgba(0, 0, 0, 0.40),
+    0 24px 48px -12px rgba(0, 0, 0, 0.50),
+    0 56px 96px -32px rgba(0, 0, 0, 0.60);
 }
 .flow-dark { display: none; }
 :root[data-theme="dark"] .flow-light { display: none; }
@@ -940,7 +951,6 @@ html:not(.js) .flow-shot + .flow-shot { margin-top: 1.5rem; }
 
 @media (max-width: 767px) {
   .flow-grid { gap: 2rem; }
-  .flow-stage { margin-inline: calc(-1 * var(--gutter)); padding: 0.875rem 12px; border-radius: 0; }
 }
 @media (min-width: 1100px) {
   .flow-grid {
