@@ -2,7 +2,7 @@ import Foundation
 
 // What the header of a Markdown file written by TranscriptMarkdownRenderer says.
 // This is how the library tells one of the app's transcripts from any other
-// Markdown file (written as Local Transcriber or LocalScript alike; no app name
+// Markdown file (written as Local Transcriber, LocalScript or Wavesweb Transcribe alike; no app name
 // is part of the format, doc-3 Addendum 15): an `**Engine:**` line naming a known engine plus a `## Transcript`
 // section. Nothing here writes or rewrites a file.
 nonisolated struct TranscriptHeader: Equatable, Sendable {

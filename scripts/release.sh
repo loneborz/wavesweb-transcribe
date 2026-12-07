@@ -1,5 +1,5 @@
 #!/bin/bash
-# Builds LocalScript.app for release: Developer ID signed, notarized and stapled.
+# Builds Wavesweb Transcribe.app for release: Developer ID signed, notarized and stapled.
 #
 #   TEAM_ID=<team ID> NOTARY_PROFILE=<keychain profile> scripts/release.sh
 #
@@ -13,7 +13,7 @@ set -euo pipefail
 
 cd "$(dirname "$0")/.."
 OUT="build/release"
-APP="$OUT/LocalTranscriber.xcarchive/Products/Applications/LocalScript.app"
+APP="$OUT/LocalTranscriber.xcarchive/Products/Applications/Wavesweb Transcribe.app"
 ZIP="$OUT/LocalTranscriber.zip"
 
 rm -rf "$OUT"

@@ -128,7 +128,7 @@ struct FolderIconSheet: View {
                 otherField
             }
             if kind != .none { tintRow }
-            Text("Saved by LocalScript, not in the folder. Renaming the folder in Finder resets its icon.")
+            Text("Saved by Wavesweb Transcribe, not in the folder. Renaming the folder in Finder resets its icon.")
                 .font(.caption).foregroundStyle(.tertiary)
                 .fixedSize(horizontal: false, vertical: true)
             HStack {
