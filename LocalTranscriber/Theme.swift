@@ -2,7 +2,7 @@ import SwiftUI
 import AppKit
 
 // The v0.5 identity colors (doc-2, section 3). Values come from the Wavesweb and
-// Local Transcriber website design systems; nothing else is introduced. Each
+// Wavesweb Transcribe website design systems; nothing else is introduced. Each
 // color has light, dark and Increase Contrast variants.
 enum Theme {
     // Window ground, continued under the title bar. In Light one warm cream with the

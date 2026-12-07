@@ -5,14 +5,14 @@
 #   TEAM_ID=<team ID> NOTARY_PROFILE=<keychain profile> scripts/dmg.sh
 #
 # Same credentials as release.sh; none live in this repository. The DMG holds only
-# "LocalScript.app" and an Applications shortcut. Apple Silicon only.
-# Results: build/dist/LocalScript-<version>.dmg and its .sha256 file.
+# "Wavesweb Transcribe.app" and an Applications shortcut. Apple Silicon only.
+# Results: build/dist/WaveswebTranscribe-<version>.dmg and its .sha256 file.
 set -euo pipefail
 : "${TEAM_ID:?set TEAM_ID to your Apple Developer team ID}"
 : "${NOTARY_PROFILE:?set NOTARY_PROFILE to a notarytool keychain profile name}"
 
 cd "$(dirname "$0")/.."
-APP="build/release/LocalTranscriber.xcarchive/Products/Applications/LocalScript.app"
+APP="build/release/LocalTranscriber.xcarchive/Products/Applications/Wavesweb Transcribe.app"
 fail() { echo "error: $*" >&2; exit 1; }
 
 # The app must be the finished, stapled release app.
@@ -26,19 +26,19 @@ spctl --assess --type execute "$APP" || fail "Gatekeeper rejects the app"
 VERSION=$(/usr/libexec/PlistBuddy -c 'Print :CFBundleShortVersionString' "$APP/Contents/Info.plist")
 BUILD=$(/usr/libexec/PlistBuddy -c 'Print :CFBundleVersion' "$APP/Contents/Info.plist")
 OUT="build/dist"
-DMG="$OUT/LocalScript-$VERSION.dmg"
-echo "Packaging LocalScript $VERSION ($BUILD)"
+DMG="$OUT/WaveswebTranscribe-$VERSION.dmg"
+echo "Packaging Wavesweb Transcribe $VERSION ($BUILD)"
 
 STAGE=$(mktemp -d)
 trap 'rm -rf "$STAGE"' EXIT
-ditto "$APP" "$STAGE/LocalScript.app"
+ditto "$APP" "$STAGE/Wavesweb Transcribe.app"
 ln -s /Applications "$STAGE/Applications"
-[ "$(ls -A "$STAGE" | tr '\n' '|')" = "Applications|LocalScript.app|" ] || fail "unexpected staging contents"
+[ "$(ls -A "$STAGE" | tr '\n' '|')" = "Applications|Wavesweb Transcribe.app|" ] || fail "unexpected staging contents"
 [ -z "$(find "$STAGE/" \( -name .DS_Store -o -name __pycache__ \))" ] || fail ".DS_Store or __pycache__ in app"
 
 mkdir -p "$OUT"
 rm -f "$DMG" "$DMG.sha256"
-hdiutil create -volname "LocalScript" -srcfolder "$STAGE" -fs HFS+ -format UDZO -ov "$DMG"
+hdiutil create -volname "Wavesweb Transcribe" -srcfolder "$STAGE" -fs HFS+ -format UDZO -ov "$DMG"
 IDENTITY=$(security find-identity -v -p codesigning | awk -F'"' "/Developer ID Application: .*\\($TEAM_ID\\)/{print \$2; exit}")
 [ -n "$IDENTITY" ] || fail "no Developer ID Application identity for team $TEAM_ID"
 codesign --sign "$IDENTITY" --timestamp --verbose "$DMG"

@@ -1653,7 +1653,7 @@ private struct LibraryPromptModifier: ViewModifier {
         case .folderNeedsReview(_, let names):
             let shown = names.prefix(4).map { "“\($0)”" }.joined(separator: ", ")
             let more = names.count > 4 ? " and \(names.count - 4) more" : ""
-            return "It contains items LocalScript didn’t create: \(shown)\(more). Nothing was moved. Look through the folder in Finder first."
+            return "It contains items Wavesweb Transcribe didn’t create: \(shown)\(more). Nothing was moved. Look through the folder in Finder first."
         case .discardUnsaved(let job):
             return "“\(job.displayName)” was transcribed but not saved. Use Save Transcript… to keep it; dismissing it loses the transcript."
         case .trashRecording:

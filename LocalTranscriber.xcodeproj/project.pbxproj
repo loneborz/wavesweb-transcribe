@@ -299,11 +299,11 @@
 				ENABLE_USER_SELECTED_FILES = readwrite;
 				EXECUTABLE_NAME = LocalTranscriberDev;
 				GENERATE_INFOPLIST_FILE = YES;
-				INFOPLIST_KEY_CFBundleDisplayName = "LocalScript Dev";
+				INFOPLIST_KEY_CFBundleDisplayName = "Wavesweb Transcribe Dev";
 				INFOPLIST_KEY_ITSAppUsesNonExemptEncryption = NO;
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.productivity";
 				INFOPLIST_KEY_NSHumanReadableCopyright = "Copyright © 2026 Wavesweb. All rights reserved.";
-				INFOPLIST_KEY_NSMicrophoneUsageDescription = "LocalScript uses the microphone only while you record, after you press Record. Only audio is recorded; it is saved to your output folder and transcribed on this Mac.";
+				INFOPLIST_KEY_NSMicrophoneUsageDescription = "Wavesweb Transcribe uses the microphone only while you record, after you press Record. Only audio is recorded; it is saved to your output folder and transcribed on this Mac.";
 				"INFOPLIST_KEY_UIApplicationSceneManifest_Generation[sdk=iphoneos*]" = YES;
 				"INFOPLIST_KEY_UIApplicationSceneManifest_Generation[sdk=iphonesimulator*]" = YES;
 				"INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents[sdk=iphoneos*]" = YES;
@@ -319,7 +319,7 @@
 				MARKETING_VERSION = 0.9.1;
 				PRODUCT_BUNDLE_IDENTIFIER = nl.wavesweb.LocalTranscriberDev;
 				PRODUCT_MODULE_NAME = LocalTranscriber;
-				PRODUCT_NAME = "LocalScript Dev";
+				PRODUCT_NAME = "Wavesweb Transcribe Dev";
 				REGISTER_APP_GROUPS = YES;
 				SDKROOT = auto;
 				STRING_CATALOG_GENERATE_SYMBOLS = YES;
@@ -350,11 +350,11 @@
 				ENABLE_USER_SELECTED_FILES = readwrite;
 				EXECUTABLE_NAME = LocalTranscriber;
 				GENERATE_INFOPLIST_FILE = YES;
-				INFOPLIST_KEY_CFBundleDisplayName = LocalScript;
+				INFOPLIST_KEY_CFBundleDisplayName = "Wavesweb Transcribe";
 				INFOPLIST_KEY_ITSAppUsesNonExemptEncryption = NO;
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.productivity";
 				INFOPLIST_KEY_NSHumanReadableCopyright = "Copyright © 2026 Wavesweb. All rights reserved.";
-				INFOPLIST_KEY_NSMicrophoneUsageDescription = "LocalScript uses the microphone only while you record, after you press Record. Only audio is recorded; it is saved to your output folder and transcribed on this Mac.";
+				INFOPLIST_KEY_NSMicrophoneUsageDescription = "Wavesweb Transcribe uses the microphone only while you record, after you press Record. Only audio is recorded; it is saved to your output folder and transcribed on this Mac.";
 				"INFOPLIST_KEY_UIApplicationSceneManifest_Generation[sdk=iphoneos*]" = YES;
 				"INFOPLIST_KEY_UIApplicationSceneManifest_Generation[sdk=iphonesimulator*]" = YES;
 				"INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents[sdk=iphoneos*]" = YES;
@@ -370,7 +370,7 @@
 				MARKETING_VERSION = 0.9.1;
 				PRODUCT_BUNDLE_IDENTIFIER = nl.wavesweb.LocalTranscriber;
 				PRODUCT_MODULE_NAME = LocalTranscriber;
-				PRODUCT_NAME = LocalScript;
+				PRODUCT_NAME = "Wavesweb Transcribe";
 				REGISTER_APP_GROUPS = YES;
 				SDKROOT = auto;
 				STRING_CATALOG_GENERATE_SYMBOLS = YES;

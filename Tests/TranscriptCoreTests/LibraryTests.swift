@@ -2,7 +2,7 @@ import CryptoKit
 import XCTest
 @testable import TranscriptCore
 
-// A scratch folder plus builders for the files a Local Transcriber output folder holds.
+// A scratch folder plus builders for the files an app output folder holds.
 class TreeTestCase: XCTestCase {
     var folder: URL!
 

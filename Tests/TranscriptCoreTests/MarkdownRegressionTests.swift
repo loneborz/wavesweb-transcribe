@@ -50,17 +50,17 @@ final class MarkdownRegressionTests: XCTestCase {
         }
     }
 
-    // doc-3 Addendum 15: the app is renamed LocalScript. The goldens were
-    // written under the Local Transcriber name and must stay recognized; the
-    // format names no app, so new output is the same format and needs no
-    // second header variant.
+    // doc-3 Addenda 15 and 16: the app was renamed LocalScript, then Wavesweb
+    // Transcribe. The goldens were written under the Local Transcriber name and
+    // must stay recognized; the format names no app, so new output is the
+    // same format and needs no second header variant.
     func testTranscriptsFromBeforeTheRenameStayRecognizedAndTheFormatNamesNoApp() throws {
         for fixture in try fixtures() {
             let golden = try String(contentsOf: Bundle.module.url(
                 forResource: "Fixtures/golden/\(fixture.name)", withExtension: "md")!, encoding: .utf8)
             XCTAssertNotNil(TranscriptMarkdown.parse(golden), fixture.name)
             let rendered = fixture.markdown(fixture.transcript)
-            for name in ["Local Transcriber", "LocalTranscriber", "LocalScript"] {
+            for name in ["Local Transcriber", "LocalTranscriber", "LocalScript", "Wavesweb Transcribe"] {
                 XCTAssertFalse(rendered.contains(name), "\(fixture.name) names \(name)")
             }
         }
