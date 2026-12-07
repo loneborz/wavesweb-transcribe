@@ -1,4 +1,4 @@
-// Live Reader: the v0.9.0 reader's behaviour on a real audio file.
+// Live Reader: the app's reader behaviour on a real audio file.
 // - A click on a timestamp or a line seeks there and plays (LTR-44 contract).
 // - The active line is the last one that has started, until its end + 1 s.
 // - The transcript follows the active line while playing, only inside its own

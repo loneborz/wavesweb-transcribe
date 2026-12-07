@@ -27,7 +27,7 @@
 <link rel="icon" href="favicon.png" type="image/png" sizes="32x32">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="styles.css?v=2026-12-02-sans">
+<link rel="stylesheet" href="styles.css?v=2026-12-07-stage">
 <script>
   // Light unless the visitor explicitly saved dark. The OS appearance is ignored.
   (function () {
@@ -87,29 +87,69 @@
     <div class="hero-copy">
       <h1><span>Voice in.</span> <span>Text out.</span></h1>
       <p class="lead">
-        Wavesweb Transcribe turns audio, video, YouTube links and your own recordings
-        into timestamped Markdown, with speech recognition on your Mac.
-        Read the results in the app and play the recording from any timestamp.
+        Wavesweb Transcribe turns audio, video and your own recordings into
+        timestamped Markdown, with Whisper running on your Mac. Record your
+        microphone and an app at once, then play it back from any line.
       </p>
       <div class="actions">
-        <a class="btn" href="https://github.com/loneborz/wavesweb-transcribe/releases/download/v0.9.0/LocalTranscriber-0.9.0.dmg">
+        <a class="btn" href="https://github.com/loneborz/wavesweb-transcribe/releases/download/v0.10.0/WaveswebTranscribe-0.10.0.dmg">
           <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 19.5h14"/></svg>
           Download for Mac
         </a>
         <a class="text-link" href="https://github.com/loneborz/wavesweb-transcribe" target="_blank" rel="noopener noreferrer">Source on GitHub</a>
       </div>
       <ul class="reqs" aria-label="Download details">
-        <li>Version 0.9.0</li>
+        <li>Version 0.10.0</li>
         <li>macOS 26 or later</li>
         <li>Apple silicon</li>
-        <li>Notarized DMG, 15.9&nbsp;MB</li>
+        <li>Notarized DMG, 2.6&nbsp;MB</li>
       </ul>
     </div>
 
-    <!-- A working web version of the v0.9.0 reader. Synthetic voice: Kokoro-82M
-         (Apache-2.0), voice af_heart. Every start and end below is measured from
-         assets/weekly-product-review.m4a. -->
-    <div class="stage lr-stage">
+    <!-- The product stage: three steps in one plate, all panels in one grid
+         cell so switching never moves the page. 01 and 02 are real captures
+         of the app (demo library); 03 is a working web version of the reader.
+         Synthetic voice: Kokoro-82M (Apache-2.0), voice af_heart. Every start
+         and end in 03 is measured from assets/weekly-product-review.m4a. -->
+    <div class="stage lr-stage ps" data-steps>
+      <div class="ps-tabs" role="tablist" aria-label="The app, step by step">
+        <button type="button" role="tab" id="ps-tab-record" aria-controls="ps-record" aria-selected="true"><span class="ps-num" aria-hidden="true">01</span>Record</button>
+        <button type="button" role="tab" id="ps-tab-queue" aria-controls="ps-queue" aria-selected="false" tabindex="-1"><span class="ps-num" aria-hidden="true">02</span>Queue</button>
+        <button type="button" role="tab" id="ps-tab-read" aria-controls="ps-read" aria-selected="false" tabindex="-1"><span class="ps-num" aria-hidden="true">03</span>Read &amp; Play</button>
+      </div>
+
+      <div class="ps-panels">
+      <figure class="ps-shot" id="ps-record" role="tabpanel" aria-labelledby="ps-tab-record">
+        <span class="ps-frame">
+          <img class="ps-light" src="assets/app/record-light.webp" width="1600" height="1007" fetchpriority="high"
+               alt="Wavesweb Transcribe recording the microphone and Spotify at once: a live line for each source, the timer at 0:26, one bookmark and Stop, with the title Design Review with Lisbon Team and the folder Meetings.">
+          <img class="ps-dark" src="assets/app/record-dark.webp" width="1600" height="1007" loading="lazy" alt="Wavesweb Transcribe recording the microphone and Spotify at once: a live line for each source, the timer at 0:26, one bookmark and Stop, with the title Design Review with Lisbon Team and the folder Meetings.">
+        </span>
+        <figcaption>Your microphone and one app at once, each with its own live line. Bookmark a moment while you record.</figcaption>
+        <ul class="ps-points">
+          <li>Microphone, one app, or both</li>
+          <li>A live line for each source</li>
+          <li>Closing or quitting asks first</li>
+        </ul>
+        <button type="button" class="ps-next" data-next="ps-tab-queue">Next: Queue</button>
+      </figure>
+
+      <figure class="ps-shot" id="ps-queue" role="tabpanel" aria-labelledby="ps-tab-queue" hidden>
+        <span class="ps-frame">
+          <img class="ps-light" src="assets/app/queue-light.webp" width="1600" height="1007" loading="lazy"
+               alt="The Queue in Wavesweb Transcribe: Weekly Product Review.m4a waits with a large waveform, a play button at 0:00 of 0:34 and Choose Language, on Whisper Large V3 Turbo.">
+          <img class="ps-dark" src="assets/app/queue-dark.webp" width="1600" height="1007" loading="lazy" alt="The Queue in Wavesweb Transcribe: Weekly Product Review.m4a waits with a large waveform, a play button at 0:00 of 0:34 and Choose Language, on Whisper Large V3 Turbo.">
+        </span>
+        <figcaption>Each file waits with a waveform you can play and scrub. Choose the language spoken, and it starts.</figcaption>
+        <ul class="ps-points">
+          <li>MP4, MOV, M4A, MP3 and WAV</li>
+          <li>Your three recent languages first</li>
+          <li>One job at a time while you work</li>
+        </ul>
+        <button type="button" class="ps-next" data-next="ps-tab-read">Next: Read &amp; Play</button>
+      </figure>
+
+      <div class="ps-read" id="ps-read" role="tabpanel" aria-labelledby="ps-tab-read" hidden>
       <figure class="lr" data-reader>
         <figcaption class="lr-note">Web demo with a synthetic voice. <span class="lr-hint">Choose a line to play it.</span></figcaption>
         <div class="lr-tabs" role="tablist" aria-label="Show the transcript">
@@ -125,7 +165,7 @@
             </div>
             <div class="lr-head">
               <p class="lr-title">Weekly Product Review</p>
-              <p class="lr-meta"><span class="lr-created">Created 8 Nov 2026 at 16:01 · </span>0:34 · English (United States) · SpeechTranscriber</p>
+              <p class="lr-meta"><span class="lr-created">Created 8 Nov 2026 at 16:01 · </span>0:34 · English (United States) · Whisper Large V3 Turbo</p>
             </div>
 
             <div class="lr-player">
@@ -166,8 +206,8 @@
 <span class="md-k">**Source:**</span> `Weekly Product Review.m4a`
 <span class="md-k">**Duration:**</span> 00:00:34
 <span class="md-k">**Language:**</span> en-US
-<span class="md-k">**Engine:**</span> Apple SpeechAnalyzer
-<span class="md-k">**Transcriber:**</span> SpeechTranscriber
+<span class="md-k">**Engine:**</span> WhisperKit
+<span class="md-k">**Transcriber:**</span> openai_whisper-large-v3-v20240930_turbo
 
 <span class="md-h">## Transcript</span>
 
@@ -179,38 +219,76 @@ Okay, let's start the weekly product review. The goal this week was to get the l
         </div>
 
       </figure>
+      </div>
+      </div>
     </div>
   </div>
+  <script>
+    // Product stage: selection follows focus; Left/Right, Home and End move
+    // through the steps. Leaving Read & Play pauses the demo audio.
+    (function () {
+      var root = document.querySelector("[data-steps]");
+      if (!root) return;
+      var tabs = Array.prototype.slice.call(root.querySelectorAll('.ps-tabs [role="tab"]'));
+      var audio = root.querySelector("[data-audio]");
+      var calm = matchMedia("(prefers-reduced-motion: reduce)");
+      function select(tab, focus) {
+        tabs.forEach(function (t) {
+          var on = t === tab, pane = document.getElementById(t.getAttribute("aria-controls"));
+          t.setAttribute("aria-selected", on ? "true" : "false");
+          t.tabIndex = on ? 0 : -1;
+          if (on && pane.hidden && !calm.matches && pane.animate) {
+            pane.animate({ opacity: [0, 1], transform: ["translateY(6px)", "none"] }, { duration: 220, easing: "ease-out" });
+          }
+          pane.hidden = !on;
+        });
+        if (tab.id !== "ps-tab-read" && audio) audio.pause();
+        if (focus) tab.focus();
+      }
+      root.querySelectorAll("[data-next]").forEach(function (b) {
+        b.addEventListener("click", function () { select(document.getElementById(b.dataset.next), true); });
+      });
+      tabs.forEach(function (t, i) {
+        t.addEventListener("click", function () { select(t); });
+        t.addEventListener("keydown", function (e) {
+          var n = { ArrowRight: i + 1, ArrowLeft: i - 1, Home: 0, End: tabs.length - 1 }[e.key];
+          if (n == null) return;
+          e.preventDefault();
+          select(tabs[(n + tabs.length) % tabs.length], true);
+        });
+      });
+    })();
+  </script>
 </section>
 
 <section class="section" id="how">
   <div class="wrap">
     <div class="head">
       <h2>One folder, one file per source.</h2>
-      <p>Drop something in, say which language is spoken, and it starts. Each finished transcript is written straight to a folder you chose once.</p>
+      <p>Record or drop something in, say which language is spoken, and it starts. Each finished transcript is written straight to a folder you chose once.</p>
     </div>
 
     <ol class="steps">
       <li>
         <span class="num" aria-hidden="true">01</span>
-        <h3>Add media</h3>
-        <p>Drag files or YouTube links onto the window, click to choose files, or copy and press <kbd>&#8984;V</kbd>. Or press Record to capture your microphone, one app’s audio, or both. Closing the window or quitting while you record asks first.</p>
-        <p class="mono-note">MP4 MOV M4A MP3 WAV, youtube.com, youtu.be</p>
+        <h3>Record or add</h3>
+        <p>Press Record to capture your microphone, one app’s audio, or both, with a live line per source and bookmarks as you go. Or drag files onto the window, click to choose them, or paste with <kbd>&#8984;V</kbd>.</p>
+        <p class="mono-note">MP4 MOV M4A MP3 WAV</p>
       </li>
       <li>
         <span class="num" aria-hidden="true">02</span>
-        <h3>Transcribe</h3>
-        <p>Choose the language spoken in each file, link or recording; your three most recent languages come first. One job runs at a time, Processing in the sidebar shows its progress while you keep working in the Library, and the finished transcript opens when you are done.</p>
+        <h3>Queue</h3>
+        <p>Each file waits in the Queue with a waveform you can play and scrub. Choose the language spoken and it starts; your three most recent languages come first. One job runs at a time while you keep working.</p>
       </li>
       <li>
         <span class="num" aria-hidden="true">03</span>
         <h3>On your Mac</h3>
-        <p>Apple's speech stack does the recognition locally. For video, the audio is extracted first.</p>
+        <p>Whisper Large V3 Turbo transcribes on your Mac after a one-time model download in Settings. Apple’s own on-device recognition is built in too. For video, the audio is extracted first.</p>
       </li>
       <li>
         <span class="num" aria-hidden="true">04</span>
-        <h3>Save</h3>
-        <p>Timestamped Markdown lands in your output folder, which you change from the footer. Existing files are never overwritten.</p>
+        <h3>Read and play</h3>
+        <p>Timestamped Markdown lands in a folder of its own, next to the recording. Click any line to play from there. Existing files are never overwritten.</p>
       </li>
     </ol>
   </div>
@@ -226,18 +304,19 @@ Okay, let's start the weekly product review. The goal this week was to get the l
         what was said.
       </p>
       <p>
-        YouTube links can instead be saved as a source package: the audio,
-        a small <code>source.json</code> and the transcript, together in one
-        folder named after the video ID.
+        Every transcript gets a folder of its own: the Markdown, a timing file
+        for playback and, for a recording, the audio. File it into your own
+        folders from the sidebar. They are real folders, in Finder too.
       </p>
       <p>
-        For Obsidian and other Markdown tools, Settings can start new
-        transcripts with a YAML block: source, language, transcriber and
-        duration. It is off by default.
+        The header says how the text was made: source, duration, language,
+        and the engine and model that wrote it. For Obsidian and other Markdown
+        tools, Settings can also start new transcripts with a YAML block. It is
+        off by default.
       </p>
     </div>
 
-    <!-- One explorer window for the three example artifacts. The list is a
+    <!-- One explorer window for one transcript's folder. The list is a
          vertical tablist; without script it hides and every pane shows. -->
     <div class="ax" data-explorer>
       <svg class="ax-sprite" aria-hidden="true" focusable="false">
@@ -248,14 +327,14 @@ Okay, let's start the weekly product review. The goal this week was to get the l
       </svg>
       <div class="ax-titlebar" aria-hidden="true">
         <span class="lr-lights"><i></i><i></i><i></i></span>
-        <span class="ax-crumb">Transcripts</span>
+        <span class="ax-crumb">Transcriptions / Meetings</span>
       </div>
 
       <div class="ax-body">
-        <div class="ax-list" role="tablist" aria-orientation="vertical" aria-label="Example files in the Transcripts folder">
-          <button type="button" role="tab" id="ax-tab-md" aria-controls="ax-md" aria-selected="true"><svg aria-hidden="true" focusable="false"><use href="#ax-i-doc"/></svg>Weekly Product Review.md</button>
-          <button type="button" role="tab" id="ax-tab-pkg" aria-controls="ax-pkg" aria-selected="false" tabindex="-1"><svg aria-hidden="true" focusable="false"><use href="#ax-i-dir"/></svg>jNQXAC9IVRw/</button>
-          <button type="button" role="tab" id="ax-tab-json" class="ax-nested" aria-controls="ax-json" aria-selected="false" tabindex="-1"><svg aria-hidden="true" focusable="false"><use href="#ax-i-json"/></svg>source.json</button>
+        <div class="ax-list" role="tablist" aria-orientation="vertical" aria-label="Example files in the Meetings folder">
+          <button type="button" role="tab" id="ax-tab-dir" aria-controls="ax-dir" aria-selected="false" tabindex="-1"><svg aria-hidden="true" focusable="false"><use href="#ax-i-dir"/></svg>Weekly Product Review/</button>
+          <button type="button" role="tab" id="ax-tab-md" class="ax-nested" aria-controls="ax-md" aria-selected="true"><svg aria-hidden="true" focusable="false"><use href="#ax-i-doc"/></svg>Weekly Product Review.md</button>
+          <button type="button" role="tab" id="ax-tab-json" class="ax-nested" aria-controls="ax-json" aria-selected="false" tabindex="-1"><svg aria-hidden="true" focusable="false"><use href="#ax-i-json"/></svg>entry.json</button>
         </div>
 
         <div class="ax-panes">
@@ -267,8 +346,8 @@ Okay, let's start the weekly product review. The goal this week was to get the l
               <span><span class="md-k">**Source:**</span> `Weekly Product Review.m4a`</span>
               <span><span class="md-k">**Duration:**</span> 00:00:34</span>
               <span><span class="md-k">**Language:**</span> en-US</span>
-              <span><span class="md-k">**Engine:**</span> Apple SpeechAnalyzer</span>
-              <span><span class="md-k">**Transcriber:**</span> SpeechTranscriber</span>
+              <span><span class="md-k">**Engine:**</span> WhisperKit</span>
+              <span><span class="md-k">**Transcriber:**</span> openai_whisper-large-v3-v20240930_turbo</span>
               <span></span>
               <span><span class="md-h">## Transcript</span></span>
               <span></span>
@@ -278,30 +357,23 @@ Okay, let's start the weekly product review. The goal this week was to get the l
             </code>
           </div>
 
-          <div class="ax-pane" id="ax-pkg" role="tabpanel" aria-labelledby="ax-tab-pkg" hidden>
-            <p class="ax-bar"><span>jNQXAC9IVRw/</span><span>Source package</span></p>
-            <ul class="ax-tree" aria-label="Example source package for one YouTube video">
-              <li><svg aria-hidden="true" focusable="false"><use href="#ax-i-audio"/></svg><code>audio.m4a</code><span>the downloaded audio</span></li>
-              <li><svg aria-hidden="true" focusable="false"><use href="#ax-i-json"/></svg><a href="#ax-json" data-open="ax-tab-json"><code>source.json</code></a><span>where it came from</span></li>
-              <li><svg aria-hidden="true" focusable="false"><use href="#ax-i-doc"/></svg><code>transcript.md</code><span>the transcript, with the video's URL, channel and date</span></li>
+          <div class="ax-pane" id="ax-dir" role="tabpanel" aria-labelledby="ax-tab-dir" hidden>
+            <p class="ax-bar"><span>Meetings/Weekly Product Review/</span><span>One folder per transcript</span></p>
+            <ul class="ax-tree" aria-label="The files in one transcript's folder">
+              <li><svg aria-hidden="true" focusable="false"><use href="#ax-i-doc"/></svg><a href="#ax-md" data-open="ax-tab-md"><code>Weekly Product Review.md</code></a><span>the timestamped transcript</span></li>
+              <li><svg aria-hidden="true" focusable="false"><use href="#ax-i-json"/></svg><code>Weekly Product Review.timing.json</code><span>line times for playback</span></li>
+              <li><svg aria-hidden="true" focusable="false"><use href="#ax-i-audio"/></svg><code>Weekly Product Review.m4a</code><span>the recording, kept beside its text</span></li>
+              <li><svg aria-hidden="true" focusable="false"><use href="#ax-i-json"/></svg><a href="#ax-json" data-open="ax-tab-json"><code>entry.json</code></a><span>created, pinned, archived</span></li>
             </ul>
           </div>
 
           <div class="ax-pane" id="ax-json" role="tabpanel" aria-labelledby="ax-tab-json" tabindex="0" hidden>
-            <p class="ax-bar"><span>jNQXAC9IVRw/source.json</span><span>Schema version 1</span></p>
+            <p class="ax-bar"><span>Weekly Product Review/entry.json</span><span>Schema version 1</span></p>
             <code class="ax-code">
               <span>{</span>
-              <span>  <span class="j-k">"acquiredAt"</span> : "2026-10-01T00:13:47Z",</span>
-              <span>  <span class="j-k">"audioFilename"</span> : "audio.m4a",</span>
-              <span>  <span class="j-k">"channel"</span> : "jawed",</span>
-              <span>  <span class="j-k">"durationSeconds"</span> : 19,</span>
-              <span>  <span class="j-k">"publishedDate"</span> : "2005-04-24",</span>
-              <span>  <span class="j-k">"schemaVersion"</span> : 1,</span>
-              <span>  <span class="j-k">"sourceType"</span> : "youtube",</span>
-              <span>  <span class="j-k">"sourceURL"</span> : "https://www.youtube.com/watch?v=jNQXAC9IVRw",</span>
-              <span>  <span class="j-k">"title"</span> : "Me at the zoo",</span>
-              <span>  <span class="j-k">"transcriptionLocale"</span> : "en-US",</span>
-              <span>  <span class="j-k">"videoID"</span> : "jNQXAC9IVRw"</span>
+              <span>  <span class="j-k">"createdAt"</span> : "2026-11-08T15:01:00Z",</span>
+              <span>  <span class="j-k">"pinned"</span> : true,</span>
+              <span>  <span class="j-k">"schemaVersion"</span> : 1</span>
               <span>}</span>
             </code>
           </div>
@@ -310,8 +382,8 @@ Okay, let's start the weekly product review. The goal this week was to get the l
     </div>
     <script>
       // Selection follows focus, as in the hero's view switch. Arrows (either
-      // axis), Home and End move through the list; the folder's source.json
-      // link opens that file's pane.
+      // axis), Home and End move through the list; the links in the folder's
+      // listing open that file's pane.
       (function () {
         var root = document.querySelector("[data-explorer]");
         if (!root) return;
@@ -384,9 +456,9 @@ Okay, let's start the weekly product review. The goal this week was to get the l
     <div class="head">
       <h2>Transcription stays on your Mac.</h2>
       <p>
-        A YouTube link needs the network to fetch its audio. That download
-        is temporary and deleted when the job ends. Recording and
-        transcription happen on the Mac.
+        Your audio never leaves your Mac. Recording, transcription and every
+        file stay on it. The app goes online for one thing only: the Whisper
+        model, downloaded once when you click Download in Settings.
       </p>
     </div>
 
@@ -394,17 +466,17 @@ Okay, let's start the weekly product review. The goal this week was to get the l
       <div class="zone zone-mac">
         <h3 class="where local">On your Mac</h3>
         <ul>
-          <li>Transcription, of files, recordings and YouTube audio alike</li>
-          <li>Recording from the microphone or one app</li>
+          <li>Transcription, with Whisper or Apple’s on-device recognition</li>
+          <li>Recording from the microphone, one app, or both</li>
           <li>Audio extraction from video</li>
-          <li>Reading and writing transcripts</li>
+          <li>Reading, writing and playing back transcripts</li>
         </ul>
       </div>
       <div class="zone zone-net">
         <h3 class="where net">Network</h3>
         <ul>
-          <li>Downloading a YouTube link's audio <span>from YouTube</span></li>
-          <li>Apple language assets, the first time a language is used <span>via macOS</span></li>
+          <li>The Whisper model, once, when you click Download <span>from Hugging Face, every file checked against a pinned SHA-256</span></li>
+          <li>Apple’s language assets, only if you use Apple’s engine <span>managed by macOS</span></li>
         </ul>
       </div>
     </div>
@@ -416,26 +488,26 @@ Okay, let's start the weekly product review. The goal this week was to get the l
     <div class="download-main">
       <h2>Download Wavesweb Transcribe.</h2>
       <ul class="meta" aria-label="Release">
-        <li>v0.9.0</li>
+        <li>v0.10.0</li>
         <li>macOS 26+</li>
         <li>Apple silicon</li>
         <li>Signed &amp; notarized</li>
       </ul>
       <p>Open the DMG, drag the app to Applications and open it from there.</p>
       <div class="actions">
-        <a class="btn btn-light" href="https://github.com/loneborz/wavesweb-transcribe/releases/download/v0.9.0/LocalTranscriber-0.9.0.dmg">
+        <a class="btn btn-light" href="https://github.com/loneborz/wavesweb-transcribe/releases/download/v0.10.0/WaveswebTranscribe-0.10.0.dmg">
           <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 19.5h14"/></svg>
           Download for Mac
         </a>
-        <a class="text-link" href="https://github.com/loneborz/wavesweb-transcribe/releases/tag/v0.9.0" target="_blank" rel="noopener noreferrer">The release on GitHub</a>
+        <a class="text-link" href="https://github.com/loneborz/wavesweb-transcribe/releases/tag/v0.10.0" target="_blank" rel="noopener noreferrer">The release on GitHub</a>
       </div>
     </div>
 
     <dl class="manifest">
-      <div class="manifest-file"><dt class="visually-hidden">File</dt><dd><code>LocalTranscriber-0.9.0.dmg</code><span>15.9&nbsp;MB</span></dd></div>
+      <div class="manifest-file"><dt class="visually-hidden">File</dt><dd><code>WaveswebTranscribe-0.10.0.dmg</code><span>2.6&nbsp;MB</span></dd></div>
       <div><dt>Signing</dt><dd>The DMG and the app are signed with Developer ID and notarized by Apple.</dd></div>
       <div><dt>Hardware</dt><dd>Apple silicon only. No Intel or universal build.</dd></div>
-      <div class="manifest-hash"><dt>SHA-256</dt><dd><code class="hash">95fc26962fb3f2a47472dc2b89c9e5fa516e8946a4169dca3fd17037adae0659</code></dd></div>
+      <div class="manifest-hash"><dt>SHA-256</dt><dd><code class="hash">b7ad268e521418457bd18bcbb87c61db442264effae9dccd41295c69974e3800</code></dd></div>
       <div class="manifest-source"><dt>From source</dt><dd>Build it yourself with Xcode. See <a href="https://github.com/loneborz/wavesweb-transcribe#build-and-run" target="_blank" rel="noopener noreferrer">Build and run</a>.</dd></div>
     </dl>
   </div>
@@ -445,7 +517,7 @@ Okay, let's start the weekly product review. The goal this week was to get the l
   <div class="wrap limits-grid">
     <div class="head">
       <h2>An early release, with known limits.</h2>
-      <p>Processing, languages, output, source packages, recording, the library and playback work and were checked in the real app. Some edges are known.</p>
+      <p>Recording, the queue, both engines, the library and playback work and were checked in the real app. Some edges are known.</p>
       <p>
         Found another one, or have an idea? Email
         <a href="mailto:info@wavesweb.nl">info@wavesweb.nl</a> or
@@ -453,13 +525,9 @@ Okay, let's start the weekly product review. The goal this week was to get the l
       </p>
     </div>
     <ul class="limits">
-      <li>YouTube is the only link source: no other sites, playlists or channels.</li>
-      <li>Downloads use a pinned yt-dlp that never updates itself, so a change on YouTube's side can break them.</li>
-      <li>A single download is limited to 30 minutes.</li>
-      <li>Playback needs the audio in the same folder as the transcript. Audio imported from elsewhere, and YouTube transcripts saved without their audio, open for reading only.</li>
-      <li>Transcripts without a valid timing file, such as those made before 0.6, open as Markdown without clickable timing.</li>
-      <li>Jump positions follow the recognizer's timing and are not guaranteed to be exact. Dutch Dictation output can be sparse.</li>
-      <li>Apple lets the app keep only a few languages prepared. When a new one needs room, the least recently used is released and may have to be downloaded again.</li>
+      <li>Timing follows the recognizer and is not guaranteed to be exact. Whisper can now and then drop casing or punctuation for a stretch.</li>
+      <li>Long files work, but multi-hour transcription has not been validated in the app yet.</li>
+      <li>Closing or quitting asks before it ends a recording, but a recording is not recovered after a crash or a force quit.</li>
     </ul>
   </div>
 </section>
@@ -519,7 +587,7 @@ Okay, let's start the weekly product review. The goal this week was to get the l
     document.addEventListener("keydown", function (e) { if (e.key === "Escape") setMenu(false); });
   })();
 </script>
-<script src="reader.js?v=2026-11-08-reader" defer></script>
+<script src="reader.js?v=2026-12-07-reader" defer></script>
 
 </body>
 </html>
