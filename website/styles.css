@@ -1,13 +1,16 @@
+@font-face { font-family: "Cabinet Grotesk"; font-style: normal; font-weight: 700; font-display: swap; src: url("fonts/cabinet-grotesk-700.woff2") format("woff2"); }
+@font-face { font-family: "Cabinet Grotesk"; font-style: normal; font-weight: 800; font-display: swap; src: url("fonts/cabinet-grotesk-800.woff2") format("woff2"); }
 @font-face { font-family: "Inter"; font-style: normal; font-weight: 100 900; font-display: swap; src: url("fonts/inter-latin.woff2") format("woff2"); }
 @font-face { font-family: "Plex Mono"; font-style: normal; font-weight: 400; font-display: swap; src: url("fonts/ibm-plex-mono-latin-400.woff2") format("woff2"); }
 @font-face { font-family: "Plex Mono"; font-style: normal; font-weight: 500; font-display: swap; src: url("fonts/ibm-plex-mono-latin-500.woff2") format("woff2"); }
 
 /* ==========================================================================
-   Wavesweb Transcribe product page
-   Self-hosted Inter and IBM Plex Mono (the Wavesweb Labs files), no external
-   requests. The palette follows Wavesweb:
-   warm paper and ink with a wine accent. Light is the default; dark applies
-   only when the toggle sets data-theme="dark" on <html>.
+   Wavesweb Transcribe product page and Journal
+   The Wavesweb voices, all self-hosted with no external requests: Cabinet
+   Grotesk for display (unmodified Fontshare files, ITF Free Font License),
+   Inter for reading, IBM Plex Mono for files and metadata. Warm paper and ink
+   with one wine accent. Light is the default; dark applies only when the
+   toggle sets data-theme="dark" on <html>.
    ========================================================================== */
 
 :root {
@@ -22,34 +25,37 @@
   --rule-strong:rgba(45, 32, 35, 0.32);
   --wine:       #762f3d;
   --cta:        #762f3d;
-  --cta-hover:  #8a3848;
+  --cta-hover:  #4a252e;
   --band:       #4a252e;
   --band-ink:   #f3f0ea;
   --band-muted: #dccdc8;
   --band-accent:#e4b5bf;
-  --band-rule:  rgba(243, 240, 234, 0.16);
+  --band-rule:  rgba(243, 240, 234, 0.18);
   --glass:      rgba(250, 246, 240, 0.62);
   --glass-line: rgba(45, 32, 35, 0.12);
   --glass-shadow: 0 14px 34px -16px rgba(74, 37, 46, 0.35);
-  --highlight:  rgba(255, 255, 255, 0.75);
-  --shadow:     0 1px 2px rgba(45, 32, 35, 0.06), 0 24px 48px -28px rgba(45, 32, 35, 0.38);
-  --stage:      #e8e2d9;
   --cta-shadow: 0 8px 18px rgba(74, 37, 46, 0.22);
 
-  --sans:  "Inter", Aptos, "Segoe UI", system-ui, sans-serif;
-  --mono:  "Plex Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  --display: "Cabinet Grotesk", "Inter", Aptos, "Segoe UI", system-ui, sans-serif;
+  --sans:    "Inter", Aptos, "Segoe UI", system-ui, sans-serif;
+  --mono:    "Plex Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  /* Only for the one italic word of the brand line, as in the app (Georgia Italic). */
+  --serif:   Georgia, "Times New Roman", serif;
 
-  /* Same measure as Wavesweb and Labs: min(100% - 64px, 1360px), 48px from 900px, 36px from 620px. */
+  /* Same measure as Wavesweb: min(100% - 64px, 1360px), 48px from 900px, 36px from 620px. */
   --gutter: 32px;
   --wrap: calc(1360px + 2 * var(--gutter));
-  --r-surface: 16px;
   --r-cta: 10px;
+
+  /* The app capture: 1079 x 679 points. Shown at up to its point size. */
+  --shot-w: min(100vw - 2 * var(--gutter), 1079px);
+  --shot-overlap: calc(var(--shot-w) * 0.629 * 0.36);
 }
 
 :root[data-theme="dark"] {
   color-scheme: dark;
   --paper:      #171214;
-  --paper-deep: #1c1618;
+  --paper-deep: #1f191b;
   --surface:    #221b1e;
   --ink:        #ebe5dc;
   --muted:      #a89d96;
@@ -63,11 +69,11 @@
   --glass:      rgba(54, 34, 43, 0.52);
   --glass-line: rgba(235, 229, 220, 0.16);
   --glass-shadow: 0 14px 34px -14px rgba(0, 0, 0, 0.7);
-  --highlight:  rgba(255, 255, 255, 0.05);
-  --shadow:     0 1px 2px rgba(0, 0, 0, 0.3), 0 24px 48px -24px rgba(0, 0, 0, 0.6);
-  --stage:      #34262b;
   --cta-shadow: 0 8px 18px rgba(0, 0, 0, 0.34);
 }
+
+@media (max-width: 900px) { :root { --gutter: 24px; } }
+@media (max-width: 620px) { :root { --gutter: 18px; } }
 
 /* Base ------------------------------------------------------------------ */
 
@@ -77,14 +83,14 @@ html {
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
   scroll-behavior: smooth;
-  scroll-padding-top: 6.5rem;
+  scroll-padding-top: 6rem;
 }
 
 body {
   margin: 0;
   background: var(--paper);
   color: var(--ink);
-  font: 400 1.0625rem/1.6 var(--sans);
+  font: 400 1rem/1.65 var(--sans);
   -webkit-font-smoothing: antialiased;
   overflow-wrap: break-word;
 }
@@ -94,8 +100,9 @@ img { display: block; max-width: 100%; height: auto; }
 h1, h2, h3, p, ul, ol, dl, dd, figure, pre { margin: 0; }
 
 h1, h2 {
-  font-weight: 750;
-  letter-spacing: -0.03em;
+  font-family: var(--display);
+  font-weight: 800;
+  letter-spacing: -0.02em;
   text-wrap: balance;
 }
 
@@ -109,17 +116,7 @@ a:hover { color: var(--wine); }
 }
 
 code, kbd, pre { font-family: var(--mono); }
-
 code { font-size: 0.88em; }
-
-kbd {
-  font-size: 0.85em;
-  padding: 0.05em 0.4em;
-  border: 1px solid var(--rule);
-  border-bottom-width: 2px;
-  border-radius: 6px;
-  background: var(--surface);
-}
 
 .wrap {
   width: 100%;
@@ -150,8 +147,10 @@ kbd {
 .skip:focus { top: 1rem; color: var(--paper); }
 
 /* Navigation ------------------------------------------------------------
-   A floating glass pill, as on wavesweb.nl and Labs. Below 960px the links
-   fold into the pill behind a menu button; without script they stay listed. */
+   The one glass surface, as on wavesweb.nl: a small floating pill with the
+   mark, Journal, GitHub, Download and the theme. Reading down moves it out of
+   the way (site.js); reading up brings it back. Phones keep the mark,
+   Download and the theme; Journal and GitHub are in the footer. */
 
 .nav {
   position: sticky;
@@ -159,20 +158,21 @@ kbd {
   z-index: 5;
   display: flex;
   justify-content: center;
-  align-items: flex-start;
-  /* Fixed height: the open menu lays over the page instead of pushing it down. */
-  height: calc(1rem + 62px);
+  height: calc(1rem + 58px);
   padding: 1rem 16px 0;
   pointer-events: none;
+  transition: transform 0.28s ease;
 }
+.nav-away .nav { transform: translateY(-110%); }
 
 .nav-inner {
   pointer-events: auto;
   display: flex;
   align-items: center;
-  gap: 0.35rem;
+  gap: 0.25rem;
+  height: 54px;
   max-width: 100%;
-  padding: 0.45rem 0.5rem 0.45rem 1.1rem;
+  padding: 0 0.35rem 0 1.1rem;
   border: 1px solid var(--glass-line);
   border-radius: 999px;
   background: var(--glass);
@@ -186,19 +186,15 @@ kbd {
   align-items: center;
   gap: 0.6rem;
   min-height: 44px;
-  font-weight: 800;
-  letter-spacing: -0.02em;
+  margin-right: 0.75rem;
+  font: 800 1.1rem/1 var(--display);
+  letter-spacing: -0.01em;
   text-decoration: none;
   white-space: nowrap;
 }
-.brand .mark { fill: var(--wine); }
+.brand .mark { flex: none; fill: var(--wine); }
 
-.nav-links {
-  display: flex;
-  align-items: center;
-  margin-left: 1rem;
-  font-size: 0.86rem;
-}
+.nav-links { display: flex; align-items: center; font-size: 0.86rem; }
 .nav-links a {
   display: inline-flex;
   align-items: center;
@@ -209,21 +205,15 @@ kbd {
   white-space: nowrap;
 }
 .nav-links a:hover { color: var(--ink); }
-.nav-links .nav-gh { color: var(--ink); font-weight: 650; }
-.nav-links a:not(.nav-gh) + .nav-gh { margin-left: 0.6rem; }
+.nav-links .nav-dl { color: var(--ink); font-weight: 700; }
+.nav-links .nav-dl:hover { color: var(--wine); }
 
-.nav-tools {
-  display: flex;
-  align-items: center;
-  gap: 0.15rem;
-  margin-left: 0.25rem;
-}
-
-/* The toggles only exist once the inline script has run. */
-.theme-toggle, .menu-toggle { display: none; }
+/* The toggle only exists once the inline script has run. */
+.theme-toggle { display: none; }
 .js .theme-toggle {
   display: inline-grid;
   place-items: center;
+  flex: none;
   width: 44px; height: 44px;
   padding: 0;
   border: 0;
@@ -232,8 +222,8 @@ kbd {
   color: var(--ink);
   cursor: pointer;
 }
-.theme-toggle:hover, .menu-toggle:hover { background: color-mix(in srgb, var(--ink) 8%, transparent); }
-.theme-toggle svg, .menu-toggle svg {
+.theme-toggle:hover { background: color-mix(in srgb, var(--ink) 8%, transparent); }
+.theme-toggle svg {
   width: 18px; height: 18px;
   fill: none;
   stroke: currentColor;
@@ -245,42 +235,20 @@ kbd {
 :root[data-theme="dark"] .icon-sun { display: none; }
 :root[data-theme="dark"] .icon-moon { display: block; }
 
-@media (max-width: 959px) {
-  .nav-inner {
-    flex-wrap: wrap;
-    width: 100%;
-    gap: 0.15rem;
-    padding: 0.4rem 0.45rem 0.4rem 1rem;
-  }
-  .nav-tools { margin-left: auto; }
-  .js .menu-toggle {
-    display: inline-grid;
-    place-items: center;
-    width: 44px; height: 44px;
-    padding: 0;
-    border: 0;
-    border-radius: 50%;
-    background: transparent;
-    color: var(--ink);
-    cursor: pointer;
-  }
-  .nav-links {
-    order: 9;
-    flex-basis: 100%;
-    display: grid;
-    margin: 0;
-    padding: 0.2rem 0.6rem 0.5rem 0;
-    font-size: 0.95rem;
-  }
-  .js .nav-inner:not(.open) .nav-links { display: none; }
-  .nav-inner.open { border-radius: 26px; }
-  .nav-links a { min-height: 48px; padding: 0; }
-  .nav-links a + a { border-top: 1px solid var(--rule); }
-  .nav-links a:not(.nav-gh) + .nav-gh { margin-left: 0; }
-  html:not(.js) .nav { position: static; height: auto; }
+@media (max-width: 620px) {
+  .nav-wide { display: none !important; }
+  .brand { margin-right: 0.25rem; }
 }
-@media (max-width: 900px) { :root { --gutter: 24px; } }
-@media (max-width: 620px) { :root { --gutter: 18px; } }
+@media (max-width: 359px) {
+  .nav { padding-left: 8px; padding-right: 8px; }
+  .nav-inner { padding-left: 0.85rem; }
+  .brand { gap: 0.45rem; font-size: 1rem; }
+  .nav-links a { padding: 0 0.5rem; }
+}
+/* Short landscape screens: the pill scrolls away with the page. */
+@media (orientation: landscape) and (max-height: 520px) {
+  .nav { position: relative; }
+}
 
 /* Buttons and links ----------------------------------------------------- */
 
@@ -288,7 +256,7 @@ kbd {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 1rem 1.75rem;
+  gap: 0.75rem 1.75rem;
 }
 
 .btn {
@@ -302,8 +270,9 @@ kbd {
   color: #fff;
   font-weight: 800;
   text-decoration: none;
+  white-space: nowrap;
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16), var(--cta-shadow);
-  transition: transform 0.15s ease, background-color 0.15s ease;
+  transition: background-color 0.15s ease;
 }
 .btn:hover { background: var(--cta-hover); color: #fff; }
 .btn:active { transform: translateY(1px); }
@@ -312,128 +281,284 @@ kbd {
 .text-link {
   display: inline-flex;
   align-items: center;
-  min-height: 48px;
+  min-height: 44px;
   font-weight: 700;
   text-decoration: none;
   border-bottom: 2px solid var(--wine);
+  white-space: nowrap;
 }
 
 /* Hero ------------------------------------------------------------------
-   The copy beside a stage plate that carries the Live Reader, a working web
-   version of the app's reader (below). From 1200 px the plate sits beside the
-   copy as a closed card inside the page edge; below that it sits under the copy.
-   overflow-x only: the shadows must not be clipped at the bottom. */
+   A centred stack: the brand line, one sentence, the actions, quiet facts,
+   then the app at up to its own point size. The window's lower part hangs
+   into the next field, so it rests on a surface instead of floating. */
 
-.hero { padding: 1.75rem 0 2.75rem; overflow-x: clip; }
+.hero { padding: clamp(1.75rem, 4vw, 3rem) 0 0; overflow-x: clip; }
 
-.hero-grid {
-  --edge: max(var(--gutter), calc((100% - var(--wrap)) / 2 + var(--gutter)));
-  display: grid;
-  /* minmax(0, …): the phone reader is wider than the screen and must not widen the column. */
-  grid-template-columns: minmax(0, 1fr);
-  gap: 2.25rem;
+.hero-copy {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
 }
-.hero-copy { padding: 0 var(--edge); }
 
 .hero h1 {
-  font-size: clamp(2.6rem, 12.4vw, 3.6rem);
+  font-size: clamp(3.1rem, 5.4vw + 0.9rem, 5.1rem);
   line-height: 0.95;
-  letter-spacing: -0.04em;
-  margin-bottom: 1.15rem;
+  letter-spacing: -0.025em;
 }
-.hero h1 span { display: block; white-space: nowrap; }
+.hero h1 > span { display: inline-block; white-space: nowrap; }
+/* The app's treatment: the one word in Georgia Italic, in wine. */
+.hero h1 em {
+  font-family: var(--serif);
+  font-style: italic;
+  font-weight: 400;
+  font-size: 1.06em;
+  letter-spacing: -0.01em;
+  color: var(--wine);
+  padding-right: 0.04em;
+}
 
 .lead {
-  font-size: clamp(1.1rem, 1.6vw, 1.25rem);
-  line-height: 1.55;
+  font-size: 1.08rem;
+  line-height: 1.6;
   max-width: 34rem;
-  margin-bottom: 2rem;
 }
 .hero .lead {
-  font-size: 1.06rem;
-  max-width: 30rem;
-  margin-bottom: 1.6rem;
-  text-wrap: pretty;
+  margin-top: 1.4rem;
+  font-size: clamp(1.06rem, 0.4vw + 0.95rem, 1.2rem);
+  max-width: 35rem;
+  text-wrap: balance;
 }
+.hero .actions { justify-content: center; margin-top: 2rem; }
 
 .reqs {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.35rem 1.4rem;
-  margin-top: 1.75rem;
+  justify-content: center;
+  gap: 0.2rem 0;
+  margin-top: 1.4rem;
   padding: 0;
   list-style: none;
-  font: 0.8rem/1.5 var(--mono);
+  font: 0.76rem/1.6 var(--mono);
   color: var(--muted);
 }
-.hero .reqs { margin-top: 1.35rem; }
+.reqs li:not(:last-child)::after { content: "\00b7"; margin: 0 0.65em; }
 
-/* The plate: deep paper in light, a wine-tinted ground in dark. */
-.stage { position: relative; background: var(--stage); }
+.shot { margin: 0; }
+.shot img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 2158 / 1358;
+  /* The window's corner radius (36 px of 2158 x 1358) as a share of the box. */
+  border-radius: 1.67% / 2.65%;
+  box-shadow:
+    0 0 0 1px rgba(45, 32, 35, 0.11),
+    0 1px 2px rgba(45, 32, 35, 0.06),
+    0 6px 16px -4px rgba(45, 32, 35, 0.10),
+    0 24px 48px -12px rgba(45, 32, 35, 0.16),
+    0 56px 96px -32px rgba(45, 32, 35, 0.24);
+}
+:root[data-theme="dark"] .shot img {
+  box-shadow:
+    0 0 0 1px rgba(235, 229, 220, 0.09),
+    0 1px 2px rgba(0, 0, 0, 0.40),
+    0 6px 16px -4px rgba(0, 0, 0, 0.40),
+    0 24px 48px -12px rgba(0, 0, 0, 0.50),
+    0 56px 96px -32px rgba(0, 0, 0, 0.60);
+}
+.shot-dark { display: none; }
+:root[data-theme="dark"] .shot-light { display: none; }
+:root[data-theme="dark"] .shot-dark { display: block; }
 
-
-/* The smallest phones: brand and toggles stay on one line in the pill. */
-@media (max-width: 359px) {
-  .nav { padding-left: 8px; padding-right: 8px; }
-  .nav-inner { padding-left: 0.8rem; }
-  .brand { gap: 0.45rem; font-size: 0.95rem; }
-  .js .theme-toggle, .js .menu-toggle { width: 40px; }
+.hero-shot {
+  position: relative;
+  z-index: 1;
+  width: var(--shot-w);
+  margin: clamp(2.75rem, 5vw, 4rem) auto calc(-1 * var(--shot-overlap));
 }
 
-.md-h { color: var(--wine); font-weight: 600; }
-.md-k { font-weight: 600; }
-.md-dim { color: var(--muted); }
+/* Product experience ------------------------------------------------------
+   Deep paper, entered under the hanging window. The heading and three beats
+   beside the Live Reader from 1100 px; stacked below that. */
 
+.experience {
+  background: var(--paper-deep);
+  padding: calc(var(--shot-overlap) + clamp(4rem, 8vw, 6.5rem)) 0 clamp(4rem, 8vw, 6.5rem);
+}
 
-@media (min-width: 1200px) {
-  .hero { padding: 2.5rem 0 3.5rem; }
-  .hero-grid {
-    grid-template-columns: var(--edge) minmax(0, clamp(22rem, 30vw, 27rem)) clamp(2.5rem, 4vw, 3.5rem) minmax(0, 1fr) var(--edge);
+.experience-grid { display: grid; gap: 2.5rem; }
+
+.experience h2, .own h2 {
+  font-size: clamp(2.15rem, 3.1vw, 2.9rem);
+  line-height: 0.98;
+}
+.experience-lead {
+  margin-top: 1rem;
+  max-width: 28rem;
+  font-size: 1.08rem;
+  color: var(--muted);
+  text-wrap: pretty;
+}
+
+/* Three beats, line-led (the Wavesweb Werkwijze pattern): index, title, one
+   line. Rules only between items. */
+.beats {
+  display: grid;
+  margin: 2.25rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+.beats li {
+  display: grid;
+  grid-template-columns: 2.25rem minmax(0, 1fr);
+  align-items: baseline;
+  padding: 1.1rem 0;
+}
+.beats li + li { border-top: 1px solid var(--rule); }
+.beats li:first-child { padding-top: 0; }
+.beats li:last-child { padding-bottom: 0; }
+.num {
+  color: var(--muted);
+  font: 500 0.8rem/1 var(--mono);
+  font-variant-numeric: tabular-nums;
+}
+.beats h3 {
+  font: 700 clamp(1.2rem, 0.6vw + 1rem, 1.4rem)/1.15 var(--display);
+  letter-spacing: -0.01em;
+}
+.beats p {
+  grid-column: 2;
+  margin-top: 0.35rem;
+  max-width: 30rem;
+  color: var(--muted);
+  font-size: 0.98rem;
+  line-height: 1.55;
+  text-wrap: pretty;
+}
+
+@media (min-width: 700px) and (max-width: 1099px) {
+  /* Three across above the reader. */
+  .beats { grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 1.75rem; }
+  .beats li { display: block; padding: 0; }
+  .beats li + li { border-top: 0; border-left: 1px solid var(--rule); padding-left: 1.75rem; }
+  .beats .num { display: block; margin-bottom: 0.6rem; }
+}
+@media (min-width: 1100px) {
+  .experience-grid {
+    grid-template-columns: minmax(0, 0.72fr) minmax(0, 1.28fr);
     align-items: center;
-    gap: 0;
+    gap: clamp(3rem, 5vw, 5rem);
   }
-  .hero-copy { grid-column: 2; padding: 0; }
-  .hero h1 { font-size: clamp(3.2rem, 4.1vw, 3.75rem); }
-  .lr-stage { grid-column: 4; border-radius: 28px; }
 }
+
+/* Ownership ------------------------------------------------------------- */
+
+.own {
+  background: var(--band);
+  color: var(--band-ink);
+  padding: clamp(4rem, 8vw, 6.5rem) 0;
+}
+.own-grid { display: grid; gap: 3rem; }
+.own h2 { color: var(--band-ink); margin-bottom: 1.4rem; }
+.own-copy p { max-width: 33rem; color: var(--band-muted); font-size: 1.05rem; line-height: 1.6; }
+.own-copy p + p { margin-top: 0.9rem; }
+.own-copy .own-note { font-size: 0.92rem; }
+.own .actions { margin-top: 2.25rem; }
+.own a:hover { color: var(--band-accent); }
+.own :focus-visible { outline-color: var(--band-ink); }
+.own .text-link { border-bottom-color: var(--band-accent); }
+
+.btn-light { background: var(--band-ink); color: var(--band); }
+.btn-light:hover { background: #fff; color: var(--band) !important; }
+:root[data-theme="dark"] .btn-light { color: #36222b; }
+
+/* The folder in Finder, as plain mono lines: what the app writes, nothing
+   drawn around it. Nesting is a hairline on the left. */
+.tree { align-self: center; min-width: 0; }
+.tree figcaption {
+  margin-bottom: 1rem;
+  font: 500 0.72rem/1.5 var(--mono);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--band-muted);
+}
+.tree ul { margin: 0; padding: 0; list-style: none; }
+.tree ul ul { margin: 0.45rem 0 0 0.35rem; padding-left: 1.1rem; border-left: 1px solid var(--band-rule); }
+.tree li {
+  font: 0.86rem/1.5 var(--mono);
+  color: var(--band-ink);
+}
+.tree li + li { margin-top: 0.45rem; }
+.tree-dir { color: var(--band-muted); }
+.tree li > span:first-child { color: var(--band-ink); }
+.tree li > span + span { display: block; color: var(--band-muted); font-size: 0.76rem; }
+
+@media (min-width: 560px) {
+  .tree li:not(.tree-dir) { display: flex; justify-content: space-between; gap: 1.5rem; }
+  .tree li > span + span { display: inline; white-space: nowrap; font-size: 0.8rem; }
+}
+@media (min-width: 960px) {
+  .own-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 0.95fr); gap: clamp(3rem, 6vw, 6rem); }
+}
+
+/* Footer ---------------------------------------------------------------- */
+
+.footer {
+  padding: 1.75rem 0 2.25rem;
+  font-size: 0.86rem;
+  line-height: 1.6;
+  color: var(--muted);
+}
+.footer-inner {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.75rem 2.5rem;
+}
+.footer p { max-width: 46rem; }
+.footer nav { display: flex; gap: 1.5rem; }
+.footer nav a { font-weight: 600; color: var(--ink); text-decoration: none; }
+.footer nav a:hover { color: var(--wine); }
 
 /* Live Reader ------------------------------------------------------------
    The app's reader as a web demo: real audio, clickable timestamps and lines,
-   the active line, follow-along, In the app / As Markdown. reader.js drives it;
-   without script the transcript still reads, and the player and switch hide. */
+   the playing line, follow-along, In the app / As Markdown. reader.js drives
+   it; without script the transcript still reads, and the player and switch
+   hide. Drawn after the 0.10 reader: title and metadata, a borderless player
+   strip, then the transcript edge to edge under a hairline, quiet timestamps
+   in a gutter as wide as the longest one, and the playing line as a rounded
+   tint with a bar. */
 
 :root {
   --win:        #f7f4ef;
-  --win-raised: #fdfcfa;
   --win-line:   rgba(45, 32, 35, 0.12);
   --win-shadow: 0 0 0 0.5px rgba(45, 32, 35, 0.2), 0 2px 6px rgba(45, 32, 35, 0.07), 0 28px 56px -30px rgba(45, 32, 35, 0.45);
-  --act-bg:     rgba(118, 47, 61, 0.085);
+  --act-bg:     rgba(118, 47, 61, 0.09);
   --act-bar:    var(--wine);
   --track:      rgba(45, 32, 35, 0.14);
   --tab-bg:     rgba(45, 32, 35, 0.07);
   --tab-on:     #fdfcfa;
-  --btn:        rgba(45, 32, 35, 0.07);
 }
 :root[data-theme="dark"] {
-  --win:        #1f191b;
-  --win-raised: #272023;
+  --win:        #221b1e;
   --win-line:   rgba(235, 229, 220, 0.1);
   --win-shadow: 0 0 0 1px rgba(0, 0, 0, 0.8), inset 0 0 0 1px rgba(235, 229, 220, 0.07), 0 30px 60px -24px rgba(0, 0, 0, 0.8);
-  --act-bg:     rgba(215, 163, 173, 0.13);
+  --act-bg:     rgba(215, 163, 173, 0.14);
   --track:      rgba(235, 229, 220, 0.16);
   --tab-bg:     rgba(0, 0, 0, 0.3);
   --tab-on:     #4a3c41;
-  --btn:        rgba(235, 229, 220, 0.11);
 }
+
+.lr-stage { min-width: 0; }
 
 .lr {
   margin: 0;
   display: grid;
-  grid-template-columns: auto minmax(0, 1fr);
-  gap: 0.85rem 1.25rem;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.85rem;
 }
-.lr-tabs, .js .lr-tabs { grid-column: 1; grid-row: 1; }
-.lr-panels { grid-column: 1 / -1; grid-row: 2; }
 
 /* View switch: a website device above the window, not app chrome. */
 .lr-tabs { display: none; }
@@ -462,17 +587,16 @@ kbd {
 .lr-tabs button:focus-visible { outline-offset: 1px; }
 
 /* Both views share one grid cell, so switching never changes the height. */
-.lr-panels { display: grid; }
+.lr-panels { display: grid; min-height: 0; }
 .lr-panels > * { grid-area: 1 / 1; min-width: 0; }
-.lr-panels > [hidden] { display: block; visibility: hidden; }
-
-/* The window ------------------------------------------------------------- */
+.lr-panels > [hidden] { display: flex; visibility: hidden; }
 
 .lr-window, .lr-file {
   display: flex;
   flex-direction: column;
+  min-height: 0;
   background: var(--win);
-  border-radius: 14px;
+  border-radius: 12px;
   box-shadow: var(--win-shadow);
   overflow: hidden;
 }
@@ -487,37 +611,33 @@ kbd {
 .lr-lights i { width: 12px; height: 12px; border-radius: 50%; background: var(--track); box-shadow: inset 0 0 0 0.5px var(--win-line); }
 .lr-crumb { font-weight: 700; font-size: 0.875rem; letter-spacing: -0.01em; }
 
-.lr-head { padding: 0.65rem 1.25rem 0.75rem; }
+.lr-head { padding: 0.6rem 1.1rem 0.5rem; }
 .lr-title { font-weight: 700; font-size: 1.125rem; letter-spacing: -0.015em; line-height: 1.3; }
-.lr-meta { font-size: 0.78rem; color: var(--muted); font-variant-numeric: tabular-nums; line-height: 1.45; }
+.lr-meta { font-size: 0.76rem; color: var(--muted); font-variant-numeric: tabular-nums; line-height: 1.45; }
 
 /* Player: present only with script, because only then does it work. */
 .lr-player { display: none; }
 .js .lr-player {
   display: flex;
   align-items: center;
-  gap: 0.7rem;
-  margin: 0 1rem 0.65rem;
-  padding: 0.35rem 0.9rem 0.35rem 0.35rem;
-  background: var(--win-raised);
-  border: 1px solid var(--win-line);
-  border-radius: 12px;
+  gap: 0.6rem;
+  padding: 0.15rem 1.1rem 0.55rem 0.7rem;
 }
 .lr-play {
   flex: none;
   display: grid;
   place-items: center;
-  width: 44px; height: 36px;
+  width: 40px; height: 34px;
   border: 0;
   border-radius: 8px;
-  background: var(--act-bg);
-  color: var(--wine);
+  background: transparent;
+  color: var(--ink);
   cursor: pointer;
 }
 @media (hover: hover) {
-  .lr-play:hover { background: color-mix(in srgb, var(--wine) 18%, transparent); }
+  .lr-play:hover { background: color-mix(in srgb, var(--ink) 8%, transparent); }
 }
-.lr-play svg { width: 16px; height: 16px; fill: currentColor; }
+.lr-play svg { width: 15px; height: 15px; fill: currentColor; }
 .lr-play .i-pause, .lr-play .i-replay { display: none; }
 .lr[data-state="playing"] .i-play { display: none; }
 .lr[data-state="playing"] .i-pause { display: block; }
@@ -527,7 +647,7 @@ kbd {
 .lr-time {
   flex: none;
   min-width: 2.4em;
-  font-size: 0.78rem;
+  font-size: 0.76rem;
   color: var(--muted);
   font-variant-numeric: tabular-nums;
   text-align: right;
@@ -555,14 +675,14 @@ kbd {
 .lr-seek::-moz-range-progress { height: 4px; border-radius: 2px; background: var(--wine); }
 .lr-seek::-webkit-slider-thumb {
   -webkit-appearance: none;
-  width: 18px; height: 18px;
-  margin-top: -7px;
+  width: 16px; height: 16px;
+  margin-top: -6px;
   border-radius: 50%;
   background: #fff;
   box-shadow: 0 0 0 0.5px rgba(0, 0, 0, 0.25), 0 1px 3px rgba(0, 0, 0, 0.25);
 }
 .lr-seek::-moz-range-thumb {
-  width: 18px; height: 18px;
+  width: 16px; height: 16px;
   border: 0;
   border-radius: 50%;
   background: #fff;
@@ -570,69 +690,63 @@ kbd {
 }
 .lr-seek:focus-visible { outline-offset: 0; }
 
-/* Transcript ------------------------------------------------------------- */
-
+/* Transcript: edge to edge under one hairline. */
 .lr-body {
   position: relative;
   flex: 1;
   min-height: 0;
   display: flex;
-  margin: 0 1rem;
-  background: var(--win-raised);
-  border: 1px solid var(--win-line);
-  border-radius: 12px;
+  border-top: 1px solid var(--win-line);
 }
 .lr-lines {
   position: relative; /* offsetTop of a line is measured from here */
   flex: 1;
   margin: 0;
-  padding: 0.6rem 0.6rem 0.6rem 0;
+  padding: 0.6rem 0.6rem 0.8rem;
   list-style: none;
   overflow-y: auto;
-  overscroll-behavior: auto;
 }
 .lr-lines li {
   position: relative;
   display: grid;
-  grid-template-columns: 3.6rem minmax(0, 1fr);
+  grid-template-columns: 2.1rem minmax(0, 1fr);
+  column-gap: 0.75rem;
   align-items: baseline;
-  padding: 0.3rem 0.6rem 0.3rem 0;
-  border-radius: 0 8px 8px 0;
-  font-size: 0.95rem;
-  line-height: 1.45;
+  padding: 0.3rem 0.6rem 0.3rem 0.65rem;
+  border-radius: 6px;
+  font-size: 0.98rem;
+  line-height: 1.5;
   cursor: pointer;
 }
 .lr-lines li::before {
   content: "";
   position: absolute;
-  left: 0; top: 0; bottom: 0;
-  width: 3px;
-  border-radius: 0 2px 2px 0;
+  left: 0; top: 3px; bottom: 3px;
+  width: 4px;
+  border-radius: 2px;
   background: transparent;
 }
 .lr-lines li.is-active { background: var(--act-bg); }
 .lr-lines li.is-active::before { background: var(--act-bar); }
 
+/* Quiet at rest, no underline (doc-2, LTR-92): muted, ink on hover, wine
+   while its line plays. */
 .lr-ts {
   justify-self: end;
-  margin-right: 0.85rem;
-  padding: 0.1rem 0.15rem;
+  padding: 0.1rem 0;
   border: 0;
   background: none;
   color: var(--muted);
   font: inherit;
-  font-size: 0.8em;
+  font-size: 0.78em;
   font-variant-numeric: tabular-nums;
-  text-decoration: underline;
-  text-decoration-color: color-mix(in srgb, var(--muted) 55%, transparent);
-  text-underline-offset: 0.2em;
   cursor: pointer;
 }
 .lr-ts:disabled { cursor: default; }
-.lr-lines li.is-active .lr-ts { color: var(--wine); text-decoration-color: currentColor; }
+.lr-lines li.is-active .lr-ts { color: var(--wine); }
 /* Touch screens keep :hover on the last tapped element; only real pointers get it. */
 @media (hover: hover) {
-  .lr-lines li:hover .lr-ts { color: var(--wine); text-decoration-color: currentColor; }
+  .lr-lines li:not(.is-active):hover .lr-ts { color: var(--ink); }
 }
 .lr-ts:focus-visible { outline-offset: 1px; }
 
@@ -652,9 +766,8 @@ kbd {
 }
 .lr-jump[hidden] { display: none; }
 
-/* Only phones in portrait collapse the transcript (see the layouts below). */
+/* Only phones in portrait collapse the transcript (see below). */
 .lr-more { display: none; }
-
 
 /* The file view ---------------------------------------------------------- */
 
@@ -676,81 +789,53 @@ kbd {
   margin: 0;
   padding: 1rem 1.1rem;
   overflow: auto;
-  background: var(--win-raised);
   font-size: 0.8rem;
   line-height: 1.6;
   white-space: pre-wrap;
 }
+.md-h { color: var(--wine); font-weight: 600; }
+.md-k { font-weight: 600; }
 
-/* Layouts ---------------------------------------------------------------- */
-
-/* Desktop: the window on the stage plate, beside the copy (grid from styles.css). */
-@media (min-width: 1200px) {
-  .lr-stage { padding: 2rem; }
-  .lr {
-    max-height: calc(100vh - 3.75rem - 1px - 6rem - 4rem);
-    min-height: 480px;
-    grid-template-rows: auto minmax(0, 1fr);
-  }
-  .lr-panels { min-height: 0; }
-  .lr-window, .lr-file { min-height: 0; }
-  .lr-lines { padding-top: 0.75rem; padding-bottom: 0.75rem; }
-  .lr-lines li { font-size: 1rem; line-height: 1.5; padding-top: 0.32rem; padding-bottom: 0.32rem; }
-  .lr-head { padding-bottom: 0.85rem; }
-  .lr-window { padding-bottom: 1rem; }
+/* Desktop and tablet: the window at its content's height, capped by the
+   screen; past the cap the transcript scrolls inside. */
+@media (min-width: 768px) {
+  .lr { grid-template-rows: auto minmax(0, 1fr); max-height: max(440px, calc(100vh - 8rem)); }
 }
-
-/* Tablet: under the copy, the full window at a comfortable width. */
-@media (min-width: 768px) and (max-width: 1199px) {
-  .lr-stage { padding: 2.25rem var(--edge) 2.75rem; }
-  .lr { max-width: 760px; margin: 0 auto; }
-  .lr-window { padding-bottom: 1rem; }
-  .lr-lines li { font-size: 1rem; line-height: 1.5; }
+@media (min-width: 768px) and (max-width: 1099px) {
+  .lr { max-width: 820px; }
 }
 
 /* Phones, portrait: a reader of its own. No window chrome, larger text,
    44 px targets, the player kept in reach while the lines scroll by. */
 @media (max-width: 767px) {
-  /* iOS Safari portrait leaves 714 of the 874 points to the page (simulator,
-     bars shown); spacing is set so the player and a first line fit in that. */
-  .hero.lr-hero { padding-top: 1.1rem; padding-bottom: 0; }
-  .lr-hero .hero-grid { gap: 1.4rem; }
-  .lr-hero .lead { font-size: 1rem; margin-bottom: 1.35rem; }
-  .lr-hero .actions { gap: 0.75rem 1.1rem; }
-  .lr-hero .btn { padding: 0.8rem 1.1rem; }
-  .lr-hero .text-link { font-size: 0.94rem; }
-  .lr-hero .reqs { margin-top: 0.9rem; font-size: 0.74rem; gap: 0.1rem 1rem; }
-
-  .lr-stage { margin: 0; padding: 0.875rem var(--gutter) 1.25rem; }
-  .lr { gap: 0.75rem 0.9rem; }
+  .lr { gap: 0.75rem; }
   .lr-tabs button { min-height: 40px; padding: 0 0.85rem; font-size: 0.9375rem; }
   /* Each view at its own height here: the file is much longer than five lines. */
   .lr-panels > [hidden] { display: none; }
 
   .lr-window, .lr-file { border-radius: 16px; overflow: visible; }
   .lr-titlebar { display: none; }
-  .lr-head { padding: 0.8rem 1.1rem 0.7rem; }
+  .lr-head { padding: 0.9rem 1.1rem 0.6rem; }
   /* Length, language and transcriber stay in the Markdown view. */
   .lr-meta { display: none; }
   .lr-title { font-size: 1.1875rem; }
-  .lr-meta { font-size: 0.8125rem; }
 
   .js .lr-player {
     position: sticky;
-    top: calc(3.75rem + 1px);
+    top: calc(1rem + 58px);
     z-index: 2;
-    margin: 0;
-    padding: 0.5rem 1rem 0.5rem 0.75rem;
-    border-width: 1px 0;
-    border-radius: 0;
+    padding: 0.35rem 1rem 0.35rem 0.6rem;
+    border-top: 1px solid var(--win-line);
     background: var(--win);
+    transition: top 0.28s ease;
   }
+  .nav-away .lr-player { top: 0; }
   .lr-play { width: 48px; height: 44px; border-radius: 10px; }
   .lr-play svg { width: 18px; height: 18px; }
   .lr-time { font-size: 0.8125rem; }
   .lr-seek { height: 44px; }
 
-  .lr-body { flex-direction: column; margin: 0; border: 0; border-radius: 0 0 16px 16px; }
+  .lr-body { flex-direction: column; border-radius: 0 0 16px 16px; }
   /* The first five lines, then a row that opens the rest (playback opens it too).
      The page scrolls; nothing inside it does. */
   .lr-body[data-collapsed] .lr-lines li:nth-child(n+6) { display: none; }
@@ -761,7 +846,7 @@ kbd {
     gap: 0.45rem;
     min-height: 48px;
     margin: 0 0.75rem 0.5rem;
-    padding: 0 0 0 calc(4rem - 0.75rem);
+    padding: 0 0 0 3.6rem;
     border: 0;
     border-top: 1px solid var(--win-line);
     background: none;
@@ -777,468 +862,46 @@ kbd {
     border-width: 0 1.5px 1.5px 0;
     transform: rotate(45deg);
   }
-  .lr-lines { overflow: visible; padding: 0.5rem 0.75rem 0.75rem 0; }
+  .lr-lines { overflow: visible; padding: 0.5rem 0.5rem 0.75rem; }
   .lr-lines li {
-    grid-template-columns: 4rem minmax(0, 1fr);
-    padding: 0.55rem 0.5rem 0.55rem 0;
+    grid-template-columns: 2.6rem minmax(0, 1fr);
+    padding: 0.55rem 0.5rem 0.55rem 0.6rem;
     font-size: 1.0625rem;
     line-height: 1.45;
   }
   /* The timestamp's target spans the row's height and the whole gutter. */
-  .lr-ts { justify-self: stretch; text-align: right; margin-right: 0.75rem; padding: 0.15rem 0.1rem; font-size: 0.82em; }
-  .lr-ts::after { content: ""; position: absolute; inset: 0 auto 0 0; width: 4rem; }
+  .lr-ts { font-size: 0.82em; }
+  .lr-ts::after { content: ""; position: absolute; inset: 0 auto 0 0; width: 3.6rem; }
   .lr-md { font-size: 0.82rem; }
-  .lr-file { border-radius: 16px; overflow: hidden; }
+  .lr-file { overflow: hidden; }
 }
 
-/* Phones, landscape: copy and reader side by side, the reader as tall as the
-   screen, with the transcript scrolling inside it. */
-/* Any short landscape screen: the bar scrolls away instead of covering a
-   third of the height, and the section links give way. */
+/* Phones, landscape: the reader as tall as the screen, its transcript
+   scrolling inside it. */
 @media (orientation: landscape) and (max-height: 520px) {
-  .nav { position: relative; }
   .lr-created { display: none; }
-  .js .lr-player { top: 0; }
+  .js .lr-player { position: static; }
 }
-
-@media (orientation: landscape) and (max-height: 520px) and (min-width: 740px) {
-  .hero.lr-hero { padding: 0.5rem 0 1rem; }
-  .lr-hero .hero-grid {
-    grid-template-columns: minmax(0, 0.82fr) minmax(0, 1.18fr);
-    align-items: center;
-    gap: 0;
-  }
-  .lr-hero .hero-copy { padding: 0 1.25rem 0 var(--edge); }
-  .lr-hero h1 { font-size: clamp(1.9rem, min(5.2vw, 9.5vh), 2.6rem); margin-bottom: 0.6rem; }
-  .lr-hero .lead { font-size: 0.84rem; line-height: 1.45; margin-bottom: 0.85rem; }
-  .lr-hero .actions { gap: 0.55rem 1.1rem; }
-  .lr-hero .btn { padding: 0.6rem 0.9rem; font-size: 0.9rem; white-space: nowrap; }
-  .lr-hero .text-link { font-size: 0.85rem; white-space: nowrap; padding-bottom: 0.15rem; }
-  /* No room for the download details here; the Download band repeats them. */
-  .lr-hero .reqs { display: none; }
-
-  .lr-stage {
-    margin: 0;
-    padding: 0.6rem var(--edge) 0.6rem 0.75rem;
-    border-radius: 18px 0 0 18px;
-  }
-  .lr {
-    /* iOS Safari measured (iPhone 17 Pro simulator): 750 x 292 with its bars,
-       750 x 402 once a scroll hides them. The nav scrolls away too, so the hero
-       is sized to fill the large viewport exactly after that first scroll. */
-    height: calc(100lvh - 1.5rem - 1.2rem);
-    min-height: 260px;
-    gap: 0.45rem 0.75rem;
-    grid-template-columns: auto minmax(0, 1fr);
-    grid-template-rows: auto minmax(0, 1fr);
-  }
-  .lr-panels { grid-column: 1 / -1; grid-row: 2; }
-  .js .lr-tabs { justify-self: start; display: inline-flex; }
-  .lr-tabs button { flex: none; min-height: 32px; font-size: 0.8125rem; padding: 0 0.8rem; }
-  .lr-panels { min-height: 0; }
-  .lr-window, .lr-file { min-height: 0; overflow: hidden; }
-  .lr-titlebar { display: none; }
-  .lr-head { display: flex; align-items: baseline; gap: 0.75rem; padding: 0.6rem 0.9rem 0.4rem; }
+@media (orientation: landscape) and (max-height: 520px) and (min-width: 600px) {
+  .lr { height: calc(100lvh - 2rem); min-height: 260px; grid-template-rows: auto minmax(0, 1fr); }
+  .lr-panels > [hidden] { display: flex; }
+  .lr-window, .lr-file { overflow: hidden; }
+  .lr-head { display: flex; align-items: baseline; gap: 0.75rem; padding: 0.6rem 0.9rem 0.3rem; }
   .lr-title { font-size: 0.95rem; white-space: nowrap; }
-  .lr-meta { font-size: 0.72rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-
-  .js .lr-player { position: static; padding: 0.25rem 0.8rem 0.25rem 0.5rem; border-width: 1px 0; }
-  .lr-play { width: 44px; height: 36px; }
-  .lr-seek { height: 36px; }
-
-  .lr-lines { overflow-y: auto; padding: 0.35rem 0.6rem 0.35rem 0; }
-  /* The box scrolls here, so all lines are always in it. */
+  .lr-meta { display: block; font-size: 0.72rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .lr-lines { overflow-y: auto; }
   .lr-body[data-collapsed] .lr-lines li:nth-child(n+6) { display: grid; }
   .lr-body[data-collapsed] .lr-more { display: none; }
-  .lr-lines li { padding: 0.35rem 0.5rem 0.35rem 0; font-size: 0.95rem; }
+  .lr-lines li { padding-top: 0.35rem; padding-bottom: 0.35rem; font-size: 0.95rem; }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .lr-lines { scroll-behavior: auto; }
 }
 
-/* Sections -------------------------------------------------------------- */
+/* Sections shared with the Journal --------------------------------------- */
 
 .section { padding: clamp(4rem, 9vw, 7rem) 0; }
-.section-deep { background: var(--paper-deep); }
-
-.head { max-width: 36rem; }
-.head h2 {
-  font-size: clamp(2.1rem, 3.8vw, 2.9rem);
-  line-height: 1;
-  margin-bottom: 1.25rem;
-}
-.head p { color: var(--muted); }
-.head p + p { margin-top: 1rem; }
-
-/* How it works: the four steps beside one capture of the app. Steps 01 and
-   02 pick the capture (the whole row is the target); 03 and 04 are text.
-   Wide: copy left, the window right at about 62%. Narrow: copy, window,
-   steps, the plate edge to edge on phones. */
-.flow-grid { display: grid; gap: 2.5rem; }
-.flow-copy { display: contents; }
-.flow-copy .head { order: 0; }
-.flow-stage { order: 1; }
-.flow { order: 2; }
-
-.flow { display: grid; margin: 0; padding: 0; list-style: none; }
-.flow li {
-  position: relative;
-  padding: 0.8rem 0 0.8rem 1.25rem;
-  border-left: 2px solid var(--rule);
-  transition: border-color 0.15s ease;
-}
-.flow li.is-on { border-left-color: var(--wine); }
-.flow h3 {
-  display: flex;
-  align-items: baseline;
-  gap: 0.7rem;
-  margin-bottom: 0.3rem;
-  font-size: 1.06rem;
-  font-weight: 750;
-  letter-spacing: -0.01em;
-}
-.num {
-  flex: none;
-  color: var(--muted);
-  font: 500 0.75rem/1 var(--mono);
-  font-variant-numeric: tabular-nums;
-}
-.flow li.is-on .num { color: var(--wine); }
-.flow p { color: var(--muted); font-size: 0.95rem; line-height: 1.5; text-wrap: pretty; }
-.flow-pick {
-  padding: 0; border: 0; background: none;
-  color: inherit; font: inherit; letter-spacing: inherit; text-align: left;
-  cursor: pointer;
-}
-.flow-pick::after { content: ""; position: absolute; inset: 0; }
-html:not(.js) .flow-pick { pointer-events: none; }
-@media (hover: hover) {
-  .js .flow li:not(.is-on):has(.flow-pick):hover { border-left-color: var(--muted); }
-}
-
-/* No plate: the window floats on the page, lifted by its own shadow and a
-   hairline ring that follow the macOS corner radius. Nothing above it clips. */
-.flow-stage { display: grid; scroll-margin: calc(3.75rem + 1px + 1rem) 0 1rem; }
-.flow-shot { grid-area: 1 / 1; min-width: 0; margin: 0; }
-.js .flow-shot[hidden] { display: block; visibility: hidden; }
-html:not(.js) .flow-shot { grid-area: auto; }
-html:not(.js) .flow-shot + .flow-shot { margin-top: 2rem; }
-.flow-shot img {
-  width: 100%;
-  height: auto;
-  aspect-ratio: 2158 / 1358;
-  /* The window's corner radius (36 px of 2158 x 1358) as a share of the box. */
-  border-radius: 1.67% / 2.65%;
-  box-shadow:
-    0 0 0 1px rgba(45, 32, 35, 0.11),
-    0 1px 2px rgba(45, 32, 35, 0.06),
-    0 6px 16px -4px rgba(45, 32, 35, 0.10),
-    0 24px 48px -12px rgba(45, 32, 35, 0.16),
-    0 56px 96px -32px rgba(45, 32, 35, 0.22);
-}
-:root[data-theme="dark"] .flow-shot img {
-  box-shadow:
-    0 0 0 1px rgba(235, 229, 220, 0.09),
-    0 1px 2px rgba(0, 0, 0, 0.40),
-    0 6px 16px -4px rgba(0, 0, 0, 0.40),
-    0 24px 48px -12px rgba(0, 0, 0, 0.50),
-    0 56px 96px -32px rgba(0, 0, 0, 0.60);
-}
-.flow-dark { display: none; }
-:root[data-theme="dark"] .flow-light { display: none; }
-:root[data-theme="dark"] .flow-dark { display: block; }
-
-@media (max-width: 767px) {
-  .flow-grid { gap: 2rem; }
-}
-@media (min-width: 1100px) {
-  .flow-grid {
-    grid-template-columns: minmax(0, 0.6fr) minmax(0, 1fr);
-    align-items: center;
-    gap: 4.5rem;
-  }
-  .flow-copy { display: block; }
-  .flow { margin-top: 2.25rem; }
-}
-
-/* Output */
-.output-grid, .local-grid, .limits-grid {
-  display: grid;
-  gap: 3rem;
-}
-
-@media (min-width: 960px) {
-  .output-grid, .local-grid, .limits-grid { grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr); gap: 5rem; }
-}
-@media (min-width: 960px) {
-  /* The explorer needs room for its file list beside the editor. */
-  .output-grid { grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); gap: 4rem; }
-}
-
-/* Artifact explorer --------------------------------------------------------
-   One window for the three example artifacts, in the Live Reader's window
-   tokens: a file list (vertical tablist) and an editor pane per file. Wide:
-   list beside the panes, all panes in one grid cell so switching never moves
-   the page. Narrow: list above, each pane at its own height. No script: the
-   list hides and the panes stack. */
-
-.ax {
-  container-type: inline-size;
-  background: var(--win);
-  border-radius: 14px;
-  box-shadow: var(--win-shadow);
-  overflow: hidden;
-}
-.ax .ax-sprite { position: absolute; width: 0; height: 0; overflow: hidden; }
-.ax svg { flex: none; width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.3; stroke-linecap: round; stroke-linejoin: round; }
-
-.ax-titlebar {
-  display: flex;
-  align-items: center;
-  gap: 1.1rem;
-  padding: 0.75rem 1rem;
-  border-bottom: 1px solid var(--win-line);
-}
-.ax-crumb { font-weight: 700; font-size: 0.875rem; letter-spacing: -0.01em; }
-
-.ax-list { display: none; }
-.js .ax-list {
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-  padding: 0.5rem;
-  border-bottom: 1px solid var(--win-line);
-}
-.ax-list button {
-  display: flex;
-  align-items: center;
-  gap: 0.55rem;
-  min-height: 38px;
-  padding: 0.4rem 0.65rem;
-  border: 0;
-  border-radius: 8px;
-  background: transparent;
-  color: var(--ink);
-  font: 500 0.8125rem/1.3 var(--sans);
-  text-align: left;
-  cursor: pointer;
-}
-.ax-list .ax-nested { padding-left: 2rem; }
-.ax-list svg { color: var(--muted); }
-.ax-list button[aria-selected="true"] { background: var(--act-bg); font-weight: 650; }
-.ax-list button[aria-selected="true"] svg { color: var(--wine); }
-.ax-list button:focus-visible { outline-offset: 0; border-radius: 8px; }
-@media (hover: hover) {
-  .ax-list button:not([aria-selected="true"]):hover { background: var(--btn); }
-}
-@media (pointer: coarse) {
-  .ax-list button { min-height: 44px; }
-}
-
-.ax-panes { background: var(--win-raised); }
-.ax-pane:focus-visible { outline-offset: -2px; border-radius: 0; }
-html:not(.js) .ax-pane[hidden] { display: block; }
-html:not(.js) .ax-pane + .ax-pane { border-top: 1px solid var(--win-line); }
-
-.ax-bar {
-  display: flex;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 0.15rem 1rem;
-  padding: 0.65rem 1rem;
-  border-bottom: 1px solid var(--win-line);
-  background: var(--win);
-  font: 0.75rem/1.4 var(--mono);
-}
-.ax-bar span:first-child { font-weight: 600; }
-.ax-bar span:last-child { color: var(--muted); }
-
-/* Editor text: one block per source line, numbered in a gutter; long lines
-   wrap under their own text, never under the number. */
-.ax-code {
-  display: block;
-  counter-reset: ln;
-  padding: 0.85rem 1rem 1rem 0;
-  font-size: 0.78rem;
-  line-height: 1.6;
-  overflow-wrap: anywhere;
-}
-.ax-code > span {
-  display: block;
-  min-height: 1.6em;
-  padding-left: 2.6rem;
-  white-space: pre-wrap;
-}
-.ax-code > span::before {
-  counter-increment: ln;
-  content: counter(ln);
-  content: counter(ln) / "";
-  display: inline-block;
-  width: 1.75rem;
-  margin: 0 0.85rem 0 -2.6rem;
-  text-align: right;
-  color: var(--muted);
-  opacity: 0.6;
-  font-variant-numeric: tabular-nums;
-  user-select: none;
-  -webkit-user-select: none;
-}
-.j-k { color: var(--wine); }
-
-.ax-tree { margin: 0; padding: 0.4rem 1rem; list-style: none; }
-.ax-tree li {
-  display: grid;
-  grid-template-columns: 16px 7.5rem minmax(0, 1fr);
-  align-items: baseline;
-  gap: 0.25rem 0.65rem;
-  padding: 0.6rem 0;
-  font-size: 0.9rem;
-}
-.ax-tree li + li { border-top: 1px solid var(--win-line); }
-.ax-tree svg { align-self: start; margin-top: 0.2rem; color: var(--muted); }
-.ax-tree span { color: var(--muted); }
-
-@container (min-width: 34rem) {
-  .js .ax-body { display: grid; grid-template-columns: 15rem minmax(0, 1fr); }
-  .js .ax-list { border-bottom: 0; border-right: 1px solid var(--win-line); padding: 0.6rem 0.5rem; }
-  .js .ax-panes { display: grid; }
-  .js .ax-panes > * { grid-area: 1 / 1; min-width: 0; }
-  .js .ax-pane[hidden] { display: block; visibility: hidden; }
-}
-@container (max-width: 26rem) {
-  .ax-tree li { grid-template-columns: 16px minmax(0, 1fr); }
-  .ax-tree li > span { grid-column: 2; }
-}
-
-/* Local and network: two groups keyed by their dot, filled for the Mac and
-   hollow for the network. Items hang under the heading text, past the dot. */
-.zones { display: grid; gap: 2.75rem; align-self: start; }
-.zone ul { margin: 0; padding: 0 0 0 1.1rem; list-style: none; display: grid; gap: 0.7rem; }
-.zone h3 { font-size: 1rem; letter-spacing: -0.01em; margin-bottom: 1rem; }
-
-.zone-mac li { font-size: 1.08rem; }
-
-.zone-net li { color: var(--muted); font-size: 0.98rem; }
-.zone-net li span { display: block; font: 0.75rem/1.5 var(--mono); }
-
-.where { display: flex; align-items: center; gap: 0.55rem; font-weight: 700; }
-.where::before {
-  content: "";
-  width: 0.55rem; height: 0.55rem;
-  border-radius: 50%;
-  border: 2px solid var(--wine);
-}
-.where.local::before { background: var(--wine); }
-.where.net { color: var(--muted); }
-
-/* Download band --------------------------------------------------------- */
-
-.download {
-  background: var(--band);
-  color: var(--band-ink);
-  padding: clamp(4rem, 9vw, 6.5rem) 0;
-}
-.download-grid { display: grid; gap: 3rem; }
-.download h2 {
-  font-size: clamp(2.1rem, 3.8vw, 2.9rem);
-  line-height: 1;
-  margin-bottom: 1.25rem;
-  color: var(--band-ink);
-}
-.download-main p { color: var(--band-muted); max-width: 32rem; margin-bottom: 2rem; }
-
-.meta {
-  display: flex;
-  flex-wrap: wrap;
-  margin: 0 0 1.5rem;
-  padding: 0;
-  list-style: none;
-  font: 0.8rem/1.6 var(--mono);
-  color: var(--band-muted);
-}
-.meta li:not(:last-child)::after { content: "\00b7"; margin: 0 0.6em; }
-.download a:hover { color: var(--band-accent); }
-.download :focus-visible { outline-color: var(--band-ink); }
-
-.btn-light { background: var(--band-ink); color: var(--band); }
-.btn-light:hover { background: #fff; color: var(--band) !important; }
-.download .text-link { border-bottom-color: var(--band-accent); }
-
-/* Release manifest: the DMG as a file, its trust facts beneath. */
-.manifest {
-  align-self: start;
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 1.5rem 2rem;
-  padding: 0 1.5rem 1.5rem;
-  border: 1px solid var(--band-rule);
-  border-radius: var(--r-surface);
-}
-.manifest > div { min-width: 0; }
-.manifest dt { font: 0.75rem/1.6 var(--mono); color: var(--band-muted); margin-bottom: 0.3rem; }
-.manifest dd { font-size: 0.98rem; }
-.manifest a { text-decoration-color: var(--band-accent); }
-
-.manifest-file, .manifest-hash, .manifest-source { grid-column: 1 / -1; }
-.manifest-file {
-  margin: 0 -1.5rem;
-  padding: 0.85rem 1.5rem;
-  border-bottom: 1px solid var(--band-rule);
-}
-.manifest-file dd { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.25rem 1rem; }
-.manifest-file code { font-size: 0.92rem; font-weight: 600; }
-.manifest-file span { font: 0.8rem/1.9 var(--mono); color: var(--band-muted); }
-
-/* 64 hex characters, set as two even lines of 32; still one selectable string. */
-.hash {
-  display: block;
-  max-width: 32.5ch;
-  font-size: 0.86rem;
-  line-height: 1.55;
-  word-break: break-all;
-  color: var(--band-ink);
-}
-.manifest-source dd { color: var(--band-muted); font-size: 0.92rem; }
-
-@media (min-width: 960px) {
-  .download-grid { grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: 5rem; }
-}
-@media (max-width: 480px) {
-  .manifest { grid-template-columns: 1fr; padding: 0 1.2rem 1.25rem; gap: 1.25rem; }
-  .manifest-file { margin: 0 -1.2rem; padding: 0.8rem 1.2rem; }
-}
-
-/* Limitations: an aside of known edges, marked by one wine rule. */
-.limits {
-  margin: 0;
-  padding: 0.1rem 0 0.1rem 1.5rem;
-  list-style: none;
-  border-left: 2px solid var(--wine);
-  align-self: start;
-  display: grid;
-  gap: 1.15rem;
-  max-width: 34rem;
-  font-size: clamp(1.08rem, 1.5vw, 1.2rem);
-  line-height: 1.5;
-  text-wrap: pretty;
-}
-
-/* Footer ---------------------------------------------------------------- */
-
-.footer {
-  border-top: 1px solid var(--rule);
-  padding: 2rem 0 2.5rem;
-  font-size: 0.9rem;
-  color: var(--muted);
-}
-.footer-inner {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  gap: 1rem 2rem;
-}
-.footer nav { display: flex; gap: 1.5rem; }
 
 /* Journal ---------------------------------------------------------------
    A ledger of decisions, written as prose: metadata on the left, the
