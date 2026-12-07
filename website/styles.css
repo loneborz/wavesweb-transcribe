@@ -49,7 +49,6 @@
 
   /* The app capture: 1079 x 679 points. Shown at up to its point size. */
   --shot-w: min(100vw - 2 * var(--gutter), 1079px);
-  --shot-overlap: calc(var(--shot-w) * 0.629 * 0.36);
 }
 
 :root[data-theme="dark"] {
@@ -290,8 +289,10 @@ code { font-size: 0.88em; }
 
 /* Hero ------------------------------------------------------------------
    A centred stack: the brand line, one sentence, the actions, quiet facts,
-   then the app at up to its own point size. The window's lower part hangs
-   into the next field, so it rests on a surface instead of floating. */
+   then the app at up to its own point size. The homepage is one deep-paper
+   field from the top through the experience; only the wine band breaks it. */
+
+body:has(.hero) { background: var(--paper-deep); }
 
 .hero { padding: clamp(1.75rem, 4vw, 3rem) 0 0; overflow-x: clip; }
 
@@ -375,17 +376,14 @@ code { font-size: 0.88em; }
   position: relative;
   z-index: 1;
   width: var(--shot-w);
-  margin: clamp(2.75rem, 5vw, 4rem) auto calc(-1 * var(--shot-overlap));
+  margin: clamp(2.75rem, 5vw, 4rem) auto 0;
 }
 
 /* Product experience ------------------------------------------------------
-   Deep paper, entered under the hanging window. The heading and three beats
-   beside the Live Reader from 1100 px; stacked below that. */
+   The heading and three beats beside the Live Reader from 1100 px; stacked
+   below that. */
 
-.experience {
-  background: var(--paper-deep);
-  padding: calc(var(--shot-overlap) + clamp(4rem, 8vw, 6.5rem)) 0 clamp(4rem, 8vw, 6.5rem);
-}
+.experience { padding: clamp(4rem, 8vw, 6.5rem) 0; }
 
 .experience-grid { display: grid; gap: 2.5rem; }
 
