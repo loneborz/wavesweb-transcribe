@@ -28,7 +28,7 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preload" href="/fonts/cabinet-grotesk-800.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="styles.css?v=2026-12-07-field">
+<link rel="stylesheet" href="styles.css?v=2026-12-09-steps">
 <script>
   // Light unless the visitor explicitly saved dark. The OS appearance is ignored.
   (function () {
@@ -97,11 +97,30 @@
     </ul>
   </div>
 
-  <!-- A real capture of the app (demo library), 1079 x 679 points at 2x.
-       Shown at up to its point size, so the interface reads at its own scale. -->
-  <figure class="shot hero-shot">
-    <img class="shot-light" src="assets/app/record-light.webp" width="2158" height="1358" fetchpriority="high" decoding="async" alt="Wavesweb Transcribe recording the microphone and Spotify at once: a live line for each source under Voice in. Text out., the timer at 0:26, one bookmark and Stop, the title Design Review with Lisbon Team and the folder Meetings. The sidebar lists pinned and recent transcripts and folders.">
-    <img class="shot-dark" src="assets/app/record-dark.webp" width="2158" height="1358" fetchpriority="low" decoding="async" alt="Wavesweb Transcribe recording the microphone and Spotify at once: a live line for each source under Voice in. Text out., the timer at 0:26, one bookmark and Stop, the title Design Review with Lisbon Team and the folder Meetings. The sidebar lists pinned and recent transcripts and folders.">
+  <!-- One recording in three real captures of the app (demo library), each
+       903 x 520 points at 2x, lossless WebP in sRGB. Shown at up to its point
+       size. All three share one grid cell, so switching never moves the page.
+       Without JavaScript only Record shows. -->
+  <figure class="shot hero-shot" data-steps>
+    <div class="tabs" role="tablist" aria-label="From recording to transcript">
+      <button type="button" role="tab" id="step-tab-record" aria-controls="step-record" aria-selected="true"><span class="num" aria-hidden="true">1</span>Record</button>
+      <button type="button" role="tab" id="step-tab-review" aria-controls="step-review" aria-selected="false" tabindex="-1"><span class="num" aria-hidden="true">2</span>Review</button>
+      <button type="button" role="tab" id="step-tab-read" aria-controls="step-read" aria-selected="false" tabindex="-1"><span class="num" aria-hidden="true">3</span>Read</button>
+    </div>
+    <div class="steps">
+      <div role="tabpanel" id="step-record" aria-labelledby="step-tab-record">
+        <img class="shot-light" src="assets/app/hero-record-light.webp" width="1806" height="1040" fetchpriority="high" decoding="async" alt="Wavesweb Transcribe recording Safari and the microphone at once: a live line for each source under Voice in. Text out., the timer at 1:10, one bookmark and Stop, the title Weekly Product Review and the folder Meetings.">
+        <img class="shot-dark" src="assets/app/hero-record-dark.webp" width="1806" height="1040" fetchpriority="low" decoding="async" alt="Wavesweb Transcribe recording Safari and the microphone at once: a live line for each source under Voice in. Text out., the timer at 1:33, one bookmark and Stop, the title Weekly Product Review and the folder Meetings.">
+      </div>
+      <div role="tabpanel" id="step-review" aria-labelledby="step-tab-review" hidden>
+        <img class="shot-light" src="assets/app/hero-review-light.webp" width="1806" height="1040" loading="lazy" decoding="async" alt="The stopped recording Weekly Product Review waiting in the Queue: its waveform with the bookmark, a play button, Save to Meetings, Keep Audio and Choose Language.">
+        <img class="shot-dark" src="assets/app/hero-review-dark.webp" width="1806" height="1040" loading="lazy" decoding="async" alt="The stopped recording Weekly Product Review waiting in the Queue: its waveform with the bookmark, a play button, Save to Meetings, Keep Audio and Choose Language.">
+      </div>
+      <div role="tabpanel" id="step-read" aria-labelledby="step-tab-read" hidden>
+        <img class="shot-light" src="assets/app/hero-transcript-light.webp" width="1806" height="1040" loading="lazy" decoding="async" alt="The finished transcript of Weekly Product Review in English: a player, a search for language with 8 matches highlighted, and timestamped lines from 0:33 to 1:05 with bookmark 1 at 0:48.">
+        <img class="shot-dark" src="assets/app/hero-transcript-dark.webp" width="1806" height="1040" loading="lazy" decoding="async" alt="The finished transcript of Weekly Product Review in English: a player, a search for language with 8 matches highlighted, and timestamped lines from 0:33 to 1:05 with bookmark 1 at 0:48.">
+      </div>
+    </div>
   </figure>
 </section>
 
@@ -135,7 +154,7 @@
          measured from assets/weekly-product-review.m4a. -->
     <div class="lr-stage">
         <figure class="lr" data-reader>
-        <div class="lr-tabs" role="tablist" aria-label="Show the transcript">
+        <div class="tabs" role="tablist" aria-label="Show the transcript">
             <button type="button" role="tab" id="lr-tab-reader" aria-controls="lr-reader" aria-selected="true">In the app</button>
             <button type="button" role="tab" id="lr-tab-file" aria-controls="lr-file" aria-selected="false" tabindex="-1">As Markdown</button>
           </div>
@@ -262,7 +281,7 @@ Okay, let's start the weekly product review. The goal this week was to get the l
   </div>
 </footer>
 
-<script src="site.js?v=2026-12-07-redesign" defer></script>
+<script src="site.js?v=2026-12-09-steps" defer></script>
 <script src="reader.js?v=2026-12-07-reader" defer></script>
 
 </body>

@@ -47,8 +47,8 @@
   --wrap: calc(1360px + 2 * var(--gutter));
   --r-cta: 10px;
 
-  /* The app capture: 1079 x 679 points. Shown at up to its point size. */
-  --shot-w: min(100vw - 2 * var(--gutter), 1079px);
+  /* The app captures: 903 x 520 points. Shown at up to their point size. */
+  --shot-w: min(100vw - 2 * var(--gutter), 903px);
 }
 
 :root[data-theme="dark"] {
@@ -350,9 +350,9 @@ body:has(.hero) { background: var(--paper-deep); }
 .shot img {
   width: 100%;
   height: auto;
-  aspect-ratio: 2158 / 1358;
-  /* The window's corner radius (36 px of 2158 x 1358) as a share of the box. */
-  border-radius: 1.67% / 2.65%;
+  aspect-ratio: 1806 / 1040;
+  /* The window's corner radius (38 px of 1806 x 1040) as a share of the box. */
+  border-radius: 2.1% / 3.65%;
   box-shadow:
     0 0 0 1px rgba(45, 32, 35, 0.11),
     0 1px 2px rgba(45, 32, 35, 0.06),
@@ -375,8 +375,31 @@ body:has(.hero) { background: var(--paper-deep); }
 .hero-shot {
   position: relative;
   z-index: 1;
+  display: grid;
+  justify-items: center;
+  gap: 1.1rem;
   width: var(--shot-w);
   margin: clamp(2.75rem, 5vw, 4rem) auto 0;
+}
+/* Record, Review, Read: the Live Reader's switch, centred above the window. */
+.js .hero-shot .tabs { justify-self: center; }
+.hero-shot .tabs .num { margin-right: 0.5em; }
+.hero-shot .tabs [aria-selected="true"] .num { color: var(--wine); }
+/* The three steps share one cell at one ratio: switching never shifts the
+   page, and the hidden steps still load (lazily) for an instant switch. */
+.steps { display: grid; width: 100%; }
+.steps > * { grid-area: 1 / 1; min-width: 0; }
+.steps > [hidden] { display: block; visibility: hidden; }
+
+/* Phones: the main pane only (the sidebar is 526 of 1806 px), so the
+   interface reads half as large again. */
+@media (max-width: 699px) {
+  .hero-shot img {
+    aspect-ratio: 1280 / 1040;
+    object-fit: cover;
+    object-position: right center;
+    border-radius: 2.97% / 3.65%;
+  }
 }
 
 /* Product experience ------------------------------------------------------
@@ -559,15 +582,15 @@ body:has(.hero) { background: var(--paper-deep); }
 }
 
 /* View switch: a website device above the window, not app chrome. */
-.lr-tabs { display: none; }
-.js .lr-tabs {
+.tabs { display: none; }
+.js .tabs {
   display: inline-flex;
   justify-self: start;
   padding: 3px;
   border-radius: 10px;
   background: var(--tab-bg);
 }
-.lr-tabs button {
+.tabs button {
   min-height: 36px;
   padding: 0 0.95rem;
   border: 0;
@@ -577,12 +600,12 @@ body:has(.hero) { background: var(--paper-deep); }
   font: 600 0.875rem/1 var(--sans);
   cursor: pointer;
 }
-.lr-tabs button[aria-selected="true"] {
+.tabs button[aria-selected="true"] {
   background: var(--tab-on);
   color: var(--ink);
   box-shadow: 0 1px 2px rgba(0, 0, 0, 0.12), 0 0 0 0.5px rgba(0, 0, 0, 0.06);
 }
-.lr-tabs button:focus-visible { outline-offset: 1px; }
+.tabs button:focus-visible { outline-offset: 1px; }
 
 /* Both views share one grid cell, so switching never changes the height. */
 .lr-panels { display: grid; min-height: 0; }
@@ -807,7 +830,7 @@ body:has(.hero) { background: var(--paper-deep); }
    44 px targets, the player kept in reach while the lines scroll by. */
 @media (max-width: 767px) {
   .lr { gap: 0.75rem; }
-  .lr-tabs button { min-height: 40px; padding: 0 0.85rem; font-size: 0.9375rem; }
+  .tabs button { min-height: 40px; padding: 0 0.85rem; font-size: 0.9375rem; }
   /* Each view at its own height here: the file is much longer than five lines. */
   .lr-panels > [hidden] { display: none; }
 
