@@ -381,11 +381,11 @@ body:has(.hero) { background: var(--paper-deep); }
   width: var(--shot-w);
   margin: clamp(2.75rem, 5vw, 4rem) auto 0;
 }
-/* Record, Review, Read: the Live Reader's switch, centred above the window. */
+/* Record, Review, Read, Note: the Live Reader's switch, centred above the window. */
 .js .hero-shot .tabs { justify-self: center; }
 .hero-shot .tabs .num { margin-right: 0.5em; }
 .hero-shot .tabs [aria-selected="true"] .num { color: var(--wine); }
-/* The three steps share one cell at one ratio: switching never shifts the
+/* The four steps share one cell at one ratio: switching never shifts the
    page, and the hidden steps still load (lazily) for an instant switch. */
 .steps { display: grid; width: 100%; }
 .steps > * { grid-area: 1 / 1; min-width: 0; }
@@ -400,6 +400,11 @@ body:has(.hero) { background: var(--paper-deep); }
     object-position: right center;
     border-radius: 2.97% / 3.65%;
   }
+}
+/* The smallest phones: four labels without their numbers still fit. */
+@media (max-width: 379px) {
+  .hero-shot .tabs .num { display: none; }
+  .hero-shot .tabs button { padding: 0 0.7rem; }
 }
 
 /* Product experience ------------------------------------------------------

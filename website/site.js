@@ -36,7 +36,7 @@
   nav.addEventListener("focusin", function () { root.classList.remove("nav-away"); });
 })();
 
-// Homepage hero: Record, Review, Read. Tabs with arrow keys, as the Live Reader's.
+// Homepage hero: Record, Review, Read, Note. Tabs with arrow keys, as the Live Reader's.
 (function () {
   var root = document.querySelector("[data-steps]");
   if (!root) return;

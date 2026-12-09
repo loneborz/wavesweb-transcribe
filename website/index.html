@@ -28,7 +28,7 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preload" href="/fonts/cabinet-grotesk-800.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="styles.css?v=2026-12-09-steps">
+<link rel="stylesheet" href="styles.css?v=2026-12-09-note">
 <script>
   // Light unless the visitor explicitly saved dark. The OS appearance is ignored.
   (function () {
@@ -97,15 +97,16 @@
     </ul>
   </div>
 
-  <!-- One recording in three real captures of the app (demo library), each
+  <!-- One recording in four real captures of the app (demo library), each
        903 x 520 points at 2x, lossless WebP in sRGB. Shown at up to its point
-       size. All three share one grid cell, so switching never moves the page.
+       size. All four share one grid cell, so switching never moves the page.
        Without JavaScript only Record shows. -->
   <figure class="shot hero-shot" data-steps>
     <div class="tabs" role="tablist" aria-label="From recording to transcript">
       <button type="button" role="tab" id="step-tab-record" aria-controls="step-record" aria-selected="true"><span class="num" aria-hidden="true">1</span>Record</button>
       <button type="button" role="tab" id="step-tab-review" aria-controls="step-review" aria-selected="false" tabindex="-1"><span class="num" aria-hidden="true">2</span>Review</button>
       <button type="button" role="tab" id="step-tab-read" aria-controls="step-read" aria-selected="false" tabindex="-1"><span class="num" aria-hidden="true">3</span>Read</button>
+      <button type="button" role="tab" id="step-tab-note" aria-controls="step-note" aria-selected="false" tabindex="-1"><span class="num" aria-hidden="true">4</span>Note</button>
     </div>
     <div class="steps">
       <div role="tabpanel" id="step-record" aria-labelledby="step-tab-record">
@@ -119,6 +120,10 @@
       <div role="tabpanel" id="step-read" aria-labelledby="step-tab-read" hidden>
         <img class="shot-light" src="assets/app/hero-transcript-light.webp" width="1806" height="1040" loading="lazy" decoding="async" alt="The finished transcript of Weekly Product Review in English: a player, a search for language with 8 matches highlighted, and timestamped lines from 0:33 to 1:05 with bookmark 1 at 0:48.">
         <img class="shot-dark" src="assets/app/hero-transcript-dark.webp" width="1806" height="1040" loading="lazy" decoding="async" alt="The finished transcript of Weekly Product Review in English: a player, a search for language with 8 matches highlighted, and timestamped lines from 0:33 to 1:05 with bookmark 1 at 0:48.">
+      </div>
+      <div role="tabpanel" id="step-note" aria-labelledby="step-tab-note" hidden>
+        <img class="shot-light" src="assets/app/hero-note-light.webp" width="1806" height="1040" loading="lazy" decoding="async" alt="The transcript of Weekly Product Review, searched for language, with the Notes pane beside it: under Decisions, Language choice ships in beta and Folders and status are done; under Next week, Revisit the empty state and Share design feedback.">
+        <img class="shot-dark" src="assets/app/hero-note-dark.webp" width="1806" height="1040" loading="lazy" decoding="async" alt="The transcript of Weekly Product Review, searched for language, with the Notes pane beside it: under Decisions, Language choice ships in beta and Folders and status are done; under Next week, Revisit the empty state and Share design feedback.">
       </div>
     </div>
   </figure>
@@ -281,7 +286,7 @@ Okay, let's start the weekly product review. The goal this week was to get the l
   </div>
 </footer>
 
-<script src="site.js?v=2026-12-09-steps" defer></script>
+<script src="site.js?v=2026-12-09-note" defer></script>
 <script src="reader.js?v=2026-12-07-reader" defer></script>
 
 </body>
