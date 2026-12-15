@@ -30,7 +30,6 @@
   --band-ink:   #f3f0ea;
   --band-muted: #dccdc8;
   --band-accent:#e4b5bf;
-  --band-rule:  rgba(243, 240, 234, 0.18);
   --glass:      rgba(250, 246, 240, 0.62);
   --glass-line: rgba(45, 32, 35, 0.12);
   --glass-shadow: 0 14px 34px -16px rgba(74, 37, 46, 0.35);
@@ -47,14 +46,22 @@
   --wrap: calc(1360px + 2 * var(--gutter));
   --r-cta: 10px;
 
+  /* Wavesweb's three layers (wavesweb.nl/styleguide): card on canvas, pane in card. */
+  --card:       #faf8f3;
+  --pane:       #f3f0ea;
+  --card-line:  #d4c9bd;
+  --card-shadow:0 12px 28px rgba(48, 32, 35, 0.07);
+  --line-art:   #a89d96;
+  --second-wave:#7c706a;   /* app audio in the app's live waveform (doc-2) */
+  --wave-tile:  url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='10' viewBox='0 0 18 10'%3E%3Cpath d='M0 7c4.25 0 4.5-4 9-4s4.75 4 9 4' fill='none' stroke='%23000' stroke-width='2.2' stroke-linecap='round'/%3E%3C/svg%3E");
+
   /* The app captures: 903 x 520 points. Shown at up to their point size. */
-  --shot-w: min(100vw - 2 * var(--gutter), 903px);
 }
 
 :root[data-theme="dark"] {
   color-scheme: dark;
   --paper:      #171214;
-  --paper-deep: #1f191b;
+  --paper-deep: #1c1618;
   --surface:    #221b1e;
   --ink:        #ebe5dc;
   --muted:      #a89d96;
@@ -64,11 +71,16 @@
   --cta:        #8f3d4e;
   --cta-hover:  #9c4a5b;
   --band:       #36222b;
-  --band-rule:  rgba(235, 229, 220, 0.14);
   --glass:      rgba(54, 34, 43, 0.52);
   --glass-line: rgba(235, 229, 220, 0.16);
   --glass-shadow: 0 14px 34px -14px rgba(0, 0, 0, 0.7);
   --cta-shadow: 0 8px 18px rgba(0, 0, 0, 0.34);
+  --card:       #251e20;
+  --pane:       #171214;
+  --card-line:  #362f30;
+  --card-shadow:0 12px 28px rgba(0, 0, 0, 0.28);
+  --second-wave:#a99e97;
+  --line-art:   #5f5653;
 }
 
 @media (max-width: 900px) { :root { --gutter: 24px; } }
@@ -114,7 +126,7 @@ a:hover { color: var(--wine); }
   border-radius: 4px;
 }
 
-code, kbd, pre { font-family: var(--mono); }
+code, pre { font-family: var(--mono); }
 code { font-size: 0.88em; }
 
 .wrap {
@@ -157,8 +169,8 @@ code { font-size: 0.88em; }
   z-index: 5;
   display: flex;
   justify-content: center;
-  height: calc(1rem + 58px);
-  padding: 1rem 16px 0;
+  height: calc(1.5rem + 58px);
+  padding: 1.5rem 16px 0;
   pointer-events: none;
   transition: transform 0.28s ease;
 }
@@ -238,11 +250,17 @@ code { font-size: 0.88em; }
   .nav-wide { display: none !important; }
   .brand { margin-right: 0.25rem; }
 }
+@media (max-width: 419px) {
+  .nav-inner { gap: 0; padding-left: 0.9rem; }
+  .brand { gap: 0.45rem; margin-right: 0; font-size: 1rem; }
+  .nav-links a { padding: 0 0.45rem; }
+}
 @media (max-width: 359px) {
   .nav { padding-left: 8px; padding-right: 8px; }
   .nav-inner { padding-left: 0.85rem; }
   .brand { gap: 0.45rem; font-size: 1rem; }
   .nav-links a { padding: 0 0.5rem; }
+  .brand .mark { display: none; }   /* the name, Download and the theme fit 320 px */
 }
 /* Short landscape screens: the pill scrolls away with the page. */
 @media (orientation: landscape) and (max-height: 520px) {
@@ -287,26 +305,42 @@ code { font-size: 0.88em; }
   white-space: nowrap;
 }
 
+/* Wavesweb's link: the wave at rest, a straight line on hover. */
+.wave-link {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  min-height: 48px;
+  font-weight: 800;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.wave-link::before, .wave-link::after {
+  content: "";
+  position: absolute;
+  left: 0; right: 0;
+  background: var(--wave-ink, var(--wine));
+  transition: opacity 0.18s ease;
+}
+.wave-link::after { bottom: 1px; height: 10px; -webkit-mask: var(--wave-tile) repeat-x 0 0 / 18px 10px; mask: var(--wave-tile) repeat-x 0 0 / 18px 10px; }
+.wave-link::before { bottom: 5px; height: 2px; opacity: 0; }
+.wave-link:hover::after { opacity: 0; }
+.wave-link:hover::before { opacity: 1; }
+
 /* Hero ------------------------------------------------------------------
-   A centred stack: the brand line, one sentence, the actions, quiet facts,
-   then the app at up to its own point size. The homepage is one deep-paper
-   field from the top through the experience; only the wine band breaks it. */
+   The line, the sentence and the action, centred, with room around them; then
+   the four steps with the details under the window. On a 13-inch laptop the
+   first two steps and the top half of the window show, which invites the
+   scroll. The canvas is Wavesweb's deep paper. */
 
 body:has(.hero) { background: var(--paper-deep); }
+body:has(.hero) h2 { font-size: clamp(2.15rem, 3.1vw, 2.9rem); line-height: 0.98; }
 
-/* The bottom padding clears the window's shadow (it reaches about 120 px
-   below the window), so the Live Reader's switch does not sit in it. */
-.hero { padding: clamp(1.75rem, 4vw, 3rem) 0 clamp(3rem, 6vw, 6rem); overflow-x: clip; }
+.hero { padding: clamp(2.5rem, 6vw, 4rem) 0 clamp(2.5rem, 4vw, 3.5rem); overflow-x: clip; }
 
-.hero-copy {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  text-align: center;
-}
-
+.hero-copy { text-align: center; }
 .hero h1 {
-  font-size: clamp(3.1rem, 5.4vw + 0.9rem, 5.1rem);
+  font-size: clamp(3rem, 4.8vw + 0.8rem, 5.4rem);
   line-height: 0.95;
   letter-spacing: -0.025em;
 }
@@ -321,29 +355,22 @@ body:has(.hero) { background: var(--paper-deep); }
   color: var(--wine);
   padding-right: 0.04em;
 }
-
-.lead {
-  font-size: 1.08rem;
-  line-height: 1.6;
-  max-width: 34rem;
-}
-.hero .lead {
-  margin-top: 1.4rem;
-  font-size: clamp(1.06rem, 0.4vw + 0.95rem, 1.2rem);
-  max-width: 35rem;
-  text-wrap: balance;
-}
-.hero .actions { justify-content: center; margin-top: 2rem; }
+.lead { font-size: 1.08rem; line-height: 1.6; max-width: 34rem; }
+.hero .lead { font-size: clamp(1.04rem, 0.3vw + 0.94rem, 1.1rem); line-height: 1.55; text-wrap: pretty; }
+.hero-copy .lead { max-width: 36rem; margin: 1.15rem auto 0; text-wrap: balance; }
+.hero-copy .actions { justify-content: center; margin-top: 1.4rem; }
+.hero-copy .btn { padding: 0.75rem 1.25rem; font-size: 0.96rem; }
 
 .reqs {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
   gap: 0.2rem 0;
-  margin-top: 1.4rem;
+  margin-top: 1.1rem;
   padding: 0;
   list-style: none;
-  font: 0.76rem/1.6 var(--mono);
+  font-size: 0.86rem;
+  line-height: 1.6;
   color: var(--muted);
 }
 .reqs li:not(:last-child)::after { content: "\00b7"; margin: 0 0.65em; }
@@ -374,161 +401,368 @@ body:has(.hero) { background: var(--paper-deep); }
 :root[data-theme="dark"] .shot-light { display: none; }
 :root[data-theme="dark"] .shot-dark { display: block; }
 
-.hero-shot {
+/* The walkthrough. The rail is as tall as the window; the chosen step lifts
+   onto a card and carries the wave. */
+.walk { display: grid; gap: 1.25rem; margin-top: clamp(2rem, 5vw, 2.75rem); }
+.walk-rail { position: relative; z-index: 2; display: grid; }   /* above the window's shadow */
+.walk-rail button {
   position: relative;
-  z-index: 1;
-  display: grid;
-  justify-items: center;
-  gap: 1.1rem;
-  width: var(--shot-w);
-  margin: clamp(2.75rem, 5vw, 4rem) auto 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-width: 0;
+  padding: 0.9rem 1.25rem;
+  border: 1px solid transparent;
+  border-radius: 16px;
+  background: transparent;
+  color: var(--ink);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
 }
-/* Record, Review, Read, Note: the Live Reader's switch, centred above the window. */
-.js .hero-shot .tabs { justify-self: center; }
-.hero-shot .tabs .num { margin-right: 0.5em; }
-.hero-shot .tabs [aria-selected="true"] .num { color: var(--wine); }
-/* The four steps share one cell at one ratio: switching never shifts the
-   page, and the hidden steps still load (lazily) for an instant switch. */
-.steps { display: grid; width: 100%; }
-.steps > * { grid-area: 1 / 1; min-width: 0; }
-.steps > [hidden] { display: block; visibility: hidden; }
+.walk-title { display: flex; align-items: baseline; gap: 0.7rem; }
+.num { color: var(--muted); font: 500 0.8rem/1 var(--mono); font-variant-numeric: tabular-nums; }
+.walk-name {
+  position: relative;
+  padding-bottom: 0.4rem;
+  font: 700 clamp(1.3rem, 0.8vw + 0.8rem, 1.5rem)/1.1 var(--display);
+  letter-spacing: -0.01em;
+}
+.walk-name::after {
+  content: "";
+  position: absolute;
+  left: 0; bottom: -5px;
+  width: 0; height: 10px;
+  background: var(--wine);
+  -webkit-mask: var(--wave-tile) repeat-x 0 0 / 18px 10px;
+  mask: var(--wave-tile) repeat-x 0 0 / 18px 10px;
+  transition: width 0.32s ease;
+}
+.walk-copy { margin-top: 0.5rem; color: var(--muted); font-size: 0.95rem; line-height: 1.5; text-wrap: pretty; }
+.js .walk-rail [aria-selected="true"] { background: var(--card); border-color: var(--card-line); box-shadow: var(--card-shadow); }
+.js .walk-rail [aria-selected="true"] .walk-name::after { width: 100%; }
+.walk-rail [aria-selected="true"] .num { color: var(--wine); }
+@media (hover: hover) {
+  .walk-rail [aria-selected="false"]:hover { background: color-mix(in srgb, var(--card) 45%, transparent); }
+}
 
+/* The four captures share one cell at one ratio: switching never shifts the
+   page, and the hidden ones still load (lazily). The new one fades in over
+   the old, which leaves only when it is covered. */
+.steps { display: grid; width: 100%; align-self: start; }
+.steps > * { grid-area: 1 / 1; min-width: 0; position: relative; z-index: 1; transition: opacity 0.28s ease; }
+.steps > [hidden] { display: block; visibility: hidden; opacity: 0; z-index: 0; transition: opacity 0s 0.28s, visibility 0s 0.28s; }
+
+@media (min-width: 1100px) {
+  .hero { padding-top: clamp(4rem, 12svh, 8rem); }
+  .walk { grid-template-columns: minmax(17rem, 24rem) minmax(0, 860px); justify-content: center; gap: 0.9rem 1.25rem; margin-top: clamp(2.5rem, 6.2svh, 3.75rem); }
+  .walk-rail { gap: 0.25rem; }   /* four rows share the window's height */
+  .walk-rail button { padding-block: 0.5rem; }
+  .walk .reqs { grid-column: 2; margin-top: 0; font-size: 0.8rem; }
+  .walk .reqs li:not(:last-child)::after { margin: 0 0.55em; }
+}
+/* Only the chosen step is written out, beside the window and on phones. */
+@media (max-width: 699px), (min-width: 1100px) {
+  .js .walk-copy { overflow: hidden; transition: max-height 0.28s ease, margin-top 0.28s ease, opacity 0.2s ease, visibility 0.28s; }
+  .js [aria-selected="true"] .walk-copy { max-height: 7.5em; }
+  .js [aria-selected="false"] .walk-copy { max-height: 0; margin-top: 0; opacity: 0; visibility: hidden; }
+}
+@media (max-width: 1099px) {
+  .walk .steps { order: -1; }
+}
+@media (min-width: 700px) and (max-width: 1099px) {
+  .walk-rail { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.5rem; margin-top: 0.75rem; }
+  .walk-rail button { justify-content: start; padding: 1rem; }
+  .walk-copy { font-size: 0.9rem; }
+}
 /* Phones: the main pane only (the sidebar is 526 of 1806 px), so the
-   interface reads half as large again. */
+   interface reads half as large again; then the steps. */
 @media (max-width: 699px) {
-  .hero-shot img {
+  .walk .steps img {
     aspect-ratio: 1280 / 1040;
     object-fit: cover;
     object-position: right center;
     border-radius: 2.97% / 3.65%;
   }
-}
-/* The smallest phones: four labels without their numbers still fit. */
-@media (max-width: 379px) {
-  .hero-shot .tabs .num { display: none; }
-  .hero-shot .tabs button { padding: 0 0.7rem; }
+  .walk-rail { margin-top: 0.5rem; }
+  .walk-rail button { min-height: 52px; padding: 0.75rem 1rem; }
 }
 
-/* Product experience ------------------------------------------------------
-   The heading and three beats beside the Live Reader from 1100 px; stacked
-   below that. */
+/* Situations: a bento of four unequal tiles, each with something from the
+   app in it. One of them is wine. */
 
-.experience { padding: clamp(4rem, 8vw, 6.5rem) 0; }
+.uses { padding: clamp(3.5rem, 7vw, 5.5rem) 0 clamp(4rem, 8vw, 6rem); }
+.uses-head { display: grid; gap: 0.9rem; margin-bottom: clamp(1.75rem, 3vw, 2.5rem); }
+.uses-head p { color: var(--muted); font-size: 1.08rem; }
 
-.experience-grid { display: grid; gap: 2.5rem; }
-
-.experience h2, .own h2 {
-  font-size: clamp(2.15rem, 3.1vw, 2.9rem);
-  line-height: 0.98;
+.bento { display: grid; gap: 1rem; }
+.tile {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: clamp(1.1rem, 1.8vw, 1.6rem);
+  border: 1px solid var(--card-line);
+  border-radius: 16px;
+  background: var(--card);
+  box-shadow: var(--card-shadow);
 }
-.experience-lead {
-  margin-top: 1rem;
-  max-width: 28rem;
-  font-size: 1.08rem;
-  color: var(--muted);
-  text-wrap: pretty;
-}
-
-/* Three beats, line-led (the Wavesweb Werkwijze pattern): index, title, one
-   line. Rules only between items. */
-.beats {
-  display: grid;
-  margin: 2.25rem 0 0;
-  padding: 0;
-  list-style: none;
-}
-.beats li {
-  display: grid;
-  grid-template-columns: 2.25rem minmax(0, 1fr);
-  align-items: baseline;
-  padding: 1.1rem 0;
-}
-.beats li + li { border-top: 1px solid var(--rule); }
-.beats li:first-child { padding-top: 0; }
-.beats li:last-child { padding-bottom: 0; }
-.num {
-  color: var(--muted);
-  font: 500 0.8rem/1 var(--mono);
-  font-variant-numeric: tabular-nums;
-}
-.beats h3 {
-  font: 700 clamp(1.2rem, 0.6vw + 1rem, 1.4rem)/1.15 var(--display);
+.tile h3 {
+  font: 700 clamp(1.45rem, 2vw + 0.05rem, 1.85rem)/1.08 var(--display);
   letter-spacing: -0.01em;
+  text-wrap: balance;
 }
-.beats p {
-  grid-column: 2;
-  margin-top: 0.35rem;
-  max-width: 30rem;
-  color: var(--muted);
-  font-size: 0.98rem;
-  line-height: 1.55;
-  text-wrap: pretty;
+.tile > p, .tile-text p { margin-top: 0.7rem; max-width: 36rem; color: var(--muted); line-height: 1.6; text-wrap: pretty; }
+@media (min-width: 1000px) {
+  .bento { grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 1.25rem; }
+  .tile-call, .tile-langs { grid-column: span 5; }
+  .tile-lecture, .tile-interview { grid-column: span 7; }
 }
 
+/* The pane: the picture inside a tile. It takes the room that is left, so the
+   titles in a row line up. */
+.pane {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  margin-bottom: 1.4rem;
+  border: 1px solid var(--card-line);
+  border-radius: 8px;
+  background: var(--pane);
+  overflow: hidden;
+}
+.pane-row { display: flex; align-items: center; gap: 0.5rem; padding: 0.8rem 1rem; font-size: 0.84rem; }
+
+/* What to record, after the app's own row: one app, and the mic beside it. */
+.picker { flex-wrap: wrap; gap: 0.4rem; margin: 0; min-width: 0; border: 0; border-bottom: 1px solid var(--card-line); }
+.picker label { position: relative; cursor: pointer; }
+.picker input { position: absolute; inset: 0; margin: 0; opacity: 0; cursor: pointer; }
+.picker span { display: flex; align-items: center; gap: 0.4rem; min-height: 36px; padding: 0 0.75rem; border: 1px solid transparent; border-radius: 8px; color: var(--muted); font-weight: 600; transition: background-color 0.15s ease, color 0.15s ease; }
+.picker :checked + span { border-color: var(--card-line); background: var(--card); color: var(--ink); }
+.picker :focus-visible + span { outline: 2px solid var(--wine); outline-offset: 2px; }
+@media (hover: hover) { .picker label:hover span { color: var(--ink); } }
+.picker .mic { margin-left: auto; }
+.picker .mic svg { width: 16px; height: 16px; padding: 2px; border: 1.5px solid var(--muted); border-radius: 4px; fill: none; stroke: transparent; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+.picker .mic :checked + span svg { border-color: var(--cta); background: var(--cta); stroke: #fff; }
+.flow {
+  flex: 1;
+  display: grid;
+  align-items: center;
+  min-height: 9rem;
+  overflow: hidden;
+  -webkit-mask: linear-gradient(to right, transparent, #000 22%, #000 88%, transparent);
+  mask: linear-gradient(to right, transparent, #000 22%, #000 88%, transparent);
+}
+.flow svg { display: block; width: 100%; height: clamp(8rem, 15vw, 13rem); overflow: visible; }
+.flow path { fill: none; stroke-width: 2; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+.flow-mic { stroke: var(--wine); }
+.flow-app { stroke: var(--second-wave); opacity: 0.75; }
+/* It rolls as in the app. Without script it stands still; site.js starts it in
+   view, and Stop holds it. Each app gets its own stretch of the line. */
+.flow g { animation: flow 14s linear infinite paused; }
+.rec[data-on] .flow g { animation-play-state: running; }
+@keyframes flow { to { transform: translateX(-480px); } }
+.flow path { transition: transform 0.5s ease, opacity 0.25s ease; }
+.rec:has(#rec-chrome:checked) .flow-app { transform: translateX(-130px); }
+.rec:has(#rec-whatsapp:checked) .flow-app { transform: translateX(-260px); }
+.rec:has(#rec-zoom:checked) .flow-app { transform: translateX(-380px); }
+.rec:has(#rec-mic:not(:checked)) :is(.flow-mic, .key-mic) { opacity: 0; }
+
+.rec-bar { gap: 1rem; min-height: 56px; padding-block: 0.4rem; color: var(--muted); border-top: 1px solid var(--card-line); }
+.rec-bar :is(.key-mic, .key-app)::before { content: ""; display: inline-block; width: 14px; height: 2px; margin-right: 0.45rem; vertical-align: middle; background: var(--wine); }
+.rec-bar .key-app::before { background: var(--second-wave); }
+.key-mic { transition: opacity 0.25s ease; }
+.key-app b { display: none; font-weight: inherit; }
+.rec:has(#rec-safari:checked) [data-for="safari"],
+.rec:has(#rec-chrome:checked) [data-for="chrome"],
+.rec:has(#rec-whatsapp:checked) [data-for="whatsapp"],
+.rec:has(#rec-zoom:checked) [data-for="zoom"] { display: inline; }
+.rec-time { margin-left: auto; font: 500 0.82rem/1 var(--mono); color: var(--ink); font-variant-numeric: tabular-nums; }
+.rec-stop { display: none; }
+.js .rec-stop { display: grid; place-items: center; width: 44px; height: 36px; padding: 0; border: 1px solid var(--card-line); border-radius: 8px; background: var(--card); cursor: pointer; }
+.rec-stop i { width: 12px; height: 12px; border-radius: 50%; background: #d8342b; }   /* Record: the system's red */
+.rec[data-on] .rec-stop i { border-radius: 2px; background: var(--ink); }
+@media (hover: hover) { .rec-stop:hover { border-color: var(--wine); } }
+
+/* A chat as anyone knows it, in our colours. */
+.chat-bar { flex-wrap: wrap; justify-content: space-between; gap: 0.2rem 0.75rem; min-height: 44px; padding-block: 0.5rem; border-bottom: 1px solid var(--card-line); }
+.chat-bar > span { padding: 0.15rem 0.6rem; border: 1px solid var(--card-line); border-radius: 999px; background: var(--card); color: var(--wine); font-size: 0.78rem; font-weight: 600; white-space: nowrap; }
+@media (max-width: 359px) { .chat-bar > span { padding-inline: 0.45rem; font-size: 0.72rem; } }
+.chat-log { flex: 1; display: flex; flex-direction: column; justify-content: center; gap: 0.9rem; padding: 1rem; font-size: 0.95rem; line-height: 1.5; }
+.chat-you { align-self: flex-end; max-width: min(29rem, 92%); padding: 0.7rem 0.8rem 0.75rem; border-radius: 14px 14px 4px 14px; background: var(--cta); color: #fff; }
+.chat-file { display: flex; align-items: center; gap: 0.5rem; width: fit-content; margin-bottom: 0.5rem; padding: 0.25rem 0.65rem; border-radius: 8px; background: rgba(255, 255, 255, 0.16); font-size: 0.8rem; }
+.chat-file svg { flex: none; }
+.chat-file i { font-style: normal; white-space: nowrap; }
+.chat-file svg, .chat-ask svg { width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+.chat-ai { max-width: 36rem; }
+.chat-ai ul { margin: 0.4rem 0 0; padding-left: 1.1rem; }
+.chat-ai li { margin-top: 0.2rem; }
+.chat-ai li::marker { color: var(--wine); }
+.chat-ask { display: flex; align-items: center; justify-content: space-between; margin: 0 0.75rem 0.75rem; padding: 0.3rem 0.3rem 0.3rem 0.9rem; border: 1px solid var(--card-line); border-radius: 12px; background: var(--card); color: var(--muted); font-size: 0.9rem; }
+.chat-ask i { display: grid; place-items: center; width: 30px; height: 30px; border-radius: 8px; background: var(--cta); color: #fff; }
+
+.talk { min-height: 15rem; }
+.talk-main { flex: 1; display: flex; flex-direction: column; min-width: 0; padding: 1rem 1.1rem 1.1rem; }
+/* The interview as one line, with its bookmarks on it. */
+.marks { display: none; }
+.js .marks { position: relative; display: block; height: 44px; }
+.marks::before { content: ""; position: absolute; left: 0; right: 0; top: 21px; height: 2px; border-radius: 1px; background: var(--card-line); }
+.marks button {
+  position: absolute;
+  top: 0;
+  width: 44px; height: 44px;
+  margin-left: -22px;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+.marks button span {
+  display: grid;
+  place-items: center;
+  width: 28px; height: 28px;
+  margin: auto;
+  border: 1.5px solid var(--wine);
+  border-radius: 7px;
+  background: var(--pane);
+  color: var(--wine);
+  font: 500 0.8rem/1 var(--mono);
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+.marks [aria-selected="true"] span { background: var(--cta); border-color: var(--cta); color: #fff; }
+@media (hover: hover) { .marks [aria-selected="false"]:hover span { background: var(--act-bg); } }
+.quotes { display: grid; flex: 1; align-items: center; margin-top: 0.5rem; }
+.quotes ol { grid-area: 1 / 1; margin: 0; padding: 0; list-style: none; }
+.quotes [hidden] { display: block; visibility: hidden; }
+.quotes li { display: grid; grid-template-columns: 2.9rem minmax(0, 1fr); align-items: baseline; padding: 0.6rem 0.8rem 0.6rem 0.9rem; color: var(--muted); line-height: 1.45; }
+.quotes .is-marked { border-radius: 6px; background: var(--act-bg); box-shadow: inset 4px 0 0 var(--wine); color: var(--ink); font: 700 clamp(1.1rem, 0.4vw + 0.85rem, 1.2rem)/1.35 var(--display); letter-spacing: -0.01em; }
+.q-time { font: 0.8rem/1.4 var(--sans); letter-spacing: 0; font-variant-numeric: tabular-nums; color: var(--muted); }
+.is-marked .q-time { color: var(--wine); }
+.talk-notes { padding: 1rem 1.1rem; border-top: 1px solid var(--card-line); background: var(--card); font-size: 0.92rem; line-height: 1.45; }
+.talk-notes p { font-weight: 700; }
+.stack { display: grid; }
+.stack > * { grid-area: 1 / 1; }
+.stack > [hidden] { display: block; visibility: hidden; }
+.talk-notes ul { margin: 0.5rem 0 0; padding-left: 1.05rem; }
+.talk-notes li { margin-top: 0.35rem; }
+.talk-notes li::marker { color: var(--wine); }
+@media (min-width: 620px) {
+  .talk { flex-direction: row; }
+  .talk-notes { flex: 0 0 37%; border-top: 0; border-left: 1px solid var(--card-line); }
+}
+
+.tile-langs { background: var(--band); border-color: transparent; color: var(--band-ink); }
+.tile-langs > p { color: var(--band-muted); }
+.pills { display: flex; flex-wrap: wrap; gap: 0.45rem; margin: 1.5rem 0; padding: 0; list-style: none; }
+.pills li { padding: 0.42rem 0.8rem; border: 1px solid color-mix(in srgb, var(--band-ink) 30%, transparent); border-radius: 999px; font-weight: 600; font-size: 0.92rem; line-height: 1.4; }
+.engines { display: grid; gap: 0.6rem; margin-top: auto; }
+.engines div { padding: 0.85rem 1rem; border-radius: 8px; background: color-mix(in srgb, var(--band-ink) 9%, transparent); }
+.engines dt { font-weight: 700; }
+.engines dd { color: var(--band-muted); font-size: 0.92rem; line-height: 1.45; }
+
+/* The reader, on the same ground as the rest. */
+
+.experience { padding: clamp(0.5rem, 1.5vw, 1.25rem) 0 clamp(0.5rem, 2vw, 1.5rem); }
+.experience-grid { display: grid; gap: 2.5rem; }
+.experience-lead { margin-top: 1rem; max-width: 28rem; font-size: 1.08rem; color: var(--muted); text-wrap: pretty; }
+.keys { display: grid; margin-top: 2rem; max-width: 28rem; }
+.keys div { display: grid; grid-template-columns: 4.2rem minmax(0, 1fr); align-items: center; gap: 0.75rem; padding: 0.6rem 0; }
+.keys div + div { border-top: 1px solid var(--rule); }
+.keys dd { color: var(--muted); font-size: 0.95rem; line-height: 1.45; }
+kbd {
+  display: inline-block;
+  padding: 0.2rem 0.5rem;
+  border: 1px solid var(--card-line);
+  border-bottom-width: 2px;
+  border-radius: 6px;
+  background: var(--card);
+  color: var(--ink);
+  font: 500 0.84rem/1.3 var(--sans);
+  white-space: nowrap;
+}
 @media (min-width: 700px) and (max-width: 1099px) {
-  /* Three across above the reader. */
-  .beats { grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 1.75rem; }
-  .beats li { display: block; padding: 0; }
-  .beats li + li { border-top: 0; border-left: 1px solid var(--rule); padding-left: 1.75rem; }
-  .beats .num { display: block; margin-bottom: 0.6rem; }
+  .keys { grid-template-columns: 1fr 1fr; column-gap: 2rem; max-width: none; }
+  .keys div:nth-child(2) { border-top: 0; }
 }
 @media (min-width: 1100px) {
-  .experience-grid {
-    grid-template-columns: minmax(0, 0.72fr) minmax(0, 1.28fr);
-    align-items: center;
-    gap: clamp(3rem, 5vw, 5rem);
-  }
+  .experience-grid { grid-template-columns: minmax(0, 0.72fr) minmax(0, 1.28fr); align-items: center; gap: clamp(3rem, 5vw, 5rem); }
 }
 
-/* Ownership ------------------------------------------------------------- */
+/* Four reasons, four across: a small picture of each, then the words. */
 
-.own {
+.perks { padding: clamp(4rem, 8vw, 6rem) 0 0; }
+.perk-list { display: grid; gap: 1rem; margin: clamp(1.75rem, 3vw, 2.5rem) 0 0; padding: 0; list-style: none; }
+.perk-list li { min-width: 0; padding: clamp(1.1rem, 1.5vw, 1.35rem); border: 1px solid var(--card-line); border-radius: 16px; background: var(--card); box-shadow: var(--card-shadow); }
+.perk-pic { display: flex; align-items: center; justify-content: center; gap: 0.9rem; height: 7rem; margin-bottom: 1.25rem; border: 1px solid var(--card-line); border-radius: 8px; background: var(--pane); }
+.perk-pic svg { width: 200px; height: 64px; fill: none; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+.perk-pic .perk-arrow { width: 24px; height: 16px; stroke-width: 2; }
+.p-wine { stroke: var(--wine); stroke-width: 4; }
+.p-ink { stroke: var(--line-art); }
+.p-soft { stroke: var(--muted); stroke-width: 2; }
+.perk-pic kbd { padding: 0.5rem 0.8rem; border-bottom-width: 3px; border-radius: 9px; font-size: 1.15rem; }
+.perk-pic strong { color: var(--wine); font: 800 3.9rem/1 var(--display); letter-spacing: -0.04em; }
+.perk-list h3 { font: 700 clamp(1.25rem, 0.5vw + 0.95rem, 1.45rem)/1.15 var(--display); letter-spacing: -0.01em; text-wrap: balance; }
+.perk-list li > p { margin-top: 0.6rem; max-width: 34rem; color: var(--muted); line-height: 1.6; text-wrap: pretty; }
+@media (min-width: 640px) { .perk-list { grid-template-columns: 1fr 1fr; } }
+@media (min-width: 1100px) { .perk-list { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.25rem; } }
+
+/* Questions: native details, rules only between them (Wavesweb's FaqList). */
+
+.faq { padding: clamp(4rem, 8vw, 6rem) 0; }
+.faq-grid { display: grid; gap: 1.5rem; }
+.faq-more { margin-top: 0.8rem; color: var(--muted); }
+.faq-more a { margin-left: 0.3rem; color: var(--ink); }
+.faq details + details { border-top: 1px solid var(--rule); }
+.faq summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  min-height: 60px;
+  padding: 0.8rem 0;
+  font: 700 clamp(1.15rem, 0.8vw + 0.9rem, 1.35rem)/1.25 var(--display);
+  letter-spacing: -0.01em;
+  list-style: none;
+  cursor: pointer;
+}
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::after {
+  content: "";
+  flex: none;
+  width: 16px; height: 16px;
+  margin-right: 0.25rem;
+  background: linear-gradient(var(--wine) 0 0) center / 16px 2px no-repeat, linear-gradient(var(--wine) 0 0) center / 2px 16px no-repeat;
+  transition: transform 0.2s ease;
+}
+.faq details[open] summary::after { transform: rotate(45deg); }
+@media (hover: hover) { .faq summary:hover { color: var(--wine); } }
+.faq details p { max-width: 42rem; padding: 0 2.5rem 1.5rem 0; color: var(--muted); text-wrap: pretty; }
+@media (min-width: 960px) {
+  .faq-grid { grid-template-columns: minmax(0, 0.72fr) minmax(0, 1.28fr); gap: clamp(3rem, 5vw, 5rem); }
+}
+
+/* Closing: one line, one action, on the wine. */
+
+.close { padding-bottom: clamp(2rem, 4vw, 3rem); }
+.close-bar {
+  --wave-ink: var(--band-accent);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.25rem 2.5rem;
+  padding: clamp(1.5rem, 2.6vw, 2.25rem) clamp(1.25rem, 3vw, 2.75rem);
+  border-radius: 16px;
   background: var(--band);
   color: var(--band-ink);
-  padding: clamp(4rem, 8vw, 6.5rem) 0;
 }
-.own-grid { display: grid; gap: 3rem; }
-.own h2 { color: var(--band-ink); margin-bottom: 1.4rem; }
-.own-copy p { max-width: 33rem; color: var(--band-muted); font-size: 1.05rem; line-height: 1.6; }
-.own-copy p + p { margin-top: 0.9rem; }
-.own-copy .own-note { font-size: 0.92rem; }
-.own .actions { margin-top: 2.25rem; }
-.own a:hover { color: var(--band-accent); }
-.own :focus-visible { outline-color: var(--band-ink); }
-.own .text-link { border-bottom-color: var(--band-accent); }
-
+body:has(.hero) .close h2 { font-size: clamp(1.65rem, 2.35vw, 2.15rem); line-height: 1.05; }
+.close a:hover { color: var(--band-accent); }
+.close :focus-visible { outline-color: var(--band-ink); }
 .btn-light { background: var(--band-ink); color: var(--band); }
 .btn-light:hover { background: #fff; color: var(--band) !important; }
 :root[data-theme="dark"] .btn-light { color: #36222b; }
-
-/* The folder in Finder, as plain mono lines: what the app writes, nothing
-   drawn around it. Nesting is a hairline on the left. */
-.tree { align-self: center; min-width: 0; }
-.tree figcaption {
-  margin-bottom: 1rem;
-  font: 500 0.72rem/1.5 var(--mono);
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--band-muted);
-}
-.tree ul { margin: 0; padding: 0; list-style: none; }
-.tree ul ul { margin: 0.45rem 0 0 0.35rem; padding-left: 1.1rem; border-left: 1px solid var(--band-rule); }
-.tree li {
-  font: 0.86rem/1.5 var(--mono);
-  color: var(--band-ink);
-}
-.tree li + li { margin-top: 0.45rem; }
-.tree-dir { color: var(--band-muted); }
-.tree li > span:first-child { color: var(--band-ink); }
-.tree li > span + span { display: block; color: var(--band-muted); font-size: 0.76rem; }
-
-@media (min-width: 560px) {
-  .tree li:not(.tree-dir) { display: flex; justify-content: space-between; gap: 1.5rem; }
-  .tree li > span + span { display: inline; white-space: nowrap; font-size: 0.8rem; }
-}
-@media (min-width: 960px) {
-  .own-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 0.95fr); gap: clamp(3rem, 6vw, 6rem); }
-}
 
 /* Footer ---------------------------------------------------------------- */
 
@@ -552,7 +786,7 @@ body:has(.hero) { background: var(--paper-deep); }
 
 /* Live Reader ------------------------------------------------------------
    The app's reader as a web demo: real audio, clickable timestamps and lines,
-   the playing line, follow-along, In the app / As Markdown. reader.js drives
+   the playing line, follow-along, In the app / As Markdown / On your Mac. reader.js drives
    it; without script the transcript still reads, and the player and switch
    hide. Drawn after the 0.10 reader: title and metadata, a borderless player
    strip, then the transcript edge to edge under a hairline, quiet timestamps
@@ -570,9 +804,9 @@ body:has(.hero) { background: var(--paper-deep); }
   --tab-on:     #fdfcfa;
 }
 :root[data-theme="dark"] {
-  --win:        #221b1e;
+  --win:        #251e20;
   --win-line:   rgba(235, 229, 220, 0.1);
-  --win-shadow: 0 0 0 1px rgba(0, 0, 0, 0.8), inset 0 0 0 1px rgba(235, 229, 220, 0.07), 0 30px 60px -24px rgba(0, 0, 0, 0.8);
+  --win-shadow: 0 0 0 1px #3d3536, 0 30px 60px -24px rgba(0, 0, 0, 0.8);
   --act-bg:     rgba(215, 163, 173, 0.14);
   --track:      rgba(235, 229, 220, 0.16);
   --tab-bg:     rgba(0, 0, 0, 0.3);
@@ -824,6 +1058,24 @@ body:has(.hero) { background: var(--paper-deep); }
 .md-h { color: var(--wine); font-weight: 600; }
 .md-k { font-weight: 600; }
 
+/* On your Mac: the same transcript as its folder in Finder. */
+.tree { flex: 1; padding: 1rem 1.1rem; }
+.f-icon { flex: none; width: 17px; height: 17px; fill: none; stroke: var(--wine); stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; }
+.tree-path { display: flex; align-items: center; gap: 0.6rem; font: 500 0.88rem/1.5 var(--mono); }
+.tree-sub { margin: 0.45rem 0 0 1.6rem; }
+.tree ul { margin: 0.6rem 0 0 1.6rem; padding: 0; list-style: none; }
+.tree li { display: grid; grid-template-columns: 17px minmax(0, 1fr); align-items: center; column-gap: 0.6rem; padding: 0.55rem 0 0.55rem 1.6rem; font: 0.86rem/1.45 var(--mono); }
+.tree li + li { border-top: 1px solid var(--win-line); }
+.tree li span:last-child { grid-column: 2; color: var(--muted); font: 0.84rem/1.45 var(--sans); }
+@media (max-width: 559px) {
+  .tree-sub, .tree ul { margin-left: 0; }
+  .tree li { padding-left: 0; }
+}
+@media (min-width: 560px) {
+  .tree li { grid-template-columns: 17px minmax(0, 1fr) auto; }
+  .tree li span:last-child { grid-column: 3; }
+}
+
 /* Desktop and tablet: the window at its content's height, capped by the
    screen; past the cap the transcript scrolls inside. */
 @media (min-width: 768px) {
@@ -903,6 +1155,9 @@ body:has(.hero) { background: var(--paper-deep); }
   .lr-md { font-size: 0.82rem; }
   .lr-file { overflow: hidden; }
 }
+
+/* Three tabs on the smallest phones. */
+@media (max-width: 379px) { .lr .tabs button { padding: 0 0.4rem; font-size: 0.8rem; white-space: nowrap; } }
 
 /* Phones, landscape: the reader as tall as the screen, its transcript
    scrolling inside it. */

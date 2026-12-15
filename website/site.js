@@ -36,28 +36,59 @@
   nav.addEventListener("focusin", function () { root.classList.remove("nav-away"); });
 })();
 
-// Homepage hero: Record, Review, Read, Note. Tabs with arrow keys, as the Live Reader's.
-(function () {
-  var root = document.querySelector("[data-steps]");
-  if (!root) return;
+// Homepage: the four steps in the hero and the bookmarks in the interview card.
+// Tabs with the arrow keys, Home and End.
+document.querySelectorAll("[data-steps]").forEach(function (root) {
   var tabs = Array.prototype.slice.call(root.querySelectorAll('[role="tab"]'));
   function select(tab) {
     tabs.forEach(function (t) {
       var on = t === tab;
       t.setAttribute("aria-selected", on ? "true" : "false");
       t.tabIndex = on ? 0 : -1;
-      document.getElementById(t.getAttribute("aria-controls")).hidden = !on;
+      t.getAttribute("aria-controls").split(" ").forEach(function (id) {
+        document.getElementById(id).hidden = !on;
+      });
     });
   }
   tabs.forEach(function (t, i) {
     t.addEventListener("click", function () { select(t); });
     t.addEventListener("keydown", function (e) {
-      var d = e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0;
-      if (!d) return;
+      var n = {
+        ArrowRight: i + 1, ArrowDown: i + 1, ArrowLeft: i - 1, ArrowUp: i - 1,
+        Home: 0, End: tabs.length - 1
+      }[e.key];
+      if (n === undefined) return;
       e.preventDefault();
-      var n = tabs[(i + d + tabs.length) % tabs.length];
+      n = tabs[(n + tabs.length) % tabs.length];
       select(n);
       n.focus();
     });
   });
+});
+
+// Homepage: the recording card. Its lines roll and its clock runs while it is on
+// screen, until the visitor presses Stop. Reduced motion starts it stopped.
+(function () {
+  var root = document.querySelector("[data-rec]");
+  if (!root || !("IntersectionObserver" in window)) return;
+  var button = root.querySelector("[data-rec-toggle]");
+  var time = root.querySelector("[data-rec-time]");
+  var seconds = 724, timer = null, seen = false;
+  var wanted = !matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function update() {
+    var on = wanted && seen;
+    root.toggleAttribute("data-on", on);
+    button.setAttribute("aria-label", wanted ? "Stop the moving lines" : "Let the lines move");
+    clearInterval(timer);
+    if (on) timer = setInterval(function () {
+      seconds += 1;
+      time.textContent = Math.floor(seconds / 60) + ":" + String(seconds % 60).padStart(2, "0");
+    }, 1000);
+  }
+  button.addEventListener("click", function () { wanted = !wanted; update(); });
+  new IntersectionObserver(function (entries) {
+    seen = entries[entries.length - 1].isIntersecting;
+    update();
+  }).observe(root);
+  update();
 })();

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Wavesweb Transcribe - Voice in. Text out.</title>
-<meta name="description" content="A native Mac app that turns recordings, audio and video into timestamped Markdown, transcribed on your Mac. Free and open source.">
+<meta name="description" content="A calm, local transcription workspace for your Mac. Recordings, audio and video become clean text, ready for your own notes and AI tools. Free and open source.">
 <meta name="theme-color" content="#f3f0ea">
 <link rel="canonical" href="https://transcribe.wavesweb.nl/">
 <meta property="og:type" content="website">
@@ -12,7 +12,7 @@
 <meta property="og:locale" content="en_US">
 <meta property="og:url" content="https://transcribe.wavesweb.nl/">
 <meta property="og:title" content="Wavesweb Transcribe - Voice in. Text out.">
-<meta property="og:description" content="A native Mac app that turns recordings, audio and video into timestamped Markdown, transcribed on your Mac.">
+<meta property="og:description" content="A calm, local transcription workspace for your Mac. Recordings, audio and video become clean text, ready for your own notes and AI tools.">
 <meta property="og:image" content="https://transcribe.wavesweb.nl/og.png">
 <meta property="og:image:type" content="image/png">
 <meta property="og:image:width" content="1200">
@@ -20,7 +20,7 @@
 <meta property="og:image:alt" content="Wavesweb Transcribe: Voice in. Text out. The Wavesweb Transcribe window with Transcribe selected, a transcription in progress, pinned and recent transcripts and folders.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Wavesweb Transcribe - Voice in. Text out.">
-<meta name="twitter:description" content="A native Mac app that turns recordings, audio and video into timestamped Markdown, transcribed on your Mac.">
+<meta name="twitter:description" content="A calm, local transcription workspace for your Mac. Recordings, audio and video become clean text, ready for your own notes and AI tools.">
 <meta name="twitter:image" content="https://transcribe.wavesweb.nl/og.png">
 <meta name="twitter:image:alt" content="Wavesweb Transcribe: Voice in. Text out. The Wavesweb Transcribe window with Transcribe selected, a transcription in progress, pinned and recent transcripts and folders.">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
@@ -28,7 +28,7 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preload" href="/fonts/cabinet-grotesk-800.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="styles.css?v=2026-12-09-space">
+<link rel="stylesheet" href="styles.css?v=2026-12-15-text">
 <script>
   // Light unless the visitor explicitly saved dark. The OS appearance is ignored.
   (function () {
@@ -75,40 +75,46 @@
 
 <main id="main">
 
-<!-- 1. Hero: the promise, one sentence, one action, then the app itself at
-     about its real size, on the one deep-paper field. -->
+<!-- 1. Hero: the promise and the action, then the app in four steps. The rail is
+     the page's centre: each step says what you do, and its capture shows it. -->
 <section class="hero" id="top">
   <div class="wrap hero-copy">
     <!-- The app's own brand line: one serif italic word in wine (doc-2, doc-3 Addendum 15). -->
     <h1><span>Voice in.</span> <span><em>Text</em> out.</span></h1>
-    <p class="lead">A native Mac app that turns recordings, audio and video into timestamped Markdown, transcribed on your&nbsp;Mac.</p>
+    <p class="lead">Record a call or drop in a file. Your Mac writes it down as clean text, ready for your own notes and AI&nbsp;tools.</p>
     <div class="actions">
       <a class="btn" href="https://github.com/loneborz/wavesweb-transcribe/releases/download/v0.10.0/WaveswebTranscribe-0.10.0.dmg">
         <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 19.5h14"/></svg>
         Download for Mac
       </a>
-      <a class="text-link" href="https://github.com/loneborz/wavesweb-transcribe" target="_blank" rel="noopener noreferrer">View on GitHub</a>
+      <a class="wave-link" href="https://github.com/loneborz/wavesweb-transcribe" target="_blank" rel="noopener noreferrer">View on GitHub</a>
     </div>
-    <ul class="reqs" aria-label="Download details">
-      <li>Free and open source</li>
-      <li>Version 0.10.0</li>
-      <li>macOS 26 or later, Apple silicon</li>
-      <li>Notarized by Apple</li>
-    </ul>
   </div>
 
   <!-- One recording in four real captures of the app (demo library), each
        903 x 520 points at 2x, lossless WebP in sRGB. Shown at up to its point
        size. All four share one grid cell, so switching never moves the page.
-       Without JavaScript only Record shows. -->
-  <figure class="shot hero-shot" data-steps>
-    <div class="tabs" role="tablist" aria-label="From recording to transcript">
-      <button type="button" role="tab" id="step-tab-record" aria-controls="step-record" aria-selected="true"><span class="num" aria-hidden="true">1</span>Record</button>
-      <button type="button" role="tab" id="step-tab-review" aria-controls="step-review" aria-selected="false" tabindex="-1"><span class="num" aria-hidden="true">2</span>Review</button>
-      <button type="button" role="tab" id="step-tab-read" aria-controls="step-read" aria-selected="false" tabindex="-1"><span class="num" aria-hidden="true">3</span>Read</button>
-      <button type="button" role="tab" id="step-tab-note" aria-controls="step-note" aria-selected="false" tabindex="-1"><span class="num" aria-hidden="true">4</span>Note</button>
+       Without JavaScript the steps read as a list and only Record shows. -->
+  <div class="wrap walk" data-steps>
+    <div class="walk-rail" role="tablist" aria-orientation="vertical" aria-label="From recording to notes">
+      <button type="button" role="tab" id="step-tab-record" aria-controls="step-record" aria-selected="true">
+        <span class="walk-title"><span class="num" aria-hidden="true">1</span><span class="walk-name">Record</span></span>
+        <span class="walk-copy">Pick any app on your Mac, add your own mic, and press Record. You see both of them move.</span>
+      </button>
+      <button type="button" role="tab" id="step-tab-review" aria-controls="step-review" aria-selected="false" tabindex="-1">
+        <span class="walk-title"><span class="num" aria-hidden="true">2</span><span class="walk-name">Review</span></span>
+        <span class="walk-copy">Listen back, give it a name, pick the language. Nothing is transcribed until you say so.</span>
+      </button>
+      <button type="button" role="tab" id="step-tab-read" aria-controls="step-read" aria-selected="false" tabindex="-1">
+        <span class="walk-title"><span class="num" aria-hidden="true">3</span><span class="walk-name">Read</span></span>
+        <span class="walk-copy">Find the line that matters and hear it again, or copy the full transcript for your own AI tool.</span>
+      </button>
+      <button type="button" role="tab" id="step-tab-note" aria-controls="step-note" aria-selected="false" tabindex="-1">
+        <span class="walk-title"><span class="num" aria-hidden="true">4</span><span class="walk-name">Note</span></span>
+        <span class="walk-copy">Write down what you noticed, right beside what was said. Your notes stay in a file of their own.</span>
+      </button>
     </div>
-    <div class="steps">
+    <div class="steps shot">
       <div role="tabpanel" id="step-record" aria-labelledby="step-tab-record">
         <img class="shot-light" src="assets/app/hero-record-light.webp" width="1806" height="1040" fetchpriority="high" decoding="async" alt="Wavesweb Transcribe recording Safari and the microphone at once: a live line for each source under Voice in. Text out., the timer at 1:10, one bookmark and Stop, the title Weekly Product Review and the folder Meetings.">
         <img class="shot-dark" src="assets/app/hero-record-dark.webp" width="1806" height="1040" fetchpriority="low" decoding="async" alt="Wavesweb Transcribe recording Safari and the microphone at once: a live line for each source under Voice in. Text out., the timer at 1:33, one bookmark and Stop, the title Weekly Product Review and the folder Meetings.">
@@ -126,32 +132,129 @@
         <img class="shot-dark" src="assets/app/hero-note-dark.webp?v=2026-12-09-clean" width="1806" height="1040" loading="lazy" decoding="async" alt="The transcript of Weekly Product Review with the Notes pane beside it: under Decisions, Language choice ships in beta and Folders and status are done; under Next week, Revisit the empty state and Share design feedback.">
       </div>
     </div>
-  </figure>
+    <ul class="reqs" aria-label="Download details">
+      <li>Free and open source</li>
+      <li>Version 0.10.0</li>
+      <li>macOS 26 or later, Apple silicon</li>
+      <li>Notarized by Apple</li>
+    </ul>
+  </div>
 </section>
 
-<!-- 2. The experience: three beats, and the reader to try it in. -->
+<!-- 2. Three situations, one per audience (BRAND.md), and the ten languages the
+     app lists (TranscriptionLanguage). The small pictures are drawn after the
+     app, with demo content; they are not captures. -->
+<section class="uses" id="situations" aria-labelledby="situations-title">
+  <div class="wrap">
+    <div class="uses-head">
+      <h2 id="situations-title">Calls, lectures, interviews.</h2>
+      <p>Things people say once, and you need again later.</p>
+    </div>
+    <div class="bento">
+
+      <article class="tile tile-call">
+        <div class="pane rec" data-rec>
+          <fieldset class="pane-row picker">
+            <legend class="visually-hidden">Choose what to record, as in the app</legend>
+            <label><input type="radio" name="rec-app" id="rec-safari" checked><span>Safari</span></label><label><input type="radio" name="rec-app" id="rec-chrome"><span>Chrome</span></label><label><input type="radio" name="rec-app" id="rec-whatsapp"><span>WhatsApp</span></label><label><input type="radio" name="rec-app" id="rec-zoom"><span>Zoom</span></label>
+            <label class="mic"><input type="checkbox" id="rec-mic" checked><span><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="m3.2 8.4 3.1 3.1 6.5-7"/></svg>Mic</span></label>
+          </fieldset>
+          <div class="flow" aria-hidden="true">
+            <svg viewBox="0 0 480 90" preserveAspectRatio="none" focusable="false"><g><path class="flow-app" d="M0 49.9L6 51.0L12 50.7L18 48.6L24 44.8L30 40.3L36 36.4L42 34.3L48 34.6L54 36.6L60 39.3L66 41.6L72 42.8L78 43.2L84 44.0L90 46.5L96 51.1L102 57.0L108 62.5L114 65.2L120 63.5L126 57.3L132 48.2L138 38.9L144 32.1L150 29.3L156 30.2L162 33.4L168 36.5L174 38.1L180 38.0L186 37.2L192 37.7L198 40.8L204 46.6L210 53.5L216 59.4L222 62.1L228 60.8L234 56.0L240 49.7L246 44.1L252 40.8L258 40.3L264 41.6L270 43.2L276 43.8L282 42.9L288 41.1L294 39.3L300 38.7L306 39.7L312 42.1L318 45.0L324 47.3L330 48.4L336 48.3L342 47.4L348 46.3L354 45.6L360 45.4L366 45.7L372 46.0L378 46.1L384 45.9L390 45.3L396 44.5L402 43.8L408 43.3L414 43.1L420 43.3L426 43.9L432 44.6L438 45.2L444 45.6L450 45.7L456 45.7L462 46.0L468 46.8L474 48.3L480 49.9L486 51.0L492 50.7L498 48.6L504 44.8L510 40.3L516 36.4L522 34.3L528 34.6L534 36.6L540 39.3L546 41.6L552 42.8L558 43.2L564 44.0L570 46.5L576 51.1L582 57.0L588 62.5L594 65.2L600 63.5L606 57.3L612 48.2L618 38.9L624 32.1L630 29.3L636 30.2L642 33.4L648 36.5L654 38.1L660 38.0L666 37.2L672 37.7L678 40.8L684 46.6L690 53.5L696 59.4L702 62.1L708 60.8L714 56.0L720 49.7L726 44.1L732 40.8L738 40.3L744 41.6L750 43.2L756 43.8L762 42.9L768 41.1L774 39.3L780 38.7L786 39.7L792 42.1L798 45.0L804 47.3L810 48.4L816 48.3L822 47.4L828 46.3L834 45.6L840 45.4L846 45.7L852 46.0L858 46.1L864 45.9L870 45.3L876 44.5L882 43.8L888 43.3L894 43.1L900 43.3L906 43.9L912 44.6L918 45.2L924 45.6L930 45.7L936 45.7L942 46.0L948 46.8L954 48.3L960 49.9L966 51.0L972 50.7L978 48.6L984 44.8L990 40.3L996 36.4L1002 34.3L1008 34.6L1014 36.6L1020 39.3L1026 41.6L1032 42.8L1038 43.2L1044 44.0L1050 46.5L1056 51.1L1062 57.0L1068 62.5L1074 65.2L1080 63.5L1086 57.3L1092 48.2L1098 38.9L1104 32.1L1110 29.3L1116 30.2L1122 33.4L1128 36.5L1134 38.1L1140 38.0L1146 37.2L1152 37.7L1158 40.8L1164 46.6L1170 53.5L1176 59.4L1182 62.1L1188 60.8L1194 56.0L1200 49.7L1206 44.1L1212 40.8L1218 40.3L1224 41.6L1230 43.2L1236 43.8L1242 42.9L1248 41.1L1254 39.3L1260 38.7L1266 39.7L1272 42.1L1278 45.0L1284 47.3L1290 48.4L1296 48.3L1302 47.4L1308 46.3L1314 45.6L1320 45.4L1326 45.7L1332 46.0L1338 46.1L1344 45.9L1350 45.3L1356 44.5L1362 43.8L1368 43.3L1374 43.1L1380 43.3L1386 43.9L1392 44.6L1398 45.2L1404 45.6L1410 45.7L1416 45.7L1422 46.0L1428 46.8L1434 48.3L1440 49.9"/><path class="flow-mic" d="M0 47.8L6 50.6L12 51.9L18 51.4L24 49.8L30 48.5L36 48.8L42 50.7L48 53.5L54 55.7L60 56.2L66 55.0L72 52.6L78 49.8L84 46.6L90 42.0L96 35.7L102 28.1L108 21.4L114 18.2L120 20.3L126 27.2L132 35.9L138 42.9L144 45.7L150 44.5L156 41.8L162 40.4L168 42.4L174 47.4L180 53.5L186 58.7L192 62.1L198 64.2L204 65.8L210 67.0L216 66.5L222 62.9L228 55.7L234 46.3L240 37.3L246 31.7L252 30.7L258 33.4L264 37.3L270 40.0L276 40.4L282 38.8L288 36.9L294 36.0L300 36.7L306 38.5L312 40.7L318 42.6L324 44.3L330 46.1L336 48.1L342 49.9L348 51.0L354 50.9L360 49.8L366 48.0L372 46.4L378 45.3L384 44.9L390 45.1L396 45.3L402 45.5L408 45.3L414 44.7L420 44.1L426 43.4L432 42.8L438 42.2L444 41.6L450 40.9L456 40.4L462 40.6L468 42.0L474 44.6L480 47.8L486 50.6L492 51.9L498 51.4L504 49.8L510 48.5L516 48.8L522 50.7L528 53.5L534 55.7L540 56.2L546 55.0L552 52.6L558 49.8L564 46.6L570 42.0L576 35.7L582 28.1L588 21.4L594 18.2L600 20.3L606 27.2L612 35.9L618 42.9L624 45.7L630 44.5L636 41.8L642 40.4L648 42.4L654 47.4L660 53.5L666 58.7L672 62.1L678 64.2L684 65.8L690 67.0L696 66.5L702 62.9L708 55.7L714 46.3L720 37.3L726 31.7L732 30.7L738 33.4L744 37.3L750 40.0L756 40.4L762 38.8L768 36.9L774 36.0L780 36.7L786 38.5L792 40.7L798 42.6L804 44.3L810 46.1L816 48.1L822 49.9L828 51.0L834 50.9L840 49.8L846 48.0L852 46.4L858 45.3L864 44.9L870 45.1L876 45.3L882 45.5L888 45.3L894 44.7L900 44.1L906 43.4L912 42.8L918 42.2L924 41.6L930 40.9L936 40.4L942 40.6L948 42.0L954 44.6L960 47.8"/></g></svg>
+          </div>
+          <div class="pane-row rec-bar">
+            <span class="key-mic">Your mic</span><span class="key-app"><b data-for="safari">Safari</b><b data-for="chrome">Chrome</b><b data-for="whatsapp">WhatsApp</b><b data-for="zoom">Zoom</b></span>
+            <span class="rec-time" data-rec-time aria-hidden="true">12:04</span>
+            <button type="button" class="rec-stop" data-rec-toggle aria-label="Stop the moving lines"><i aria-hidden="true"></i></button>
+          </div>
+        </div>
+        <div class="tile-text">
+          <h3>Any app on your Mac, and your own mic</h3>
+          <p>A call in Teams, a voice message in WhatsApp, a talk in Chrome. Pick the app, add your mic and record both. Two live lines show you that they’re coming in.</p>
+        </div>
+      </article>
+
+      <article class="tile tile-lecture">
+        <!-- Any chat tool, not a feature of the app: the copied transcript goes in, the gist comes out. -->
+        <div class="pane chat">
+          <div class="pane-row chat-bar"><b>This could be your ChatGPT / Claude / Gemini</b><span>1-click copy <span aria-hidden="true">→</span> paste into any app</span></div>
+          <div class="chat-log">
+            <div class="chat-you">
+              <p class="chat-file"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M9.3 1.8H4.6a1.2 1.2 0 0 0-1.2 1.2v10a1.2 1.2 0 0 0 1.2 1.2h6.8a1.2 1.2 0 0 0 1.2-1.2V5.1zm0 0v3.3h3.3"/></svg><span><b>Copied Markdown</b> <i>· x-lecture.md</i> <i>· 1:10:24</i></span></p>
+              <p>I just transcribed this lecture from X. Is it worth watching, and what are the lessons learned?</p>
+            </div>
+            <div class="chat-ai">
+              <p><b>Good thing you checked. About 70% is X.com content-mill hype and 30% is actually useful.</b> Skip the intro and pitch; here are the real takeaways:</p>
+              <ul>
+                <li>Minutes 18–26: real benchmark numbers, worth watching at 1.5×.</li>
+                <li>The “secret framework” at 42:00 is just basic prompt chaining.</li>
+                <li>Actual lesson: simple evals beat chasing new models every week.</li>
+              </ul>
+            </div>
+          </div>
+          <div class="chat-ask" aria-hidden="true"><span>Ask a follow-up</span><i><svg viewBox="0 0 16 16" focusable="false"><path d="M8 13V3.4M3.8 7.4 8 3.2l4.2 4.2"/></svg></i></div>
+        </div>
+        <div class="tile-text">
+          <h3>The “lecture” that may not be worth 70 minutes</h3>
+          <p>Copy the full transcript in one click, as clean text, and paste it into any app or AI chat you like. Ask whether the lecture is worth your evening. If it’s good, watch it. If it isn’t, you just got your hour back.</p>
+        </div>
+      </article>
+
+      <article class="tile tile-interview">
+        <div class="pane talk" data-steps>
+          <div class="talk-main">
+            <div class="marks" role="tablist" aria-label="Bookmarks in the recording">
+              <button type="button" role="tab" id="bm-tab-1" aria-controls="bm-1 bm-notes-1" aria-selected="true" style="left:24%" aria-label="Bookmark 1, 00:12:48"><span aria-hidden="true">1</span></button>
+              <button type="button" role="tab" id="bm-tab-2" aria-controls="bm-2 bm-notes-2" aria-selected="false" tabindex="-1" style="left:48%" aria-label="Bookmark 2, 00:24:15"><span aria-hidden="true">2</span></button>
+              <button type="button" role="tab" id="bm-tab-3" aria-controls="bm-3 bm-notes-3" aria-selected="false" tabindex="-1" style="left:76%" aria-label="Bookmark 3, 00:38:09"><span aria-hidden="true">3</span></button>
+            </div>
+            <div class="quotes">
+              <ol role="tabpanel" id="bm-1" aria-labelledby="bm-tab-1"><li><span class="q-time">12:41</span><span>Most people assume every planet spins faster than it orbits.</span></li><li class="is-marked"><span class="q-time">12:48</span><span>A single day on Venus is longer than its entire year — 243 Earth days to spin once, 225 to circle the Sun.</span></li><li><span class="q-time">12:56</span><span>And it spins backward, so the Sun actually rises in the west.</span></li></ol>
+              <ol role="tabpanel" id="bm-2" aria-labelledby="bm-tab-2" hidden><li><span class="q-time">24:09</span><span>Octopuses don’t run their arms from one central command.</span></li><li class="is-marked"><span class="q-time">24:15</span><span>Two-thirds of an octopus’s neurons live in its arms, so each arm can taste and react on its own.</span></li><li><span class="q-time">24:24</span><span>It’s closer to eight semi-independent minds sharing one body.</span></li></ol>
+              <ol role="tabpanel" id="bm-3" aria-labelledby="bm-tab-3" hidden><li><span class="q-time">38:02</span><span>Everyone knows sunlight takes eight minutes to reach Earth.</span></li><li class="is-marked"><span class="q-time">38:09</span><span>What they skip is that a photon takes tens of thousands of years to escape the Sun’s core before that eight-minute trip.</span></li><li><span class="q-time">38:19</span><span>It bounces off atoms over and over until it finally hits the surface.</span></li></ol>
+            </div>
+          </div>
+          <div class="talk-notes">
+            <p>Notes</p>
+            <div class="stack">
+              <ul id="bm-notes-1"><li>Venus: 1 day (243d) &gt; 1 year (225d)</li><li>Sun rises in the west</li><li>Great opener for Friday’s talk</li></ul>
+              <ul id="bm-notes-2" hidden><li>2/3 of neurons sit in the arms</li><li>Arms taste &amp; decide independently</li><li>Good analogy for distributed systems</li></ul>
+              <ul id="bm-notes-3" hidden><li>Core → surface: tens of thousands of years</li><li>Surface → Earth: 8 minutes</li><li>Save this quote</li></ul>
+            </div>
+          </div>
+        </div>
+        <h3>The sentence you know you heard</h3>
+        <p>Press <kbd>⌘B</kbd> when it happens and you’ll find it again later, to the second. Click the line to hear how it was said, and keep your own notes beside it.</p>
+      </article>
+
+      <article class="tile tile-langs" id="languages">
+        <h3>Ten languages, written down on your Mac</h3>
+        <p>Say which one is spoken and you get the raw transcript, as the engine heard it. No cloud model rewrites it or fills in the gaps.</p>
+        <ul class="pills" aria-label="Languages">
+          <li>Dutch</li><li>English</li><li>French</li><li>German</li><li>Italian</li><li>Portuguese</li><li>Russian</li><li>Spanish</li><li>Swedish</li><li>Turkish</li>
+        </ul>
+        <dl class="engines">
+          <div><dt>Apple Speech</dt><dd>Comes with macOS. The default.</dd></div>
+          <div><dt>Whisper Large V3 Turbo</dt><dd>One 1.6&nbsp;GB download, when you ask for it.</dd></div>
+        </dl>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<!-- 3. The reader, to try. -->
 <section class="experience" id="experience" aria-labelledby="experience-title">
   <div class="wrap experience-grid">
     <div class="experience-copy">
       <h2 id="experience-title">Click a line, hear it again.</h2>
-      <p class="experience-lead">Recordings keep their audio, so every line plays from its moment. Try it here.</p>
-      <ol class="beats">
-        <li>
-          <span class="num" aria-hidden="true">01</span>
-          <h3>Record or add</h3>
-          <p>Your microphone, an app’s audio, or both at once. Or drop in audio and video files.</p>
-        </li>
-        <li>
-          <span class="num" aria-hidden="true">02</span>
-          <h3>Transcribe on your Mac</h3>
-          <p>Choose the language spoken, and Whisper or Apple’s own speech recognition writes it down.</p>
-        </li>
-        <li>
-          <span class="num" aria-hidden="true">03</span>
-          <h3>Read, listen, keep</h3>
-          <p>Read it back, play a recording from any line, and keep the Markdown file.</p>
-        </li>
-      </ol>
+      <p class="experience-lead">Every recording keeps its sound. Go on, this one works: click any line, open the Markdown behind it, or see the files it leaves on your Mac.</p>
+      <dl class="keys" aria-label="Shortcuts in the app">
+        <div><dt><kbd>⌘B</kbd></dt><dd>Bookmark this moment, while you record</dd></div>
+        <div><dt><kbd>⌘F</kbd></dt><dd>Find a word in the transcript</dd></div>
+        <div><dt><kbd>⇧⌘C</kbd></dt><dd>Copy it all as Markdown</dd></div>
+        <div><dt><kbd>⇧⌘R</kbd></dt><dd>Show the files in Finder</dd></div>
+      </dl>
     </div>
 
     <!-- The Live Reader: a working web version of the app's reader. Synthetic
@@ -162,6 +265,7 @@
         <div class="tabs" role="tablist" aria-label="Show the transcript">
             <button type="button" role="tab" id="lr-tab-reader" aria-controls="lr-reader" aria-selected="true">In the app</button>
             <button type="button" role="tab" id="lr-tab-file" aria-controls="lr-file" aria-selected="false" tabindex="-1">As Markdown</button>
+            <button type="button" role="tab" id="lr-tab-folder" aria-controls="lr-folder" aria-selected="false" tabindex="-1">On your Mac</button>
           </div>
 
           <div class="lr-panels">
@@ -223,6 +327,24 @@
 Okay, let's start the weekly product review. The goal this week was to get the language choice ready for the beta. First the good news. Every file now asks which language is spoken before it starts, and the early feedback from the design team has been very positive. Second, the library. Transcripts can now be moved into folders, and the sidebar shows what it's still processing. One open question is the empty state. We agreed to keep it simple for now and look at it again next week. That's everything for the day. Thanks, everyone.</code></pre>
               <p class="lr-filebar lr-filebar-end"><span>+ Weekly Product Review.timing.json</span><span>the line times the reader uses</span></p>
             </div>
+
+            <!-- The same transcript as its folder sits in Finder: what the app writes. -->
+            <div class="lr-file lr-folder" id="lr-folder" role="tabpanel" aria-labelledby="lr-tab-folder" hidden>
+              <p class="lr-filebar"><span>Transcriptions</span><span>the folder you choose</span></p>
+              <div class="tree">
+                <p class="tree-path"><svg class="f-icon" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M1.8 12.8V3.5h4l1.5 1.7h6.9v7.6z"/></svg><span>Meetings</span></p>
+                <p class="tree-path tree-sub"><svg class="f-icon" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M1.8 12.8V3.5h4l1.5 1.7h6.9v7.6z"/></svg><span>Weekly Product Review</span></p>
+                <ul>
+            <li><svg class="f-icon" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4 1.8h5.2L12.5 5v9.2H4z"/><path d="M9 1.8V5h3.5"/></svg><span>Weekly Product Review.md</span><span>the transcript</span></li>
+            <li><svg class="f-icon" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4 1.8h5.2L12.5 5v9.2H4z"/><path d="M9 1.8V5h3.5"/></svg><span>Weekly Product Review.timing.json</span><span>the time of every line</span></li>
+            <li><svg class="f-icon" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4 1.8h5.2L12.5 5v9.2H4z"/><path d="M9 1.8V5h3.5"/></svg><span>entry.json</span><span>date, pinned, archived</span></li>
+            <li><svg class="f-icon" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M2 8h0M5 5v6M8 2.5v11M11 5v6M14 8h0"/></svg><span>Weekly Product Review.m4a</span><span>recordings only</span></li>
+            <li><svg class="f-icon" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4 1.8h5.2L12.5 5v9.2H4z"/><path d="M9 1.8V5h3.5"/></svg><span>bookmarks.json</span><span>if you set bookmarks</span></li>
+            <li><svg class="f-icon" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4 1.8h5.2L12.5 5v9.2H4z"/><path d="M9 1.8V5h3.5"/></svg><span>notes.rtf</span><span>if you write notes</span></li>
+                </ul>
+              </div>
+              <p class="lr-filebar lr-filebar-end"><span>Plain files, no database</span><span>open, back up or move them like any other</span></p>
+            </div>
           </div>
 
         </figure>
@@ -231,41 +353,96 @@ Okay, let's start the weekly product review. The goal this week was to get the l
   </div>
 </section>
 
-<!-- 3. Local processing and ownership, closed by the second download. -->
-<section class="own" id="local" aria-labelledby="local-title">
-  <div class="wrap own-grid">
-    <div class="own-copy">
-      <h2 id="local-title">Your Mac. Your files.</h2>
-      <p>Recording and transcription run on your Mac. Your audio is never uploaded, and there is no account to make.</p>
-      <p>Each transcript is a Markdown file in a folder you choose, and a recording keeps its audio right beside it. Open it in any editor, move it in Finder, keep it as long as you like.</p>
-      <p class="own-note">The one download is the Whisper model, about 1.6&nbsp;GB, fetched once when you choose it in Settings. Apple’s speech recognition uses language files that macOS installs.</p>
+<!-- 4. Four reasons, each with a small picture of itself. -->
+<section class="perks" id="why" aria-labelledby="why-title">
+  <div class="wrap">
+    <h2 id="why-title">Fast, local, and yours.</h2>
+    <ul class="perk-list">
+      <li>
+        <div class="perk-pic" aria-hidden="true">
+          <svg viewBox="0 0 200 64" focusable="false"><path class="p-wine" d="M8 27v10M18 20v24M28 11v42M38 23v18M48 5v54M58 17v30M68 25v14"/><path class="p-soft" d="M84 32h20m-6-6 6 6-6 6"/><path class="p-ink" d="M122 14h66M122 26h52M122 38h66M122 50h34"/></svg>
+        </div>
+        <h3>Fast local transcription in 10&nbsp;languages</h3>
+        <p>Recordings, audio and video become text right on your Mac. Apple silicon does the heavy lifting. You only say which language it is.</p>
+      </li>
+      <li>
+        <div class="perk-pic" aria-hidden="true"><kbd>⇧⌘C</kbd><svg class="perk-arrow" viewBox="0 0 24 16" focusable="false"><path class="p-soft" d="M2 8h20m-6-6 6 6-6 6"/></svg><kbd>⌘V</kbd></div>
+        <h3>One click to copy, paste&nbsp;anywhere</h3>
+        <p>The full transcript, as plain text that works everywhere. Your AI tool, your notes, your editor. Wherever you were going with it.</p>
+      </li>
+      <li>
+        <div class="perk-pic" aria-hidden="true">
+          <svg viewBox="0 0 200 64" focusable="false"><rect class="p-ink" x="62" y="6" width="76" height="46" rx="5"/><path class="p-ink" d="M50 58h100"/><path class="p-wine" d="M82 25v8M91 20v18M100 14v30M109 20v18M118 25v8"/></svg>
+        </div>
+        <h3>No cloud, no&nbsp;account</h3>
+        <p>Your audio and text stay on your Mac. You need a connection only to fetch a speech model or language files. After that it works offline.</p>
+      </li>
+      <li>
+        <div class="perk-pic" aria-hidden="true"><strong>€0</strong></div>
+        <h3>No monthly subscription</h3>
+        <p>This version is free to use, all of it. No trial that runs out, nothing to cancel.</p>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<!-- 5. Questions, limits included. -->
+<section class="faq" id="questions" aria-labelledby="questions-title">
+  <div class="wrap faq-grid">
+    <div>
+      <h2 id="questions-title">Fair questions.</h2>
+      <p class="faq-more">Another one? <a class="wave-link" href="mailto:info@wavesweb.nl">info@wavesweb.nl</a></p>
+    </div>
+    <div class="faq-list">
+      <details>
+        <summary>What goes over the network?</summary>
+        <p>Two downloads, and never your files. The Whisper model, about 1.6&nbsp;GB, comes from Hugging Face once, when you click Download in Settings. The language files for Apple’s speech recognition come through macOS. After that, transcribing works offline.</p>
+      </details>
+      <details>
+        <summary>Apple Speech or Whisper?</summary>
+        <p>Start with Apple’s: it’s the default and there is nothing to set up in the app. Whisper Large V3 Turbo is one switch away in Settings. The first time, your Mac needs a minute or more to prepare it. With either one you choose the language yourself, one per file.</p>
+      </details>
+      <details>
+        <summary>Which apps can I record?</summary>
+        <p>Any app that is open on your Mac, one at a time, with or without your microphone. Both go into one recording and one transcript. Do tell people that you’re recording them.</p>
+      </details>
+      <details>
+        <summary>Which files, and which Macs?</summary>
+        <p>M4A, MP3, WAV, MP4 and MOV, as files on your Mac. It doesn’t take links. You need macOS&nbsp;26 or later on Apple silicon.</p>
+      </details>
+      <details>
+        <summary>How does it work with my own AI tool?</summary>
+        <p>Copy puts the whole transcript on your clipboard as Markdown. Paste it into Claude, ChatGPT, Gemini or a model on your own Mac, or open the file itself. For Obsidian and similar tools, Settings can add a YAML block to new transcripts. The app itself never contacts an AI service. What you paste into a cloud tool does leave your Mac, so that choice stays with you.</p>
+      </details>
+      <details>
+        <summary>What happens to the audio?</summary>
+        <p>A recording is saved as an M4A beside its transcript and stays there until you remove it. Files you add stay where they are and aren’t copied, so playing from a line works for recordings only.</p>
+      </details>
+      <details>
+        <summary>What doesn’t it do?</summary>
+        <p>It doesn’t label who is speaking, and the transcript itself is read-only in the app. Whisper can drop punctuation for a stretch or write a stray word in a silence. Recordings of several hours haven’t been proven yet, so test one first. Recording an app’s audio stops when you lock the screen or close the lid.</p>
+      </details>
+      <details>
+        <summary>What’s the catch?</summary>
+        <p>There isn’t one. The app as it is today is free to use, and open source under the MIT License. Should paid extras ever come along, they will be a one-time purchase, never a subscription. It is an independent project, so there is no guaranteed support and no fixed release schedule.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- 6. One line and the second download. -->
+<section class="close" aria-labelledby="close-title">
+  <div class="wrap">
+    <div class="close-bar">
+      <h2 id="close-title">Try it on your next recording.</h2>
       <div class="actions">
         <a class="btn btn-light" href="https://github.com/loneborz/wavesweb-transcribe/releases/download/v0.10.0/WaveswebTranscribe-0.10.0.dmg">
           <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 19.5h14"/></svg>
           Download for Mac
         </a>
-        <a class="text-link" href="https://github.com/loneborz/wavesweb-transcribe/releases/tag/v0.10.0" target="_blank" rel="noopener noreferrer">Release notes</a>
+        <a class="wave-link" href="https://github.com/loneborz/wavesweb-transcribe/releases/tag/v0.10.0" target="_blank" rel="noopener noreferrer">Release notes</a>
       </div>
     </div>
-
-    <!-- The transcript above, as its folder sits in Finder: what the app writes. -->
-    <figure class="tree">
-      <figcaption>In your Transcriptions folder</figcaption>
-      <ul>
-        <li class="tree-dir">Meetings/
-          <ul>
-            <li class="tree-dir">Weekly Product Review/
-              <ul>
-                <li><span>Weekly Product Review.md</span><span>the transcript</span></li>
-                <li><span>Weekly Product Review.m4a</span><span>the recording</span></li>
-                <li><span>Weekly Product Review.timing.json</span><span>line times</span></li>
-                <li><span>entry.json</span><span>pinned, archived</span></li>
-              </ul>
-            </li>
-          </ul>
-        </li>
-      </ul>
-    </figure>
   </div>
 </section>
 
@@ -286,7 +463,7 @@ Okay, let's start the weekly product review. The goal this week was to get the l
   </div>
 </footer>
 
-<script src="site.js?v=2026-12-09-note" defer></script>
+<script src="site.js?v=2026-12-15-facts" defer></script>
 <script src="reader.js?v=2026-12-07-reader" defer></script>
 
 </body>
