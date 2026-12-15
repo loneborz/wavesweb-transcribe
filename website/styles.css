@@ -1,3 +1,4 @@
+@font-face { font-family: "Cabinet Grotesk"; font-style: normal; font-weight: 500; font-display: swap; src: url("fonts/cabinet-grotesk-500.woff2") format("woff2"); }
 @font-face { font-family: "Cabinet Grotesk"; font-style: normal; font-weight: 700; font-display: swap; src: url("fonts/cabinet-grotesk-700.woff2") format("woff2"); }
 @font-face { font-family: "Cabinet Grotesk"; font-style: normal; font-weight: 800; font-display: swap; src: url("fonts/cabinet-grotesk-800.woff2") format("woff2"); }
 @font-face { font-family: "Inter"; font-style: normal; font-weight: 100 900; font-display: swap; src: url("fonts/inter-latin.woff2") format("woff2"); }
@@ -38,8 +39,6 @@
   --display: "Cabinet Grotesk", "Inter", Aptos, "Segoe UI", system-ui, sans-serif;
   --sans:    "Inter", Aptos, "Segoe UI", system-ui, sans-serif;
   --mono:    "Plex Mono", ui-monospace, "SF Mono", Menlo, monospace;
-  /* Only for the one italic word of the brand line, as in the app (Georgia Italic). */
-  --serif:   Georgia, "Times New Roman", serif;
 
   /* Same measure as Wavesweb: min(100% - 64px, 1360px), 48px from 900px, 36px from 620px. */
   --gutter: 32px;
@@ -345,16 +344,7 @@ body:has(.hero) h2 { font-size: clamp(2.15rem, 3.1vw, 2.9rem); line-height: 0.98
   letter-spacing: -0.025em;
 }
 .hero h1 > span { display: inline-block; white-space: nowrap; }
-/* The app's treatment: the one word in Georgia Italic, in wine. */
-.hero h1 em {
-  font-family: var(--serif);
-  font-style: italic;
-  font-weight: 400;
-  font-size: 1.06em;
-  letter-spacing: -0.01em;
-  color: var(--wine);
-  padding-right: 0.04em;
-}
+.hero h1 .light { font-weight: 500; }
 .lead { font-size: 1.08rem; line-height: 1.6; max-width: 34rem; }
 .hero .lead { font-size: clamp(1.04rem, 0.3vw + 0.94rem, 1.1rem); line-height: 1.55; text-wrap: pretty; }
 .hero-copy .lead { max-width: 36rem; margin: 1.15rem auto 0; text-wrap: balance; }
