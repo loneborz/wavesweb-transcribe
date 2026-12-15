@@ -6,7 +6,6 @@
 <meta charset="utf-8">
 <title>Share image</title>
 <style>
-@font-face { font-family: Cabinet; font-weight: 500; src: url(../website/fonts/cabinet-grotesk-500.woff2); }
 @font-face { font-family: Cabinet; font-weight: 800; src: url(../website/fonts/cabinet-grotesk-800.woff2); }
 @font-face { font-family: Inter; font-weight: 100 900; src: url(../website/fonts/inter-latin.woff2); }
 * { box-sizing: border-box; margin: 0; }
@@ -15,10 +14,11 @@ body { position: relative; width: 1200px; height: 630px; overflow: hidden; backg
 .brand { display: flex; align-items: center; gap: 16px; font: 800 31px/1 Cabinet; letter-spacing: -0.01em; }
 .brand span { display: grid; place-items: center; width: 56px; height: 56px; border-radius: 14px; background: #f3f0ea; }
 .brand svg { width: 36px; height: 28px; fill: #762f3d; }
-h1 { margin-top: 40px; font: 800 130px/0.9 Cabinet; letter-spacing: -0.035em; white-space: nowrap; }
-h1 span { font-weight: 500; }
-.sub { margin-top: 30px; font-size: 34px; font-weight: 700; line-height: 1.22; letter-spacing: -0.015em; }
-.pills { display: flex; gap: 8px; margin-top: 32px; white-space: nowrap; }
+/* The site's hero line: same weight, leading and tracking. */
+h1 { margin-top: 44px; font: 800 69px/0.94 Cabinet; letter-spacing: -0.025em; white-space: nowrap; }
+h1 span { display: block; }
+.sub { margin-top: 28px; font-size: 31px; font-weight: 600; line-height: 1.2; letter-spacing: -0.015em; }
+.pills { display: flex; gap: 8px; margin-top: 36px; white-space: nowrap; }
 .pills b { padding: 11px 15px; border-radius: 99px; background: #f3f0ea; color: #4a252e; font-size: 20px; line-height: 1.2; letter-spacing: -0.01em; }
 /* Captures are 903 x 520 points. */
 .window, .notes { position: absolute; background-repeat: no-repeat; box-shadow: 0 0 0 1px rgba(0,0,0,.18), 0 30px 70px rgba(20,6,10,.55); }
@@ -28,8 +28,8 @@ h1 span { font-weight: 500; }
 </style>
 <div class="copy">
   <div class="brand"><span><svg viewBox="0 0 66 52"><rect y="19" width="6" height="14" rx="3"/><rect x="10" y="13" width="6" height="26" rx="3"/><rect x="20" y="7" width="6" height="38" rx="3"/><rect x="30" width="6" height="52" rx="3"/><rect x="40" y="7" width="6" height="38" rx="3"/><rect x="50" y="13" width="6" height="26" rx="3"/><rect x="60" y="19" width="6" height="14" rx="3"/></svg></span>Wavesweb Transcribe</div>
-  <h1>Voice <span>in.</span><br>Text <span>out.</span></h1>
-  <p class="sub">Local transcription<br>workspace for Mac.</p>
+  <h1><span>Everything<br>that was said.</span> <span>Turned into text.</span></h1>
+  <p class="sub">Locally on your Mac.</p>
   <p class="pills"><b>Any app + Mic</b><b>Folders &amp; Notes</b><b>No cloud</b></p>
 </div>
 <div class="window"></div>

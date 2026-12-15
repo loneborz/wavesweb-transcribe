@@ -1,4 +1,3 @@
-@font-face { font-family: "Cabinet Grotesk"; font-style: normal; font-weight: 500; font-display: swap; src: url("fonts/cabinet-grotesk-500.woff2") format("woff2"); }
 @font-face { font-family: "Cabinet Grotesk"; font-style: normal; font-weight: 700; font-display: swap; src: url("fonts/cabinet-grotesk-700.woff2") format("woff2"); }
 @font-face { font-family: "Cabinet Grotesk"; font-style: normal; font-weight: 800; font-display: swap; src: url("fonts/cabinet-grotesk-800.woff2") format("woff2"); }
 @font-face { font-family: "Inter"; font-style: normal; font-weight: 100 900; font-display: swap; src: url("fonts/inter-latin.woff2") format("woff2"); }
@@ -158,9 +157,9 @@ code { font-size: 0.88em; }
 
 /* Navigation ------------------------------------------------------------
    The one glass surface, as on wavesweb.nl: a small floating pill with the
-   mark, Journal, GitHub, Download and the theme. Reading down moves it out of
+   mark, Use cases, Journal, GitHub, Download and the theme. Reading down moves it out of
    the way (site.js); reading up brings it back. Phones keep the mark,
-   Download and the theme; Journal and GitHub are in the footer. */
+   Download and the theme; the rest is in the footer. */
 
 .nav {
   position: sticky;
@@ -214,7 +213,7 @@ code { font-size: 0.88em; }
   text-decoration: none;
   white-space: nowrap;
 }
-.nav-links a:hover { color: var(--ink); }
+.nav-links a:hover, .nav-links [aria-current] { color: var(--ink); }
 .nav-links .nav-dl { color: var(--ink); font-weight: 700; }
 .nav-links .nav-dl:hover { color: var(--wine); }
 
@@ -245,7 +244,7 @@ code { font-size: 0.88em; }
 :root[data-theme="dark"] .icon-sun { display: none; }
 :root[data-theme="dark"] .icon-moon { display: block; }
 
-@media (max-width: 620px) {
+@media (max-width: 660px) {
   .nav-wide { display: none !important; }
   .brand { margin-right: 0.25rem; }
 }
@@ -332,23 +331,30 @@ code { font-size: 0.88em; }
    first two steps and the top half of the window show, which invites the
    scroll. The canvas is Wavesweb's deep paper. */
 
-body:has(.hero) { background: var(--paper-deep); }
+body:has(.hero, .cases) { background: var(--paper-deep); }
 body:has(.hero) h2 { font-size: clamp(2.15rem, 3.1vw, 2.9rem); line-height: 0.98; }
 
 .hero { padding: clamp(2.5rem, 6vw, 4rem) 0 clamp(2.5rem, 4vw, 3.5rem); overflow-x: clip; }
 
 .hero-copy { text-align: center; }
 .hero h1 {
-  font-size: clamp(3rem, 4.8vw + 0.8rem, 5.4rem);
-  line-height: 0.95;
+  /* Wavesweb's display size, leading and tracking; each sentence keeps to one
+     line. Phones scale it, so only the first sentence takes two. */
+  font-size: clamp(3.5rem, 2.85vw + 1.82rem, 4.4rem);
+  line-height: 0.94;
   letter-spacing: -0.025em;
 }
-.hero h1 > span { display: inline-block; white-space: nowrap; }
-.hero h1 .light { font-weight: 500; }
+.hero h1 > span { display: block; text-wrap: balance; }
+@media (max-width: 699px) { .hero h1 { font-size: min(11vw, 3.35rem); } }
 .lead { font-size: 1.08rem; line-height: 1.6; max-width: 34rem; }
 .hero .lead { font-size: clamp(1.04rem, 0.3vw + 0.94rem, 1.1rem); line-height: 1.55; text-wrap: pretty; }
-.hero-copy .lead { max-width: 36rem; margin: 1.15rem auto 0; text-wrap: balance; }
+.hero-copy .lead { max-width: 40rem; margin: 1.35rem auto 0; text-wrap: balance; }
 .hero-copy .actions { justify-content: center; margin-top: 1.4rem; }
+/* The way to the use cases: quieter than the two actions above it. */
+.quiet-link { display: inline-flex; align-items: center; gap: 0.4em; min-height: 44px; margin-top: 0.15rem; color: var(--wine); font-size: 0.95rem; font-weight: 600; text-decoration: none; }
+.quiet-link:hover { text-decoration: underline; text-decoration-thickness: 2px; }
+.quiet-link span { transition: transform 0.18s ease; }
+.quiet-link:hover span { transform: translateX(3px); }
 .hero-copy .btn { padding: 0.75rem 1.25rem; font-size: 0.96rem; }
 
 .reqs {
@@ -445,8 +451,8 @@ body:has(.hero) h2 { font-size: clamp(2.15rem, 3.1vw, 2.9rem); line-height: 0.98
 .steps > [hidden] { display: block; visibility: hidden; opacity: 0; z-index: 0; transition: opacity 0s 0.28s, visibility 0s 0.28s; }
 
 @media (min-width: 1100px) {
-  .hero { padding-top: clamp(4rem, 12svh, 8rem); }
-  .walk { grid-template-columns: minmax(17rem, 24rem) minmax(0, 860px); justify-content: center; gap: 0.9rem 1.25rem; margin-top: clamp(2.5rem, 6.2svh, 3.75rem); }
+  .hero { padding-top: clamp(3.75rem, 8svh, 7rem); }
+  .walk { grid-template-columns: minmax(17rem, 24rem) minmax(0, 860px); justify-content: center; gap: 0.9rem 1.25rem; margin-top: clamp(1.75rem, 4svh, 3.25rem); }
   .walk-rail { gap: 0.25rem; }   /* four rows share the window's height */
   .walk-rail button { padding-block: 0.5rem; }
   .walk .reqs { grid-column: 2; margin-top: 0; font-size: 0.8rem; }
@@ -747,12 +753,86 @@ kbd {
   background: var(--band);
   color: var(--band-ink);
 }
-body:has(.hero) .close h2 { font-size: clamp(1.65rem, 2.35vw, 2.15rem); line-height: 1.05; }
+body:has(.hero, .cases) .close h2 { font-size: clamp(1.65rem, 2.35vw, 2.15rem); line-height: 1.05; }
 .close a:hover { color: var(--band-accent); }
 .close :focus-visible { outline-color: var(--band-ink); }
 .btn-light { background: var(--band-ink); color: var(--band); }
 .btn-light:hover { background: #fff; color: var(--band) !important; }
 :root[data-theme="dark"] .btn-light { color: #36222b; }
+
+/* Use cases -------------------------------------------------------------
+   A library that grows: equal cards with the same three parts, a picture, a
+   title and a paragraph. The parts share their rows (subgrid), so they line up
+   across a row of cards. The page is centred, like the homepage's hero. */
+
+.cases { padding: clamp(2.5rem, 5vw, 4rem) 0 clamp(4rem, 8vw, 6rem); }
+.cases h1 { font-size: clamp(3rem, 2.85vw + 1.82rem, 4.4rem); line-height: 0.94; letter-spacing: -0.025em; text-align: center; }
+.cases .lead { max-width: 36rem; margin: 1.35rem auto 0; text-align: center; text-wrap: balance; }
+.case-list { display: grid; gap: 1.25rem; margin-top: clamp(2.25rem, 4vw, 3.25rem); padding: 0; list-style: none; }
+.case {
+  display: grid;
+  grid-row: span 3;
+  grid-template-rows: subgrid;
+  row-gap: 0;
+  overflow: hidden;
+  border: 1px solid var(--card-line);
+  border-radius: 16px;
+  background: var(--card);
+  box-shadow: var(--card-shadow);
+  scroll-margin-top: 6rem;
+}
+.case > h2, .case > p { padding-inline: clamp(1.4rem, 2vw, 1.85rem); }
+.case > h2 { padding-top: 1.6rem; font-size: clamp(1.6rem, 0.9vw + 1.05rem, 1.9rem); line-height: 1.05; }
+.case > p { padding-block: 0.85rem 1.9rem; text-wrap: pretty; }
+@media (min-width: 700px) and (max-width: 1099px) {
+  .case-list { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .case { grid-column: span 2; }
+  .case:last-child:nth-child(odd) { grid-column: 2 / span 2; }   /* same size, centred */
+}
+@media (min-width: 1100px) { .case-list { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+
+/* The pictures: one height, one measure, straight on the pane's paper. */
+.case-pic { display: grid; place-items: center; height: 14rem; padding: 0 1.4rem; background: var(--pane); font-size: 0.9rem; line-height: 1.4; }
+.case-pic > div { width: 100%; max-width: 19rem; }
+.case-pic span { color: var(--muted); }
+.case-pic svg { flex: none; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+
+.pic-marks p { position: relative; height: 2rem; margin-bottom: 0.6rem; }
+.pic-marks p span { position: absolute; left: 26.3%; display: flex; align-items: center; gap: 0.45rem; transform: translateX(-50%); color: var(--ink); font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.pic-marks p span + span { left: 73.7%; }
+.pic-marks p svg { width: 10px; height: 14px; fill: var(--wine); stroke: none; }
+.bars { display: block; width: 100%; }
+.b-soft { stroke: var(--line-art); stroke-width: 2; opacity: 0.6; }
+.b-wine { stroke: var(--wine); stroke-width: 3; }
+
+.case-pic > .pic-folders { max-width: 15rem; }
+.pic-folders p { display: flex; align-items: center; gap: 0.5rem; min-height: 2.05rem; padding: 0 0.6rem; border-radius: 8px; font-weight: 600; white-space: nowrap; }
+.pic-folders .is-open { background: var(--act-bg); }
+.pic-folders .sub { min-height: 1.8rem; padding-left: 3.75rem; gap: 0.3rem; font-size: 0.85rem; font-weight: 400; }
+.pic-folders .chev { width: 10px; height: 10px; color: var(--muted); }
+.pic-folders i { display: grid; place-items: center; width: 20px; height: 20px; border-radius: 5px; background: var(--cta); color: #fff; }
+.pic-folders i svg { width: 13px; height: 13px; fill: currentColor; stroke: none; }
+
+.pic-chat { display: grid; gap: 0.85rem; }
+.pic-chat .chat-you { justify-self: end; max-width: 16.5rem; }
+.pic-chat .chat-file { gap: 0.35rem; }
+.pic-answer { color: var(--muted); font-size: 0.84rem; }
+
+/* By day the picture stands on a warmer paper with a hairline under it, and its
+   details are drawn darker. Dark has that contrast by itself. */
+:root:not([data-theme="dark"]) .case-pic {
+  --muted: #574a49;
+  --line-art: #85766d;
+  --act-bg: rgba(118, 47, 61, 0.14);
+  border-bottom: 1px solid var(--card-line);
+  background: #ebe0d3;
+}
+:root:not([data-theme="dark"]) .b-soft { opacity: 0.85; }
+
+.invite { padding-bottom: clamp(4rem, 8vw, 6rem); text-align: center; }
+.invite h2 { max-width: 10.5em; margin-inline: auto; font-size: clamp(2.15rem, 3.1vw, 2.9rem); line-height: 0.98; }
+.invite p { max-width: 36rem; margin: 1.1rem auto 1.6rem; font-size: 1.08rem; text-wrap: balance; }
+.invite .actions { justify-content: center; }
 
 /* Footer ---------------------------------------------------------------- */
 
@@ -770,7 +850,7 @@ body:has(.hero) .close h2 { font-size: clamp(1.65rem, 2.35vw, 2.15rem); line-hei
   gap: 0.75rem 2.5rem;
 }
 .footer p { max-width: 46rem; }
-.footer nav { display: flex; gap: 1.5rem; }
+.footer nav { display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; }
 .footer nav a { font-weight: 600; color: var(--ink); text-decoration: none; }
 .footer nav a:hover { color: var(--wine); }
 

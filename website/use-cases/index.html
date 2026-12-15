@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Use cases - Wavesweb Transcribe</title>
+<meta name="description" content="Ways to use Wavesweb Transcribe: capture lectures and find the key moments again, keep a local folder for every client, or turn a long episode into text.">
+<meta name="theme-color" content="#f3f0ea">
+<link rel="canonical" href="https://transcribe.wavesweb.nl/use-cases/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Wavesweb Transcribe">
+<meta property="og:locale" content="en_US">
+<meta property="og:url" content="https://transcribe.wavesweb.nl/use-cases/">
+<meta property="og:title" content="Use cases - Wavesweb Transcribe">
+<meta property="og:description" content="Ways to use Wavesweb Transcribe: capture lectures and find the key moments again, keep a local folder for every client, or turn a long episode into text.">
+<meta property="og:image" content="https://transcribe.wavesweb.nl/share.png?v=2026-12-15-hero">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="2400">
+<meta property="og:image:height" content="1260">
+<meta property="og:image:alt" content="Wavesweb Transcribe: Everything that was said. Turned into text. Locally on your Mac. The app shows folders, a transcript with timestamps and notes.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="/fonts/cabinet-grotesk-800.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/styles.css?v=2026-12-16-cases">
+<script>
+  // Light unless the visitor explicitly saved dark. The OS appearance is ignored.
+  (function () {
+    var root = document.documentElement;
+    root.classList.add("js");
+    try {
+      if (localStorage.getItem("lt-theme") === "dark") {
+        root.setAttribute("data-theme", "dark");
+        document.querySelector('meta[name="theme-color"]').content = "#171214";
+      }
+    } catch (e) {}
+  })();
+</script>
+</head>
+<body>
+
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="nav">
+  <div class="nav-inner">
+    <a class="brand" href="/" aria-label="Wavesweb Transcribe home">
+      <svg class="mark" viewBox="0 0 66 52" width="24" height="19" aria-hidden="true" focusable="false">
+        <rect x="0" y="19" width="6" height="14" rx="3"/>
+        <rect x="10" y="13" width="6" height="26" rx="3"/>
+        <rect x="20" y="7" width="6" height="38" rx="3"/>
+        <rect x="30" y="0" width="6" height="52" rx="3"/>
+        <rect x="40" y="7" width="6" height="38" rx="3"/>
+        <rect x="50" y="13" width="6" height="26" rx="3"/>
+        <rect x="60" y="19" width="6" height="14" rx="3"/>
+      </svg>
+      <span>Wavesweb Transcribe</span>
+    </a>
+    <nav class="nav-links" aria-label="Site">
+      <a class="nav-wide" href="/use-cases/" aria-current="page">Use cases</a>
+      <a class="nav-wide" href="/journal/">Journal</a>
+      <a class="nav-wide" href="https://github.com/loneborz/wavesweb-transcribe" target="_blank" rel="noopener noreferrer">GitHub</a>
+      <a class="nav-dl" href="https://github.com/loneborz/wavesweb-transcribe/releases/download/v0.10.0/WaveswebTranscribe-0.10.0.dmg">Download</a>
+    </nav>
+    <button class="theme-toggle" type="button" data-theme-toggle aria-pressed="false" aria-label="Dark theme">
+      <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 3.2v1.9M12 18.9v1.9M3.2 12h1.9M18.9 12h1.9M5.8 5.8l1.3 1.3M16.9 16.9l1.3 1.3M5.8 18.2l1.3-1.3M16.9 7.1l1.3-1.3"/></svg>
+      <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M18.6 14.8A7.4 7.4 0 1 1 9.2 5.4a6 6 0 0 0 9.4 9.4z"/></svg>
+    </button>
+  </div>
+</header>
+
+<main id="main">
+
+<!-- Every card has the same three parts: a small picture, a title about the
+     moment, and one short paragraph. To add one, copy a whole <li class="case">
+     and give it its own id. The pictures are drawn after the app, with demo
+     content. Only features of the released app. -->
+<section class="cases" id="top" aria-labelledby="cases-title">
+  <div class="wrap">
+    <h1 id="cases-title">Use cases.</h1>
+    <p class="lead">Everyday moments worth having in writing. Recorded and transcribed on your Mac.</p>
+    <ul class="case-list" role="list">
+      <li class="case" id="lecture">
+        <div class="case-pic" role="img" aria-label="A recording’s timeline with two bookmarks, 1 at 18:00 and 2 at 52:00.">
+          <div class="pic-marks" aria-hidden="true">
+            <p><span><svg viewBox="0 0 10 14" aria-hidden="true"><path d="M1.5 0h7A1.5 1.5 0 0 1 10 1.5V14L5 10.2 0 14V1.5A1.5 1.5 0 0 1 1.5 0z"/></svg>1 · 18:00</span><span><svg viewBox="0 0 10 14" aria-hidden="true"><path d="M1.5 0h7A1.5 1.5 0 0 1 10 1.5V14L5 10.2 0 14V1.5A1.5 1.5 0 0 1 1.5 0z"/></svg>2 · 52:00</span></p>
+            <svg class="bars" viewBox="0 0 304 48"><path class="b-soft" d="M2 19.0V29.0M8 11.2V36.8M14 15.9V32.1M20 13.9V34.1M26 13.7V34.3M32 7.7V40.3M38 9.1V38.9M44 13.4V34.6M50 12.0V36.0M56 15.8V32.2M62 13.8V34.2M68 16.4V31.6M74 5.5V42.5M86 10.2V37.8M92 14.7V33.3M98 15.6V32.4M104 15.3V32.7M110 11.6V36.4M116 7.9V40.1M122 11.0V37.0M128 10.7V37.3M134 15.0V33.0M140 15.6V32.4M146 17.7V30.3M152 9.3V38.7M158 13.7V34.3M164 6.6V41.4M170 14.7V33.3M176 12.3V35.7M182 15.9V32.1M188 15.0V33.0M194 10.5V37.5M200 11.4V36.6M206 6.6V41.4M212 17.1V30.9M218 11.4V36.6M230 13.5V34.5M236 14.8V33.2M242 6.5V41.5M248 10.9V37.1M254 12.1V35.9M260 12.8V35.2M266 16.0V32.0M272 13.9V34.1M278 14.6V33.4M284 5.6V42.4M290 16.0V32.0M296 10.0V38.0M302 15.6V32.4"/><path class="b-wine" d="M80 2V46M224 2V46"/></svg>
+          </div>
+        </div>
+        <h2>Catching the five seconds that matter</h2>
+        <p>In a long lecture, the one remark you actually need usually flies by in seconds. Tap ⌘B while recording to drop a bookmark, let your Mac write the rest down, and jump straight back to 18:00 or 52:00 weeks later with your own notes beside the text.</p>
+      </li>
+      <li class="case" id="clients">
+        <div class="case-pic" role="img" aria-label="Three client folders in the sidebar. Studio Noord is open and holds Kickoff, 14 Oct, and Scope review, 21 Oct.">
+          <div class="pic-folders" aria-hidden="true">
+            <p class="is-open"><svg class="chev" viewBox="0 0 10 10"><path d="M2 3.5l3 3 3-3"/></svg><i><svg viewBox="0 0 16 16"><path d="M2 4.6c0-.7.5-1.2 1.2-1.2h2.9l1.5 1.5h5.2c.7 0 1.2.5 1.2 1.2v5.3c0 .7-.5 1.2-1.2 1.2H3.2c-.7 0-1.2-.5-1.2-1.2z"/></svg></i>Studio Noord</p>
+            <p class="sub">Kickoff <span>· 14 Oct</span></p>
+            <p class="sub">Scope review <span>· 21 Oct</span></p>
+            <p><svg class="chev" viewBox="0 0 10 10"><path d="M3.5 2l3 3-3 3"/></svg><i><svg viewBox="0 0 16 16"><path d="M2 4.6c0-.7.5-1.2 1.2-1.2h2.9l1.5 1.5h5.2c.7 0 1.2.5 1.2 1.2v5.3c0 .7-.5 1.2-1.2 1.2H3.2c-.7 0-1.2-.5-1.2-1.2z"/></svg></i>Klaas &amp; Co</p>
+            <p><svg class="chev" viewBox="0 0 10 10"><path d="M3.5 2l3 3-3 3"/></svg><i><svg viewBox="0 0 16 16"><path d="M2 4.6c0-.7.5-1.2 1.2-1.2h2.9l1.5 1.5h5.2c.7 0 1.2.5 1.2 1.2v5.3c0 .7-.5 1.2-1.2 1.2H3.2c-.7 0-1.2-.5-1.2-1.2z"/></svg></i>Veldman</p>
+          </div>
+        </div>
+        <h2>One quiet folder per client</h2>
+        <p>When your week is full of client calls, small decisions blur together fast. Give each client their own folder in the sidebar, record calls straight from your Mac, and keep every transcript and your own notes together on your own disk.</p>
+      </li>
+      <li class="case" id="podcast">
+        <div class="case-pic" role="img" aria-label="A chat with your AI tool: the pasted transcript podcast-ep142.md, 58:20 long, with the question: What are the real takeaways from this episode? The answer: Main point starts at 28:10, 3 takeaways.">
+          <div class="pic-chat" aria-hidden="true">
+            <div class="chat-you">
+              <p class="chat-file"><svg viewBox="0 0 16 16"><path d="M9.3 1.8H4.6a1.2 1.2 0 0 0-1.2 1.2v10a1.2 1.2 0 0 0 1.2 1.2h6.8a1.2 1.2 0 0 0 1.2-1.2V5.1zm0 0v3.3h3.3"/></svg><b>podcast-ep142.md</b> <i>· 58:20</i></p>
+              <p>What are the real takeaways from this episode?</p>
+            </div>
+            <p class="pic-answer">Main point starts at 28:10 · 3&nbsp;takeaways</p>
+          </div>
+        </div>
+        <h2>Getting the point in five minutes</h2>
+        <p>Some podcasts and talks are genuinely good, just too long for a Tuesday night. Drop the saved file into Wavesweb, turn it into clean text locally, and paste it straight into ChatGPT, Claude, or Gemini to pull out what actually matters.</p>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<section class="invite" aria-labelledby="invite-title">
+  <div class="wrap">
+    <h2 id="invite-title">Have a <span style="white-space: nowrap">voice-to-text</span> workflow we missed?</h2>
+    <p>Tell us about any everyday situation with speech and text, even if the app can’t handle it yet. What gets in your way helps decide what we build next.</p>
+    <div class="actions">
+      <a class="btn" href="mailto:info@wavesweb.nl?subject=My%20voice-to-text%20use%20case&amp;body=What%20are%20you%20trying%20to%20do%3F%0D%0A%0D%0A%0D%0AHow%20do%20you%20do%20it%20now%3F%0D%0A%0D%0A%0D%0AWhat%20gets%20in%20the%20way%3F%0D%0A%0D%0A">Send your use case</a>
+      <a class="wave-link" href="https://github.com/loneborz/wavesweb-transcribe/issues/new" target="_blank" rel="noopener noreferrer">Open a GitHub issue</a>
+    </div>
+  </div>
+</section>
+
+<section class="close" aria-labelledby="close-title">
+  <div class="wrap">
+    <div class="close-bar">
+      <h2 id="close-title">Try it on your next recording.</h2>
+      <div class="actions">
+        <a class="btn btn-light" href="https://github.com/loneborz/wavesweb-transcribe/releases/download/v0.10.0/WaveswebTranscribe-0.10.0.dmg">
+          <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 19.5h14"/></svg>
+          Download for Mac
+        </a>
+        <a class="wave-link" href="https://github.com/loneborz/wavesweb-transcribe/releases/tag/v0.10.0" target="_blank" rel="noopener noreferrer">Release notes</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+</main>
+
+<footer class="footer">
+  <div class="wrap footer-inner">
+    <p>
+      Free and open source under the <a href="https://github.com/loneborz/wavesweb-transcribe/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">MIT License</a>.
+      Notarized by Apple.
+      An independent <a href="https://wavesweb.nl/">Wavesweb</a> project, maintained without guaranteed support or a fixed release schedule.
+    </p>
+    <nav aria-label="Footer">
+      <a href="/use-cases/">Use cases</a>
+      <a href="/journal/">Journal</a>
+      <a href="https://github.com/loneborz/wavesweb-transcribe" target="_blank" rel="noopener noreferrer">GitHub</a>
+      <a href="mailto:info@wavesweb.nl">Contact</a>
+    </nav>
+  </div>
+</footer>
+
+<script src="/site.js?v=2026-12-15-facts" defer></script>
+
+</body>
+</html>
