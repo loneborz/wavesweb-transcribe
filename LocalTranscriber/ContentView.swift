@@ -544,19 +544,13 @@ struct ContentView: View {
         }
     }
 
-    // New Transcription is one composer: mark and tagline above one surface, the
-    // drop area on top and a compact record toolbar below it (LTR-55). Heights come
+    // New Transcription is one composer: a single centered surface, the drop area
+    // on top and a compact record toolbar below it (LTR-55, LTR-113). Heights come
     // from the content. The work itself is listed in the sidebar's Processing section.
     private var content: some View {
         // Gaps shrink from 20 to 8 before anything clips at the minimum height (LTR-100).
         VStack(spacing: 0) {
             gap
-            VStack(spacing: 12) {
-                BrandMark()
-                BrandLine()
-            }
-            gap
-
             VStack(spacing: 0) {
                 // Waiting inputs open in the staging view, jobs in their Transcribing view (LTR-106).
                 dropZone
@@ -1537,27 +1531,6 @@ private struct LiveWaveform: View {
         let gradient = Gradient(colors: [line.color.opacity(0.12 * opacity), line.color.opacity(opacity)])
         context.stroke(path, with: .linearGradient(gradient, startPoint: .zero, endPoint: CGPoint(x: size.width * 0.6, y: 0)),
                        style: StrokeStyle(lineWidth: width, lineCap: .round, lineJoin: .round))
-    }
-}
-
-// The brand mark: the SF Symbol waveform (LTR-55). Static and decorative.
-private struct BrandMark: View {
-    var body: some View {
-        Image(systemName: "waveform")
-            .font(.system(size: 44, weight: .medium))
-            .foregroundStyle(.primary)
-            // The former mark's height, so the spacing to the headline stays.
-            .frame(height: 52)
-            .accessibilityHidden(true)
-    }
-}
-
-// "Voice in. Text out." with the one serif italic word (doc-3 Addendum 15).
-private struct BrandLine: View {
-    var body: some View {
-        Text("Voice in. \(Text("Text").font(.custom("Georgia-Italic", size: 18)).foregroundStyle(Theme.emphasis)) out.")
-            .font(.title3.bold())
-            .tracking(-0.3)
     }
 }
 
