@@ -72,22 +72,24 @@ final class BookmarkPlacementTests: XCTestCase {
         BookmarkPlacement.place([.init(number: 1, milliseconds: Int(seconds * 1000))], lines: lines, audioDuration: 60)[0].line
     }
 
-    func testContainingLineWins() {
-        XCTAssertEqual(line(at: 10.5), 0)
-        XCTAssertEqual(line(at: 14.0), 2, "the start is inside")
-        XCTAssertEqual(line(at: 15.0), 2, "the end is inside")
+    func testStandsBeforeTheFirstLineThatStartsLater() {
+        XCTAssertEqual(line(at: 3), 0, "before the first line")
+        XCTAssertEqual(line(at: 10.5), 2, "during A: after it, past the untimed line")
+        XCTAssertEqual(line(at: 13.9), 2)
+        XCTAssertEqual(line(at: 14.0), 3, "B starts at the same instant, not later")
+        XCTAssertEqual(line(at: 20.0), 3, "however far from a line")
+        XCTAssertEqual(line(at: 30.5), 4, "after the last line")
+        XCTAssertEqual(line(at: 59.0), 4)
     }
 
-    func testOtherwiseTheNearestLineWithinTwoSeconds() {
-        XCTAssertEqual(line(at: 12.9), 2, "1.1 s before B beats 1.9 s after A")
-        XCTAssertEqual(line(at: 11.2), 0)
-        XCTAssertEqual(line(at: 28.0), 3, "exactly 2 s before C")
-        XCTAssertEqual(line(at: 12.5), 0, "a tie goes to the earlier line")
+    // The PO's recordings of 2026-12-16.
+    func testTheTimesShownNeverGoBack() {
+        let lines = [(1, 8.4), (10.36, 16.46), (18.42, 25.4), (26.58, 31.48)].map { ReviewLine(text: "", start: $0.0, end: $0.1) }
+        let marks = [9759, 17237, 25704].enumerated().map { RecordingBookmark(number: $0.offset + 1, milliseconds: $0.element) }
+        XCTAssertEqual(BookmarkPlacement.place(marks, lines: lines, audioDuration: 62).map(\.line), [1, 2, 3])
     }
 
-    func testOutsideTheWindowOrWithoutTimingItIsUnanchored() {
-        XCTAssertNil(line(at: 20.0))
-        XCTAssertNil(line(at: 33.5))
+    func testWithoutLineTimesItIsUnanchored() {
         XCTAssertNil(BookmarkPlacement.place([.init(number: 1, milliseconds: 10_500)], lines: [], audioDuration: 60)[0].line)
         let broken = [ReviewLine(text: "x", start: .nan, end: 11), ReviewLine(text: "y", start: -1, end: 11)]
         XCTAssertNil(BookmarkPlacement.place([.init(number: 1, milliseconds: 10_500)], lines: broken, audioDuration: 60)[0].line)
@@ -98,7 +100,7 @@ final class BookmarkPlacementTests: XCTestCase {
         let placed = BookmarkPlacement.place(marks, lines: lines, audioDuration: 30)
         XCTAssertEqual(placed.map(\.isPlayable), [true, false, false])
         XCTAssertEqual(placed.map(\.bookmark), marks, "times are kept as recorded")
-        XCTAssertEqual(placed[1].line, 3, "a tail mark is still placed for display")
+        XCTAssertEqual(placed[1].line, 4, "a tail mark is still placed for display")
         XCTAssertFalse(BookmarkPlacement.place(marks, lines: lines, audioDuration: nil)[0].isPlayable, "no audio")
     }
 }

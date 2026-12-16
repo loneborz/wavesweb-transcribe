@@ -337,6 +337,18 @@ final class Recorder {
         try bookmarks.encoded().write(to: staging.appendingPathComponent(BookmarksFile.fileName), options: .atomic)
     }
 
+    // What the user is told about the error that ended a capture.
+    private func reason(for error: Error) -> Error {
+        let name = recordingAppName ?? recordingLabel
+        // ScreenCaptureKit may report its own error first when the app quits.
+        if recordedAppHasQuit { return RecorderError.appQuit(name) }
+        if StagedRecording.isOutOfSpace(error) { return RecorderError.diskFull }
+        if let code = (error as? SCStreamError)?.code, code == .noCaptureSource || code == .noDisplayList {
+            return RecorderError.displayOff(name)
+        }
+        return error
+    }
+
     // Explicit Stop, and the end of a capture that failed. Only a capture that
     // recorded no failure can come out of finalize() as a file.
     func stop() async {
@@ -360,16 +372,13 @@ final class Recorder {
             // that says it is incomplete (LTR-81).
             if let interrupted {
                 baseName = StagedRecording.incompleteName(baseName)
-                // ScreenCaptureKit may report its own error first when the app quits.
-                let reason = recordedAppHasQuit ? RecorderError.appQuit(recordingAppName ?? recordingLabel)
-                    : StagedRecording.isOutOfSpace(interrupted) ? RecorderError.diskFull : interrupted
-                interruption = "The recording stopped early: \(reason.localizedDescription) The audio captured until then is saved as “\(baseName)”."
+                interruption = "The recording stopped early: \(RecordingMessage.sentence(reason(for: interrupted).localizedDescription)) The audio captured until then is saved as “\(baseName)”."
             }
             unsavedRecording = file
         } catch {
             guard id == session else { return }
             // The staged files are left alone, never enqueued.
-            self.error = "Recording failed and wasn’t queued: \(error.localizedDescription)"
+            self.error = "Recording failed and wasn’t queued: \(RecordingMessage.sentence(error.localizedDescription))"
             if let staging = stagingDirectory, Self.hasData(in: staging) {
                 failedStaging = staging
                 if StagedRecording.isOutOfSpace(error) {
@@ -647,7 +656,7 @@ final class Recorder {
         if let date = capture.writer.lastSoundAt { lastSoundAt = date }
         let silentFor = Date.now.timeIntervalSince(lastSoundAt ?? startedAt)
         silenceWarning = silentFor >= Self.silenceWarningDelay
-            ? "No sound from \(recordingLabel) for \(Int(silentFor)) seconds. Recording continues; check that \(recordingLabel) is playing sound."
+            ? RecordingMessage.silence(app: recordingAppName, microphone: recordingIncludesMicrophone, seconds: Int(silentFor))
             : nil
     }
 }

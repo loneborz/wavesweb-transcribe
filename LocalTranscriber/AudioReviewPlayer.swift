@@ -45,7 +45,9 @@ final class AudioReviewPlayer {
     // The transcript this player's one is about to be reloaded for after a move or rename
     // of its file: `prepare` then carries the playhead and the playing state over.
     @ObservationIgnored private var carriedTo: LibraryTranscript.ID?
-    @ObservationIgnored private var carriedState: (time: Double, playing: Bool)?
+    @ObservationIgnored private var carriedState: (time: Double, playing: Bool, mix: AVAudioMix?)?
+    // Measures how much louder a quiet file is played.
+    @ObservationIgnored private var levelTask: Task<Void, Never>?
 
     private static let log = Logger(subsystem: "nl.wavesweb.LocalTranscriber", category: "player")
 
@@ -61,7 +63,7 @@ final class AudioReviewPlayer {
         // The view can reload more than once after a move (the rescan changes the item again),
         // so `carriedTo` stays until the selection leaves this transcript (`stop()`).
         // A reload that interrupts a reload still in flight reuses what the first one read.
-        if carriedTo == item.id, phase == .ready { carriedState = (currentTime, isPlaying) }
+        if carriedTo == item.id, phase == .ready { carriedState = (currentTime, isPlaying, player?.currentItem?.audioMix) }
         let carried = carriedTo == item.id ? carriedState : nil
         teardown()
         generation += 1
@@ -88,7 +90,7 @@ final class AudioReviewPlayer {
             phase = .unavailable(availability)
             Self.log.info("player: \(name, privacy: .public) unavailable")
         case .ready(let seconds):
-            install(url: url, duration: seconds)
+            install(url: url, duration: seconds, mix: carried?.mix)
             phase = .ready
             if let carried {
                 seek(to: carried.time)
@@ -144,8 +146,19 @@ final class AudioReviewPlayer {
         }
     }
 
-    private func install(url: URL, duration seconds: Double) {
+    // A quiet file is played louder (LTR-34), in the staging view and in Review alike.
+    // Measuring reads the whole file (about 2 s for 2 hours), so the player does not
+    // wait for it. `mix` is what was measured before the file moved.
+    private func install(url: URL, duration seconds: Double, mix: AVAudioMix? = nil) {
         let item = AVPlayerItem(url: url)
+        item.audioMix = mix
+        if mix == nil {
+            let measuring = Task.detached(priority: .userInitiated) { await WaveformLoader.leveling(of: url) }
+            levelTask = Task { [weak item] in
+                let mix = await withTaskCancellationHandler { await measuring.value } onCancel: { measuring.cancel() }
+                if !Task.isCancelled, let mix { item?.audioMix = mix }
+            }
+        }
         let player = AVPlayer(playerItem: item)
         self.player = player
         duration = seconds
@@ -239,6 +252,8 @@ final class AudioReviewPlayer {
     private func teardown() {
         generation += 1
         if isPlaying { Self.log.info("player: stop \(self.fileName, privacy: .public)") }
+        levelTask?.cancel()
+        levelTask = nil
         if let timeObserver { player?.removeTimeObserver(timeObserver) }
         timeObserver = nil
         statusObservation?.invalidate()

@@ -107,44 +107,27 @@ nonisolated enum BookmarkState: Equatable, Sendable {
     }
 }
 
-// Where Review shows a bookmark (doc-3 Addendum 12 B.2). Placement is visual only:
-// playback always seeks to the exact recorded instant.
+// Where Review shows a bookmark (doc-3 Addendum 12 B.2, amended 2026-12-16): in time
+// order between the lines. Placement is visual only: playback always seeks to the
+// exact recorded instant.
 nonisolated enum BookmarkPlacement {
-    static let window = 2.0
-
     struct Placed: Equatable, Sendable {
         var bookmark: RecordingBookmark
-        // The line it is shown with, or nil for the unanchored list.
+        // The line it stands before; the number of lines when it stands after the last
+        // one; nil (the unanchored list) when no line has a time.
         var line: Int?
         // False when there is no playable audio or the instant lies outside it.
         var isPlayable: Bool
     }
 
-    // The line whose span contains the time; otherwise the nearest line whose span
-    // is within `window` seconds (the earlier line on a tie); otherwise none. Lines
-    // without a valid start never anchor.
+    // Before the first line that starts later than the bookmark, else after the last.
     static func place(_ bookmarks: [RecordingBookmark], lines: [ReviewLine], audioDuration: Double?) -> [Placed] {
-        let spans: [(index: Int, start: Double, end: Double)] = lines.enumerated().compactMap { index, line in
+        let starts: [(index: Int, start: Double)] = lines.enumerated().compactMap { index, line in
             guard let start = line.start, start.isFinite, start >= 0 else { return nil }
-            let end = line.end.flatMap { $0.isFinite ? max($0, start) : nil } ?? start
-            return (index, start, end)
+            return (index, start)
         }
         return bookmarks.map { bookmark in
-            let time = bookmark.seconds
-            var line: Int?
-            if let containing = spans.first(where: { $0.start <= time && time <= $0.end }) {
-                line = containing.index
-            } else {
-                var best: (distance: Double, start: Double, index: Int)?
-                for span in spans {
-                    let distance = time < span.start ? span.start - time : time - span.end
-                    guard distance <= window else { continue }
-                    if best == nil || (distance, span.start, span.index) < (best!.distance, best!.start, best!.index) {
-                        best = (distance, span.start, span.index)
-                    }
-                }
-                line = best?.index
-            }
+            let line = starts.isEmpty ? nil : starts.first { $0.start > bookmark.seconds }?.index ?? lines.count
             return Placed(bookmark: bookmark, line: line, isPlayable: isPlayable(bookmark, audioDuration: audioDuration))
         }
     }

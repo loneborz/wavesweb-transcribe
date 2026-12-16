@@ -239,16 +239,9 @@ struct TranscriptReviewView: View {
                                         let anchored = Dictionary(grouping: placed.filter { $0.line != nil }) { $0.line! }
                                         let gutter = ReviewDisplay.gutterTemplate(for: lines.map { $0.start.map(TimestampFormat.string) })
                                         ForEach(Array(lines.enumerated()), id: \.offset) { index, line in
-                                            // Bookmarks above their line, outside the row's tap area and
+                                            // Bookmarks between the lines, outside the row's tap area and
                                             // independent of the timestamp gutter (LTR-53).
-                                            if let marks = anchored[index] {
-                                                // Starts where the line's text starts (LTR-92).
-                                                HStack(spacing: TimedLineRow.spacing) {
-                                                    if showsLineTimestamps { TimedLineRow.gutter(gutter) }
-                                                    BookmarkStrip(title: nil, placed: marks, canPlay: canSeek) { seek(to: $0, proxy: proxy) }
-                                                }
-                                                .padding(.leading, TimedLineRow.leadingInset)
-                                            }
+                                            bookmarks(anchored[index], gutter: gutter, proxy: proxy)
                                             TimedLineRow(
                                                 text: highlighted(line.text, row: index) ?? AttributedString(line.text),
                                                 font: transcriptFont,
@@ -263,6 +256,7 @@ struct TranscriptReviewView: View {
                                                 noteVisibility(of: index, visible)
                                             }
                                         }
+                                        bookmarks(anchored[lines.count], gutter: gutter, proxy: proxy)
                                     case .markdown(let blocks):
                                         if blocks.isEmpty {
                                             emptyTranscript
@@ -592,6 +586,19 @@ struct TranscriptReviewView: View {
         var lines: [ReviewLine] = []
         if case .timed(let timed) = review.body { lines = timed }
         return BookmarkPlacement.place(marks, lines: lines, audioDuration: canSeek ? player.duration : nil)
+    }
+
+    // The bookmarks that stand at one place in the transcript, if any.
+    @ViewBuilder
+    private func bookmarks(_ marks: [BookmarkPlacement.Placed]?, gutter: String, proxy: ScrollViewProxy) -> some View {
+        if let marks {
+            // Starts where the line's text starts (LTR-92).
+            HStack(spacing: TimedLineRow.spacing) {
+                if showsLineTimestamps { TimedLineRow.gutter(gutter) }
+                BookmarkStrip(title: nil, placed: marks, canPlay: canSeek) { seek(to: $0, proxy: proxy) }
+            }
+            .padding(.leading, TimedLineRow.leadingInset)
+        }
     }
 
     // A click on a bookmark: seek to its exact recorded instant and play, and follow

@@ -12,6 +12,7 @@ enum RecorderError: LocalizedError {
     case microphoneDisconnected
     case microphoneStopped
     case appQuit(String)
+    case displayOff(String)
     case audioStopped
     case diskFull
     case writeFailed
@@ -32,6 +33,7 @@ enum RecorderError: LocalizedError {
         case .microphoneDisconnected: "The microphone was disconnected."
         case .microphoneStopped: "The microphone stopped sending audio."
         case .appQuit(let name): "\(name) was closed."
+        case .displayOff(let name): "The display turned off or was disconnected, so \(name)’s audio could no longer be recorded."
         case .audioStopped: "No audio arrived for a long time."
         case .diskFull: "There isn’t enough disk space."
         case .writeFailed: "Part of the recording couldn’t be written."
