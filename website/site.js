@@ -66,6 +66,16 @@ document.querySelectorAll("[data-steps]").forEach(function (root) {
   });
 });
 
+// Homepage: the hero's other captures (of the theme in use) are fetched and decoded
+// once the page has loaded, so the first switch fades as smoothly as the next ones.
+window.addEventListener("load", function () {
+  document.querySelectorAll(".steps img").forEach(function (img) {
+    if (getComputedStyle(img).display === "none") return;
+    img.loading = "eager";
+    if (img.decode) img.decode().catch(function () {});
+  });
+});
+
 // Homepage: the recording card. Its lines roll and its clock runs while it is on
 // screen, until the visitor presses Stop. Reduced motion starts it stopped.
 (function () {

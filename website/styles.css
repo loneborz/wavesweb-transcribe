@@ -53,7 +53,6 @@
   --second-wave:#7c706a;   /* app audio in the app's live waveform (doc-2) */
   --wave-tile:  url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='10' viewBox='0 0 18 10'%3E%3Cpath d='M0 7c4.25 0 4.5-4 9-4s4.75 4 9 4' fill='none' stroke='%23000' stroke-width='2.2' stroke-linecap='round'/%3E%3C/svg%3E");
 
-  /* The app captures: 903 x 520 points. Shown at up to their point size. */
 }
 
 :root[data-theme="dark"] {
@@ -361,28 +360,31 @@ body:has(.hero) h2 { font-size: clamp(2.15rem, 3.1vw, 2.9rem); line-height: 0.98
 }
 .reqs li:not(:last-child)::after { content: "\00b7"; margin: 0 0.65em; }
 
-.shot { margin: 0; }
-.shot img {
-  width: 100%;
-  height: auto;
-  aspect-ratio: 1806 / 1040;
-  /* The window's corner radius (38 px of 1806 x 1040) as a share of the box. */
-  border-radius: 2.1% / 3.65%;
+/* The app's window: 830 x 520 points, captured at 2x and never shown larger, so
+   on a Retina display each of its pixels is one of the screen's. The frame holds
+   the corners, the hairline and the shadow; the captures fade inside it, so the
+   shadow never pulses. Its colour is the app's paper, under the corners' edge. */
+.shot {
+  max-width: 830px;
+  aspect-ratio: 830 / 520;
+  overflow: hidden;
+  border-radius: 2.29% / 3.65%;   /* 19 points, macOS's own corner */
+  background: #eae5dc;
   box-shadow:
-    0 0 0 1px rgba(45, 32, 35, 0.11),
-    0 1px 2px rgba(45, 32, 35, 0.06),
-    0 6px 16px -4px rgba(45, 32, 35, 0.10),
-    0 24px 48px -12px rgba(45, 32, 35, 0.16),
-    0 56px 96px -32px rgba(45, 32, 35, 0.24);
+    0 0 0 1px rgba(45, 32, 35, 0.15),
+    0 2px 6px rgba(45, 32, 35, 0.07),
+    0 18px 40px -10px rgba(45, 32, 35, 0.20),
+    0 44px 80px -32px rgba(45, 32, 35, 0.26);
 }
-:root[data-theme="dark"] .shot img {
+:root[data-theme="dark"] .shot {
+  background: #171214;
   box-shadow:
-    0 0 0 1px rgba(235, 229, 220, 0.09),
-    0 1px 2px rgba(0, 0, 0, 0.40),
-    0 6px 16px -4px rgba(0, 0, 0, 0.40),
-    0 24px 48px -12px rgba(0, 0, 0, 0.50),
-    0 56px 96px -32px rgba(0, 0, 0, 0.60);
+    0 0 0 1px rgba(235, 229, 220, 0.15),
+    0 2px 6px rgba(0, 0, 0, 0.35),
+    0 18px 40px -10px rgba(0, 0, 0, 0.50),
+    0 44px 80px -32px rgba(0, 0, 0, 0.60);
 }
+.shot img { width: 100%; height: 100%; }
 .shot-dark { display: none; }
 :root[data-theme="dark"] .shot-light { display: none; }
 :root[data-theme="dark"] .shot-dark { display: block; }
@@ -434,15 +436,15 @@ body:has(.hero) h2 { font-size: clamp(2.15rem, 3.1vw, 2.9rem); line-height: 0.98
 }
 
 /* The four captures share one cell at one ratio: switching never shifts the
-   page, and the hidden ones still load (lazily). The new one fades in over
-   the old, which leaves only when it is covered. */
-.steps { display: grid; width: 100%; align-self: start; }
-.steps > * { grid-area: 1 / 1; min-width: 0; position: relative; z-index: 1; transition: opacity 0.28s ease; }
-.steps > [hidden] { display: block; visibility: hidden; opacity: 0; z-index: 0; transition: opacity 0s 0.28s, visibility 0s 0.28s; }
+   page. The new one fades in over the old, which leaves only when it is covered;
+   what both have in common (the sidebar, the title bar) stands still. */
+.steps { display: grid; width: 100%; align-self: start; justify-self: center; }
+.steps > * { grid-area: 1 / 1; min-width: 0; min-height: 0; position: relative; z-index: 1; transition: opacity 0.2s ease-out; }
+.steps > [hidden] { display: block; visibility: hidden; opacity: 0; z-index: 0; transition: opacity 0s 0.2s, visibility 0s 0.2s; }
 
 @media (min-width: 1100px) {
   .hero { padding-top: clamp(3.75rem, 8svh, 7rem); }
-  .walk { grid-template-columns: minmax(17rem, 24rem) minmax(0, 860px); justify-content: center; gap: 0.9rem 1.25rem; margin-top: clamp(1.75rem, 4svh, 3.25rem); }
+  .walk { grid-template-columns: clamp(17rem, 100% - 830px - 1.25rem, 24rem) minmax(0, 830px); justify-content: center; gap: 0.9rem 1.25rem; margin-top: clamp(1.75rem, 4svh, 3.25rem); }
   .walk-rail { gap: 0.25rem; }   /* four rows share the window's height */
   .walk-rail button { padding-block: 0.5rem; }
   .walk .reqs { grid-column: 2; margin-top: 0; font-size: 0.8rem; }
@@ -458,19 +460,17 @@ body:has(.hero) h2 { font-size: clamp(2.15rem, 3.1vw, 2.9rem); line-height: 0.98
   .walk .steps { order: -1; }
 }
 @media (min-width: 700px) and (max-width: 1099px) {
-  .walk-rail { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.5rem; margin-top: 0.75rem; }
+  .walk-rail { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.5rem; width: 100%; max-width: 830px; margin: 0.75rem auto 0; }
   .walk-rail button { justify-content: start; padding: 1rem; }
   .walk-copy { font-size: 0.9rem; }
 }
-/* Phones: the main pane only (the sidebar is 526 of 1806 px), so the
-   interface reads half as large again; then the steps. */
+/* Phones: the main pane only (the sidebar is 190 of 830 points), so the
+   interface reads a third larger; then the steps. */
 @media (max-width: 699px) {
-  .walk .steps img {
-    aspect-ratio: 1280 / 1040;
-    object-fit: cover;
-    object-position: right center;
-    border-radius: 2.97% / 3.65%;
-  }
+  .shot { aspect-ratio: 640 / 520; border-radius: 2.97% / 3.65%; box-shadow: 0 0 0 1px rgba(45, 32, 35, 0.15), 0 10px 24px -8px rgba(45, 32, 35, 0.18); }
+  :root[data-theme="dark"] .shot { box-shadow: 0 0 0 1px rgba(235, 229, 220, 0.15), 0 10px 24px -8px rgba(0, 0, 0, 0.5); }
+  .shot img { object-fit: cover; object-position: right center; }
+  #step-record img { transform: scale(1.24); transform-origin: 50% 54%; }   /* the card, without the empty room around it */
   .walk-rail { margin-top: 0.5rem; }
   .walk-rail button { min-height: 52px; padding: 0.75rem 1rem; }
 }

@@ -28,7 +28,7 @@ let package = Package(
                 "ProcessingSidebar.swift", "RecordingRecovery.swift",
                 "SettingsView.swift", "Theme.swift", "TranscriptReviewView.swift",
                 "TranscriptionService.swift", "WhisperDeveloperMenu.swift", "WhisperTranscriptionService.swift",
-                "WorkspaceSidebar.swift", "FolderIconSheet.swift", "NotesEditor.swift", "StagingView.swift",
+                "WorkspaceSidebar.swift", "FolderIconSheet.swift", "NotesEditor.swift", "StagingView.swift", "DemoScene.swift",
             ],
             sources: ["Transcript", "WhisperModelStore.swift", "WhisperLocalTokenizer.swift", "WaveformLoader.swift", "AudioTrackWriter.swift"],
             // Same as the app target (SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor).

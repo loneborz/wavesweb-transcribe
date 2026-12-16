@@ -5,6 +5,7 @@
 #   scripts/dev.sh        build only; leaves no Launch Services registration behind
 #   scripts/dev.sh run    also replaces the one canonical dev app and launches it:
 #                         ~/Applications/Wavesweb Transcribe Dev.app
+#                         Anything after "run" goes to the app as launch arguments.
 #
 # xcodebuild registers every product it builds with Launch Services, and macOS
 # re-registers any app that Spotlight has indexed. So the build goes to a
@@ -71,7 +72,7 @@ trap 'rm -f "$LOCK"' EXIT
 dev_pids() {
   local pid cmd
   for pid in $(pgrep -x LocalTranscriberDev || true); do
-    cmd=$(ps -o command= -p "$pid" 2>/dev/null) || continue
+    cmd=$(ps -o comm= -p "$pid" 2>/dev/null) || continue   # the path, without launch arguments
     case "$cmd" in */Contents/MacOS/LocalTranscriberDev) echo "$pid" ;; esac
   done
 }
@@ -94,6 +95,6 @@ wait_for 10 gone || fail "dev app still running after 10 s (pids: $(dev_pids | t
 mkdir -p "$HOME/Applications"
 rm -rf "$DEV"
 ditto "$APP" "$DEV"
-open "$DEV" || fail "could not open $DEV"
+open "$DEV" --args "${@:2}" || fail "could not open $DEV"
 wait_for 20 running || fail "$DEV did not start within 20 s; try: open '$DEV'"
 for pid in $(dev_pids); do echo "Running: $pid $(ps -o command= -p "$pid" 2>/dev/null)"; done

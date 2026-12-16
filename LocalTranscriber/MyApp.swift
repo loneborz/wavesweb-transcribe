@@ -13,6 +13,10 @@ import SwiftUI
         // crashed or killed run; a staged recording is recovered instead
         // (RecordingRecovery, run once launching has finished, LTR-81).
         TranscriptionService.sweepStaleExports()
+        #if DEBUG
+        // Real leftovers never go into the demo library.
+        if DemoScene.current != nil { return }
+        #endif
         RecordingRecovery.collectLeftovers()
     }
 

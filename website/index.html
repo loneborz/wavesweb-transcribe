@@ -28,7 +28,7 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preload" href="/fonts/cabinet-grotesk-800.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="styles.css?v=2026-12-16-mobile">
+<link rel="stylesheet" href="styles.css?v=2026-12-16-retina">
 <script>
   // Light unless the visitor explicitly saved dark. The OS appearance is ignored.
   (function () {
@@ -93,8 +93,8 @@
   </div>
 
   <!-- One recording in four real captures of the app (demo library), each
-       903 x 520 points at 2x, lossless WebP in sRGB. Shown at up to its point
-       size. All four share one grid cell, so switching never moves the page.
+       830 x 520 points at 2x, lossless WebP in sRGB, shot by
+       scripts/capture-hero.py. Shown at up to its point size. All four share one grid cell, so switching never moves the page.
        Without JavaScript the steps read as a list and only Record shows. -->
   <div class="wrap walk" data-steps>
     <div class="walk-rail" role="tablist" aria-orientation="vertical" aria-label="From recording to notes">
@@ -117,20 +117,20 @@
     </div>
     <div class="steps shot">
       <div role="tabpanel" id="step-record" aria-labelledby="step-tab-record">
-        <img class="shot-light" src="assets/app/hero-record-light.webp" width="1806" height="1040" fetchpriority="high" decoding="async" alt="Wavesweb Transcribe recording Safari and the microphone at once: a live line for each source under Voice in. Text out., the timer at 1:10, one bookmark and Stop, the title Weekly Product Review and the folder Meetings.">
-        <img class="shot-dark" src="assets/app/hero-record-dark.webp" width="1806" height="1040" fetchpriority="low" decoding="async" alt="Wavesweb Transcribe recording Safari and the microphone at once: a live line for each source under Voice in. Text out., the timer at 1:33, one bookmark and Stop, the title Weekly Product Review and the folder Meetings.">
+        <img class="shot-light" src="assets/app/hero-record-light.webp?v=2026-12-16-retina" width="1660" height="1040" fetchpriority="high" decoding="async" alt="Wavesweb Transcribe recording Safari and the microphone at once: a live line for each source, Bookmark 1 in the corner, the timer at 0:27 and a red Stop button. The recording is named Project Kickoff and goes to the folder Meetings.">
+        <img class="shot-dark" src="assets/app/hero-record-dark.webp?v=2026-12-16-retina" width="1660" height="1040" fetchpriority="low" decoding="async" alt="Wavesweb Transcribe recording Safari and the microphone at once: a live line for each source, Bookmark 1 in the corner, the timer at 0:27 and a red Stop button. The recording is named Project Kickoff and goes to the folder Meetings.">
       </div>
       <div role="tabpanel" id="step-review" aria-labelledby="step-tab-review" hidden>
-        <img class="shot-light" src="assets/app/hero-review-light.webp" width="1806" height="1040" loading="lazy" decoding="async" alt="The stopped recording Weekly Product Review waiting in the Queue: its waveform with the bookmark, a play button, Save to Meetings, Keep Audio and Choose Language.">
-        <img class="shot-dark" src="assets/app/hero-review-dark.webp" width="1806" height="1040" loading="lazy" decoding="async" alt="The stopped recording Weekly Product Review waiting in the Queue: its waveform with the bookmark, a play button, Save to Meetings, Keep Audio and Choose Language.">
+        <img class="shot-light" src="assets/app/hero-review-light.webp?v=2026-12-16-retina" width="1660" height="1040" loading="lazy" decoding="sync" alt="The stopped recording Project Kickoff in the Queue, 2:20 long: its waveform with the bookmark, a play button, Keep Audio, Choose Language and Save to Meetings.">
+        <img class="shot-dark" src="assets/app/hero-review-dark.webp?v=2026-12-16-retina" width="1660" height="1040" loading="lazy" decoding="sync" alt="The stopped recording Project Kickoff in the Queue, 2:20 long: its waveform with the bookmark, a play button, Keep Audio, Choose Language and Save to Meetings.">
       </div>
       <div role="tabpanel" id="step-read" aria-labelledby="step-tab-read" hidden>
-        <img class="shot-light" src="assets/app/hero-transcript-light.webp?v=2026-12-09-clean" width="1806" height="1040" loading="lazy" decoding="async" alt="The finished transcript of Weekly Product Review in English: a player, bookmark 1 at 0:48, a search for language with 2 matches highlighted, and timestamped lines from 0:00 to 0:32 with the line at 0:08 selected.">
-        <img class="shot-dark" src="assets/app/hero-transcript-dark.webp?v=2026-12-09-clean" width="1806" height="1040" loading="lazy" decoding="async" alt="The finished transcript of Weekly Product Review in English: a player, bookmark 1 at 0:48, a search for language with 2 matches highlighted, and timestamped lines from 0:00 to 0:32 with the line at 0:08 selected.">
+        <img class="shot-light" src="assets/app/hero-transcript-light.webp?v=2026-12-16-retina" width="1660" height="1040" loading="lazy" decoding="sync" alt="The transcript of Project Kickoff in the folder Meetings: a player, a search for timeline with 3 matches highlighted, timestamped lines with the one at 0:22 playing, and bookmark 1 at 0:25 between the lines.">
+        <img class="shot-dark" src="assets/app/hero-transcript-dark.webp?v=2026-12-16-retina" width="1660" height="1040" loading="lazy" decoding="sync" alt="The transcript of Project Kickoff in the folder Meetings: a player, a search for timeline with 3 matches highlighted, timestamped lines with the one at 0:22 playing, and bookmark 1 at 0:25 between the lines.">
       </div>
       <div role="tabpanel" id="step-note" aria-labelledby="step-tab-note" hidden>
-        <img class="shot-light" src="assets/app/hero-note-light.webp?v=2026-12-09-clean" width="1806" height="1040" loading="lazy" decoding="async" alt="The transcript of Weekly Product Review with the Notes pane beside it: under Decisions, Language choice ships in beta and Folders and status are done; under Next week, Revisit the empty state and Share design feedback.">
-        <img class="shot-dark" src="assets/app/hero-note-dark.webp?v=2026-12-09-clean" width="1806" height="1040" loading="lazy" decoding="async" alt="The transcript of Weekly Product Review with the Notes pane beside it: under Decisions, Language choice ships in beta and Folders and status are done; under Next week, Revisit the empty state and Share design feedback.">
+        <img class="shot-light" src="assets/app/hero-note-light.webp?v=2026-12-16-retina" width="1660" height="1040" loading="lazy" decoding="sync" alt="The transcript of Project Kickoff with its notes beside it. Decisions: five pages in phase one, online shop in phase two, live before March 2. Follow-ups: proposal by Thursday, texts and photos by January 8.">
+        <img class="shot-dark" src="assets/app/hero-note-dark.webp?v=2026-12-16-retina" width="1660" height="1040" loading="lazy" decoding="sync" alt="The transcript of Project Kickoff with its notes beside it. Decisions: five pages in phase one, online shop in phase two, live before March 2. Follow-ups: proposal by Thursday, texts and photos by January 8.">
       </div>
     </div>
     <ul class="reqs" aria-label="Download details">
@@ -458,7 +458,7 @@ Okay, let's start the weekly product review. The goal this week was to get the l
   </div>
 </footer>
 
-<script src="site.js?v=2026-12-15-facts" defer></script>
+<script src="site.js?v=2026-12-16-retina" defer></script>
 <script src="reader.js?v=2026-12-07-reader" defer></script>
 
 </body>

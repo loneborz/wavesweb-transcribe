@@ -173,6 +173,9 @@ struct ContentView: View {
             destination.register(queue, recorder)
             recorder.refreshApps()
             library.refresh(folder: destination.readyFolder)
+            #if DEBUG
+            if let demo = DemoScene.current { Task { demo.placeWindow() } }
+            #endif
         }
         // Closing the window must not leave a recording running unseen.
         .onDisappear {
@@ -209,6 +212,9 @@ struct ContentView: View {
             queue.offer(library.untranscribed)
             openFollowedTranscript()
             openFinishedTranscript()
+            #if DEBUG
+            if let demo = DemoScene.current { show(demo) }
+            #endif
         }
         // A transcript is new until it is opened: opening it (and only that) clears the badge.
         .onChange(of: selection) { _, new in
@@ -230,6 +236,24 @@ struct ContentView: View {
             player.stop()
         }
     }
+
+    #if DEBUG
+    // Opens the demo's step once the library is listed.
+    private func show(_ demo: DemoScene) {
+        switch demo.step {
+        case .record:
+            guard recorder.isIdle else { return }
+            recorder.show(demo, in: library.folders.first { $0.name == "Meetings" }?.url)
+        case .review:
+            guard let input = queue.pending.first, let folder = input.recording?.folder else { return }
+            recordedSources[folder.libraryKey] = "Safari + Microphone"
+            recordedTitle = (folder.libraryKey, demo.title)
+            selection = .pending(input.id)
+        case .read, .note:
+            selection = library.items.first { $0.title == demo.title }.map { .transcript($0.id) }
+        }
+    }
+    #endif
 
     private func refreshLibrary(recheckFolder: Bool = true) {
         // Re-resolves the folder so one that went away shows its unavailable status.

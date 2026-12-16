@@ -725,6 +725,12 @@ struct TranscriptReviewView: View {
             var lines: [ReviewLine] = []
             if case .timed(let timed) = review.body { lines = timed }
             await player.prepare(for: item, transcriptDuration: review.header.duration, lines: lines)
+            #if DEBUG
+            if let demo = DemoScene.current {
+                query = demo.query
+                player.seek(to: demo.playhead)
+            }
+            #endif
         case .failure(let error):
             phase = .failed("This transcript can’t be opened: \(error.localizedDescription)")
         }

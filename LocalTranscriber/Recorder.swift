@@ -142,8 +142,27 @@ final class Recorder {
 
     // The loudest level (0...1) per source since the last call; silence when nothing is captured (LTR-98).
     func takeLevels() -> SourceLevels {
-        capture?.writer.takeLevels() ?? SourceLevels()
+        #if DEBUG
+        if let demo = DemoScene.current { return demo.levelsNow() }
+        #endif
+        return capture?.writer.takeLevels() ?? SourceLevels()
     }
+
+    #if DEBUG
+    // The composer as it looks while recording, for a capture: nothing is recorded.
+    func show(_ demo: DemoScene, in folder: URL?) {
+        recordingAppName = "Safari"
+        recordingIncludesMicrophone = true
+        recordingLabel = "Safari + Microphone"
+        title = demo.title
+        targetFolder = folder
+        bookmarks = demo.bookmark
+        lastBookmark = demo.bookmark.bookmarks.last
+        sessionStart = .zero
+        markClock = CMClockGetHostTimeClock()
+        state = .recording(since: demo.since)
+    }
+    #endif
 
     var canRecord: Bool {
         isIdle && unsavedRecording == nil && (selectedAppID != nil || includesMicrophone)

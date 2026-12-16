@@ -76,6 +76,12 @@ final class OutputDestination {
 
     // Re-resolves the persisted bookmark. Never falls back to another folder.
     func refresh() {
+        #if DEBUG
+        if let demo = DemoScene.current {
+            status = .ready(demo.library)
+            return
+        }
+        #endif
         guard let data = UserDefaults.standard.data(forKey: Self.bookmarkKey) else {
             hold(nil)
             status = .none
