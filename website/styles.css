@@ -782,7 +782,7 @@ body:has(.hero, .cases) .close h2 { font-size: clamp(1.65rem, 2.35vw, 2.15rem); 
   scroll-margin-top: 6rem;
 }
 .case > h2, .case > p { padding-inline: clamp(1.4rem, 2vw, 1.85rem); }
-.case > h2 { padding-top: 1.6rem; font-size: clamp(1.6rem, 0.9vw + 1.05rem, 1.9rem); line-height: 1.05; }
+.case > h2 { padding-top: 1.6rem; font-size: clamp(1.55rem, 0.9vw + 1.05rem, 1.9rem); line-height: 1.05; }
 .case > p { padding-block: 0.85rem 1.9rem; text-wrap: pretty; }
 @media (min-width: 700px) and (max-width: 1099px) {
   .case-list { grid-template-columns: repeat(4, minmax(0, 1fr)); }
@@ -813,21 +813,28 @@ body:has(.hero, .cases) .close h2 { font-size: clamp(1.65rem, 2.35vw, 2.15rem); 
 .pic-folders i { display: grid; place-items: center; width: 20px; height: 20px; border-radius: 5px; background: var(--cta); color: #fff; }
 .pic-folders i svg { width: 13px; height: 13px; fill: currentColor; stroke: none; }
 
-.pic-chat { display: grid; gap: 0.85rem; }
-.pic-chat .chat-you { justify-self: end; max-width: 16.5rem; }
+/* One block: the answer starts where the question does. */
+.case-pic > .pic-chat { display: grid; gap: 0.85rem; max-width: 17rem; }
+.pic-chat .chat-you { max-width: none; align-self: auto; }
 .pic-chat .chat-file { gap: 0.35rem; }
-.pic-answer { color: var(--muted); font-size: 0.84rem; }
+.pic-answer { padding-left: 0.8rem; color: var(--muted); font-size: 0.84rem; }
 
-/* By day the picture stands on a warmer paper with a hairline under it, and its
-   details are drawn darker. Dark has that contrast by itself. */
-:root:not([data-theme="dark"]) .case-pic {
-  --muted: #574a49;
-  --line-art: #85766d;
-  --act-bg: rgba(118, 47, 61, 0.14);
-  border-bottom: 1px solid var(--card-line);
-  background: #ebe0d3;
+/* By day the cards are the wine of the closing strip, with light details on
+   them: the picture one step deeper, the title brightest, the text softer. The
+   wine accents are a step lighter than in dark, to stand off the wine ground. */
+:root:not([data-theme="dark"]) .case {
+  --card: var(--band);
+  --pane: #35181f;
+  --card-line: var(--band);
+  --ink: #faf8f3;
+  --muted: #cbb9b4;
+  --wine: #e4b5bf;
+  --cta: #a94d61;
+  --line-art: #ab9490;
+  --act-bg: rgba(228, 181, 191, 0.2);
+  color: var(--ink);
 }
-:root:not([data-theme="dark"]) .b-soft { opacity: 0.85; }
+:root:not([data-theme="dark"]) .case > p { color: #e6dcd5; }
 
 .invite { padding-bottom: clamp(4rem, 8vw, 6rem); text-align: center; }
 .invite h2 { max-width: 10.5em; margin-inline: auto; font-size: clamp(2.15rem, 3.1vw, 2.9rem); line-height: 0.98; }
