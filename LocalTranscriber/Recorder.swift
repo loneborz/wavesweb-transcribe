@@ -1,39 +1,7 @@
 import AppKit
 import AVFoundation
 import ScreenCaptureKit
-import Synchronization
 import os
-
-enum RecorderError: LocalizedError {
-    case microphoneDenied
-    case screenCaptureDenied
-    case appNotCapturable(String)
-    case noDisplay
-    case microphoneDidNotStart
-    case microphoneFailed
-    case microphoneDisconnected
-    case writeFailed
-    case noAudio
-    case exportFailed
-
-    var errorDescription: String? {
-        switch self {
-        case .microphoneDenied:
-            "Wavesweb Transcribe isn’t allowed to use the microphone. Turn it on in System Settings › Privacy & Security › Microphone."
-        case .screenCaptureDenied:
-            "Wavesweb Transcribe isn’t allowed to record app audio. Turn it on in System Settings › Privacy & Security › Screen & System Audio Recording."
-        case .appNotCapturable(let name):
-            "\(name) can’t be recorded right now. Make sure it is running and has a window open."
-        case .noDisplay: "No display is available for capturing app audio."
-        case .microphoneDidNotStart: "The microphone recording didn’t start."
-        case .microphoneFailed: "The microphone recording failed."
-        case .microphoneDisconnected: "The microphone was disconnected."
-        case .writeFailed: "Part of the recording couldn’t be written."
-        case .noAudio: "No audio was received."
-        case .exportFailed: "The recording couldn’t be converted to M4A."
-        }
-    }
-}
 
 // Recording is one more input source. Audio is captured into app-local
 // staging; only a finalized, validated file that has been saved into the output
@@ -68,6 +36,8 @@ final class Recorder {
     }
 
     private static let silenceWarningDelay: TimeInterval = 10
+    // A microphone in use always delivers buffers, also when it is muted.
+    private static let missingMicrophoneDelay: TimeInterval = 10
 
     private(set) var state: State = .idle {
         // The Mac does not idle-sleep while a recording starts, runs or is saved (LTR-81).
@@ -140,6 +110,11 @@ final class Recorder {
     var title = ""
     var targetFolder: URL?
     private var lastSoundAt: Date?
+    // The recorded app's processes at Record; a reopened app is not captured.
+    @ObservationIgnored private var recordedProcesses: [NSRunningApplication] = []
+    private var recordedAppHasQuit: Bool {
+        !recordedProcesses.isEmpty && recordedProcesses.allSatisfy(\.isTerminated)
+    }
     private var silenceTask: Task<Void, Never>?
     private var destination: OutputDestination?
     private var onSaved: (URL, Date) -> Void = { _, _ in }
@@ -244,7 +219,7 @@ final class Recorder {
         let onFailure: @Sendable () -> Void = { [weak self] in
             Task { @MainActor in
                 guard let self, id == self.session else { return }
-                await self.stop()
+                await self.stopEarly()
             }
         }
         // The writer reports the first accepted sample's timestamp: Mark becomes available.
@@ -303,16 +278,27 @@ final class Recorder {
         }
         lastSoundAt = nil
         state = .recording(since: startedAt)
+        recordedProcesses = app.map { NSRunningApplication.runningApplications(withBundleIdentifier: $0.id) } ?? []
+        let startedUptime = ProcessInfo.processInfo.systemUptime
         silenceTask = Task { [weak self] in
             while !Task.isCancelled {
                 try? await Task.sleep(for: .seconds(1))
                 self?.checkForSound(since: startedAt)
+                self?.checkSources(since: startedUptime)
             }
         }
         // A failure before this point found nothing to stop.
         if started.writer.hasFailed {
-            await stop()
+            await stopEarly()
         }
+    }
+
+    // The capture ended by itself: the system alert sound tells it when the app is
+    // in the background too (LTR-34).
+    private func stopEarly() async {
+        guard case .recording = state else { return }
+        NSSound.beep()
+        await stop()
     }
 
     // A bookmark at this instant (⌘B or the Mark button, LTR-36). The clock is read
@@ -374,7 +360,10 @@ final class Recorder {
             // that says it is incomplete (LTR-81).
             if let interrupted {
                 baseName = StagedRecording.incompleteName(baseName)
-                interruption = "The recording stopped early: \(interrupted.localizedDescription) The audio captured until then is saved as “\(baseName)”."
+                // ScreenCaptureKit may report its own error first when the app quits.
+                let reason = recordedAppHasQuit ? RecorderError.appQuit(recordingAppName ?? recordingLabel)
+                    : StagedRecording.isOutOfSpace(interrupted) ? RecorderError.diskFull : interrupted
+                interruption = "The recording stopped early: \(reason.localizedDescription) The audio captured until then is saved as “\(baseName)”."
             }
             unsavedRecording = file
         } catch {
@@ -383,7 +372,11 @@ final class Recorder {
             self.error = "Recording failed and wasn’t queued: \(error.localizedDescription)"
             if let staging = stagingDirectory, Self.hasData(in: staging) {
                 failedStaging = staging
-                self.error?.append(" Part of the recording may remain in \(staging.path).")
+                if StagedRecording.isOutOfSpace(error) {
+                    self.error = "There isn’t enough disk space to finish the recording. What was captured is kept. Free up space, then quit and reopen Wavesweb Transcribe to recover it."
+                } else {
+                    self.error?.append(" Part of the recording may remain in \(staging.path).")
+                }
             }
         }
         state = .idle
@@ -509,7 +502,7 @@ final class Recorder {
         session.addInput(input)
         session.addOutput(output)
         output.setSampleBufferDelegate(writer, queue: writer.queue)
-        writer.watch(session, device: device)
+        writer.watch(device, session: session)
         // startRunning blocks until the device runs; keep it off the main thread.
         await Self.offMain { session.startRunning() }
         guard session.isRunning else { throw RecorderError.microphoneDidNotStart }
@@ -542,6 +535,9 @@ final class Recorder {
         }
         // The window may have closed during the lookup: create no capture.
         guard id == session else { throw CancellationError() }
+        // The microphone that is watched is the one that is captured.
+        let microphone = withMicrophone ? AVCaptureDevice.default(for: .audio) : nil
+        guard !withMicrophone || microphone != nil else { throw RecorderError.microphoneDidNotStart }
         // Helper apps such as "<bundle id>.helper" belong to the selected app.
         let targets = content.applications.filter {
             $0.bundleIdentifier == app.id || $0.bundleIdentifier.hasPrefix(app.id + ".")
@@ -553,6 +549,7 @@ final class Recorder {
         configuration.capturesAudio = true
         configuration.excludesCurrentProcessAudio = true
         configuration.captureMicrophone = withMicrophone
+        configuration.microphoneCaptureDeviceID = microphone?.uniqueID
         configuration.sampleRate = 48_000
         configuration.channelCount = 2
         // Audio only: no screen output is added, so no frame is delivered or
@@ -567,6 +564,7 @@ final class Recorder {
             onFailure: onFailure
         )
         writer.onSessionStart = onSessionStart
+        if let microphone { writer.watch(microphone, session: nil) }
         let stream = SCStream(
             filter: SCContentFilter(display: display, including: targets, exceptingWindows: []),
             configuration: configuration,
@@ -605,7 +603,7 @@ final class Recorder {
         do {
             try await Self.makeM4A(from: captured, to: file)
         } catch {
-            throw interruption ?? error
+            throw StagedRecording.isOutOfSpace(error) ? error : interruption ?? error
         }
         try? FileManager.default.removeItem(at: captured)
         return (file, interruption)
@@ -621,7 +619,25 @@ final class Recorder {
         let preset = tracks.count == 1 ? AVAssetExportPresetPassthrough : AVAssetExportPresetAppleM4A
         guard let export = AVAssetExportSession(asset: asset, presetName: preset) else { throw RecorderError.exportFailed }
         try? FileManager.default.removeItem(at: file)
-        try await export.export(to: file, as: .m4a)
+        do {
+            try await export.export(to: file, as: .m4a)
+        } catch {
+            // A part of it is of no use and takes the space a retry needs.
+            try? FileManager.default.removeItem(at: file)
+            throw error
+        }
+    }
+
+    // Ends the recording when the recorded app quit or the microphone went away,
+    // also while the other source still has sound (LTR-34).
+    private func checkSources(since startedUptime: TimeInterval) {
+        guard let writer = capture?.writer else { return }
+        if recordedAppHasQuit {
+            writer.fail(RecorderError.appQuit(recordingAppName ?? recordingLabel))
+        } else if recordingIncludesMicrophone,
+                  ProcessInfo.processInfo.systemUptime - max(writer.lastArrival(.microphone) ?? 0, startedUptime) > Self.missingMicrophoneDelay {
+            writer.fail(RecorderError.microphoneStopped)
+        }
     }
 
     // Silence is only reported as silence: it can be a quiet app, a muted
@@ -633,193 +649,5 @@ final class Recorder {
         silenceWarning = silentFor >= Self.silenceWarningDelay
             ? "No sound from \(recordingLabel) for \(Int(silentFor)) seconds. Recording continues; check that \(recordingLabel) is playing sound."
             : nil
-    }
-}
-
-// Receives ScreenCaptureKit audio and microphone samples on its own queue and
-// writes each source as its own AAC track of one staging movie. The movie is
-// fragmented every 10 s (LTR-81): after a crash or force-quit it stays readable up
-// to the last fragment, where an unfragmented movie had no index at all (LTR-34).
-nonisolated final class AudioTrackWriter: NSObject, SCStreamOutput, SCStreamDelegate,
-    AVCaptureAudioDataOutputSampleBufferDelegate, @unchecked Sendable {
-    enum Track: Hashable { case app, microphone }
-
-    static let fragmentInterval = CMTime(seconds: 10, preferredTimescale: 600)
-
-    let queue = DispatchQueue(label: "nl.wavesweb.LocalTranscriber.recording")
-    private let writer: AVAssetWriter
-    private let inputs: [Track: AVAssetWriterInput]
-    private let onFailure: @Sendable () -> Void
-    // Called once, on `queue`, with the first accepted sample's timestamp (the
-    // session start that bookmarks are measured from). Set before capture starts.
-    var onSessionStart: (@Sendable (CMTime) -> Void)?
-    // Touched only on `queue`.
-    private var isStarted = false
-    private var isFinishing = false
-    private var failure: Error?
-    private var lastSound: Date?
-    private var observers: [NSObjectProtocol] = []
-    // The loudest level per source since the UI last read it (LTR-98). A lock, not
-    // `queue`, so the UI never waits behind an append.
-    private let pendingLevels = Mutex(SourceLevels())
-
-    // Tracks in file order, with their channel counts and AAC bit rates.
-    init(url: URL, tracks: [(Track, Int, Int)], onFailure: @escaping @Sendable () -> Void) throws {
-        writer = try AVAssetWriter(outputURL: url, fileType: .mov)
-        writer.movieFragmentInterval = Self.fragmentInterval
-        var inputs: [Track: AVAssetWriterInput] = [:]
-        for (track, channels, bitRate) in tracks {
-            let input = Self.makeInput(channels: channels, bitRate: bitRate)
-            writer.add(input)
-            inputs[track] = input
-        }
-        self.inputs = inputs
-        self.onFailure = onFailure
-    }
-
-    var lastSoundAt: Date? { queue.sync { lastSound } }
-    var hasFailed: Bool { queue.sync { failure != nil } }
-
-    func takeLevels() -> SourceLevels {
-        pendingLevels.withLock { $0.take() }
-    }
-
-    // Records the first failure; the recording then ends early and is saved as
-    // incomplete with what was written.
-    func fail(_ error: Error) {
-        queue.async { [self] in latch(error) }
-    }
-
-    private func latch(_ error: Error) {
-        guard failure == nil, !isFinishing else { return }
-        failure = error
-        onFailure()
-    }
-
-    // A microphone that errors or disconnects ends the recording like a stream error.
-    func watch(_ session: AVCaptureSession, device: AVCaptureDevice) {
-        let center = NotificationCenter.default
-        let tokens = [
-            center.addObserver(forName: AVCaptureSession.runtimeErrorNotification, object: session, queue: nil) { [weak self] note in
-                self?.fail((note.userInfo?[AVCaptureSessionErrorKey] as? Error) ?? RecorderError.microphoneFailed)
-            },
-            center.addObserver(forName: AVCaptureDevice.wasDisconnectedNotification, object: device, queue: nil) { [weak self] _ in
-                self?.fail(RecorderError.microphoneDisconnected)
-            },
-        ]
-        queue.sync { observers += tokens }
-    }
-
-    private static func makeInput(channels: Int, bitRate: Int) -> AVAssetWriterInput {
-        let input = AVAssetWriterInput(mediaType: .audio, outputSettings: [
-            AVFormatIDKey: kAudioFormatMPEG4AAC,
-            AVSampleRateKey: 48_000,
-            AVNumberOfChannelsKey: channels,
-            AVEncoderBitRateKey: bitRate
-        ])
-        input.expectsMediaDataInRealTime = true
-        return input
-    }
-
-    func stream(_ stream: SCStream, didOutputSampleBuffer sampleBuffer: CMSampleBuffer, of type: SCStreamOutputType) {
-        switch type {
-        case .audio: append(sampleBuffer, to: .app)
-        case .microphone: append(sampleBuffer, to: .microphone)
-        default: return
-        }
-    }
-
-    func captureOutput(_ output: AVCaptureOutput, didOutput sampleBuffer: CMSampleBuffer, from connection: AVCaptureConnection) {
-        append(sampleBuffer, to: .microphone)
-    }
-
-    private func append(_ sampleBuffer: CMSampleBuffer, to track: Track) {
-        guard !isFinishing, failure == nil, sampleBuffer.isValid, let input = inputs[track] else { return }
-        if !isStarted {
-            guard writer.startWriting() else { return latch(writer.error ?? RecorderError.writeFailed) }
-            writer.startSession(atSourceTime: sampleBuffer.presentationTimeStamp)
-            isStarted = true
-            onSessionStart?(sampleBuffer.presentationTimeStamp)
-        }
-        // A sample that is not written leaves a gap: the recording ends here, incomplete.
-        guard input.isReadyForMoreMediaData, input.append(sampleBuffer) else {
-            return latch(writer.error ?? RecorderError.writeFailed)
-        }
-        if Self.containsSound(sampleBuffer) {
-            lastSound = .now
-        }
-        if let level = Self.level(of: sampleBuffer) {
-            pendingLevels.withLock { $0.record(level, fromMicrophone: track == .microphone) }
-        }
-    }
-
-    // One normalized RMS level from the samples already received: 32-bit float or
-    // 16-bit integer PCM, any channel layout. Other formats are not metered.
-    private static func level(of sampleBuffer: CMSampleBuffer) -> Float? {
-        guard let format = sampleBuffer.formatDescription?.audioStreamBasicDescription,
-              format.mFormatID == kAudioFormatLinearPCM else { return nil }
-        let isFloat = format.mFormatFlags & kAudioFormatFlagIsFloat != 0
-        guard isFloat ? format.mBitsPerChannel == 32 : format.mBitsPerChannel == 16 else { return nil }
-        return try? sampleBuffer.withAudioBufferList { buffers, _ in
-            var sum: Float = 0
-            var count = 0
-            for buffer in buffers {
-                guard let data = buffer.mData else { continue }
-                if isFloat {
-                    let samples = UnsafeBufferPointer(start: data.assumingMemoryBound(to: Float.self), count: Int(buffer.mDataByteSize) / 4)
-                    for sample in samples { sum += sample * sample }
-                    count += samples.count
-                } else {
-                    let samples = UnsafeBufferPointer(start: data.assumingMemoryBound(to: Int16.self), count: Int(buffer.mDataByteSize) / 2)
-                    for sample in samples { let value = Float(sample) / 32_768; sum += value * value }
-                    count += samples.count
-                }
-            }
-            return LiveLevel.normalized(rms: LiveLevel.rms(sumOfSquares: sum, count: count))
-        }
-    }
-
-    func stream(_ stream: SCStream, didStopWithError error: Error) {
-        fail(error)
-    }
-
-    // Digital silence is all-zero samples whatever the sample format.
-    private static func containsSound(_ sampleBuffer: CMSampleBuffer) -> Bool {
-        (try? sampleBuffer.withAudioBufferList { buffers, _ in
-            buffers.contains { buffer in
-                guard let data = buffer.mData else { return false }
-                return UnsafeRawBufferPointer(start: data, count: Int(buffer.mDataByteSize)).contains { $0 != 0 }
-            }
-        }) ?? false
-    }
-
-    // Finalizes the movie and returns it with the failure that ended the capture,
-    // if any. Throws only when nothing was ever written.
-    func finish() async throws -> (url: URL, failure: Error?) {
-        try await withCheckedThrowingContinuation { continuation in
-            queue.async { [self] in
-                isFinishing = true
-                observers.forEach(NotificationCenter.default.removeObserver)
-                observers = []
-                guard isStarted else {
-                    continuation.resume(throwing: failure ?? writer.error ?? RecorderError.noAudio)
-                    return
-                }
-                guard writer.status == .writing else {
-                    // The writer itself failed: the fragments already in the file remain.
-                    continuation.resume(returning: (writer.outputURL, failure ?? writer.error ?? RecorderError.writeFailed))
-                    return
-                }
-                for input in inputs.values {
-                    input.markAsFinished()
-                }
-                writer.finishWriting { [self] in
-                    queue.async { [self] in
-                        let unfinished: Error? = writer.status == .completed ? nil : (writer.error ?? RecorderError.writeFailed)
-                        continuation.resume(returning: (writer.outputURL, failure ?? unfinished))
-                    }
-                }
-            }
-        }
     }
 }

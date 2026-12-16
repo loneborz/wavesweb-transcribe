@@ -698,6 +698,16 @@ struct ContentView: View {
                                    bookmarks: bookmarkTimes(input), spaceToggles: !isStagingTitleFocused)
                 }
                 if needsModel { modelMissingNotice }
+                // Why this recording ended early; Stop opens this page, not the composer (LTR-34).
+                if let interruption = recorder.interruption, let saved = recorder.lastSavedAudio,
+                   input.recording?.folder.libraryKey == saved.deletingLastPathComponent().libraryKey {
+                    Text(interruption)
+                        .font(.caption)
+                        .foregroundStyle(.orange)
+                        .multilineTextAlignment(.center)
+                        .textSelection(.enabled)
+                        .fixedSize(horizontal: false, vertical: true)
+                }
                 if let notice {
                     Text(notice)
                         .font(.caption)

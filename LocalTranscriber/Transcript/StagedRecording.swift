@@ -63,6 +63,20 @@ nonisolated enum StagedRecording {
         return "\(base) (recovered, incomplete)"
     }
 
+    // Whether a write failed because the volume is full. The raw capture is still
+    // good then: converting it works once there is space (LTR-34).
+    static func isOutOfSpace(_ error: Error) -> Bool {
+        let error = error as NSError
+        switch (error.domain, error.code) {
+        case (NSCocoaErrorDomain, NSFileWriteOutOfSpaceError),
+             (NSPOSIXErrorDomain, Int(ENOSPC)), (NSPOSIXErrorDomain, Int(EDQUOT)),
+             ("AVFoundationErrorDomain", -11807): // AVError.diskFull
+            return true
+        default:
+            return (error.userInfo[NSUnderlyingErrorKey] as? Error).map(isOutOfSpace) ?? false
+        }
+    }
+
     private static let nameFormatter: DateFormatter = {
         let formatter = DateFormatter()
         formatter.locale = Locale(identifier: "en_US_POSIX")

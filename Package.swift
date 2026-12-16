@@ -20,7 +20,8 @@ let package = Package(
             // WhisperModelStore.swift is
             // Foundation-only and here for its install and removal tests.
             // WhisperLocalTokenizer.swift is here for its tokenizer tests.
-            // WaveformLoader.swift is here so its AVAssetReader settings are tested on real files.
+            // WaveformLoader.swift is here so its AVAssetReader settings are tested on real files,
+            // AudioTrackWriter.swift so a recording's timing is.
             exclude: [
                 "Assets.xcassets", "AudioReviewPlayer.swift", "BatchQueue.swift", "ContentView.swift", "Credits.rtf",
                 "LibraryStore.swift", "MyApp.swift", "OutputDestination.swift", "Recorder.swift", "RecordingCloseGuard.swift",
@@ -29,7 +30,7 @@ let package = Package(
                 "TranscriptionService.swift", "WhisperDeveloperMenu.swift", "WhisperTranscriptionService.swift",
                 "WorkspaceSidebar.swift", "FolderIconSheet.swift", "NotesEditor.swift", "StagingView.swift",
             ],
-            sources: ["Transcript", "WhisperModelStore.swift", "WhisperLocalTokenizer.swift", "WaveformLoader.swift"],
+            sources: ["Transcript", "WhisperModelStore.swift", "WhisperLocalTokenizer.swift", "WaveformLoader.swift", "AudioTrackWriter.swift"],
             // Same as the app target (SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor).
             swiftSettings: [.defaultIsolation(MainActor.self)]
         ),

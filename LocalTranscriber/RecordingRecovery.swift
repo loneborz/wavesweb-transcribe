@@ -38,6 +38,9 @@ enum RecordingRecovery {
         }
         var recovered: [URL] = []
         var unrecoverable: [URL] = []
+        // Failed this time, for example on a full disk; the capture may well be good.
+        var waiting: [URL] = []
+        var failure: Error?
         for folder in folders {
             guard hasAudioData(folder) else {
                 // Only an empty folder or the name file: nothing to lose.
@@ -52,14 +55,16 @@ enum RecordingRecovery {
                 }
             } catch {
                 log.error("recovery: \(folder.lastPathComponent, privacy: .public) failed: \(error.localizedDescription, privacy: .public)")
-                unrecoverable.append(folder)
+                waiting.append(folder)
+                if failure == nil || StagedRecording.isOutOfSpace(error) { failure = error }
             }
         }
-        log.info("recovery: recovered \(recovered.count, privacy: .public), unrecoverable \(unrecoverable.count, privacy: .public)")
+        log.info("recovery: recovered \(recovered.count, privacy: .public), unrecoverable \(unrecoverable.count, privacy: .public), waiting \(waiting.count, privacy: .public)")
         if !recovered.isEmpty {
             NotificationCenter.default.post(name: .libraryDidChange, object: nil)
         }
         report(recovered: recovered, unrecoverable: unrecoverable)
+        if let failure { reportWaiting(waiting, failure: failure) }
     }
 
     // The saved audio, or nil when the folder holds no playable audio.
@@ -78,7 +83,7 @@ enum RecordingRecovery {
         case .capture:
             audio = folder.appendingPathComponent("recovered.m4a")
             try await Recorder.makeM4A(from: capture, to: audio)
-            guard await playableSeconds(audio) != nil else { return nil }
+            guard await playableSeconds(audio) != nil else { throw RecorderError.exportFailed }
         }
         let info = StagedRecording.readInfo(in: folder)
         let startedAt = info?.startedAt
@@ -106,6 +111,20 @@ enum RecordingRecovery {
               let file = try? AVAudioFile(forReading: url), file.length > 0 else { return nil }
         let seconds = duration.seconds
         return seconds.isFinite && seconds > 0 ? seconds : nil
+    }
+
+    // Never offers the Trash: the next launch tries again (LTR-34).
+    private static func reportWaiting(_ folders: [URL], failure: Error) {
+        let alert = NSAlert()
+        alert.messageText = folders.count == 1 ? "A recording is waiting to be recovered" : "\(folders.count) recordings are waiting to be recovered"
+        alert.informativeText = StagedRecording.isOutOfSpace(failure)
+            ? "There isn’t enough disk space to recover it now. What was recorded is kept. Free up space, then quit and reopen Wavesweb Transcribe."
+            : "It couldn’t be recovered now (\(failure.localizedDescription)). What was recorded is kept, and Wavesweb Transcribe tries again the next time it opens."
+        alert.addButton(withTitle: "OK")
+        alert.addButton(withTitle: "Show in Finder")
+        if alert.runModal() == .alertSecondButtonReturn {
+            NSWorkspace.shared.activateFileViewerSelecting(folders)
+        }
     }
 
     private static func report(recovered: [URL], unrecoverable: [URL]) {
