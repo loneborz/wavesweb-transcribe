@@ -102,3 +102,50 @@ window.addEventListener("load", function () {
   }).observe(root);
   update();
 })();
+
+// Use cases: a word with an explanation. The browser's popover keeps it above the
+// card and closes it on Escape; here it opens on hover, keyboard focus and tap, and
+// gets its place, always in view: under the word, or above it when there is no room.
+// On wide screens it goes above first, from the word's left edge, so it keeps off the
+// picture and the text under the title.
+document.querySelectorAll("[data-tip]").forEach(function (word) {
+  var tip = document.getElementById(word.getAttribute("popovertarget"));
+  if (!tip || !tip.showPopover) return;
+  var timer = null, mouse = false, byKey = false;
+  function isOpen() { return tip.matches(":popover-open"); }
+  function show() {
+    clearTimeout(timer);
+    if (isOpen()) return;
+    tip.showPopover();
+    var r = word.getBoundingClientRect(), w = tip.offsetWidth, h = tip.offsetHeight;
+    var wide = matchMedia("(min-width: 1100px)").matches;
+    var left = Math.min(Math.max(wide ? r.left : r.left + (r.width - w) / 2, 16), document.documentElement.clientWidth - w - 16);
+    var above = (wide || r.bottom + 14 + h > window.innerHeight) && r.top - 10 - h > 0;
+    tip.style.left = left + window.scrollX + "px";
+    tip.style.top = (above ? r.top - 10 - h : r.bottom + 14) + window.scrollY + "px";
+  }
+  function hide() { clearTimeout(timer); byKey = false; if (isOpen()) tip.hidePopover(); }
+  function enter(e) { if (e.pointerType === "mouse") { mouse = true; show(); } }
+  // A moment to move from the word to the text.
+  function leave(e) {
+    if (e.pointerType !== "mouse") return;
+    mouse = false;
+    clearTimeout(timer);
+    timer = setTimeout(function () { if (!byKey) hide(); }, 200);
+  }
+  [word, tip].forEach(function (el) {
+    el.addEventListener("pointerenter", enter);
+    el.addEventListener("pointerleave", leave);
+  });
+  word.addEventListener("focus", function () { if (word.matches(":focus-visible")) { show(); byKey = true; } });
+  word.addEventListener("blur", function () { if (!mouse) hide(); });
+  word.addEventListener("click", function (e) {
+    e.preventDefault();
+    if (!isOpen()) show(); else if (!mouse) hide();   // a click on a hovered word keeps it open
+  });
+  document.addEventListener("pointerdown", function (e) {
+    if (!word.contains(e.target) && !tip.contains(e.target)) hide();
+  });
+  tip.addEventListener("toggle", function () { word.setAttribute("aria-expanded", isOpen() ? "true" : "false"); if (!isOpen()) byKey = false; });
+  window.addEventListener("resize", hide);
+});
