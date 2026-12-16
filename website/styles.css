@@ -1392,9 +1392,7 @@ body:has(.hero, .cases) .close h2 { font-size: clamp(1.65rem, 2.35vw, 2.15rem); 
 
 .journal-grid { display: grid; gap: 1rem; }
 @media (min-width: 720px) {
-  .journal-grid { grid-template-columns: 10rem minmax(0, 38rem); column-gap: clamp(2rem, 5vw, 4rem); }
-  /* A lone child (the index header) still sits in the reading column. */
-  .journal-grid > :last-child { grid-column: 2; }
+  .journal-grid { grid-template-columns: 11rem minmax(0, 38rem); column-gap: clamp(2rem, 5vw, 4rem); }
 }
 
 .journal-meta { font: 0.8rem/1.6 var(--mono); color: var(--muted); }
@@ -1405,31 +1403,58 @@ body:has(.hero, .cases) .close h2 { font-size: clamp(1.65rem, 2.35vw, 2.15rem); 
   letter-spacing: -0.04em;
   margin-bottom: 1.25rem;
 }
-.journal header p { color: var(--muted); max-width: 34rem; }
-
 .back { font-size: 0.94rem; font-weight: 700; text-decoration: none; }
 
-/* Index: newest first, the title is the only link. */
-.entries { margin: 1.5rem 0 0; padding: 0; list-style: none; }
-.entry { padding: 2rem 0; border-top: 1px solid var(--rule); }
-.entry h2 {
-  font-size: clamp(1.6rem, 2.6vw, 2.1rem);
-  line-height: 1.1;
-  margin-bottom: 0.75rem;
+/* The rail beside an article stays in view, clear of the floating nav. */
+.rail .journal-meta { margin-top: 1rem; }
+.toc { display: none; }
+@media (min-width: 720px) {
+  .rail { position: sticky; top: 6.5rem; align-self: start; }
+  .toc { display: grid; gap: 0.55rem; margin-top: 1rem; font-size: 0.86rem; line-height: 1.4; }
+  .toc a { color: var(--muted); text-decoration: none; }
+  .toc a:hover { color: var(--wine); }
 }
-.entry h2 a { text-decoration: none; }
-.entry h2 a:hover, .entry h2 a:focus-visible { text-decoration: underline; }
+
+/* Index: newest first. The title's link covers the whole entry. Releases are
+   rows with a rule between them, guides are cards (the surface of Models). */
+.entries { max-width: 60rem; margin: 2rem auto 0; padding: 0; list-style: none; }
+.entry { position: relative; padding: 2rem 0; border-top: 1px solid var(--rule); }
+.entry-guide + .entry { border-top: 0; }
+.entry h2 { font-size: clamp(1.6rem, 2.6vw, 2.1rem); line-height: 1.1; margin-bottom: 0.75rem; }
+.entry h2 a { text-decoration: none; transition: color 0.18s ease; }
+.entry h2 a::after { content: ""; position: absolute; inset: 0; }
+.entry h2 a:focus-visible { outline: 0; }
+.entry:has(a:focus-visible) { outline: 2px solid var(--wine); outline-offset: 3px; border-radius: 16px; }
+.entry h2 + p { max-width: 38rem; color: var(--muted); text-wrap: pretty; }
+.journal-meta strong { color: var(--ink); font-size: 0.95rem; font-weight: 500; }
+.entry-release::after { content: "\2192"; content: "\2192" / ""; position: absolute; top: 1.9rem; right: 0; color: var(--wine); font-size: 1.25rem; line-height: 1.5; transition: opacity 0.18s ease, transform 0.18s ease; }
+.entry.entry-guide { margin-block: 0.75rem; padding: clamp(1.25rem, 1.8vw, 1.6rem); border: 1px solid var(--card-line); border-radius: 16px; background: var(--card); box-shadow: var(--card-shadow); transition: border-color 0.15s ease; }
+.entry-cue { display: block; margin-top: 1rem; color: var(--wine); font-size: 0.94rem; font-weight: 700; }
+.entry-cue i { display: inline-block; font-style: normal; transition: transform 0.18s ease; }
+@media (min-width: 720px) {
+  .entry-release { padding-inline: clamp(1.25rem, 1.8vw, 1.6rem); }   /* the card's, so their texts line up */
+  .entry-release > :last-child { padding-right: 2.5rem; }
+  .entry-release.journal-grid { grid-template-columns: 11rem minmax(0, 1fr); }
+  .entry-release::after { top: calc(50% - 0.95rem); right: clamp(1.25rem, 1.8vw, 1.6rem); }
+}
+@media (hover: hover) {
+  .entry-release::after { opacity: 0; transform: translateX(-0.6rem); }
+  .entry-release:is(:hover, :focus-within)::after { opacity: 1; transform: none; }
+  .entry:hover h2 a { color: var(--wine); }
+  .entry.entry-guide:hover { border-color: var(--wine); }
+  .entry-guide:hover .entry-cue i { transform: translateX(0.25rem); }
+}
 
 /* All, Guides or Releases: radio buttons, the chosen one carries the wave. */
-.filter { display: flex; gap: 1.75rem; min-width: 0; margin: 1.5rem 0 0; padding: 0; border: 0; }
+.filter { display: flex; justify-content: center; gap: 1.75rem; min-width: 0; margin: 1.5rem 0 0; padding: 0; border: 0; }
 .filter label { position: relative; }
 .filter input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
 .filter span { position: relative; display: flex; align-items: center; min-height: 44px; color: var(--muted); font-weight: 700; }
 .filter label:hover span, .filter :checked + span { color: var(--ink); }
 .filter :checked + span::after { content: ""; position: absolute; inset: auto 0 0; height: 10px; background: var(--wine); -webkit-mask: var(--wave-tile) repeat-x 0 0 / 18px 10px; mask: var(--wave-tile) repeat-x 0 0 / 18px 10px; }
 .filter :focus-visible + span { outline: 2px solid var(--wine); outline-offset: 3px; border-radius: 4px; }
-.journal:has([value="guide"]:checked) .entry:not([data-kind="guide"]),
-.journal:has([value="release"]:checked) .entry:not([data-kind="release"]) { display: none; }
+.cases:has([value="guide"]:checked) .entry:not([data-kind="guide"]),
+.cases:has([value="release"]:checked) .entry:not([data-kind="release"]) { display: none; }
 .kind { display: inline-block; margin-bottom: 0.35rem; padding: 0 0.55rem; border: 1px solid var(--rule-strong); border-radius: 99px; font-size: 0.74rem; }
 
 /* Article */
@@ -1451,9 +1476,22 @@ body:has(.hero, .cases) .close h2 { font-size: clamp(1.65rem, 2.35vw, 2.15rem); 
 .prose li + li { margin-top: 0.4em; }
 .prose a { text-decoration: underline; text-decoration-color: var(--wine); }
 .prose :is(h2, h3) code { font-size: 0.85em; letter-spacing: -0.03em; }
-/* A command: one click selects all of it, long ones scroll sideways. */
-.prose pre { overflow-x: auto; padding: 0.9rem 1.1rem; border: 1px solid var(--card-line); border-radius: 8px; background: var(--card); font-size: 0.84rem; line-height: 1.6; }
-.prose pre code { font-size: inherit; -webkit-user-select: all; user-select: all; }
+/* A terminal command, one per block, on the wine of the cards on Use cases. The
+   prompt is drawn here, so it is never selected; one click selects the command.
+   site.js adds the Copy button. Long commands scroll between the two. */
+.cmd { display: flex; align-items: center; gap: 0.75rem; padding: 0.5rem 0.6rem 0.5rem 1.25rem; border-radius: 12px; background: var(--band); color: var(--band-ink); font: 0.86rem/1.6 var(--mono); }
+.cmd::before { content: "$"; content: "$" / ""; flex: none; color: var(--band-accent); opacity: 0.7; -webkit-user-select: none; user-select: none; }
+.cmd pre { flex: 1; min-width: 0; overflow-x: auto; padding: 0.75rem 0; }
+.cmd code { font-size: inherit; -webkit-user-select: all; user-select: all; }
+.cmd button { flex: none; min-width: 4.75rem; min-height: 44px; padding: 0 0.75rem; border: 0; border-radius: 8px; background: none; color: var(--band-muted); font: 600 0.82rem/1 var(--sans); cursor: pointer; transition: background-color 0.15s ease; }
+.cmd button:hover { background: rgba(243, 240, 234, 0.1); color: var(--band-ink); }
+.cmd :focus-visible { outline-color: var(--band-ink); outline-offset: 0; }
+/* An aside to the reader, such as whose tool this is. */
+.prose .callout { margin-top: 2.5rem; padding: 1.25rem 1.4rem 1.35rem; border-left: 2px solid var(--wine); border-radius: 0 12px 12px 0; background: color-mix(in srgb, var(--wine) 8%, transparent); }
+.prose .callout h2 { margin-top: 0; font-size: 1.25rem; }
+/* A numbered step. */
+.prose .step { display: flex; gap: 0.7rem; margin-top: 2.25rem; line-height: 1.6rem; }
+.step > :first-child { flex: none; width: 1.6rem; height: 1.6rem; border-radius: 50%; background: var(--cta); color: #fff; font-size: 0.82rem; letter-spacing: 0; text-align: center; }
 .prose blockquote {
   margin-left: 0;
   margin-right: 0;
@@ -1476,6 +1514,11 @@ body:has(.hero, .cases) .close h2 { font-size: clamp(1.65rem, 2.35vw, 2.15rem); 
 
 .prose + .journal-meta { margin-top: 2rem; }
 .prose + nav { display: flex; flex-wrap: wrap; gap: 0.75rem 2rem; margin-top: 2rem; }
+/* Back on the left, where to go next on the right, under the prose's own rule. */
+.prose + .article-nav { justify-content: space-between; margin-top: 1rem; }
+.article-nav div { display: flex; flex-wrap: wrap; gap: 0 1.75rem; }
+.article-nav .back { display: inline-flex; align-items: center; gap: 0.4rem; min-height: 44px; }
+.article-nav .back span { color: var(--muted); font-weight: 400; }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }

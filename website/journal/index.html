@@ -22,8 +22,9 @@
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon.png" type="image/png" sizes="32x32">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="/fonts/cabinet-grotesk-800.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/styles.css?v=2026-12-16-models-2">
+<link rel="stylesheet" href="/styles.css?v=2026-12-16-journal">
 <script>
   // Light unless the visitor explicitly saved dark. The OS appearance is ignored.
   (function () {
@@ -59,7 +60,7 @@
     <nav class="nav-links" aria-label="Site">
       <a class="nav-wide" href="/use-cases/">Use cases</a>
       <a class="nav-wide" href="/models/">Models</a>
-      <a class="nav-wide" href="/journal/">Journal</a>
+      <a class="nav-wide" href="/journal/" aria-current="page">Journal</a>
       <a class="nav-wide" href="https://github.com/loneborz/wavesweb-transcribe" target="_blank" rel="noopener noreferrer">GitHub</a>
       <a class="nav-dl" href="https://github.com/loneborz/wavesweb-transcribe/releases/download/v0.11.0/WaveswebTranscribe-0.11.0.dmg">Download</a>
     </nav>
@@ -70,88 +71,85 @@
   </div>
 </header>
 
-<main id="main" class="section journal">
+<main id="main">
+
+<!-- Releases are rows with a version and a date; guides are cards without a date. -->
+<section class="cases" id="top" aria-labelledby="journal-title">
   <div class="wrap">
-    <header class="journal-grid" id="top">
-      <div>
-        <h1>Journal</h1>
-        <p>Notes on how Wavesweb Transcribe changes from one release to the next, and why. Most of the steps came from using it and taking out work I kept doing by hand. Practical guides sit in between.</p>
-        <!-- Works without JavaScript: styles.css hides the other kind by data-kind. -->
-        <fieldset class="filter">
-          <legend class="visually-hidden">Show</legend>
-          <label><input type="radio" name="kind" value="all" checked><span>All</span></label>
-          <label><input type="radio" name="kind" value="guide"><span>Guides</span></label>
-          <label><input type="radio" name="kind" value="release"><span>Releases</span></label>
-        </fieldset>
-      </div>
-    </header>
+    <h1 id="journal-title">Journal.</h1>
+    <p class="lead">Release notes, local workflows, and lessons from building Wavesweb Transcribe.</p>
+    <!-- Works without JavaScript: styles.css hides the other kind by data-kind. -->
+    <fieldset class="filter">
+      <legend class="visually-hidden">Show</legend>
+      <label><input type="radio" name="kind" value="all" checked><span>All</span></label>
+      <label><input type="radio" name="kind" value="guide"><span>Guides</span></label>
+      <label><input type="radio" name="kind" value="release"><span>Releases</span></label>
+    </fieldset>
 
     <ol class="entries">
-      <li class="entry journal-grid" data-kind="guide">
-        <p class="journal-meta"><span class="kind">Guide</span></p>
-        <div>
-          <h2><a href="/journal/transcribe-youtube-and-web-videos/">Transcribing YouTube, X, and web videos locally</a></h2>
-          <p>Why you cannot paste video links into Wavesweb Transcribe, and the simple local workflow we use instead.</p>
-        </div>
+      <li class="entry entry-guide" data-kind="guide">
+        <h2><a href="/journal/transcribe-youtube-and-web-videos/">Transcribing YouTube, X, and web videos locally</a></h2>
+        <p>Why you cannot paste video links into Wavesweb Transcribe, and the simple local workflow we use instead.</p>
+        <span class="entry-cue" aria-hidden="true">Read guide <i>&rarr;</i></span>
       </li>
-      <li class="entry journal-grid" data-kind="release">
-        <p class="journal-meta"><span class="kind">Release</span><br>0.9.0<br>Oct 25, 2026<br>GitHub Release</p>
+      <li class="entry entry-release journal-grid" data-kind="release">
+        <p class="journal-meta"><strong>0.9.0</strong><br>Oct 25, 2026</p>
         <div>
           <h2><a href="/journal/0.9.0/">Transcription, in your language</a></h2>
           <p>0.8.0 kept recordings safe on the way out. 0.9.0 asks which language is spoken in every file, link and recording, keeps a recording until it has one, opens the transcript when it is done, and tidies the place where it all starts.</p>
         </div>
       </li>
-      <li class="entry journal-grid" data-kind="release">
-        <p class="journal-meta"><span class="kind">Release</span><br>0.8.0<br>Oct 17–25, 2026<br>GitHub Release</p>
+      <li class="entry entry-release journal-grid" data-kind="release">
+        <p class="journal-meta"><strong>0.8.0</strong><br>Oct 17–25, 2026</p>
         <div>
           <h2><a href="/journal/0.8.0/">Nothing lost on the way out</a></h2>
           <p>0.7.0 gave transcripts a place to live. 0.8.0 makes sure a recording survives closing the window, lets you drag transcripts into folders, adds an optional YAML header for Obsidian and stops the idle window from keeping a CPU core busy.</p>
         </div>
       </li>
-      <li class="entry journal-grid" data-kind="release">
-        <p class="journal-meta"><span class="kind">Release</span><br>0.7.0<br>Oct 15–17, 2026<br>GitHub Release</p>
+      <li class="entry entry-release journal-grid" data-kind="release">
+        <p class="journal-meta"><strong>0.7.0</strong><br>Oct 15–17, 2026</p>
         <div>
           <h2><a href="/journal/0.7.0/">Where transcripts live</a></h2>
           <p>0.6.0 could read and play a transcript but not keep transcripts in order. 0.7.0 gives each one its own folder in a library you can organize, and starts a transcription as soon as you add something. The recognition is the same.</p>
         </div>
       </li>
-      <li class="entry journal-grid" data-kind="release">
-        <p class="journal-meta"><span class="kind">Release</span><br>0.6.0<br>Oct 12–15, 2026<br>GitHub Release</p>
+      <li class="entry entry-release journal-grid" data-kind="release">
+        <p class="journal-meta"><strong>0.6.0</strong><br>Oct 12–15, 2026</p>
         <div>
           <h2><a href="/journal/0.6.0/">Listening back</a></h2>
           <p>A Dutch transcript that came back almost empty turned into a different question: how do you check any transcript against the recording? 0.6.0 adds a library, a viewer and playback from the timestamps. The recognition is the same.</p>
         </div>
       </li>
-      <li class="entry journal-grid" data-kind="release">
-        <p class="journal-meta"><span class="kind">Release</span><br>0.5.0<br>Oct 7–8, 2026<br>GitHub Release</p>
+      <li class="entry entry-release journal-grid" data-kind="release">
+        <p class="journal-meta"><strong>0.5.0</strong><br>Oct 7–8, 2026</p>
         <div>
           <h2><a href="/journal/0.5.0/">The same tool, finished</a></h2>
           <p>0.5.0 keeps everything Local Transcriber could already do and refines how it looks, reads and is operated: the look and voice of the site it comes from, with the Mac's own controls.</p>
         </div>
       </li>
-      <li class="entry journal-grid" data-kind="release">
-        <p class="journal-meta"><span class="kind">Release</span><br>0.4.0<br>Oct 6–7, 2026<br>GitHub Release</p>
+      <li class="entry entry-release journal-grid" data-kind="release">
+        <p class="journal-meta"><strong>0.4.0</strong><br>Oct 6–7, 2026</p>
         <div>
           <h2><a href="/journal/0.4.0/">Making its own media</a></h2>
           <p>Local Transcriber used to transcribe media that already existed. 0.4.0 lets it record its own and hands the recording to the same queue as everything else.</p>
         </div>
       </li>
-      <li class="entry journal-grid" data-kind="release">
-        <p class="journal-meta"><span class="kind">Release</span><br>0.3.0<br>Oct 2–6, 2026<br>GitHub Release</p>
+      <li class="entry entry-release journal-grid" data-kind="release">
+        <p class="journal-meta"><strong>0.3.0</strong><br>Oct 2–6, 2026</p>
         <div>
           <h2><a href="/journal/0.3.0/">Leaving the development machine</a></h2>
           <p>Signing, notarization, a DMG and a test as a new user: the work that took Local Transcriber from the Mac it was built on to a download other people can run.</p>
         </div>
       </li>
-      <li class="entry journal-grid" data-kind="release">
-        <p class="journal-meta"><span class="kind">Release</span><br>0.2.0<br>Sep 30 – Oct 1, 2026<br>Development milestone</p>
+      <li class="entry entry-release journal-grid" data-kind="release">
+        <p class="journal-meta"><strong>0.2.0</strong><br>Sep 30 – Oct 1, 2026</p>
         <div>
           <h2><a href="/journal/0.2.0/">One file was no longer enough</a></h2>
           <p>Several recordings meant choosing the language, saving and starting over every time. 0.2 turned that routine into a queue that runs without me.</p>
         </div>
       </li>
-      <li class="entry journal-grid" data-kind="release">
-        <p class="journal-meta"><span class="kind">Release</span><br>0.1.0<br>Sep 27–28, 2026<br>Development build</p>
+      <li class="entry entry-release journal-grid" data-kind="release">
+        <p class="journal-meta"><strong>0.1.0</strong><br>Sep 27–28, 2026</p>
         <div>
           <h2><a href="/journal/0.1.0/">It started with one file</a></h2>
           <p>The smallest version that worked: drop in a recording, pick a language and get timestamped Markdown back, all on the Mac.</p>
@@ -159,6 +157,23 @@
       </li>
     </ol>
   </div>
+</section>
+
+<section class="close" aria-labelledby="close-title">
+  <div class="wrap">
+    <div class="close-bar">
+      <h2 id="close-title">Try it on your next recording.</h2>
+      <div class="actions">
+        <a class="btn btn-light" href="https://github.com/loneborz/wavesweb-transcribe/releases/download/v0.11.0/WaveswebTranscribe-0.11.0.dmg">
+          <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 19.5h14"/></svg>
+          Download for Mac
+        </a>
+        <a class="wave-link" href="https://github.com/loneborz/wavesweb-transcribe/releases/tag/v0.11.0" target="_blank" rel="noopener noreferrer">Release notes</a>
+      </div>
+    </div>
+  </div>
+</section>
+
 </main>
 
 <footer class="footer">
@@ -178,7 +193,7 @@
   </div>
 </footer>
 
-<script src="/site.js?v=2026-12-07-redesign" defer></script>
+<script src="/site.js?v=2026-12-16-journal" defer></script>
 
 </body>
 </html>

@@ -149,3 +149,23 @@ document.querySelectorAll("[data-tip]").forEach(function (word) {
   tip.addEventListener("toggle", function () { word.setAttribute("aria-expanded", isOpen() ? "true" : "false"); if (!isOpen()) byKey = false; });
   window.addEventListener("resize", hide);
 });
+
+// Journal guides: a Copy button in every command block. Without JavaScript or the
+// clipboard there is no button, and a click still selects the whole command.
+document.querySelectorAll(".cmd").forEach(function (block) {
+  if (!navigator.clipboard) return;
+  var code = block.querySelector("code");
+  var button = document.createElement("button");
+  var timer = null;
+  button.type = "button";
+  button.textContent = "Copy";
+  button.setAttribute("aria-live", "polite");
+  button.addEventListener("click", function () {
+    navigator.clipboard.writeText(code.textContent).then(function () {
+      button.textContent = "Copied";
+      clearTimeout(timer);
+      timer = setTimeout(function () { button.textContent = "Copy"; }, 1500);
+    }, function () { getSelection().selectAllChildren(code); });   // refused: select it instead
+  });
+  block.appendChild(button);
+});

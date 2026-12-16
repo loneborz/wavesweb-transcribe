@@ -23,7 +23,7 @@
 <link rel="icon" href="/favicon.png" type="image/png" sizes="32x32">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/styles.css?v=2026-12-16-models-2">
+<link rel="stylesheet" href="/styles.css?v=2026-12-16-journal">
 <script>
   // Light unless the visitor explicitly saved dark. The OS appearance is ignored.
   (function () {
@@ -59,7 +59,7 @@
     <nav class="nav-links" aria-label="Site">
       <a class="nav-wide" href="/use-cases/">Use cases</a>
       <a class="nav-wide" href="/models/">Models</a>
-      <a class="nav-wide" href="/journal/">Journal</a>
+      <a class="nav-wide" href="/journal/" aria-current="true">Journal</a>
       <a class="nav-wide" href="https://github.com/loneborz/wavesweb-transcribe" target="_blank" rel="noopener noreferrer">GitHub</a>
       <a class="nav-dl" href="https://github.com/loneborz/wavesweb-transcribe/releases/download/v0.11.0/WaveswebTranscribe-0.11.0.dmg">Download</a>
     </nav>
@@ -73,9 +73,9 @@
 <main id="main" class="section journal">
   <div class="wrap">
     <article class="journal-grid" id="top">
-      <div>
+      <div class="rail">
         <a class="back" href="/journal/">&larr; Journal</a>
-        <p class="journal-meta">0.4.0<br>Oct 6–7, 2026<br>GitHub Release</p>
+        <p class="journal-meta"><strong>0.4.0</strong><br>Oct 6–7, 2026<br><a href="https://github.com/loneborz/wavesweb-transcribe/releases/tag/v0.4.0" target="_blank" rel="noopener noreferrer">GitHub Release</a></p>
       </div>
       <div>
         <h1>Making its own media</h1>
@@ -95,10 +95,12 @@
           <p>Recording starts only once there is an output folder to save into. While it runs, nothing is written there: the audio stays in the app's own storage and moves to the folder only when it is complete and checked. If the folder disappears in the meantime, the app holds on to the recording and asks where to save it. If no sound arrives for ten seconds, the window says so, without guessing that a permission is missing; a denied permission is reported only when macOS reports it.</p>
           <p>0.4.0 shipped signed and notarized, and the app from the final DMG transcribed a recording, a local file and a YouTube link.</p>
         </div>
-        <nav aria-label="Journal">
-          <a class="back" href="/journal/">&larr; Back to the Journal</a>
-          <a class="back" href="/journal/0.3.0/" rel="prev">Earlier story: 0.3.0</a>
-          <a class="back" href="/journal/0.5.0/" rel="next">Later story: 0.5.0</a>
+        <nav class="article-nav" aria-label="Journal">
+          <a class="back" href="/journal/">&larr; Back to Journal</a>
+          <div>
+            <a class="back" href="/journal/0.3.0/" rel="prev"><span>Previous</span> 0.3.0</a>
+            <a class="back" href="/journal/0.5.0/" rel="next"><span>Next</span> 0.5.0</a>
+          </div>
         </nav>
       </div>
     </article>
@@ -122,7 +124,7 @@
   </div>
 </footer>
 
-<script src="/site.js?v=2026-12-07-redesign" defer></script>
+<script src="/site.js?v=2026-12-16-journal" defer></script>
 
 </body>
 </html>

@@ -23,7 +23,7 @@
 <link rel="icon" href="/favicon.png" type="image/png" sizes="32x32">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/styles.css?v=2026-12-16-models-2">
+<link rel="stylesheet" href="/styles.css?v=2026-12-16-journal">
 <script>
   // Light unless the visitor explicitly saved dark. The OS appearance is ignored.
   (function () {
@@ -59,7 +59,7 @@
     <nav class="nav-links" aria-label="Site">
       <a class="nav-wide" href="/use-cases/">Use cases</a>
       <a class="nav-wide" href="/models/">Models</a>
-      <a class="nav-wide" href="/journal/">Journal</a>
+      <a class="nav-wide" href="/journal/" aria-current="true">Journal</a>
       <a class="nav-wide" href="https://github.com/loneborz/wavesweb-transcribe" target="_blank" rel="noopener noreferrer">GitHub</a>
       <a class="nav-dl" href="https://github.com/loneborz/wavesweb-transcribe/releases/download/v0.11.0/WaveswebTranscribe-0.11.0.dmg">Download</a>
     </nav>
@@ -73,35 +73,43 @@
 <main id="main" class="section journal">
   <div class="wrap">
     <article class="journal-grid" id="top">
-      <div>
+      <div class="rail">
         <a class="back" href="/journal/">&larr; Journal</a>
-        <p class="journal-meta"><span class="kind">Guide</span></p>
+        <nav class="toc" aria-label="On this page">
+          <a href="#link-pasting">Why link pasting is not built in</a>
+          <a href="#yt-dlp">A note on yt-dlp</a>
+          <a href="#audio-only">Grab just the audio</a>
+          <a href="#drop-it-in">Drop it into the app</a>
+        </nav>
       </div>
       <div>
         <h1>Transcribing YouTube, X, and web videos locally</h1>
         <p class="lead">Why you cannot paste video links into Wavesweb Transcribe, and the simple local workflow we use instead.</p>
         <div class="prose">
-          <h2>Why link pasting is not built into the app</h2>
+          <h2 id="link-pasting">Why link pasting is not built into the app</h2>
           <p>Earlier builds of Wavesweb Transcribe let you paste a YouTube link straight into the app. Under the hood, it downloaded the audio with <code>yt-dlp</code> and transcribed it locally.</p>
           <p>As we moved toward Apple TestFlight and the Mac App Store, that feature had to come out. App Store rules restrict downloading media from third-party platforms, and bundling video scrapers inside a transcription app is fragile anyway because streaming sites change constantly. Keeping the app focused on local audio and video files keeps it reliable.</p>
-          <h2>A note on <code>yt-dlp</code></h2>
-          <p>Wavesweb Transcribe is not affiliated with <code>yt-dlp</code> or its maintainers in any way. We just appreciate well-maintained, community-driven open-source tools, and <code>yt-dlp</code> happens to be what we use ourselves in Terminal. Only download content you have the rights or permission to keep locally.</p>
-          <h2>Grab just the audio to save disk space</h2>
+          <section class="callout" aria-labelledby="yt-dlp">
+            <h2 id="yt-dlp">A note on <code>yt-dlp</code></h2>
+            <p>Wavesweb Transcribe is not affiliated with <code>yt-dlp</code> or its maintainers in any way. We just appreciate well-maintained, community-driven open-source tools, and <code>yt-dlp</code> happens to be what we use ourselves in Terminal. Only download content you have the rights or permission to keep locally.</p>
+          </section>
+          <h2 id="audio-only">Grab just the audio to save disk space</h2>
           <p>A two-hour 4K video can easily take several gigabytes on your Mac, even though you only need the spoken track to get a transcript. With <code>yt-dlp</code>, you can pull down just the audio as an <code>.m4a</code> or <code>.mp3</code> file from YouTube, X, and hundreds of other video sources in seconds.</p>
-          <h3>1. Install <code>yt-dlp</code> with Homebrew</h3>
+          <h3 class="step"><span>1</span> <span>Install <code>yt-dlp</code> with Homebrew</span></h3>
           <p>If you use Homebrew on your Mac, install <code>yt-dlp</code> together with <code>ffmpeg</code>, which it needs to extract and convert the audio:</p>
-          <pre tabindex="0"><code>brew install yt-dlp ffmpeg</code></pre>
-          <h3>2. Download audio only</h3>
+          <div class="cmd"><pre tabindex="0"><code>brew install yt-dlp ffmpeg</code></pre></div>
+          <h3 class="step"><span>2</span> <span>Download audio only</span></h3>
           <p>Save as <code>.m4a</code> (compact, fast, and native to macOS):</p>
-          <pre tabindex="0"><code>yt-dlp -x --audio-format m4a "https://example.com/your-video-url"</code></pre>
+          <div class="cmd"><pre tabindex="0"><code>yt-dlp -x --audio-format m4a "https://example.com/your-video-url"</code></pre></div>
           <p>Prefer <code>.mp3</code>? Swap <code>m4a</code> for <code>mp3</code>:</p>
-          <pre tabindex="0"><code>yt-dlp -x --audio-format mp3 "https://example.com/your-video-url"</code></pre>
+          <div class="cmd"><pre tabindex="0"><code>yt-dlp -x --audio-format mp3 "https://example.com/your-video-url"</code></pre></div>
           <p>By default, the file lands in whichever folder your Terminal is currently open in (for example <code>~/Downloads</code> if you run <code>cd ~/Downloads</code> first).</p>
-          <h3>3. Drop it into Wavesweb Transcribe</h3>
+          <h3 class="step" id="drop-it-in"><span>3</span> <span>Drop it into Wavesweb Transcribe</span></h3>
           <p>Drag the saved <code>.m4a</code> or <code>.mp3</code> file straight into Wavesweb Transcribe, pick an engine like Whisper or Apple Speech (with <a href="/models/cohere-transcribe-2/">Cohere Transcribe 2</a> coming in the next release), and let your Mac turn the whole talk into clean, searchable text. Once it is done, you can delete the audio file if you only wanted the notes.</p>
         </div>
-        <nav aria-label="Journal">
-          <a class="back" href="/journal/">&larr; Back to the Journal</a>
+        <nav class="article-nav" aria-label="Journal">
+          <a class="back" href="/journal/">&larr; Back to Journal</a>
+          <a class="back" href="/models/">Explore Models &rarr;</a>
         </nav>
       </div>
     </article>
@@ -125,7 +133,7 @@
   </div>
 </footer>
 
-<script src="/site.js?v=2026-12-16-tip" defer></script>
+<script src="/site.js?v=2026-12-16-journal" defer></script>
 
 </body>
 </html>
