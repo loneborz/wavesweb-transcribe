@@ -844,6 +844,13 @@ body:has(.hero, .cases) .close h2 { font-size: clamp(1.65rem, 2.35vw, 2.15rem); 
   .case-flip > :is(h2, p) { grid-column: 2; }
 }
 
+/* One link under a card's text. Where the card is narrow it breaks into two even
+   lines (the spaces in each half don't break), as wide as the wave under them. */
+.case-link { display: flex; width: fit-content; margin-top: 0.4rem; color: var(--ink); font-size: 0.95rem; font-weight: 700; line-height: 1.4; }
+@media (max-width: 479px), (min-width: 700px) and (max-width: 959px) {
+  .case-link { width: min-content; margin-top: 0.75rem; padding-bottom: 0.7rem; white-space: normal; }
+}
+
 /* The pictures: one height at least, one measure, straight on the pane's paper. */
 .case-pic { display: grid; place-items: center; min-height: 14rem; padding: 1.1rem 1.4rem; background: var(--pane); font-size: 0.9rem; line-height: 1.4; }
 .case-pic > div { width: 100%; max-width: 19rem; }
@@ -1362,10 +1369,8 @@ body:has(.hero, .cases) .close h2 { font-size: clamp(1.65rem, 2.35vw, 2.15rem); 
 .back { font-size: 0.94rem; font-weight: 700; text-decoration: none; }
 
 /* Index: newest first, the title is the only link. */
-.entries { margin: 3rem 0 0; padding: 0; list-style: none; }
-.entry { padding: 2rem 0; }
-.entry:first-child { padding-top: 0; }
-.entry + .entry { border-top: 1px solid var(--rule); }
+.entries { margin: 1.5rem 0 0; padding: 0; list-style: none; }
+.entry { padding: 2rem 0; border-top: 1px solid var(--rule); }
 .entry h2 {
   font-size: clamp(1.6rem, 2.6vw, 2.1rem);
   line-height: 1.1;
@@ -1373,6 +1378,18 @@ body:has(.hero, .cases) .close h2 { font-size: clamp(1.65rem, 2.35vw, 2.15rem); 
 }
 .entry h2 a { text-decoration: none; }
 .entry h2 a:hover, .entry h2 a:focus-visible { text-decoration: underline; }
+
+/* All, Guides or Releases: radio buttons, the chosen one carries the wave. */
+.filter { display: flex; gap: 1.75rem; min-width: 0; margin: 1.5rem 0 0; padding: 0; border: 0; }
+.filter label { position: relative; }
+.filter input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.filter span { position: relative; display: flex; align-items: center; min-height: 44px; color: var(--muted); font-weight: 700; }
+.filter label:hover span, .filter :checked + span { color: var(--ink); }
+.filter :checked + span::after { content: ""; position: absolute; inset: auto 0 0; height: 10px; background: var(--wine); -webkit-mask: var(--wave-tile) repeat-x 0 0 / 18px 10px; mask: var(--wave-tile) repeat-x 0 0 / 18px 10px; }
+.filter :focus-visible + span { outline: 2px solid var(--wine); outline-offset: 3px; border-radius: 4px; }
+.journal:has([value="guide"]:checked) .entry:not([data-kind="guide"]),
+.journal:has([value="release"]:checked) .entry:not([data-kind="release"]) { display: none; }
+.kind { display: inline-block; margin-bottom: 0.35rem; padding: 0 0.55rem; border: 1px solid var(--rule-strong); border-radius: 99px; font-size: 0.74rem; }
 
 /* Article */
 .journal .lead { margin-bottom: 2.5rem; }
@@ -1392,6 +1409,10 @@ body:has(.hero, .cases) .close h2 { font-size: clamp(1.65rem, 2.35vw, 2.15rem); 
 .prose ul, .prose ol { padding-left: 1.25rem; }
 .prose li + li { margin-top: 0.4em; }
 .prose a { text-decoration: underline; text-decoration-color: var(--wine); }
+.prose :is(h2, h3) code { font-size: 0.85em; letter-spacing: -0.03em; }
+/* A command: one click selects all of it, long ones scroll sideways. */
+.prose pre { overflow-x: auto; padding: 0.9rem 1.1rem; border: 1px solid var(--card-line); border-radius: 8px; background: var(--card); font-size: 0.84rem; line-height: 1.6; }
+.prose pre code { font-size: inherit; -webkit-user-select: all; user-select: all; }
 .prose blockquote {
   margin-left: 0;
   margin-right: 0;
@@ -1412,6 +1433,7 @@ body:has(.hero, .cases) .close h2 { font-size: clamp(1.65rem, 2.35vw, 2.15rem); 
 .note > :first-child { font: 0.75rem/1.5 var(--mono); }
 .note > * + * { margin-top: 0.5rem; }
 
+.prose + .journal-meta { margin-top: 2rem; }
 .prose + nav { display: flex; flex-wrap: wrap; gap: 0.75rem 2rem; margin-top: 2rem; }
 
 @media (prefers-reduced-motion: reduce) {
