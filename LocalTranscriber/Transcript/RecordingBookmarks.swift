@@ -140,19 +140,23 @@ nonisolated enum BookmarkPlacement {
     }
 }
 
-// Copy with Bookmarks (doc-3 Addendum 12 B.6): exactly what standard Copy gives
-// (the file without a leading YAML block, LTR-37), then a timestamp appendix. The
-// canonical Markdown on disk is never changed.
+// Copy in Review (LTR-117, doc-3 Addendum 19): the file byte for byte without a leading
+// YAML block (LTR-37), then the bookmarks with their times, then the transcript's notes
+// as plain text. A part that does not exist adds nothing. The canonical Markdown on
+// disk is never changed.
 nonisolated enum BookmarkExport {
-    static func copyText(markdown: String, bookmarks: [RecordingBookmark], audioDuration: Double?) -> String {
+    static func copyText(markdown: String, bookmarks: [RecordingBookmark], audioDuration: Double?, notes: String = "") -> String {
         let standard = TranscriptMarkdown.withoutFrontmatter(markdown)
-        guard !bookmarks.isEmpty else { return standard }
+        // RTF keeps a soft return as U+2028, which other apps may show as a symbol.
+        let notes = notes.replacingOccurrences(of: "\u{2028}", with: "\n").trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !bookmarks.isEmpty || !notes.isEmpty else { return standard }
         let ordered = bookmarks.sorted { ($0.milliseconds, $0.number) < ($1.milliseconds, $1.number) }
-        var appendix = "\n## Bookmarks\n\n"
+        var appendix = bookmarks.isEmpty ? "" : "\n## Bookmarks\n\n"
         for bookmark in ordered {
             let missing = audioDuration != nil && !BookmarkPlacement.isPlayable(bookmark, audioDuration: audioDuration)
             appendix += "- \(bookmark.label)\(missing ? " (not in the saved audio)" : "")\n"
         }
+        if !notes.isEmpty { appendix += "\n## Notes\n\n\(notes)\n" }
         return standard + (standard.hasSuffix("\n") || standard.isEmpty ? "" : "\n") + appendix
     }
 }

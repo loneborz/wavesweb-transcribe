@@ -86,16 +86,17 @@ nonisolated struct TranscriptReview: Equatable, Sendable {
             sidecar = (try? Data(contentsOf: item.sidecarURL)) ?? Data()
         }
         var review = make(item: item, markdown: markdown, sidecar: sidecar)
-        if item.kind == .entry {
-            let url = item.entryFolderURL.appendingPathComponent(BookmarksFile.fileName)
-            if FileManager.default.fileExists(atPath: url.path) {
-                // Unreadable counts as unreadable, not as missing; a huge file is not read whole.
-                let size = (try? url.resourceValues(forKeys: [.fileSizeKey]).fileSize) ?? 0
-                let data = size <= BookmarksFile.maximumBytes ? ((try? Data(contentsOf: url)) ?? Data()) : Data(count: BookmarksFile.maximumBytes + 1)
-                review.bookmarks = BookmarkState.read(data)
-            }
-        }
+        review.bookmarks = bookmarks(of: item)
         return review
+    }
+
+    static func bookmarks(of item: LibraryTranscript) -> BookmarkState {
+        let url = item.entryFolderURL.appendingPathComponent(BookmarksFile.fileName)
+        guard item.kind == .entry, FileManager.default.fileExists(atPath: url.path) else { return .none }
+        // Unreadable counts as unreadable, not as missing; a huge file is not read whole.
+        let size = (try? url.resourceValues(forKeys: [.fileSizeKey]).fileSize) ?? 0
+        let data = size <= BookmarksFile.maximumBytes ? ((try? Data(contentsOf: url)) ?? Data()) : Data(count: BookmarksFile.maximumBytes + 1)
+        return BookmarkState.read(data)
     }
 
     static func classify(
