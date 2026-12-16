@@ -166,8 +166,8 @@ code { font-size: 0.88em; }
   z-index: 5;
   display: flex;
   justify-content: center;
-  height: calc(1.5rem + 58px);
-  padding: 1.5rem 16px 0;
+  height: calc(1rem + 58px);
+  padding: 1rem 16px 0;
   pointer-events: none;
   transition: transform 0.28s ease;
 }
@@ -212,9 +212,19 @@ code { font-size: 0.88em; }
   text-decoration: none;
   white-space: nowrap;
 }
-.nav-links a:hover, .nav-links [aria-current] { color: var(--ink); }
-.nav-links .nav-dl { color: var(--ink); font-weight: 700; }
-.nav-links .nav-dl:hover { color: var(--wine); }
+.nav-links a:hover { color: var(--ink); }
+.nav-links [aria-current] { color: var(--ink); font-weight: 700; }
+.nav-links [aria-current]:hover { color: var(--wine); }
+
+/* Download: the site's wave link (.wave-link below) at 60%. The wave hangs under
+   the baseline and takes no space, so the word stays in line with its neighbours. */
+.nav-links .nav-dl { font-weight: 600; }
+.nav-links .nav-dl, .nav-links .nav-dl:hover { color: var(--wine); }
+.nav-links .nav-dl::before, .nav-links .nav-dl::after { left: 0.7rem; right: 0.7rem; }
+.nav-links .nav-dl::after { bottom: 8px; height: 6px; -webkit-mask-size: 10.8px 6px; mask-size: 10.8px 6px; }
+.nav-links .nav-dl::before { bottom: 10px; height: 1.5px; }
+.nav-links .nav-dl:focus-visible::after { opacity: 0; }
+.nav-links .nav-dl:focus-visible::before { opacity: 1; }
 
 /* The toggle only exists once the inline script has run. */
 .theme-toggle { display: none; }
