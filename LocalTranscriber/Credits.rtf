@@ -11,18 +11,25 @@ transcribe.wavesweb.nl\
 WAVESWEB TRANSCRIBE: THIRD-PARTY NOTICES\
 \
 Wavesweb Transcribe is released under the MIT License (see LICENSE in the source repository).\
-Transcription uses Apple's on-device speech frameworks. Whisper Large V3 Turbo, the\
-optional second engine, runs on this Mac through WhisperKit (Argmax OSS 1.1.1, MIT;\
+Transcription uses Apple's on-device speech frameworks. Whisper Large V3 Turbo, an\
+optional engine, runs on this Mac through WhisperKit (Argmax OSS 1.1.1, MIT;\
 parts derived from swift-transformers, Apache License 2.0), linked into the app. The\
 Whisper tokenizer files of openai/whisper-large-v3 (Apache License 2.0) are bundled in\
 Contents/Resources/WhisperTokenizer. The Whisper model itself (argmaxinc/whisperkit-coreml,\
 MIT) is not bundled: it is downloaded only when you choose Download in Settings.\
+Cohere Transcribe 2 and Cohere Transcribe 2 Nano, also optional, run on this Mac through\
+AnySpeechRecognizer 0.4.1 (Apache License 2.0), linked into the app. Their models (Apache\
+License 2.0) are not bundled either and are downloaded in the same way.\
 \
 Bundled components and their licences:\
 \
   WhisperKit, Argmax OSS 1.1.1 (linked)      MIT\
   swift-transformers (parts of Argmax OSS)   Apache License 2.0\
   Whisper tokenizer (openai/whisper-large-v3) Apache License 2.0\
+  AnySpeechRecognizer 0.4.1 (linked)         Apache License 2.0\
+  swift-huggingface (linked)                 Apache License 2.0\
+  swift-crypto, swift-asn1 (linked)          Apache License 2.0\
+  EventSource (linked)                       MIT\
 \
 Their licence texts are reproduced below.\
 \
@@ -78,7 +85,52 @@ openai_whisper-large-v3-v20240930_turbo), licensed under the MIT License as stat
 by that repository. The model is a conversion of OpenAI's Whisper large-v3-turbo.\
 \
 ==============================================================================\
-Apache License 2.0 (swift-transformers, Whisper tokenizer)\
+AnySpeechRecognizer 0.4.1 (Apache License 2.0)\
+==============================================================================\
+https://github.com/mattt/AnySpeechRecognizer, linked into the app with the packages it\
+uses: swift-huggingface (https://github.com/huggingface/swift-huggingface), swift-crypto\
+(https://github.com/apple/swift-crypto, Copyright 2019 The SwiftCrypto Project, with files\
+derived from SwiftNIO) and swift-asn1 (https://github.com/apple/swift-asn1, Copyright 2022\
+The SwiftASN1 Project). All are licensed under the Apache License, Version 2.0; the full\
+text is reproduced below under Apache License 2.0.\
+\
+==============================================================================\
+EventSource (MIT)\
+==============================================================================\
+Copyright 2025 Mattt (https://mat.tt)\
+\
+Permission is hereby granted, free of charge, to any person obtaining a\
+copy of this software and associated documentation files (the "Software"),\
+to deal in the Software without restriction, including without limitation\
+the rights to use, copy, modify, merge, publish, distribute, sublicense,\
+and/or sell copies of the Software, and to permit persons to whom the\
+Software is furnished to do so, subject to the following conditions:\
+\
+The above copyright notice and this permission notice shall be included in\
+all copies or substantial portions of the Software.\
+\
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS\
+OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING\
+FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER\
+DEALINGS IN THE SOFTWARE.\
+\
+==============================================================================\
+Cohere Transcribe 2 and 2 Nano Core ML models (Apache License 2.0)\
+==============================================================================\
+Not bundled. Downloaded on request from\
+https://huggingface.co/mattt/cohere-transcribe-2.0-nano-coreml at commit\
+96c4d63d020f86ff192f938621da6b7c321abc2c and\
+https://huggingface.co/mattt/cohere-transcribe-2.0-coreml at commit\
+4e421e8854e2f54fbf2d41c32853a124994ae48f. They are conversions by AnySpeechRecognizer of\
+Cohere Transcribe 2 and Cohere Transcribe 2 Nano by Cohere and Cohere Labs, licensed under\
+the Apache License, Version 2.0. The LICENSE and NOTICE files are downloaded with them.\
+\
+==============================================================================\
+Apache License 2.0 (swift-transformers, Whisper tokenizer, AnySpeechRecognizer and\
+the packages it uses)\
 ==============================================================================\
 ==============================================================================\
                                  Apache License\

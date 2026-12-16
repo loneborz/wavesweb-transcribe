@@ -49,7 +49,7 @@ nonisolated final class LocalWhisperTokenizer: WhisperTokenizer, Sendable {
     // The bundled files, verified against their pins, then parsed.
     @concurrent
     static func load(from folder: URL) async throws -> LocalWhisperTokenizer {
-        guard WhisperModelManifest.isVerified(at: folder, files: WhisperModelManifest.tokenizerFiles) else {
+        guard ModelManifest.isVerified(at: folder, files: ModelManifest.whisperTokenizerFiles) else {
             throw WhisperLocalTokenizerError.filesNotVerified
         }
         return try await parse(folder)

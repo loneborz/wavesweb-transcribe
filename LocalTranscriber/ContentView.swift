@@ -698,7 +698,7 @@ struct ContentView: View {
     // toolbar's trailing item. No language is preselected and there is no Start button:
     // the menu's choice starts it.
     private func stagingView(_ input: PendingInput) -> some View {
-        let needsModel = !engine.canStartJob(whisperInstalled: WhisperModelStore.shared.isInstalled)
+        let needsModel = !engine.canStartJob { ModelStore.store(for: $0)?.isInstalled == true }
         return VStack(spacing: 0) {
             VStack(alignment: .leading, spacing: 3) {
                 if let recording = input.recording {
@@ -827,7 +827,7 @@ struct ContentView: View {
 
     private var modelMissingNotice: some View {
         HStack(spacing: 6) {
-            Text("Whisper Large V3 Turbo isn’t installed.")
+            Text("\(engine.title) isn’t installed.")
                 .foregroundStyle(.secondary)
             Button("Open Settings › Models") {
                 settingsPage = .models
@@ -843,7 +843,11 @@ struct ContentView: View {
         // is listed once, under Recent. Only languages the chosen engine supports.
         Menu("Choose Language") {
             let usable = { (language: TranscriptionLanguage) in
-                engine == .appleSpeech || WhisperTranscriptionService.supports(language)
+                switch engine {
+                case .appleSpeech: true
+                case .whisper: WhisperTranscriptionService.supports(language)
+                case .cohereNano, .cohere: CohereTranscriptionService.supports(language)
+                }
             }
             let recent = queue.recentLanguages.filter(usable)
             let others = TranscriptionLanguage.byTitle.filter { !recent.contains($0) && usable($0) }

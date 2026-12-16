@@ -3,18 +3,24 @@ import Observation
 import XCTest
 @testable import TranscriptCore
 
-// WhisperModelStore on a scratch folder with a three-file manifest: no network,
+// ModelStore on a scratch folder with a three-file manifest: no network,
 // no real model (LTR-76).
-final class WhisperModelStoreTests: XCTestCase {
+final class ModelStoreTests: XCTestCase {
     private var root: URL!
     private var defaults: UserDefaults!
     private var suite: String!
     private let contents = ["Encoder.mlmodelc/weights/weight.bin": "weights", "Encoder.mlmodelc/metadata.json": "{}", "config.json": "config"]
-    private var files: [WhisperModelManifest.File] {
+    private var files: [ModelManifest.File] {
         contents.keys.sorted().map { path in
             let data = Data(contents[path]!.utf8)
             return .init(path: path, size: Int64(data.count), sha256: SHA256.hash(data: data).map { String(format: "%02x", $0) }.joined())
         }
+    }
+
+    private var manifest: ModelManifest {
+        var manifest = ModelManifest.whisper
+        manifest.files = files
+        return manifest
     }
 
     override func setUpWithError() throws {
@@ -29,22 +35,22 @@ final class WhisperModelStoreTests: XCTestCase {
         defaults.removePersistentDomain(forName: suite)
     }
 
-    private func makeStore(_ folder: URL? = nil) -> WhisperModelStore {
-        WhisperModelStore(folder: folder ?? root.appending(path: "Whisper"), files: files, defaults: defaults)
+    private func makeStore(_ folder: URL? = nil) -> ModelStore {
+        ModelStore(folder: folder ?? root.appending(path: "Whisper"), manifest: manifest, defaults: defaults)
     }
 
     // A folder holding the model folder, as the Developer menu's install expects.
     private func source(corrupting corrupt: String? = nil, omitting omit: String? = nil) throws -> URL {
         let source = root.appending(path: "source-\(UUID().uuidString)")
         for (path, text) in contents where path != omit {
-            let url = source.appending(path: WhisperModelManifest.modelName).appending(path: path)
+            let url = source.appending(path: ModelManifest.whisper.name).appending(path: path)
             try FileManager.default.createDirectory(at: url.deletingLastPathComponent(), withIntermediateDirectories: true)
             try Data((path == corrupt ? text + "!" : text).utf8).write(to: url)
         }
         return source
     }
 
-    private func settle(_ store: WhisperModelStore) async throws {
+    private func settle(_ store: ModelStore) async throws {
         for _ in 0..<2000 where store.isBusy { try await Task.sleep(for: .milliseconds(5)) }
         XCTAssertFalse(store.isBusy, "install did not finish")
     }
@@ -60,7 +66,7 @@ final class WhisperModelStoreTests: XCTestCase {
 
     func testSuccessfulInstallPassesDownloadingAndVerifying() async throws {
         let store = makeStore()
-        var states: [WhisperModelStore.State] = []
+        var states: [ModelStore.State] = []
         func track() {
             withObservationTracking { _ = store.state } onChange: {
                 Task { @MainActor in states.append(store.state); track() }
@@ -74,7 +80,7 @@ final class WhisperModelStoreTests: XCTestCase {
         XCTAssertEqual(store.state, .installed)
         XCTAssertTrue(states.contains(.verifying), "\(states)")
         XCTAssertTrue(states.contains(.downloading(received: store.totalBytes, total: store.totalBytes)), "\(states)")
-        XCTAssertTrue(WhisperModelManifest.isComplete(at: store.modelFolder, files: files))
+        XCTAssertTrue(manifest.isComplete(at: store.modelFolder))
         XCTAssertFalse(exists(store.folder.appending(path: ".staging")))
         XCTAssertGreaterThan(store.diskUsage ?? 0, 0)
         // Installed once on this OS build only after its first load (Preparing).
@@ -116,7 +122,7 @@ final class WhisperModelStoreTests: XCTestCase {
         let fetched = Fetched()
         store.install { file, destination, report in
             fetched.paths.append(file.path)
-            try FileManager.default.copyItem(at: good.appending(path: WhisperModelManifest.modelName).appending(path: file.path), to: destination)
+            try FileManager.default.copyItem(at: good.appending(path: ModelManifest.whisper.name).appending(path: file.path), to: destination)
             report(file.size)
         }
         try await settle(store)
@@ -133,7 +139,7 @@ final class WhisperModelStoreTests: XCTestCase {
             if file.path == "Encoder.mlmodelc/weights/weight.bin" {
                 try await Task.sleep(for: .seconds(30))   // cancelled below
             }
-            try FileManager.default.copyItem(at: good.appending(path: WhisperModelManifest.modelName).appending(path: file.path), to: destination)
+            try FileManager.default.copyItem(at: good.appending(path: ModelManifest.whisper.name).appending(path: file.path), to: destination)
         }
         for _ in 0..<1000 where !started.paths.contains("Encoder.mlmodelc/weights/weight.bin") { try await Task.sleep(for: .milliseconds(5)) }
         store.cancel()
@@ -154,7 +160,7 @@ final class WhisperModelStoreTests: XCTestCase {
 
     func testIncompleteInstallationAfterRelaunchIsNotInstalled() throws {
         let store = makeStore()
-        let good = try source().appending(path: WhisperModelManifest.modelName)
+        let good = try source().appending(path: ModelManifest.whisper.name)
         try FileManager.default.createDirectory(at: store.folder, withIntermediateDirectories: true)
         try FileManager.default.copyItem(at: good, to: store.modelFolder)
         XCTAssertEqual(makeStore().state, .installed)
@@ -178,7 +184,7 @@ final class WhisperModelStoreTests: XCTestCase {
         try await settle(store)
         store.install(fromFolder: try source(corrupting: "config.json"))
         XCTAssertEqual(store.state, .installed)
-        XCTAssertTrue(try WhisperModelManifest.matches(store.modelFolder.appending(path: "config.json"), files.first { $0.path == "config.json" }!))
+        XCTAssertTrue(try ModelManifest.matches(store.modelFolder.appending(path: "config.json"), files.first { $0.path == "config.json" }!))
     }
 
     func testPreparingThenReadySurvivesRelaunchAndRemoval() async throws {
@@ -229,7 +235,7 @@ final class WhisperModelStoreTests: XCTestCase {
         try store.remove()
 
         XCTAssertEqual(TranscriptionEngine.preferred(in: defaults), .whisper)
-        XCTAssertNil(pending.admit(id, whisperInstalled: store.verifyInstalled(), defaults: defaults))
+        XCTAssertNil(pending.admit(id, modelInstalled: { _ in store.verifyInstalled() }, defaults: defaults))
         XCTAssertEqual(pending.count, 1)
     }
 
@@ -247,7 +253,7 @@ final class WhisperModelStoreTests: XCTestCase {
         try FileManager.default.removeItem(at: store.modelFolder.appending(path: "config.json"))
         XCTAssertTrue(store.isInstalled, "the stored state has not noticed yet")
 
-        XCTAssertNil(pending.admit(id, whisperInstalled: store.verifyInstalled(), defaults: defaults))
+        XCTAssertNil(pending.admit(id, modelInstalled: { _ in store.verifyInstalled() }, defaults: defaults))
         XCTAssertEqual(pending.map(\.id), [id])
         XCTAssertEqual(TranscriptionEngine.preferred(in: defaults), .whisper)
         // The guidance can now show.
@@ -271,7 +277,7 @@ final class WhisperModelStoreTests: XCTestCase {
         } onChange: {
             changed = true
         }
-        XCTAssertEqual(pending.admit(pending[0].id, whisperInstalled: store.verifyInstalled(), defaults: defaults)?.engine, .whisper)
+        XCTAssertEqual(pending.admit(pending[0].id, modelInstalled: { _ in store.verifyInstalled() }, defaults: defaults)?.engine, .whisper)
         XCTAssertFalse(changed)
         XCTAssertEqual(store.state, .installed)
         XCTAssertTrue(store.isPrepared)
@@ -298,7 +304,7 @@ final class WhisperModelStoreTests: XCTestCase {
         XCTAssertEqual(store.state, .failed(reason))
 
         // Installed outside the app: the failure is obsolete.
-        try FileManager.default.copyItem(at: try source().appending(path: WhisperModelManifest.modelName), to: store.modelFolder)
+        try FileManager.default.copyItem(at: try source().appending(path: ModelManifest.whisper.name), to: store.modelFolder)
         store.refresh()
         XCTAssertEqual(store.state, .installed)
     }
@@ -306,7 +312,7 @@ final class WhisperModelStoreTests: XCTestCase {
     func testRefreshNoticesAModelAddedOrRemovedOutsideTheApp() async throws {
         let store = makeStore()
         try FileManager.default.createDirectory(at: store.folder, withIntermediateDirectories: true)
-        try FileManager.default.copyItem(at: try source().appending(path: WhisperModelManifest.modelName), to: store.modelFolder)
+        try FileManager.default.copyItem(at: try source().appending(path: ModelManifest.whisper.name), to: store.modelFolder)
         XCTAssertEqual(store.state, .notInstalled)
         store.refresh()
         XCTAssertEqual(store.state, .installed)
@@ -359,7 +365,7 @@ final class WhisperModelStoreTests: XCTestCase {
         store.install(fromFolder: try source())
         try await settle(store)
         store.preparationStarted()
-        XCTAssertThrowsError(try store.remove()) { XCTAssertEqual($0.localizedDescription, WhisperModelError.inUse.localizedDescription) }
+        XCTAssertThrowsError(try store.remove()) { XCTAssertEqual($0.localizedDescription, ModelStoreError.inUse(ModelManifest.whisper.title).localizedDescription) }
         XCTAssertEqual(store.state, .installed)
         XCTAssertTrue(exists(store.modelFolder))
         store.preparationEnded(succeeded: true)
@@ -379,7 +385,7 @@ final class WhisperModelStoreTests: XCTestCase {
         var jobNeedsModel = true   // waiting, then running
         store.jobsNeedModel = { jobNeedsModel }
         XCTAssertTrue(store.isInUse)
-        XCTAssertThrowsError(try store.remove()) { XCTAssertEqual($0.localizedDescription, WhisperModelError.inUse.localizedDescription) }
+        XCTAssertThrowsError(try store.remove()) { XCTAssertEqual($0.localizedDescription, ModelStoreError.inUse(ModelManifest.whisper.title).localizedDescription) }
         // Loaded, transcribing: the job is still unsettled.
         store.preparationStarted()
         store.preparationEnded(succeeded: true)
@@ -399,7 +405,7 @@ final class WhisperModelStoreTests: XCTestCase {
     func testStrayFilesInStagingAreNotPromoted() async throws {
         let store = makeStore()
         let good = try source()
-        let model = good.appending(path: WhisperModelManifest.modelName)
+        let model = good.appending(path: ModelManifest.whisper.name)
         let staging = store.stagingFolder
         try FileManager.default.createDirectory(at: staging.appending(path: "Encoder.mlmodelc/weights"), withIntermediateDirectories: true)
         try FileManager.default.copyItem(at: model.appending(path: "config.json"), to: staging.appending(path: "config.json"))
@@ -423,7 +429,7 @@ final class WhisperModelStoreTests: XCTestCase {
 
     func testRemovalRefusesALinkedFolder() async throws {
         let elsewhere = root.appending(path: "elsewhere")
-        let model = elsewhere.appending(path: WhisperModelManifest.modelName)
+        let model = elsewhere.appending(path: ModelManifest.whisper.name)
         try FileManager.default.createDirectory(at: model, withIntermediateDirectories: true)
         let link = root.appending(path: "Whisper")
         try FileManager.default.createSymbolicLink(at: link, withDestinationURL: elsewhere)

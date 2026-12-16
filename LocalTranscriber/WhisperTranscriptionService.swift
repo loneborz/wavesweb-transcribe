@@ -3,7 +3,7 @@ import os
 import WhisperKit
 
 // Whisper Large V3 Turbo through WhisperKit (LTR-76; doc-3 Addenda 7 and 8).
-// Recognition is fully local: the model comes from WhisperModelStore's folder in
+// Recognition is fully local: the model comes from ModelStore's folder in
 // the app's container and the tokenizer is bundled with the app
 // (Contents/Resources/WhisperTokenizer). WhisperKit's download is off, and the
 // app loads the tokenizer itself (LocalWhisperTokenizer, LocalWhisperKit), so
@@ -20,7 +20,7 @@ enum WhisperTranscriptionService {
     static let supportedLanguages = Set(Constants.languages.values)
 
     static func supports(_ language: TranscriptionLanguage) -> Bool {
-        TranscriptionEngine.whisperLanguage(for: language.rawValue, supported: supportedLanguages) != nil
+        TranscriptionEngine.languageCode(for: language.rawValue, supported: supportedLanguages) != nil
     }
 
     // Same shape as TranscriptionService.transcribe, so BatchQueue can call either.
@@ -31,10 +31,10 @@ enum WhisperTranscriptionService {
         onProgress: @escaping @MainActor (_ position: TimeInterval, _ total: TimeInterval) -> Void = { _, _ in }
     ) async throws -> Transcript {
         let localeIdentifier = locale.identifier.replacingOccurrences(of: "_", with: "-")
-        guard let language = TranscriptionEngine.whisperLanguage(for: localeIdentifier, supported: supportedLanguages) else {
+        guard let language = TranscriptionEngine.languageCode(for: localeIdentifier, supported: supportedLanguages) else {
             throw WhisperTranscriptionError.unsupportedLanguage(localeIdentifier)
         }
-        let store = WhisperModelStore.shared
+        let store = ModelStore.whisper
         store.refresh()
         guard store.isInstalled else { throw WhisperTranscriptionError.modelNotInstalled }
         guard let tokenizerFolder else { throw WhisperTranscriptionError.tokenizerMissing }

@@ -18,15 +18,15 @@ final class WhisperTokenizerTests: XCTestCase {
         try? FileManager.default.removeItem(at: folder)
     }
 
-    private var isVerified: Bool { WhisperModelManifest.isVerified(at: folder, files: WhisperModelManifest.tokenizerFiles) }
+    private var isVerified: Bool { ModelManifest.isVerified(at: folder, files: ModelManifest.whisperTokenizerFiles) }
 
     func testVendoredTokenizerMatchesItsPins() {
-        XCTAssertTrue(WhisperModelManifest.isVerified(at: vendored, files: WhisperModelManifest.tokenizerFiles))
+        XCTAssertTrue(ModelManifest.isVerified(at: vendored, files: ModelManifest.whisperTokenizerFiles))
         XCTAssertTrue(isVerified)
     }
 
     func testMissingFileFails() throws {
-        for name in WhisperModelManifest.tokenizerFiles.map(\.path) {
+        for name in ModelManifest.whisperTokenizerFiles.map(\.path) {
             let url = folder.appending(path: name)
             let data = try Data(contentsOf: url)
             try FileManager.default.removeItem(at: url)

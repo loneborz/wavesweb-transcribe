@@ -111,7 +111,7 @@ import SwiftUI
             }
 
             #if DEBUG
-            WhisperDeveloperMenu()
+            ModelDeveloperMenu()
             #endif
         }
 

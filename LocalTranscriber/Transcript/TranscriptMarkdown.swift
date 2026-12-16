@@ -18,7 +18,7 @@ nonisolated struct TranscriptHeader: Equatable, Sendable {
 }
 
 nonisolated enum TranscriptMarkdown {
-    static let engineNames: Set<String> = ["Apple SpeechAnalyzer", "WhisperKit"]
+    static let engineNames: Set<String> = ["Apple SpeechAnalyzer", "WhisperKit", "AnySpeechRecognizer"]
     static let transcriptHeading = "## Transcript"
 
     // One minute block of the Markdown body. Legacy transcripts only have these

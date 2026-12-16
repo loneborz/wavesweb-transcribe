@@ -6,10 +6,17 @@ enum TranscriptTranscriber: String, Sendable {
     // The WhisperKit Core ML model (LTR-76 phase 1). The recorded names are
     // provisional until the owner decides them (doc-3 Addendum 7 F).
     case whisperLargeV3Turbo = "openai_whisper-large-v3-v20240930_turbo"
+    // Cohere Transcribe 2 through AnySpeechRecognizer (doc-3 Addendum 18).
+    case cohereTranscribe2Nano = "cohere-transcribe-2.0-nano"
+    case cohereTranscribe2 = "cohere-transcribe-2.0"
 
     // The Engine written in the Markdown header and the timing sidecar.
     var engineName: String {
-        self == .whisperLargeV3Turbo ? "WhisperKit" : "Apple SpeechAnalyzer"
+        switch self {
+        case .speechTranscriber, .dictationTranscriber: "Apple SpeechAnalyzer"
+        case .whisperLargeV3Turbo: "WhisperKit"
+        case .cohereTranscribe2Nano, .cohereTranscribe2: "AnySpeechRecognizer"
+        }
     }
 }
 

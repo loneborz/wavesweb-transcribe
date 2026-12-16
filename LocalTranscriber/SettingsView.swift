@@ -29,8 +29,8 @@ struct SettingsView: View {
         }
         .frame(width: 480)
         .containerBackground(Theme.paper, for: .window)
-        // Here and not on the Whisper section, so it runs when the window opens, as before.
-        .onAppear { WhisperModelStore.shared.refresh() }
+        // Here and not on the model cards, so it runs when the window opens, as before.
+        .onAppear { TranscriptionEngine.allCases.forEach { ModelStore.store(for: $0)?.refresh() } }
     }
 }
 
@@ -76,22 +76,24 @@ private struct ModelsSettings: View {
                 SettingRow(symbol: "waveform", title: "Transcription Engine", labelsControl: true) {
                     Picker("Transcription Engine", selection: $engine) {
                         ForEach(TranscriptionEngine.allCases) { engine in
-                            // The short name, as in Processing rows; the model card has the full one.
-                            Text(engine == .whisper ? "Whisper" : engine.title).tag(engine)
+                            Text(engine.title).tag(engine)
                         }
                     }
-                    .pickerStyle(.segmented)
+                    .pickerStyle(.menu)
                     .labelsHidden()
                     .fixedSize()
                 }
                 VStack(alignment: .leading, spacing: 4) {
                     note("Engine changes apply when an input is added to the queue. Already queued or running jobs keep their assigned engine.")
                     note("Apple Speech is built into macOS. macOS manages its language files and may download one the first time a language is used.")
+                    note("The other models are downloaded from Hugging Face (a fixed version) only when you choose Download, and checked file by file. Transcription itself never uses the network.")
                 }
                 .cardNote()
             }
 
-            WhisperSettings()
+            ModelCard(store: .whisper)
+            ModelCard(store: .cohereNano)
+            ModelCard(store: .cohere, hint: "Needs several gigabytes of memory while it transcribes, and its first text takes a little longer. On a Mac with 16 GB or less, Cohere Transcribe 2 Nano is the better choice.")
         }
         .settingsPage()
     }
@@ -186,16 +188,19 @@ private struct OutputSettings: View {
     }
 }
 
-// The optional Whisper Large V3 Turbo model (LTR-76, doc-3 Addendum 8 D2-D4, D8):
-// status, the user-started download, disk use and removal.
-private struct WhisperSettings: View {
+// An optional model (LTR-76, doc-3 Addendum 8 D2-D4, D8; Addendum 18): status, the
+// user-started download, disk use and removal.
+private struct ModelCard: View {
+    let store: ModelStore
+    // What to know before choosing this model; quiet, and always shown.
+    var hint: String?
     @State private var confirmsRemoval = false
     @State private var removalError: String?
-    private var store: WhisperModelStore { .shared }
+    private var title: String { store.manifest.title }
 
     var body: some View {
         SettingsCard {
-            SettingRow(symbol: "square.stack.3d.up", title: "Whisper Large V3 Turbo", isHeading: true) {
+            SettingRow(symbol: "square.stack.3d.up", title: title, isHeading: true) {
                 HStack(spacing: 5) {
                     if let statusColor {
                         Circle()
@@ -214,15 +219,17 @@ private struct WhisperSettings: View {
                 case .verifying:
                     ProgressView().controlSize(.small)
                 case .installed:
-                    Button("Remove Whisper Large V3 Turbo", systemImage: "trash") { confirmsRemoval = true }
+                    Button("Remove \(title)", systemImage: "trash") { confirmsRemoval = true }
                         .labelStyle(.iconOnly)
-                        .help("Remove Whisper Large V3 Turbo…")
+                        .help("Remove \(title)…")
                         .disabled(store.isInUse)
                 case .notInstalled, .failed:
                     Button("Download (\(store.totalBytes.formatted(.byteCount(style: .file))))") { store.download() }
                         .controlSize(.small)
                 }
             }
+
+            if let hint { note(hint).cardNote() }
 
             switch store.state {
             case .downloading(let received, let total):
@@ -236,20 +243,17 @@ private struct WhisperSettings: View {
                 EmptyView()
             case .installed:
                 if store.isInUse {
-                    note("The model can’t be removed while a Whisper job is waiting or running.")
+                    note("The model can’t be removed while a job that uses it is waiting or running.")
                         .cardNote()
                 }
-            case .notInstalled, .failed:
-                VStack(alignment: .leading, spacing: 4) {
-                    // The whole reason, in full contrast (LTR-83); the row above keeps one line.
-                    if case .failed(let reason) = store.state {
-                        Text(reason)
-                            .font(.caption)
-                            .fixedSize(horizontal: false, vertical: true)
-                    }
-                    note("Downloaded from Hugging Face (argmaxinc/whisperkit-coreml, a fixed version) only when you choose Download, and checked file by file. Transcription itself never uses the network.")
-                }
-                .cardNote()
+            case .notInstalled:
+                EmptyView()
+            case .failed(let reason):
+                // The whole reason, in full contrast (LTR-83); the row above keeps one line.
+                Text(reason)
+                    .font(.caption)
+                    .fixedSize(horizontal: false, vertical: true)
+                    .cardNote()
             }
 
             if let removalError {
@@ -257,7 +261,7 @@ private struct WhisperSettings: View {
                     .cardNote()
             }
         }
-        .alert("Remove Whisper Large V3 Turbo?", isPresented: $confirmsRemoval) {
+        .alert("Remove \(title)?", isPresented: $confirmsRemoval) {
             Button("Remove", role: .destructive) {
                 do { try store.remove() } catch { removalError = error.localizedDescription }
             }

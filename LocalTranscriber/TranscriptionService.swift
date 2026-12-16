@@ -250,8 +250,8 @@ enum TranscriptionService {
 
     // The per-run timing the recognizer attaches to its text (audioTimeRange),
     // kept as emitted. Runs without any timing are not split into units: the
-    // result then is segment-level data.
-    private static func recognitionResult(
+    // result then is segment-level data. Shared with Cohere, which reports the same attribute.
+    static func recognitionResult(
         from text: AttributedString,
         start: Double,
         end: Double

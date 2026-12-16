@@ -17,7 +17,7 @@ let package = Package(
             name: "TranscriptCore",
             dependencies: [.product(name: "WhisperKit", package: "argmax-oss-swift")],
             path: "LocalTranscriber",
-            // WhisperModelStore.swift is
+            // ModelStore.swift is
             // Foundation-only and here for its install and removal tests.
             // WhisperLocalTokenizer.swift is here for its tokenizer tests.
             // WaveformLoader.swift is here so its AVAssetReader settings are tested on real files,
@@ -27,10 +27,10 @@ let package = Package(
                 "LibraryStore.swift", "MyApp.swift", "OutputDestination.swift", "Recorder.swift", "RecordingCloseGuard.swift",
                 "ProcessingSidebar.swift", "RecordingRecovery.swift",
                 "SettingsView.swift", "Theme.swift", "TranscriptReviewView.swift",
-                "TranscriptionService.swift", "WhisperDeveloperMenu.swift", "WhisperTranscriptionService.swift",
+                "TranscriptionService.swift", "ModelDeveloperMenu.swift", "WhisperTranscriptionService.swift", "CohereTranscriptionService.swift",
                 "WorkspaceSidebar.swift", "FolderIconSheet.swift", "NotesEditor.swift", "StagingView.swift", "DemoScene.swift",
             ],
-            sources: ["Transcript", "WhisperModelStore.swift", "WhisperLocalTokenizer.swift", "WaveformLoader.swift", "AudioTrackWriter.swift"],
+            sources: ["Transcript", "ModelStore.swift", "WhisperLocalTokenizer.swift", "WaveformLoader.swift", "AudioTrackWriter.swift"],
             // Same as the app target (SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor).
             swiftSettings: [.defaultIsolation(MainActor.self)]
         ),

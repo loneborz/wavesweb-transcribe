@@ -25,10 +25,10 @@ nonisolated extension [PendingInput] {
     // preference read now, which its job keeps. Nil, with the list unchanged, when
     // the input is no longer here or that engine cannot run.
     mutating func admit(
-        _ id: PendingInput.ID, whisperInstalled: @autoclosure () -> Bool, defaults: UserDefaults = .standard
+        _ id: PendingInput.ID, modelInstalled: (TranscriptionEngine) -> Bool, defaults: UserDefaults = .standard
     ) -> (input: PendingInput, engine: TranscriptionEngine)? {
         let engine = TranscriptionEngine.preferred(in: defaults)
-        guard engine.canStartJob(whisperInstalled: whisperInstalled()),
+        guard engine.canStartJob(modelInstalled: modelInstalled),
               let index = firstIndex(where: { $0.id == id }) else { return nil }
         return (remove(at: index), engine)
     }
