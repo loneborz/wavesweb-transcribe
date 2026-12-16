@@ -4,7 +4,7 @@
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/images/record-dark.png">
-  <img src="docs/images/record-light.png" alt="Wavesweb Transcribe recording the microphone and Spotify at once: a live line for each source under Voice in. Text out., with the timer, one bookmark and Stop, and the library's pinned transcripts and folders in the sidebar." width="1151" height="755">
+  <img src="docs/images/record-light.png" alt="Wavesweb Transcribe recording Safari and the microphone at once: a live line for each source, with one bookmark, the timer at 0:27, a red Stop button and the folder Meetings, and the library's pinned transcripts and folders in the sidebar." width="942" height="632">
 </picture>
 
 - **On-device Whisper.** Whisper Large V3 Turbo runs on your Mac after a one-time model download in Settings. Apple's own on-device recognition is built in as well.
@@ -17,7 +17,7 @@
 
 Get it at [transcribe.wavesweb.nl](https://transcribe.wavesweb.nl/) or from the [latest release on GitHub](https://github.com/loneborz/wavesweb-transcribe/releases/latest). Needs macOS 26 or later on Apple silicon (no Intel or universal build). The DMG and the app are signed with Developer ID and notarized by Apple: open the DMG, drag the app to Applications and open it from there.
 
-`WaveswebTranscribe-0.10.0.dmg`, 2.6 MB, SHA-256 `b7ad268e521418457bd18bcbb87c61db442264effae9dccd41295c69974e3800`.
+`WaveswebTranscribe-0.11.0.dmg`, 2.6 MB, SHA-256 `da323d025c7915eac5ba3182c98c2f8afce1a78b7b6ec3a17949a906bae716f9`.
 
 ## Your files
 
