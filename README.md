@@ -2,10 +2,9 @@
 
 *Voice in. Text out.* Native macOS speech-to-text, completely on-device.
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/images/record-dark.png">
-  <img src="docs/images/record-light.png" alt="Wavesweb Transcribe recording Safari and the microphone at once: a live line for each source, with one bookmark, the timer at 0:27, a red Stop button and the folder Meetings, and the library's pinned transcripts and folders in the sidebar." width="942" height="632">
-</picture>
+[Website](https://transcribe.wavesweb.nl) · [Use cases](https://transcribe.wavesweb.nl/use-cases/) · [Journal](https://transcribe.wavesweb.nl/journal/) · [Download](https://github.com/loneborz/wavesweb-transcribe/releases/latest)
+
+<img src="docs/images/hero-transcript.png" alt="The transcript of Project Kickoff in Wavesweb Transcribe: a player, a search for timeline with 3 matches highlighted, timestamped lines with the one at 0:22 playing, bookmark 1 at 0:25 between the lines, and the library's pinned transcripts and folders in the sidebar." width="970">
 
 - **On-device Whisper.** Whisper Large V3 Turbo runs on your Mac after a one-time model download in Settings. Apple's own on-device recognition is built in as well.
 - **Mic and app audio together.** Record your microphone, one app's audio, or both, with a live line per source and bookmarks while you record.

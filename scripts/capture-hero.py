@@ -4,7 +4,7 @@
   scripts/capture-hero.py                       all 8, into website/assets/app/
   scripts/capture-hero.py read                  one step (record, review, read, note), light and dark
   scripts/capture-hero.py read light --out DIR  one capture, somewhere else
-  scripts/capture-hero.py --readme              docs/images/record-{light,dark}.png, with the window's shadow
+  scripts/capture-hero.py --readme              docs/images/hero-transcript.png, from the dark Read capture (opens no app)
 
 The windows are the real Debug app, opened in a fixed state (LocalTranscriber/DemoScene.swift)
 through scripts/dev.sh run. The demo library is rebuilt in build/hero-demo/ on every run: a
@@ -295,12 +295,46 @@ print(try URL(fileURLWithPath: CommandLine.arguments.last!).bookmarkData().base6
 """
 
 
+# The README's image: one capture, pixel for pixel, on the website's hero background.
+README_HERO = """
+import AppKit
+let paths = CommandLine.arguments.suffix(2).map { URL(fileURLWithPath: $0) }
+let source = CGImageSourceCreateWithURL(paths[0] as CFURL, nil)!
+let window = CGImageSourceCreateImageAtIndex(source, 0, nil)!
+func color(_ hex: Int, _ alpha: CGFloat = 1) -> CGColor {
+    CGColor(srgbRed: CGFloat(hex >> 16) / 255, green: CGFloat(hex >> 8 & 255) / 255, blue: CGFloat(hex & 255) / 255, alpha: alpha)
+}
+func rounded(_ rect: CGRect, _ radius: CGFloat) -> CGPath {
+    CGPath(roundedRect: rect, cornerWidth: radius, cornerHeight: radius, transform: nil)
+}
+let padding = 140
+let canvas = CGRect(x: 0, y: 0, width: window.width + 2 * padding, height: window.height + 2 * padding)
+let frame = CGRect(x: padding, y: padding, width: window.width, height: window.height)
+let c = CGContext(data: nil, width: Int(canvas.width), height: Int(canvas.height), bitsPerComponent: 8, bytesPerRow: 0,
+                  space: CGColorSpace(name: CGColorSpace.sRGB)!, bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue)!
+// styles.css: --card-line as the hairline, --paper-deep inside it. The corners stay transparent.
+c.addPath(rounded(canvas, 40)); c.setFillColor(color(0xd4c9bd)); c.fillPath()
+c.addPath(rounded(canvas.insetBy(dx: 2, dy: 2), 38)); c.setFillColor(color(0xe8e2d9)); c.fillPath()
+// The shadows fall from a shape just inside the window, so its own corners stay clean.
+for (y, blur, alpha) in [(-4, 12, 0.14), (-28, 80, 0.34)] as [(CGFloat, CGFloat, CGFloat)] {
+    c.setShadow(offset: CGSize(width: 0, height: y), blur: blur, color: color(0x2d2023, alpha))
+    c.addPath(rounded(frame.insetBy(dx: 2, dy: 2), 36)); c.setFillColor(color(0x171214)); c.fillPath()
+}
+c.setShadow(offset: .zero, blur: 0, color: nil)
+c.interpolationQuality = .none
+c.draw(window, in: frame)
+let png = CGImageDestinationCreateWithURL(paths[1] as CFURL, "public.png" as CFString, 1, nil)!
+CGImageDestinationAddImage(png, c.makeImage()!, nil)
+if !CGImageDestinationFinalize(png) { fatalError("could not write the PNG") }
+"""
+
+
 def dev_pids():
     found = subprocess.run(["pgrep", "-x", "LocalTranscriberDev"], capture_output=True, text=True).stdout.split()
     return [p for p in found if subprocess.run(["ps", "-o", "comm=", "-p", p], capture_output=True, text=True).stdout.strip() == DEV_APP]
 
 
-def shoot(path, shadow=False):
+def shoot(path):
     pid, = dev_pids()
     for _ in range(5):   # macOS may still be zooming the window open
         windows = [line.split() for line in swift(WINDOWS, pid).splitlines()]
@@ -309,7 +343,7 @@ def shoot(path, shadow=False):
         time.sleep(1)
     else:
         sys.exit(f"expected one window of {WIDTH} x {HEIGHT} points, found {windows}")
-    return lambda: run("screencapture", "-x", *([] if shadow else ["-o"]), "-l", windows[0][0], path)
+    return lambda: run("screencapture", "-x", "-o", "-l", windows[0][0], path)
 
 
 def size(png):
@@ -321,26 +355,26 @@ def in_front():
     return b"nl.wavesweb.LocalTranscriberDev" in run("lsappinfo", "info", "-only", "bundleid", run("lsappinfo", "front").strip())
 
 
-def capture(step, look, moments, library_bookmark, path, shadow=False, tries=3):
+def capture(step, look, moments, library_bookmark, path, tries=3):
     # The clock is set so that the moment to show comes a little after the window opened.
     since = 0
     if step == "record":
         since = time.time() + 30 - moments["recording"]
     launch(step, look, moments, library_bookmark, since)
     time.sleep(3)   # layout, audio, peaks
-    take = shoot(path, shadow)
+    take = shoot(path)
     if step == "record":
         wait = since + moments["recording"] - time.time()
         if wait < 0:
-            return capture(step, look, moments, library_bookmark, path, shadow, tries)   # a slow first build
+            return capture(step, look, moments, library_bookmark, path, tries)   # a slow first build
         time.sleep(wait)
     active = in_front()
     take()
     if not (active and in_front()):   # an inactive window is grey
         if tries == 1:
             sys.exit("another app keeps coming to the front; leave the Mac alone while this runs")
-        return capture(step, look, moments, library_bookmark, path, shadow, tries - 1)
-    if not shadow and size(path) != (2 * WIDTH, 2 * HEIGHT):
+        return capture(step, look, moments, library_bookmark, path, tries - 1)
+    if size(path) != (2 * WIDTH, 2 * HEIGHT):
         sys.exit(f"{path} is {size(path)} pixels, not {2 * WIDTH} x {2 * HEIGHT}: is there a Retina display?")
     # From the display's own profile to the one every browser assumes.
     run("sips", "--matchTo", "/System/Library/ColorSync/Profiles/sRGB Profile.icc", path)
@@ -369,8 +403,13 @@ def main():
     options.add_argument("step", nargs="?", choices=STEPS)
     options.add_argument("look", nargs="?", choices=["light", "dark"])
     options.add_argument("--out", default=None, help="another folder for the images")
-    options.add_argument("--readme", action="store_true", help="the README's two images instead")
+    options.add_argument("--readme", action="store_true", help="the README's image instead, from the website's dark Read capture")
     o = options.parse_args()
+    if o.readme:
+        final = os.path.join(o.out or os.path.join(ROOT, "docs", "images"), "hero-transcript.png")
+        swift(README_HERO, os.path.join(ROOT, "website", "assets", "app", "hero-transcript-dark.webp"), final)
+        print(f"{final}: {size(final)[0]} x {size(final)[1]}, {os.path.getsize(final) / 1024:.0f} KB")
+        return
     if not shutil.which("cwebp"):
         sys.exit("cwebp is missing: brew install webp")
     # A Dev app at work holds the Mac awake with one of these reasons (Recorder, BatchQueue).
@@ -378,8 +417,8 @@ def main():
     if any(f"pid {p}(" in line and ("Recording" in line or "Transcribing" in line) for p in dev_pids() for line in awake.splitlines()):
         sys.exit("the Dev app is recording or transcribing: try again when it is done")
 
-    steps = ["record"] if o.readme else [o.step] if o.step else STEPS
-    out = o.out or os.path.join(ROOT, *(("docs", "images") if o.readme else ("website", "assets", "app")))
+    steps = [o.step] if o.step else STEPS
+    out = o.out or os.path.join(ROOT, "website", "assets", "app")
     os.makedirs(out, exist_ok=True)
     print("Building the demo library")
     prepare, moments = build_library()
@@ -391,13 +430,9 @@ def main():
             for look in [o.look] if o.look else ["light", "dark"]:
                 prepare(step)
                 png = os.path.join(DEMO, f"{FILES[step]}-{look}.png")
-                capture(step, look, moments, library_bookmark, png, shadow=o.readme)
-                if o.readme:
-                    final = os.path.join(out, f"record-{look}.png")
-                    shutil.copy(png, final)
-                else:
-                    final = os.path.join(out, f"{FILES[step]}-{look}.webp")
-                    run("cwebp", "-quiet", "-lossless", "-z", "9", "-metadata", "none", png, "-o", final)
+                capture(step, look, moments, library_bookmark, png)
+                final = os.path.join(out, f"{FILES[step]}-{look}.webp")
+                run("cwebp", "-quiet", "-lossless", "-z", "9", "-metadata", "none", png, "-o", final)
                 print(f"{final}: {size(png)[0]} x {size(png)[1]}, {os.path.getsize(final) / 1024:.0f} KB"
                       f" (PNG {os.path.getsize(png) / 1024:.0f} KB)", flush=True)
     finally:
