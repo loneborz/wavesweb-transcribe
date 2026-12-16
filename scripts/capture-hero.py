@@ -302,8 +302,12 @@ def dev_pids():
 
 def shoot(path, shadow=False):
     pid, = dev_pids()
-    windows = [line.split() for line in swift(WINDOWS, pid).splitlines()]
-    if len(windows) != 1 or windows[0][1:] != [str(WIDTH), str(HEIGHT)]:
+    for _ in range(5):   # macOS may still be zooming the window open
+        windows = [line.split() for line in swift(WINDOWS, pid).splitlines()]
+        if len(windows) == 1 and windows[0][1:] == [str(WIDTH), str(HEIGHT)]:
+            break
+        time.sleep(1)
+    else:
         sys.exit(f"expected one window of {WIDTH} x {HEIGHT} points, found {windows}")
     return lambda: run("screencapture", "-x", *([] if shadow else ["-o"]), "-l", windows[0][0], path)
 
@@ -313,7 +317,11 @@ def size(png):
         return struct.unpack(">II", f.read(24)[16:])
 
 
-def capture(step, look, moments, library_bookmark, path, shadow=False):
+def in_front():
+    return b"nl.wavesweb.LocalTranscriberDev" in run("lsappinfo", "info", "-only", "bundleid", run("lsappinfo", "front").strip())
+
+
+def capture(step, look, moments, library_bookmark, path, shadow=False, tries=3):
     # The clock is set so that the moment to show comes a little after the window opened.
     since = 0
     if step == "record":
@@ -324,9 +332,14 @@ def capture(step, look, moments, library_bookmark, path, shadow=False):
     if step == "record":
         wait = since + moments["recording"] - time.time()
         if wait < 0:
-            return capture(step, look, moments, library_bookmark, path, shadow)   # a slow first build
+            return capture(step, look, moments, library_bookmark, path, shadow, tries)   # a slow first build
         time.sleep(wait)
+    active = in_front()
     take()
+    if not (active and in_front()):   # an inactive window is grey
+        if tries == 1:
+            sys.exit("another app keeps coming to the front; leave the Mac alone while this runs")
+        return capture(step, look, moments, library_bookmark, path, shadow, tries - 1)
     if not shadow and size(path) != (2 * WIDTH, 2 * HEIGHT):
         sys.exit(f"{path} is {size(path)} pixels, not {2 * WIDTH} x {2 * HEIGHT}: is there a Retina display?")
     # From the display's own profile to the one every browser assumes.
