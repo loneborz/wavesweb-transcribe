@@ -25,7 +25,7 @@ import SwiftUI
     // The one transcription queue: every window shows and feeds it, and a closed
     // window does not take its work with it. Not kept across quitting the app.
     @State private var queue: BatchQueue
-    // The page the Settings window shows; a window's guidance can open Models.
+    // The page the Settings window shows; a window can open Models or Languages.
     @State private var settingsPage = SettingsPage.general
 
     // Cmd+Q and Quit in the Dock go through the delegate's applicationShouldTerminate.

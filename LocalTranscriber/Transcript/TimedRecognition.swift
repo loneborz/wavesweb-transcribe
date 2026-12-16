@@ -88,14 +88,32 @@ nonisolated struct ReviewLineOptions: Sendable, Equatable {
     var maxPause: Double = 1.2
     // A line never grows past this span from its first to its last time.
     var maxLineDuration: Double = 12
-    var sentenceEnders: Set<Character> = [".", "!", "?", "…"]
+    var sentenceEnders: Set<Character> = [".", "!", "?", "…", "؟", "。", "！", "？"]
+}
+
+// Chinese and Japanese are written without spaces between words.
+nonisolated enum TextSpacing {
+    // Whether a space belongs between two texts that the engine gave without one.
+    static func needsSpace(between text: String, and next: String) -> Bool {
+        guard let last = text.last, let first = next.first else { return false }
+        return !isUnspaced(last) && !isUnspaced(first)
+    }
+
+    // Han, kana and full-width punctuation. Korean is written with spaces.
+    static func isUnspaced(_ character: Character) -> Bool {
+        switch character.unicodeScalars.first!.value {
+        case 0x3000...0x30FF, 0x31F0...0x31FF, 0x3400...0x4DBF, 0x4E00...0x9FFF, 0xF900...0xFAFF,
+             0xFF01...0xFF0F, 0xFF1A...0xFF20, 0xFF3B...0xFF40, 0xFF5B...0xFF9F, 0x20000...0x323AF: true
+        default: false
+        }
+    }
 }
 
 // Derives readable, seekable lines from raw units. Pure and deterministic: the
 // same input gives the same lines, in recognition order (never re-sorted).
 nonisolated enum ReviewLines {
     // Increase when the grouping rules change.
-    static let algorithmVersion = 1
+    static let algorithmVersion = 2
 
     static func group(
         _ recognition: TimedRecognition,
@@ -111,9 +129,17 @@ nonisolated enum ReviewLines {
                 TimingValidity.usableRange(start: $0.start, end: $0.end, duration: duration) != nil
             }
 
+            // Engines split Chinese and Japanese, and a Latin word or number among it, into
+            // pieces ("i", "P", "hone"): there only the whitespace they gave counts.
+            let keepsSpacing = result.units.contains { $0.text.contains(where: TextSpacing.isUnspaced) }
+            var isFirst = true
+
             for unit in result.units {
                 let text = unit.text.trimmingCharacters(in: .whitespacesAndNewlines)
-                guard !text.isEmpty else { continue }
+                guard !text.isEmpty else {
+                    current.endsInSpace = true
+                    continue
+                }
 
                 // A result without any timed unit is segment-level data: its
                 // own reported range stands in for its units.
@@ -124,7 +150,8 @@ nonisolated enum ReviewLines {
                     lines.append(current.line)
                     current = Builder()
                 }
-                current.append(unit, text: text, range: range)
+                current.append(unit, text: text, range: range, keepsSpacing: keepsSpacing && !isFirst)
+                isFirst = false
             }
         }
         if current.hasText { lines.append(current.line) }
@@ -135,6 +162,8 @@ nonisolated enum ReviewLines {
         var text = ""
         var start: Double?
         var end: Double?
+        // The engine gave whitespace after the last unit.
+        var endsInSpace = false
 
         var hasText: Bool { !text.isEmpty }
         var line: ReviewLine { ReviewLine(text: text, start: start, end: end) }
@@ -148,11 +177,14 @@ nonisolated enum ReviewLines {
             return false
         }
 
-        mutating func append(_ unit: RecognitionUnit, text unitText: String, range: ClosedRange<Double>?) {
+        mutating func append(_ unit: RecognitionUnit, text unitText: String, range: ClosedRange<Double>?, keepsSpacing: Bool) {
             // Marks attach to the preceding text unless the engine emitted
             // whitespace in front of them.
             let attaches = unit.kind == .punctuation && unit.text.first?.isWhitespace != true
-            text += (text.isEmpty || attaches ? "" : " ") + unitText
+            let spaced = endsInSpace || unit.text.first?.isWhitespace == true
+                || (!keepsSpacing && TextSpacing.needsSpace(between: text, and: unitText))
+            text += (text.isEmpty || attaches || !spaced ? "" : " ") + unitText
+            endsInSpace = unit.text.last?.isWhitespace == true
             guard let range else { return }
             start = start ?? range.lowerBound
             end = max(end ?? range.upperBound, range.upperBound)

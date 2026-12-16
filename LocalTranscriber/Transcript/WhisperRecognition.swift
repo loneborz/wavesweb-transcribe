@@ -31,12 +31,13 @@ nonisolated enum WhisperRecognition {
 
     // A piece without leading whitespace continues the previous word of the
     // same segment: " 1" + ",5" -> " 1,5", " o" + "'clock" -> " o'clock".
-    // ponytail: languages written without spaces would merge into one unit per segment; fine for nl/en.
+    // Chinese and Japanese have no such whitespace, so their pieces stay apart.
     static func mergedWords(_ words: [WhisperWord]) -> [WhisperWord] {
         words.reduce(into: []) { merged, word in
             let text = removingSpecialTokens(word.text)
             guard !text.isEmpty else { return }
-            if let last = merged.indices.last, text.first?.isWhitespace == false {
+            if let last = merged.indices.last, text.first?.isWhitespace == false,
+               TextSpacing.needsSpace(between: merged[last].text, and: text) {
                 merged[last].text += text
                 merged[last].end = word.end
             } else {

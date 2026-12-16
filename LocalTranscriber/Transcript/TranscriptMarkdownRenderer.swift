@@ -30,7 +30,8 @@ enum TranscriptMarkdownRenderer {
 
             let minute = Int(max(0, segment.startTime) / 60)
             if blocks.last?.minute == minute {
-                blocks[blocks.count - 1].text += " " + text
+                let space = TextSpacing.needsSpace(between: blocks[blocks.count - 1].text, and: text) ? " " : ""
+                blocks[blocks.count - 1].text += space + text
             } else {
                 blocks.append((minute, segment.startTime, text))
             }

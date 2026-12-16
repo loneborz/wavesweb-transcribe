@@ -2,9 +2,10 @@ import AppKit
 import SwiftUI
 
 // A page of the Settings window. Which one shows is kept in memory only (MyApp), so
-// the missing-model guidance can open Models; no preference is added for it.
+// the missing-model guidance can open Models and the language menu Languages; no
+// preference is added for it.
 enum SettingsPage: Hashable {
-    case general, models, output
+    case general, models, languages, output
 }
 
 // The one Settings window (app menu Settings…, ⌘, and the footer entry): native tabs
@@ -22,6 +23,9 @@ struct SettingsView: View {
             }
             Tab("Models", systemImage: "waveform", value: SettingsPage.models) {
                 ModelsSettings()
+            }
+            Tab("Languages", systemImage: "globe", value: SettingsPage.languages) {
+                LanguagesSettings()
             }
             Tab("Output", systemImage: "folder", value: SettingsPage.output) {
                 OutputSettings(destination: destination)
@@ -96,6 +100,92 @@ private struct ModelsSettings: View {
             ModelCard(store: .cohere, hint: "Needs several gigabytes of memory while it transcribes, and its first text takes a little longer. On a Mac with 16 GB or less, Cohere Transcribe 2 Nano is the better choice.")
         }
         .settingsPage()
+    }
+}
+
+// Which languages the language menu lists. Jobs keep the language they were given, so
+// this is never locked.
+private struct LanguagesSettings: View {
+    @AppStorage(TranscriptionLanguage.enabledKey) private var stored: String?
+
+    var body: some View {
+        let all = TranscriptionLanguage.allCases
+        let enabled = TranscriptionLanguage.enabled(from: stored)
+        VStack(alignment: .leading, spacing: 12) {
+            note("Choose which languages appear in the transcription language menu.")
+                .padding(.horizontal, 14)
+
+            SettingsCard {
+                // Two columns, each read from top to bottom.
+                let half = (all.count + 1) / 2
+                HStack(alignment: .top, spacing: 0) {
+                    column(all.prefix(half), enabled: enabled)
+                    column(all.dropFirst(half), enabled: enabled)
+                }
+                .padding(6)
+            }
+
+            HStack {
+                note(enabled.count == all.count ? "All \(all.count) shown" : "\(enabled.count) of \(all.count) shown")
+                Spacer()
+                Button("Select All") { stored = nil }
+                    .controlSize(.small)
+                    .disabled(enabled.count == all.count)
+            }
+            .padding(.horizontal, 14)
+        }
+        .settingsPage()
+    }
+
+    private func column(_ languages: ArraySlice<TranscriptionLanguage>, enabled: Set<TranscriptionLanguage>) -> some View {
+        VStack(spacing: 0) {
+            ForEach(languages) { language in
+                let isLast = enabled == [language]
+                Toggle(language.title, isOn: Binding {
+                    enabled.contains(language)
+                } set: { _ in
+                    stored = TranscriptionLanguage.toggling(language, in: stored)
+                })
+                .toggleStyle(CheckmarkCellStyle())
+                .disabled(isLast)
+                .help(isLast ? "At least one language is always shown." : "")
+            }
+        }
+        .frame(maxWidth: .infinity)
+    }
+}
+
+// A whole cell that switches on click: a wine checkmark when on, quieter text when off.
+private struct CheckmarkCellStyle: ToggleStyle {
+    func makeBody(configuration: Configuration) -> some View { Cell(configuration: configuration) }
+
+    private struct Cell: View {
+        let configuration: Configuration
+        @Environment(\.isEnabled) private var isEnabled
+
+        var body: some View {
+            Button { configuration.isOn.toggle() } label: {
+                HStack(spacing: 8) {
+                    Image(systemName: "checkmark")
+                        .font(.callout.weight(.semibold))
+                        .foregroundStyle(Theme.emphasis)
+                        .opacity(configuration.isOn ? (isEnabled ? 1 : 0.5) : 0)
+                        .frame(width: 16)
+                    configuration.label
+                        .foregroundStyle(configuration.isOn ? .primary : .secondary)
+                    Spacer(minLength: 0)
+                }
+                .padding(.horizontal, 12)
+                .padding(.vertical, 7)
+            }
+            .buttonStyle(RowButtonStyle(inset: 1))
+            .contentShape(.focusEffect, RoundedRectangle(cornerRadius: 10))
+            // Read and operated as the checkbox it is.
+            .accessibilityRepresentation {
+                Toggle(isOn: configuration.$isOn) { configuration.label }
+                    .toggleStyle(.checkbox)
+            }
+        }
     }
 }
 
@@ -357,20 +447,24 @@ extension SettingRow where Subtitle == EmptyView {
 
 // A whole row that acts as one button, with hover and press feedback.
 private struct RowButtonStyle: ButtonStyle {
+    var inset: CGFloat = 4
+
     func makeBody(configuration: Configuration) -> some View {
-        Row(configuration: configuration)
+        Row(configuration: configuration, inset: inset)
     }
 
     private struct Row: View {
         let configuration: Configuration
+        let inset: CGFloat
+        @Environment(\.isEnabled) private var isEnabled
         @State private var isHovered = false
 
         var body: some View {
             configuration.label
                 .contentShape(Rectangle())
                 .background(
-                    Color.primary.opacity(configuration.isPressed ? 0.1 : isHovered ? 0.05 : 0),
-                    in: RoundedRectangle(cornerRadius: 10).inset(by: 4)
+                    Color.primary.opacity(configuration.isPressed ? 0.1 : isHovered && isEnabled ? 0.05 : 0),
+                    in: RoundedRectangle(cornerRadius: 10).inset(by: inset)
                 )
                 .onHover { isHovered = $0 }
         }

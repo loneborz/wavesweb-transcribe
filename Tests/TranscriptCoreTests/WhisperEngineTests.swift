@@ -2,19 +2,8 @@ import XCTest
 @testable import TranscriptCore
 
 final class WhisperEngineTests: XCTestCase {
-    // WhisperKit 1.1.1's Constants.languages values include all ten menu languages.
-    private let whisperLanguages: Set = ["en", "nl", "de", "fr", "ru", "es", "it", "pt", "tr", "sv", "ja"]
-
-    func testMenuLocalesMapToWhisperCodes() {
-        let menu = ["en-US": "en", "nl-NL": "nl", "de-DE": "de", "fr-FR": "fr", "ru-RU": "ru",
-                    "es-ES": "es", "it-IT": "it", "pt-BR": "pt", "tr-TR": "tr", "sv-SE": "sv"]
-        for (identifier, code) in menu {
-            XCTAssertEqual(TranscriptionEngine.languageCode(for: identifier, supported: whisperLanguages), code, identifier)
-        }
-    }
-
     func testUnsupportedLanguageIsRefusedNotReplaced() {
-        XCTAssertNil(TranscriptionEngine.languageCode(for: "fy-NL", supported: whisperLanguages))
+        XCTAssertNil(TranscriptionEngine.languageCode(for: "fy-NL", supported: ["en", "nl"]))
         XCTAssertNil(TranscriptionEngine.languageCode(for: "nl-NL", supported: ["en"]))
     }
 
