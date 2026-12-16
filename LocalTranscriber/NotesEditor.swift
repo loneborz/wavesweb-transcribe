@@ -121,6 +121,15 @@ final class NotesEditor {
         hasSavedNotes = NotesFile.exists(at: url)
     }
 
+    // The notes' text for the clipboard (LTR-117): edits not saved yet, else the file.
+    // Throws when there are notes that can't be read.
+    func plainText() throws -> String {
+        if dirty, let textView { return textView.string }
+        guard let url, let data = try NotesFile.read(at: url) else { return "" }
+        guard let text = NSAttributedString(rtf: data, documentAttributes: nil) else { throw CocoaError(.fileReadCorruptFile) }
+        return text.string
+    }
+
     private func load() {
         guard let textView, let storage = textView.textStorage else { return }
         pendingSave?.cancel()

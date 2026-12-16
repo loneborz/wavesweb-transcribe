@@ -21,7 +21,7 @@ struct TranscriptReviewView: View {
     // Confirmation lives in this view only; every click restarts the reset task.
     @State private var copied = false
     @State private var copyClicks = 0
-    @State private var copyFailed = false
+    @State private var copyError: String?
     // Follow-along: on while playback should keep the active line in view; the
     // user scrolling away turns it off, Jump to Playing (or a new play) turns it on.
     @State private var following = true
@@ -54,8 +54,8 @@ struct TranscriptReviewView: View {
             VStack(alignment: .leading, spacing: 10) {
                 header
 
-                if copyFailed {
-                    Text("Could not copy the transcript to the clipboard.")
+                if let copyError {
+                    Text(copyError)
                         .font(.caption)
                         .foregroundStyle(.red)
                 }
@@ -139,8 +139,7 @@ struct TranscriptReviewView: View {
 
     // Trailing window toolbar items, opposite the context title, only while a
     // transcript is shown (LTR-104): Copy, Reveal in Finder and the Notes pane's switch.
-    // Copy turns into a checkmark for a moment; with bookmarks (LTR-36) a menu beside it
-    // adds Copy with Bookmarks, standard Copy unchanged.
+    // Copy turns into a checkmark for a moment.
     @ToolbarContentBuilder
     private var actions: some ToolbarContent {
         ToolbarItemGroup(placement: .primaryAction) {
@@ -152,19 +151,6 @@ struct TranscriptReviewView: View {
             .help("Copy the transcript as Markdown (⇧⌘C)")
             .accessibilityLabel("Copy transcript as Markdown")
             .accessibilityValue(copied ? "Copied" : "")
-
-            // Beside Copy, not a split button: macOS draws that one's symbol larger and blacker
-            // than its neighbours, whatever size or color it is given.
-            if !(loaded?.bookmarks.bookmarks.isEmpty ?? true) {
-                Menu {
-                    Button("Copy", action: copy)
-                    Button("Copy with Bookmarks", action: copyWithBookmarks)
-                } label: {
-                    Label("Copy Options", systemImage: "chevron.down")
-                }
-                .menuIndicator(.hidden)
-                .help("Copy Options")
-            }
 
             Button {
                 NSWorkspace.shared.activateFileViewerSelecting([item.markdownURL])
@@ -666,47 +652,31 @@ struct TranscriptReviewView: View {
 
     // MARK: actions
 
-    // Reads the file again so the clipboard gets what is on disk now, byte for
-    // byte as text without a leading YAML block (LTR-37); nothing is regenerated
-    // from the parsed transcript.
+    // The Markdown with the bookmarks and notes there are at its end (BookmarkExport).
+    // All are read again, so the clipboard gets what is on disk now, also before Review
+    // has loaded; nothing on disk is ever changed. Notes that can't be read never hold
+    // back the transcript; the reader is told.
     private func copy() {
         copyClicks += 1
+        copied = false
+        copyError = "Could not copy the transcript to the clipboard."
         guard let data = try? Data(contentsOf: item.markdownURL),
-              let text = String(data: data, encoding: .utf8) else {
-            copied = false
-            copyFailed = true
-            return
-        }
-        let pasteboard = NSPasteboard.general
-        pasteboard.clearContents()
-        copied = pasteboard.setString(TranscriptMarkdown.withoutFrontmatter(text), forType: .string)
-        copyFailed = !copied
-    }
-
-    // Standard Copy's text with the bookmarks appended (BookmarkExport); the file on
-    // disk is read as for Copy and never changed.
-    private func copyWithBookmarks() {
-        copyClicks += 1
-        guard let review = loaded,
-              let data = try? Data(contentsOf: item.markdownURL),
-              let text = String(data: data, encoding: .utf8) else {
-            copied = false
-            copyFailed = true
-            return
-        }
+              let text = String(data: data, encoding: .utf8) else { return }
+        let notesText = try? notes.plainText()
         let output = BookmarkExport.copyText(
-            markdown: text, bookmarks: review.bookmarks.bookmarks, audioDuration: canSeek ? player.duration : nil)
+            markdown: text, bookmarks: TranscriptReview.bookmarks(of: item).bookmarks,
+            audioDuration: canSeek ? player.duration : nil, notes: notesText ?? "")
         let pasteboard = NSPasteboard.general
         pasteboard.clearContents()
         copied = pasteboard.setString(output, forType: .string)
-        copyFailed = !copied
+        if copied { copyError = notesText == nil ? "Copied without your notes, because they can’t be read." : nil }
     }
 
     private func load() async {
         phase = .loading
         updateMatches()
         copied = false
-        copyFailed = false
+        copyError = nil
         let item = item
         // File reads and the sidecar decode stay off the main thread.
         let result = await Task.detached(priority: .userInitiated) {

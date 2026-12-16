@@ -1,8 +1,8 @@
 import XCTest
 @testable import TranscriptCore
 
-// LTR-36: bookmarks.json, numbering, Clock A arithmetic, Review placement, Copy with
-// Bookmarks, and the bookmarks' path through save, recovery, folder safety and Review.
+// LTR-36: bookmarks.json, numbering, Clock A arithmetic, Review placement, Copy's
+// bookmarks and notes, and the bookmarks' path through save, recovery, folder safety and Review.
 final class BookmarksFileTests: XCTestCase {
     private let id = UUID(uuidString: "6F9619FF-8B86-D011-B42D-00C04FC964FF")!
 
@@ -115,7 +115,7 @@ final class BookmarkExportTests: XCTestCase {
         for url in goldens {
             let text = try String(contentsOf: url, encoding: .utf8)
             let standard = TranscriptMarkdown.withoutFrontmatter(text)
-            XCTAssertEqual(BookmarkExport.copyText(markdown: text, bookmarks: [], audioDuration: 60), standard, url.lastPathComponent)
+            XCTAssertEqual(BookmarkExport.copyText(markdown: text, bookmarks: [], audioDuration: 60, notes: ""), standard, url.lastPathComponent)
             let withMarks = BookmarkExport.copyText(markdown: text, bookmarks: marks, audioDuration: nil)
             XCTAssertTrue(withMarks.hasPrefix(standard), url.lastPathComponent)
             XCTAssertEqual(Data(withMarks.utf8).prefix(Data(standard.utf8).count), Data(standard.utf8), "byte for byte")
@@ -128,6 +128,41 @@ final class BookmarkExportTests: XCTestCase {
                        "# Talk\n\nHello.\n\n## Bookmarks\n\n- Bookmark 1 · 00:00:05\n- Bookmark 2 · 00:01:30 (not in the saved audio)\n")
         XCTAssertEqual(BookmarkExport.copyText(markdown: "# T\n\nNo newline", bookmarks: [marks[1]], audioDuration: nil),
                        "# T\n\nNo newline\n\n## Bookmarks\n\n- Bookmark 1 · 00:00:05\n")
+    }
+
+    // LTR-117: Copy's exact bytes, pinned: unchanged without bookmarks and notes, else
+    // only an appendix.
+    func testCopyIsTheMarkdownPlusTheBookmarksAndNotesThereAre() {
+        let transcript = Transcript(
+            sourceURL: URL(fileURLWithPath: "/tmp/talk.m4a"), localeIdentifier: "en-US", transcriber: .speechTranscriber, duration: 180,
+            segments: [TranscriptSegment(startTime: 0, endTime: 1, text: "We went to the"), TranscriptSegment(startTime: 61, endTime: 62, text: "shop.")])
+        let expected = "# talk\n\n**Source:** `talk.m4a`  \n**Duration:** 00:03:00  \n**Language:** en-US  \n**Engine:** Apple SpeechAnalyzer  \n"
+            + "**Transcriber:** SpeechTranscriber\n\n## Transcript\n\n### 00:00:00\n\nWe went to the\n\n### 00:01:01\n\nshop.\n"
+        let bookmarks = "\n## Bookmarks\n\n- Bookmark 1 · 00:00:05\n- Bookmark 2 · 00:01:30\n"
+        for frontmatter in ["", TranscriptMarkdownRenderer.frontmatter(for: transcript)] {
+            func copy(_ marks: [RecordingBookmark], _ notes: String) -> String {
+                BookmarkExport.copyText(
+                    markdown: frontmatter + TranscriptMarkdownRenderer.render(transcript), bookmarks: marks, audioDuration: 180, notes: notes)
+            }
+            XCTAssertEqual(Data(copy([], "").utf8), Data(expected.utf8))
+            XCTAssertEqual(copy(marks, ""), expected + bookmarks)
+            XCTAssertEqual(copy([], "Call Ann."), expected + "\n## Notes\n\nCall Ann.\n")
+            XCTAssertEqual(copy(marks, "Call Ann.\nThen Bob."), expected + bookmarks + "\n## Notes\n\nCall Ann.\nThen Bob.\n")
+        }
+    }
+
+    // LTR-117: bookmarks, then notes; a part that does not exist adds nothing.
+    func testNotesFollowTheBookmarksAtTheEnd() {
+        func copy(_ marks: [RecordingBookmark], _ notes: String) -> String {
+            BookmarkExport.copyText(markdown: "# T\n\nHello.\n", bookmarks: marks, audioDuration: nil, notes: notes)
+        }
+        let bookmarks = "\n## Bookmarks\n\n- Bookmark 1 · 00:00:05\n- Bookmark 2 · 00:01:30\n"
+        XCTAssertEqual(copy(marks, "Call Ann."), "# T\n\nHello.\n" + bookmarks + "\n## Notes\n\nCall Ann.\n")
+        XCTAssertEqual(copy(marks, ""), "# T\n\nHello.\n" + bookmarks)
+        XCTAssertEqual(copy([], "Call Ann."), "# T\n\nHello.\n\n## Notes\n\nCall Ann.\n")
+        for blank in ["", " \n\t\n"] { XCTAssertEqual(copy([], blank), "# T\n\nHello.\n") }
+        XCTAssertEqual(copy([], "\nOne\u{2028}Two\n\n- Three  \n\n"), "# T\n\nHello.\n\n## Notes\n\nOne\nTwo\n\n- Three\n",
+                       "the user's own lines stay, only the outer blank lines go")
     }
 }
 
