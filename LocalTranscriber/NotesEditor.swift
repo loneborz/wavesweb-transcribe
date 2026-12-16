@@ -16,7 +16,7 @@ final class NotesEditor {
 
     private(set) var format = Format()
     private(set) var isEmpty = true
-    // The open transcript has a notes file: View Options shows it while the pane is closed.
+    // The open transcript has a notes file: the Notes toolbar button shows it while the pane is closed.
     private(set) var hasSavedNotes = false
     private(set) var saveError: String?
 

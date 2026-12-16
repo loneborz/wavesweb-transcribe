@@ -657,13 +657,22 @@ struct ContentView: View {
         }
         .accessibilityLabel("Choose files")
         .accessibilityHint("Or drop media, or press Command V to paste a media file")
+        // Last, so it is a control of its own; also there when the waveform is turned off.
+        .overlay(alignment: .bottomLeading) {
+            if isRecording {
+                bookmarkButton
+                    .padding(.leading, 8)
+                    .padding(.bottom, 3)
+            }
+        }
     }
 
-    // A waiting input on its own page (LTR-106), in three zones: the Review view's
-    // editorial header (title, editable for a recording, and one metadata line); the
-    // waveform as the flexible hero; and a dock anchored at the bottom with where it goes
-    // and what to do with it. Removal is the window toolbar's trailing item. No language
-    // is preselected and there is no Start button: the menu's choice starts it.
+    // A waiting input on its own page (LTR-106): the Review view's editorial header
+    // (title, editable for a recording, and one metadata line); the waveform as the
+    // flexible hero; and centred under it what to do with it and where it goes. No bar
+    // and no dividers: the page runs on to the window's edge. Removal is the window
+    // toolbar's trailing item. No language is preselected and there is no Start button:
+    // the menu's choice starts it.
     private func stagingView(_ input: PendingInput) -> some View {
         let needsModel = !engine.canStartJob(whisperInstalled: WhisperModelStore.shared.isInstalled)
         return VStack(spacing: 0) {
@@ -687,9 +696,6 @@ struct ContentView: View {
             .frame(maxWidth: .infinity, alignment: .leading)
             .padding(.horizontal, TranscriptReviewView.inset)
             .padding(.top, 12)
-            .padding(.bottom, 10)
-
-            Theme.rule.frame(height: 1).accessibilityHidden(true)
 
             VStack(spacing: 12) {
                 Spacer(minLength: 12)
@@ -697,6 +703,7 @@ struct ContentView: View {
                     WaveformPlayer(url: url, playerID: Self.previewID(input.id), player: player,
                                    bookmarks: bookmarkTimes(input), spaceToggles: !isStagingTitleFocused)
                 }
+                stagingActions(input, needsModel: needsModel)
                 if needsModel { modelMissingNotice }
                 // Why this recording ended early; Stop opens this page, not the composer (LTR-34).
                 if let interruption = recorder.interruption, let saved = recorder.lastSavedAudio,
@@ -720,32 +727,6 @@ struct ContentView: View {
             }
             .padding(.horizontal, 40)
             .frame(maxWidth: .infinity, maxHeight: .infinity)
-
-            Theme.rule.frame(height: 1).accessibilityHidden(true)
-
-            HStack(spacing: 12) {
-                if input.recording != nil {
-                    HStack(spacing: 6) {
-                        Image(systemName: "folder")
-                            .accessibilityHidden(true)
-                        Text("Save to")
-                        folderMenu($pendingFolder)
-                    }
-                    .font(.callout)
-                    .foregroundStyle(.secondary)
-                }
-                Spacer(minLength: 8)
-                if input.recording != nil {
-                    Button("Keep Audio") { discardPending(input) }
-                        .buttonStyle(.bordered)
-                        .buttonBorderShape(.roundedRectangle(radius: 10))
-                        .controlSize(.large)
-                        .help("Don’t transcribe it. The .m4a stays in your library folder and isn’t offered again.")
-                }
-                languageMenu(for: input, disabled: needsModel)
-            }
-            .padding(.horizontal, TranscriptReviewView.inset)
-            .padding(.vertical, 10)
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity)
         // Trailing window toolbar item, as Copy and Reveal in Finder are for a transcript (LTR-104).
@@ -773,6 +754,33 @@ struct ContentView: View {
             let parent = folder?.deletingLastPathComponent()
             pendingFolder = parent?.libraryKey == destination.readyFolder?.libraryKey ? nil : parent
         }
+    }
+
+    // The choice on one centred row, where a kept or transcribed recording goes below it.
+    private func stagingActions(_ input: PendingInput, needsModel: Bool) -> some View {
+        VStack(spacing: 10) {
+            HStack(spacing: 10) {
+                if input.recording != nil {
+                    Button("Keep Audio") { discardPending(input) }
+                        .buttonStyle(.bordered)
+                        .buttonBorderShape(.roundedRectangle(radius: 10))
+                        .controlSize(.large)
+                        .help("Don’t transcribe it. The .m4a stays in your library folder and isn’t offered again.")
+                }
+                languageMenu(for: input, disabled: needsModel)
+            }
+            if input.recording != nil {
+                HStack(spacing: 6) {
+                    Image(systemName: "folder")
+                        .accessibilityHidden(true)
+                    Text("Save to")
+                    folderMenu($pendingFolder)
+                }
+                .font(.callout)
+                .foregroundStyle(.secondary)
+            }
+        }
+        .padding(.top, 4)
     }
 
     // "30 Nov 2026 at 21:11 · 12:34 · Safari + Microphone · Whisper Large V3 Turbo", skipping what isn't known.
@@ -823,8 +831,7 @@ struct ContentView: View {
             }
         }
         .menuStyle(.button)
-        .buttonStyle(.borderedProminent)
-        .tint(Theme.wine)
+        .primaryAction()
         .buttonBorderShape(.roundedRectangle(radius: 10))   // Home's shape
         .controlSize(.large)
         .fixedSize()
@@ -873,16 +880,20 @@ struct ContentView: View {
             .help("Folder in your library")
     }
 
-    // The staging dock's quiet variant: the folder's name and a chevron, no bezel (LTR-106).
+    // The staging view's quiet variant: the folder's name and a chevron, no bezel (LTR-106).
     private func folderMenu(_ folder: Binding<URL?>) -> some View {
         let selection = folderSelection(folder)
         return Menu {
             folderChoices(selection).pickerStyle(.inline)
         } label: {
             Text(library.folders.first { $0.id == selection.wrappedValue }?.name ?? "Recent")
+                .lineLimit(1)
+                .truncationMode(.middle)
         }
         .menuStyle(.button)
         .buttonStyle(.borderless)
+        // Its own width, up to 260: a longer name truncates.
+        .frame(maxWidth: 260)
         .fixedSize()
         .help("Folder in your library")
         .accessibilityLabel("Save to folder")
@@ -991,6 +1002,7 @@ struct ContentView: View {
 
     private var recordButton: some View {
         Button("Record", action: startRecording)
+            .primaryAction()
             .disabled(!recorder.canRecord || folderBlocked || destination.isRecording)
             .help(destination.isRecording ? "Another window is recording." : "")
     }
@@ -1033,38 +1045,12 @@ struct ContentView: View {
                 Text(recorder.recordingLabel)
                     .lineLimit(1)
                     .truncationMode(.middle)
-                Spacer(minLength: 0)
                 Text(since, style: .timer)
                     .font(.body.monospacedDigit())
                     .fixedSize()
-                // One Mark control (LTR-36); ⌘B is the Add Bookmark menu command.
-                Button {
-                    recorder.addBookmark()
-                } label: {
-                    recordingButtonLabel {
-                        HStack(spacing: 3) {
-                            Image(systemName: recorder.lastBookmark == nil ? "bookmark" : "bookmark.fill")
-                            if let count = recorder.bookmarks?.bookmarks.count, count > 0 {
-                                Text("\(count)").monospacedDigit()
-                            }
-                        }
-                    }
-                }
-                .buttonStyle(.bordered)
-                .fixedSize()
-                .disabled(!recorder.canMark)
-                .help("Add Bookmark (⌘B)")
-                .accessibilityLabel("Add Bookmark")
-                .accessibilityValue(recorder.lastBookmark?.label ?? "")
-                Button {
-                    Task { await recorder.stop() }
-                } label: {
-                    recordingButtonLabel { Image(systemName: "stop.fill") }
-                }
-                .buttonStyle(.bordered)
-                .fixedSize()
-                .help("Stop Recording")
-                .accessibilityLabel("Stop Recording")
+                    .padding(.leading, 6)
+                Spacer(minLength: 12)
+                stopButton
             }
             .accessibilityElement(children: .contain)
             .accessibilityLabel("Recording")
@@ -1078,17 +1064,48 @@ struct ContentView: View {
         }
     }
 
-    // Bookmark and Stop share one size: each label lies over the widest Bookmark
-    // label (count 99), centred (LTR-95).
-    private func recordingButtonLabel(@ViewBuilder _ content: () -> some View) -> some View {
-        ZStack {
-            HStack(spacing: 3) {
-                Image(systemName: "bookmark.fill")
-                Text("99").monospacedDigit()
+    // The one way to stop, named and in the recording red, so it is never taken for
+    // a neutral button. Bookmark stands apart from it, on the waveform (doc-2, section 6).
+    private var stopButton: some View {
+        Button {
+            Task { await recorder.stop() }
+        } label: {
+            Label {
+                // The ordinary ink (`.primary` would follow the tint): red text is too light on cream.
+                Text("Stop").foregroundStyle(Color.primary)
+            } icon: {
+                // Red of its own: the tint is gone while another app is in front, as in most meetings.
+                Image(systemName: "stop.fill").foregroundStyle(Color.red)
             }
-            .hidden()
-            content()
+            .labelStyle(.titleAndIcon)
         }
+        .buttonStyle(.bordered)
+        .tint(.red)
+        .fixedSize()
+        .help("Stop Recording")
+        .accessibilityLabel("Stop Recording")
+    }
+
+    // One Mark control (LTR-36), at the bottom leading corner of the waveform area,
+    // opposite its legend; ⌘B is the Add Bookmark menu command.
+    private var bookmarkButton: some View {
+        Button {
+            recorder.addBookmark()
+        } label: {
+            HStack(spacing: 4) {
+                Image(systemName: recorder.lastBookmark == nil ? "bookmark" : "bookmark.fill")
+                Text("Bookmark")
+                if let count = recorder.bookmarks?.bookmarks.count, count > 0 {
+                    Text("\(count)").monospacedDigit()
+                }
+            }
+            .font(.caption)
+        }
+        .buttonStyle(QuietButtonStyle())
+        .disabled(!recorder.canMark)
+        .help("Add Bookmark (⌘B)")
+        .accessibilityLabel("Add Bookmark")
+        .accessibilityValue(recorder.lastBookmark?.label ?? "")
     }
 
     // The sidebar's compact status while another view is shown (LTR-95): the dot and
@@ -1112,16 +1129,8 @@ struct ContentView: View {
                 .buttonStyle(.plain)
                 .help("Show New Transcription")
                 .accessibilityLabel("Show New Transcription")
-                Button {
-                    Task { await recorder.stop() }
-                } label: {
-                    Image(systemName: "stop.fill")
-                }
-                .buttonStyle(.bordered)
-                .controlSize(.small)
-                .fixedSize()
-                .help("Stop Recording")
-                .accessibilityLabel("Stop Recording")
+                stopButton
+                    .controlSize(.small)
             }
             .accessibilityElement(children: .contain)
             .accessibilityLabel("Recording")

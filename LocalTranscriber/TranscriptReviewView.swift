@@ -138,27 +138,33 @@ struct TranscriptReviewView: View {
     }
 
     // Trailing window toolbar items, opposite the context title, only while a
-    // transcript is shown (LTR-104). Copy turns into a checkmark for a moment; with
-    // bookmarks (LTR-36) its menu adds Copy with Bookmarks, standard Copy unchanged.
+    // transcript is shown (LTR-104): Copy, Reveal in Finder and the Notes pane's switch.
+    // Copy turns into a checkmark for a moment; with bookmarks (LTR-36) a menu beside it
+    // adds Copy with Bookmarks, standard Copy unchanged.
     @ToolbarContentBuilder
     private var actions: some ToolbarContent {
         ToolbarItemGroup(placement: .primaryAction) {
-            let label = Label(copied ? "Copied" : "Copy", systemImage: copied ? "checkmark" : "doc.on.doc")
-                .contentTransition(.symbolEffect(.replace))
-            Group {
-                if loaded?.bookmarks.bookmarks.isEmpty ?? true {
-                    Button(action: copy) { label }
-                } else {
-                    Menu {
-                        Button("Copy", action: copy)
-                        Button("Copy with Bookmarks", action: copyWithBookmarks)
-                    } label: { label } primaryAction: { copy() }
-                }
+            Button(action: copy) {
+                Label(copied ? "Copied" : "Copy", systemImage: copied ? "checkmark" : "doc.on.doc")
+                    .contentTransition(.symbolEffect(.replace))
             }
             .keyboardShortcut("c", modifiers: [.command, .shift])
             .help("Copy the transcript as Markdown (⇧⌘C)")
             .accessibilityLabel("Copy transcript as Markdown")
             .accessibilityValue(copied ? "Copied" : "")
+
+            // Beside Copy, not a split button: macOS draws that one's symbol larger and blacker
+            // than its neighbours, whatever size or color it is given.
+            if !(loaded?.bookmarks.bookmarks.isEmpty ?? true) {
+                Menu {
+                    Button("Copy", action: copy)
+                    Button("Copy with Bookmarks", action: copyWithBookmarks)
+                } label: {
+                    Label("Copy Options", systemImage: "chevron.down")
+                }
+                .menuIndicator(.hidden)
+                .help("Copy Options")
+            }
 
             Button {
                 NSWorkspace.shared.activateFileViewerSelecting([item.markdownURL])
@@ -168,6 +174,23 @@ struct TranscriptReviewView: View {
             .keyboardShortcut("r", modifiers: [.command, .shift])
             .help("Reveal in Finder")
             .accessibilityLabel("Reveal transcript in Finder")
+
+            // The trailing pane's switch, as the sidebar's is at the leading end.
+            Toggle(isOn: $showsNotes) {
+                Label("Notes", systemImage: "note.text")
+                    // A quiet dot while this transcript has saved notes, so closed notes are not forgotten.
+                    .overlay(alignment: .topTrailing) {
+                        if notes.hasSavedNotes && !showsNotes {
+                            Circle()
+                                .fill(Theme.emphasis)
+                                .frame(width: 5, height: 5)
+                                .offset(x: -1, y: 1)
+                        }
+                    }
+            }
+            .help((showsNotes ? "Hide Notes" : "Show Notes") + (notes.hasSavedNotes ? ". This transcript has notes." : ""))
+            .accessibilityLabel("Notes")
+            .accessibilityHint(notes.hasSavedNotes ? "This transcript has notes" : "")
         }
     }
 
@@ -309,7 +332,8 @@ struct TranscriptReviewView: View {
                                 }
                             }
                         }
-                        .frame(minWidth: 280, maxWidth: .infinity, maxHeight: .infinity)
+                        // Wide enough for the whole search row while searching.
+                        .frame(minWidth: 320, maxWidth: .infinity, maxHeight: .infinity)
 
                         // An iTerm-style split inside the reader's surface: the transcript
                         // keeps its own scrolling, search and playback on the left.
@@ -352,15 +376,20 @@ struct TranscriptReviewView: View {
                     .onSubmit { selectMatch(forward: true, proxy: proxy) }
                     .onExitCommand { query = "" }
                     .accessibilityLabel("Search transcript")
+                    .frame(minWidth: 50)
 
                 if !isBlank(query) {
-                    Text(TranscriptSearch.status(count: matches.count, current: currentMatch))
-                        .font(.caption.monospacedDigit())
-                        .foregroundStyle(.secondary)
-                        .lineLimit(1)
-                        .fixedSize()
-                        .accessibilityLabel("Matches")
-                        .accessibilityValue(TranscriptSearch.status(count: matches.count, current: currentMatch))
+                    // The bare numbers when the Notes pane leaves little room, so the query stays readable.
+                    ViewThatFits(in: .horizontal) {
+                        Text(TranscriptSearch.status(count: matches.count, current: currentMatch)).fixedSize()
+                        Text(currentMatch.map { "\($0 + 1)/\(matches.count)" } ?? "\(matches.count)").fixedSize()
+                    }
+                    .font(.caption.monospacedDigit())
+                    .foregroundStyle(.secondary)
+                    .lineLimit(1)
+                    .accessibilityElement(children: .ignore)
+                    .accessibilityLabel("Matches")
+                    .accessibilityValue(TranscriptSearch.status(count: matches.count, current: currentMatch))
                 }
                 if !query.isEmpty {
                     Button {
@@ -375,29 +404,34 @@ struct TranscriptReviewView: View {
                 }
             }
 
-            Button {
-                selectMatch(forward: false, proxy: proxy)
-            } label: {
-                Image(systemName: "chevron.up").frame(width: 14, height: 14)
-            }
-            .buttonStyle(QuietButtonStyle())
-            .keyboardShortcut("g", modifiers: [.command, .shift])
-            .disabled(matches.isEmpty)
-            .help("Previous match (⇧⌘G)")
-            .accessibilityLabel("Previous match")
+            // Only while there is something to step through: an empty search stays quiet.
+            if !isBlank(query) {
+                HStack(spacing: 2) {
+                    Button {
+                        selectMatch(forward: false, proxy: proxy)
+                    } label: {
+                        Image(systemName: "chevron.up").frame(width: 14, height: 14)
+                    }
+                    .buttonStyle(QuietButtonStyle())
+                    .keyboardShortcut("g", modifiers: [.command, .shift])
+                    .disabled(matches.isEmpty)
+                    .help("Previous match (⇧⌘G)")
+                    .accessibilityLabel("Previous match")
 
-            Button {
-                selectMatch(forward: true, proxy: proxy)
-            } label: {
-                Image(systemName: "chevron.down").frame(width: 14, height: 14)
-            }
-            .buttonStyle(QuietButtonStyle())
-            .keyboardShortcut("g", modifiers: .command)
-            .disabled(matches.isEmpty)
-            .help("Next match (⌘G)")
-            .accessibilityLabel("Next match")
+                    Button {
+                        selectMatch(forward: true, proxy: proxy)
+                    } label: {
+                        Image(systemName: "chevron.down").frame(width: 14, height: 14)
+                    }
+                    .buttonStyle(QuietButtonStyle())
+                    .keyboardShortcut("g", modifiers: .command)
+                    .disabled(matches.isEmpty)
+                    .help("Next match (⌘G)")
+                    .accessibilityLabel("Next match")
+                }
 
-            Theme.rule.frame(width: 1, height: 14).accessibilityHidden(true)
+                Theme.rule.frame(width: 1, height: 14).accessibilityHidden(true)
+            }
 
             Menu("View Options") {
                 Picker("Text Size", selection: $textSize) {
@@ -406,25 +440,10 @@ struct TranscriptReviewView: View {
                     }
                 }
                 Toggle("Show Line Timestamps", isOn: $showsLineTimestamps)
-                Divider()
-                Toggle("Notes", isOn: $showsNotes)
             }
             .menuStyle(.button)
             .buttonStyle(QuietButtonStyle())
             .fixedSize()
-            // A quiet dot while this transcript has saved notes, so closed notes are not forgotten.
-            .overlay(alignment: .topTrailing) {
-                if notes.hasSavedNotes {
-                    Circle()
-                        .fill(Theme.emphasis)
-                        .frame(width: 6, height: 6)
-                        .offset(x: 2, y: -2)
-                        .allowsHitTesting(false)
-                        .accessibilityHidden(true)
-                }
-            }
-            .help(notes.hasSavedNotes ? "This transcript has notes" : "")
-            .accessibilityValue(notes.hasSavedNotes ? "Has notes" : "")
         }
         .padding(.horizontal, Self.inset)
     }
@@ -642,6 +661,7 @@ struct TranscriptReviewView: View {
         Text("No speech was recognized in this recording.")
             .foregroundStyle(.secondary)
             .padding(.vertical, 4)
+            .padding(.leading, TimedLineRow.leadingInset)
     }
 
     // MARK: actions

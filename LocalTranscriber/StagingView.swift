@@ -155,10 +155,9 @@ struct WaveformCanvas: View {
     }
 }
 
-// A job on its own page (LTR-106), in the staging view's three zones: its title and
-// one metadata line; a calm center with the dimmed waveform (the recognized part in
-// wine), the stage, a wine progress bar and the elapsed time; and a dock with Next
-// waiting (while inputs wait for a language) and the job's own actions.
+// A job on its own page (LTR-106), laid out as the staging view: its title and one
+// metadata line; then a calm center with the dimmed waveform (the recognized part in
+// wine), the stage, a wine progress bar, the elapsed time and the job's own actions.
 struct TranscribingView: View {
     let job: TranscriptionJob
     // The library folder the transcript goes to, when not the top level.
@@ -185,9 +184,6 @@ struct TranscribingView: View {
             .frame(maxWidth: .infinity, alignment: .leading)
             .padding(.horizontal, TranscriptReviewView.inset)
             .padding(.top, 12)
-            .padding(.bottom, 10)
-
-            Theme.rule.frame(height: 1).accessibilityHidden(true)
 
             VStack(spacing: 14) {
                 Spacer(minLength: 12)
@@ -195,29 +191,11 @@ struct TranscribingView: View {
                     .opacity(0.6)
                     .frame(minHeight: 40, idealHeight: 110, maxHeight: 110)
                 status
+                jobActions
                 Spacer(minLength: 12)
             }
             .padding(.horizontal, 40)
             .frame(maxWidth: .infinity, maxHeight: .infinity)
-
-            Theme.rule.frame(height: 1).accessibilityHidden(true)
-
-            HStack(spacing: 12) {
-                if let nextWaiting {
-                    Button("Next waiting", action: nextWaiting)
-                        .buttonStyle(QuietButtonStyle())
-                        .help("Choose the language for the next waiting item")
-                }
-                Spacer(minLength: 8)
-                dockActions
-                    .buttonStyle(.bordered)
-                    .buttonBorderShape(.roundedRectangle(radius: 10))
-                    .controlSize(.large)
-            }
-            .padding(.horizontal, TranscriptReviewView.inset)
-            .padding(.vertical, 10)
-            // The dock keeps its height whether or not it has a button.
-            .frame(minHeight: 52)
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity)
         .task(id: job.id) {
@@ -292,27 +270,43 @@ struct TranscribingView: View {
             .fixedSize(horizontal: false, vertical: true)
     }
 
-    @ViewBuilder
-    private var dockActions: some View {
-        if case .complete = job.state {
-            Button("Copy") { _ = actions.copy(job) }
-                .help("Copy transcript as Markdown")
-            if job.saveError != nil, job.savedTranscriptURL == nil {
-                Button("Save Transcript…") { actions.save(job) }
+    // Centred under the status, as in the staging view: the job's own actions, then the
+    // way to the next waiting input. What moves the job on is the primary one.
+    private var jobActions: some View {
+        VStack(spacing: 10) {
+            HStack(spacing: 10) {
+                if job.status.canDismiss {
+                    Button("Dismiss") { actions.dismiss(job) }
+                        .help("Remove this job from the queue")
+                }
+                if job.status.canCancel {
+                    Button("Cancel") { actions.cancel(job) }
+                        .disabled(job.cancelRequested)
+                        .help("Stop transcribing. Nothing is saved.")
+                }
+                if case .complete = job.state {
+                    Button("Copy") { _ = actions.copy(job) }
+                        .help("Copy transcript as Markdown")
+                    if job.saveError != nil, job.savedTranscriptURL == nil {
+                        Button("Save Transcript…") { actions.save(job) }
+                            .primaryAction()
+                    }
+                }
+                if job.canRetry {
+                    Button("Retry") { actions.retry(job) }
+                        .primaryAction()
+                }
+            }
+            .buttonStyle(.bordered)
+            .buttonBorderShape(.roundedRectangle(radius: 10))
+            .controlSize(.large)
+            if let nextWaiting {
+                Button("Next waiting", action: nextWaiting)
+                    .buttonStyle(QuietButtonStyle())
+                    .help("Choose the language for the next waiting item")
             }
         }
-        if job.canRetry {
-            Button("Retry") { actions.retry(job) }
-        }
-        if job.status.canDismiss {
-            Button("Dismiss") { actions.dismiss(job) }
-                .help("Remove this job from the queue")
-        }
-        if job.status.canCancel {
-            Button("Cancel") { actions.cancel(job) }
-                .disabled(job.cancelRequested)
-                .help("Stop transcribing. Nothing is saved.")
-        }
+        .padding(.top, 4)
     }
 }
 
