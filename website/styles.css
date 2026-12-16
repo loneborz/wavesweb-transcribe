@@ -156,8 +156,8 @@ code { font-size: 0.88em; }
 
 /* Navigation ------------------------------------------------------------
    The one glass surface, as on wavesweb.nl: a small floating pill with the
-   mark, Use cases, Journal, GitHub, Download and the theme. Reading down moves it out of
-   the way (site.js); reading up brings it back. Phones keep the mark and the
+   mark, Use cases, Models, Journal, GitHub, Download and the theme. Reading down
+   moves it out of the way (site.js); reading up brings it back. Phones keep the mark and the
    theme; the rest is in the footer. */
 
 .nav {
@@ -922,6 +922,47 @@ body:has(.hero, .cases) .close h2 { font-size: clamp(1.65rem, 2.35vw, 2.15rem); 
 .invite h2 { max-width: 10.5em; margin-inline: auto; font-size: clamp(2.15rem, 3.1vw, 2.9rem); line-height: 0.98; }
 .invite p { max-width: 36rem; margin: 1.1rem auto 1.6rem; font-size: 1.08rem; text-wrap: balance; }
 .invite .actions { justify-content: center; }
+
+/* Models ----------------------------------------------------------------
+   The hub: the page of Use cases with the homepage's cards. Each card is one
+   link, and its wave straightens when the card is hovered. */
+
+.model-list { margin-top: clamp(2.25rem, 4vw, 3.25rem); }
+.model-list li { padding: 0; }
+.model-card { display: flex; flex-direction: column; height: 100%; padding: clamp(1.25rem, 1.8vw, 1.6rem); border-radius: inherit; text-decoration: none; }
+.model-card:hover { color: inherit; }
+.model-card h3 { margin-top: 0.6rem; }
+.model-card > p:not(.journal-meta) { margin-top: 0.6rem; color: var(--muted); line-height: 1.6; text-wrap: pretty; }
+.model-card dl { margin: auto 0 0.9rem; padding-top: 1.25rem; font-size: 0.92rem; line-height: 1.45; }
+.model-card dl div { display: grid; grid-template-columns: 5.75rem minmax(0, 1fr); gap: 0.75rem; padding: 0.6rem 0; border-top: 1px solid var(--rule); }
+.model-card dt { color: var(--muted); }
+.model-card .wave-link { align-self: start; }
+@media (hover: hover) {
+  .model-list li { transition: border-color 0.15s ease; }
+  .model-list li:hover { border-color: var(--wine); }
+  .model-card:hover .wave-link::after { opacity: 0; }
+  .model-card:hover .wave-link::before { opacity: 1; }
+}
+/* Side by side the six parts share their rows (subgrid), so the lines above
+   Languages and Download run on across the cards, however the values wrap. */
+@media (min-width: 768px) {
+  .model-list li, .model-card, .model-card dl { display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: subgrid; grid-row: span 6; row-gap: 0; }
+  .model-card { height: auto; }
+  .model-card dl { grid-row: span 2; margin-top: 0; }
+  .model-card dl div { align-content: start; }
+  .model-card .wave-link { justify-self: start; }
+}
+@media (min-width: 768px) and (max-width: 1099px) { .model-card dl div { grid-template-columns: minmax(0, 1fr); gap: 0; } }
+
+.story { padding-bottom: clamp(4rem, 8vw, 6rem); }
+.story h2 { font-size: clamp(2.15rem, 3.1vw, 2.9rem); line-height: 1; }
+.story .lead { max-width: 42rem; margin-top: 1.1rem; color: var(--muted); text-wrap: pretty; }
+.story h3 { font: 700 clamp(1.25rem, 0.5vw + 0.95rem, 1.45rem)/1.15 var(--display); letter-spacing: -0.01em; }
+.story-cols { display: grid; gap: 2rem clamp(2.5rem, 5vw, 5rem); margin-top: clamp(1.5rem, 3vw, 2.25rem); }
+.story-cols p { max-width: 38rem; margin-top: 0.8rem; text-wrap: pretty; }
+@media (min-width: 900px) { .story-cols { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.plain-list li { padding: 0; border: 0; background: none; box-shadow: none; }
+@media (max-width: 767px) { .plain-list { gap: 2.25rem; } }
 
 /* Footer ---------------------------------------------------------------- */
 

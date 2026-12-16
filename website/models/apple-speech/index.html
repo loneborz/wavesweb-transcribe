@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Apple Speech - Wavesweb Transcribe</title>
+<meta name="description" content="Apple's rebuilt on-device transcription engine in macOS 26: fast, quiet, and managed by the system.">
+<meta name="theme-color" content="#f3f0ea">
+<link rel="canonical" href="https://transcribe.wavesweb.nl/models/apple-speech/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Wavesweb Transcribe">
+<meta property="og:locale" content="en_US">
+<meta property="og:url" content="https://transcribe.wavesweb.nl/models/apple-speech/">
+<meta property="og:title" content="Apple Speech - Wavesweb Transcribe">
+<meta property="og:description" content="Apple's rebuilt on-device transcription engine in macOS 26: fast, quiet, and managed by the system.">
+<meta property="og:image" content="https://transcribe.wavesweb.nl/share.png?v=2026-12-15-hero">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="2400">
+<meta property="og:image:height" content="1260">
+<meta property="og:image:alt" content="Wavesweb Transcribe: Everything that was said. Turned into text. Locally on your Mac. The app shows folders, a transcript with timestamps and notes.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/styles.css?v=2026-12-16-models-2">
+<script>
+  // Light unless the visitor explicitly saved dark. The OS appearance is ignored.
+  (function () {
+    var root = document.documentElement;
+    root.classList.add("js");
+    try {
+      if (localStorage.getItem("lt-theme") === "dark") {
+        root.setAttribute("data-theme", "dark");
+        document.querySelector('meta[name="theme-color"]').content = "#171214";
+      }
+    } catch (e) {}
+  })();
+</script>
+</head>
+<body>
+
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="nav">
+  <div class="nav-inner">
+    <a class="brand" href="/" aria-label="Wavesweb Transcribe home">
+      <svg class="mark" viewBox="0 0 66 52" width="24" height="19" aria-hidden="true" focusable="false">
+        <rect x="0" y="19" width="6" height="14" rx="3"/>
+        <rect x="10" y="13" width="6" height="26" rx="3"/>
+        <rect x="20" y="7" width="6" height="38" rx="3"/>
+        <rect x="30" y="0" width="6" height="52" rx="3"/>
+        <rect x="40" y="7" width="6" height="38" rx="3"/>
+        <rect x="50" y="13" width="6" height="26" rx="3"/>
+        <rect x="60" y="19" width="6" height="14" rx="3"/>
+      </svg>
+      <span>Wavesweb Transcribe</span>
+    </a>
+    <nav class="nav-links" aria-label="Site">
+      <a class="nav-wide" href="/use-cases/">Use cases</a>
+      <a class="nav-wide" href="/models/" aria-current="true">Models</a>
+      <a class="nav-wide" href="/journal/">Journal</a>
+      <a class="nav-wide" href="https://github.com/loneborz/wavesweb-transcribe" target="_blank" rel="noopener noreferrer">GitHub</a>
+      <a class="nav-dl" href="https://github.com/loneborz/wavesweb-transcribe/releases/download/v0.11.0/WaveswebTranscribe-0.11.0.dmg">Download</a>
+    </nav>
+    <button class="theme-toggle" type="button" data-theme-toggle aria-pressed="false" aria-label="Dark theme">
+      <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 3.2v1.9M12 18.9v1.9M3.2 12h1.9M18.9 12h1.9M5.8 5.8l1.3 1.3M16.9 16.9l1.3 1.3M5.8 18.2l1.3-1.3M16.9 7.1l1.3-1.3"/></svg>
+      <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M18.6 14.8A7.4 7.4 0 1 1 9.2 5.4a6 6 0 0 0 9.4 9.4z"/></svg>
+    </button>
+  </div>
+</header>
+
+<main id="main" class="section journal">
+  <div class="wrap">
+    <article class="journal-grid" id="top">
+      <div>
+        <a class="back" href="/models/">&larr; Models</a>
+        <p class="journal-meta"><span class="kind">Model</span></p>
+      </div>
+      <div>
+        <h1>Apple Speech</h1>
+        <p class="lead">Apple's rebuilt on-device transcription engine in macOS 26: fast, quiet, and managed by the system.</p>
+        <div class="prose">
+          <h2>How it works in Wavesweb Transcribe</h2>
+          <p>Apple Speech is the default engine, so there is nothing to set up in the app. It uses <code>SpeechAnalyzer</code>, the speech framework Apple introduced in macOS 26 and also uses for features in its own Notes and Voice Memos apps.</p>
+          <p>macOS keeps the language files in system storage, so they add nothing to the size of the app. The first time you use a language, macOS may need to download its files. After that, transcribing works offline.</p>
+          <h2>How it differs from older Apple dictation</h2>
+          <p>Apple's earlier speech API, <code>SFSpeechRecognizer</code>, worked well for short dictation and could use Apple's servers, depending on the device and language. <code>SpeechAnalyzer</code> runs entirely on your Mac. It came with a new speech model built for longer audio like lectures, meetings, and interviews.</p>
+          <p>That new model does not cover every language yet. In Wavesweb Transcribe it handles English, French, German, Italian, Portuguese, and Spanish. For Dutch, Russian, Swedish, and Turkish, the app uses Apple's on-device dictation model through the same framework.</p>
+          <h2>Where it shines</h2>
+          <ul>
+            <li><strong>Fast and light:</strong> Quick turnaround on Apple Silicon, and the model runs outside the app, so the app itself needs very little extra memory.</li>
+            <li><strong>No model to download in the app:</strong> macOS stores the language files, shares them between apps, and keeps them up to date.</li>
+            <li><strong>Works out of the box:</strong> A reliable first choice for clear recordings, especially in the six languages the new model covers.</li>
+          </ul>
+          <h2>Honest limits</h2>
+          <ul>
+            <li><strong>A shorter language list than Whisper:</strong> Apple decides which languages are available and which model they get. The app offers the same ten languages for both engines, but Dutch, Russian, Swedish, and Turkish do not get Apple's newest model. If one of those comes back thin, try <a href="/models/whisper/">Whisper</a>.</li>
+            <li><strong>Less is published about it:</strong> We have not found a parameter count or official word error rates from Apple. Model updates also arrive on Apple's schedule, not ours.</li>
+            <li><strong>No speaker labels:</strong> In Wavesweb Transcribe, it does not tell you who said what.</li>
+            <li><strong>macOS 26 or newer:</strong> <code>SpeechAnalyzer</code> does not exist on older versions. Wavesweb Transcribe itself needs macOS 26 too.</li>
+          </ul>
+          <p><em>Sources: <a href="https://developer.apple.com/videos/play/wwdc2025/277/" target="_blank" rel="noopener noreferrer">Apple's introduction to SpeechAnalyzer</a> and <a href="https://developer.apple.com/documentation/speech/speechanalyzer" target="_blank" rel="noopener noreferrer">Apple's developer documentation</a>.</em></p>
+        </div>
+        <nav aria-label="Models">
+          <a class="back" href="/models/">&larr; All models</a>
+          <a class="back" href="/models/whisper/">Whisper</a>
+          <a class="back" href="/models/cohere-transcribe-2/">Cohere Transcribe 2</a>
+        </nav>
+      </div>
+    </article>
+  </div>
+</main>
+
+<footer class="footer">
+  <div class="wrap footer-inner">
+    <p>
+      Free and open source under the <a href="https://github.com/loneborz/wavesweb-transcribe/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">MIT License</a>.
+      Notarized by Apple.
+      An independent <a href="https://wavesweb.nl/">Wavesweb</a> project, maintained without guaranteed support or a fixed release schedule.
+    </p>
+    <nav aria-label="Footer">
+      <a href="/use-cases/">Use cases</a>
+      <a href="/models/">Models</a>
+      <a href="/journal/">Journal</a>
+      <a href="https://github.com/loneborz/wavesweb-transcribe" target="_blank" rel="noopener noreferrer">GitHub</a>
+      <a href="mailto:info@wavesweb.nl">Contact</a>
+    </nav>
+  </div>
+</footer>
+
+<script src="/site.js?v=2026-12-16-tip" defer></script>
+
+</body>
+</html>

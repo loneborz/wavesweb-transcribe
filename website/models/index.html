@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Models - Wavesweb Transcribe</title>
+<meta name="description" content="The local engines behind Wavesweb Transcribe, and why your Mac can run them without the cloud.">
+<meta name="theme-color" content="#f3f0ea">
+<link rel="canonical" href="https://transcribe.wavesweb.nl/models/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Wavesweb Transcribe">
+<meta property="og:locale" content="en_US">
+<meta property="og:url" content="https://transcribe.wavesweb.nl/models/">
+<meta property="og:title" content="Models - Wavesweb Transcribe">
+<meta property="og:description" content="The local engines behind Wavesweb Transcribe, and why your Mac can run them without the cloud.">
+<meta property="og:image" content="https://transcribe.wavesweb.nl/share.png?v=2026-12-15-hero">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="2400">
+<meta property="og:image:height" content="1260">
+<meta property="og:image:alt" content="Wavesweb Transcribe: Everything that was said. Turned into text. Locally on your Mac. The app shows folders, a transcript with timestamps and notes.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="/fonts/cabinet-grotesk-800.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/styles.css?v=2026-12-16-models-2">
+<script>
+  // Light unless the visitor explicitly saved dark. The OS appearance is ignored.
+  (function () {
+    var root = document.documentElement;
+    root.classList.add("js");
+    try {
+      if (localStorage.getItem("lt-theme") === "dark") {
+        root.setAttribute("data-theme", "dark");
+        document.querySelector('meta[name="theme-color"]').content = "#171214";
+      }
+    } catch (e) {}
+  })();
+</script>
+</head>
+<body>
+
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="nav">
+  <div class="nav-inner">
+    <a class="brand" href="/" aria-label="Wavesweb Transcribe home">
+      <svg class="mark" viewBox="0 0 66 52" width="24" height="19" aria-hidden="true" focusable="false">
+        <rect x="0" y="19" width="6" height="14" rx="3"/>
+        <rect x="10" y="13" width="6" height="26" rx="3"/>
+        <rect x="20" y="7" width="6" height="38" rx="3"/>
+        <rect x="30" y="0" width="6" height="52" rx="3"/>
+        <rect x="40" y="7" width="6" height="38" rx="3"/>
+        <rect x="50" y="13" width="6" height="26" rx="3"/>
+        <rect x="60" y="19" width="6" height="14" rx="3"/>
+      </svg>
+      <span>Wavesweb Transcribe</span>
+    </a>
+    <nav class="nav-links" aria-label="Site">
+      <a class="nav-wide" href="/use-cases/">Use cases</a>
+      <a class="nav-wide" href="/models/" aria-current="page">Models</a>
+      <a class="nav-wide" href="/journal/">Journal</a>
+      <a class="nav-wide" href="https://github.com/loneborz/wavesweb-transcribe" target="_blank" rel="noopener noreferrer">GitHub</a>
+      <a class="nav-dl" href="https://github.com/loneborz/wavesweb-transcribe/releases/download/v0.11.0/WaveswebTranscribe-0.11.0.dmg">Download</a>
+    </nav>
+    <button class="theme-toggle" type="button" data-theme-toggle aria-pressed="false" aria-label="Dark theme">
+      <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 3.2v1.9M12 18.9v1.9M3.2 12h1.9M18.9 12h1.9M5.8 5.8l1.3 1.3M16.9 16.9l1.3 1.3M5.8 18.2l1.3-1.3M16.9 7.1l1.3-1.3"/></svg>
+      <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M18.6 14.8A7.4 7.4 0 1 1 9.2 5.4a6 6 0 0 0 9.4 9.4z"/></svg>
+    </button>
+  </div>
+</header>
+
+<main id="main">
+
+<!-- Three cards, each one link to its own page. No dates on these pages. -->
+<section class="cases" id="top" aria-labelledby="models-title">
+  <div class="wrap">
+    <h1 id="models-title">Models.</h1>
+    <p class="lead">The local engines behind Wavesweb Transcribe, and why your Mac can run them without the cloud.</p>
+    <h2 class="visually-hidden">The engines</h2>
+    <ul class="perk-list model-list" role="list">
+      <li>
+        <a class="model-card" href="/models/whisper/" aria-labelledby="whisper-name" aria-describedby="whisper-text">
+          <p class="journal-meta"><span class="kind">Optional · One-time download</span></p>
+          <h3 id="whisper-name">Whisper</h3>
+          <p id="whisper-text">The open-source model that brought accurate local transcription to laptops. Great all-rounder with broad language support.</p>
+          <dl>
+            <div><dt>Languages</dt><dd>Ten in the app, about a hundred in the model</dd></div>
+            <div><dt>Download</dt><dd>1.6&nbsp;GB, once, in Settings</dd></div>
+          </dl>
+          <span class="wave-link" aria-hidden="true">About Whisper</span>
+        </a>
+      </li>
+      <li>
+        <a class="model-card" href="/models/apple-speech/" aria-labelledby="apple-speech-name" aria-describedby="apple-speech-text">
+          <p class="journal-meta"><span class="kind">Built in · macOS 26+</span></p>
+          <h3 id="apple-speech-name">Apple Speech</h3>
+          <p id="apple-speech-text">Apple's built-in on-device engine in macOS 26. Fast, lightweight, and managed directly by the system.</p>
+          <dl>
+            <div><dt>Languages</dt><dd>Ten in the app (six on the new model)</dd></div>
+            <div><dt>Download</dt><dd>None in the app, macOS handles it</dd></div>
+          </dl>
+          <span class="wave-link" aria-hidden="true">About Apple Speech</span>
+        </a>
+      </li>
+      <li>
+        <a class="model-card" href="/models/cohere-transcribe-2/" aria-labelledby="cohere-transcribe-2-name" aria-describedby="cohere-transcribe-2-text">
+          <p class="journal-meta"><span class="kind">Coming in the next release</span></p>
+          <h3 id="cohere-transcribe-2-name">Cohere Transcribe 2</h3>
+          <p id="cohere-transcribe-2-text">Cohere's new Apache 2.0 speech model in two sizes (2B and 450M Nano), built for high accuracy and minimal hallucinations.</p>
+          <dl>
+            <div><dt>Languages</dt><dd>Seven planned for the app, 14 in the model</dd></div>
+            <div><dt>Download</dt><dd>Once for each size you want</dd></div>
+          </dl>
+          <span class="wave-link" aria-hidden="true">About Cohere Transcribe 2</span>
+        </a>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<section class="story" aria-labelledby="story-title">
+  <div class="wrap">
+    <h2 id="story-title">Why models matter, and how we got here</h2>
+    <div class="story-cols">
+      <div>
+        <h3>What a speech model actually does</h3>
+        <p>A speech-to-text model is simply a trained neural network stored as a file on your disk. You hand it raw audio, and it predicts the words and timing without calling a server.</p>
+        <p>No single model wins at everything. Some trade accuracy for speed. Some cover about a hundred languages, while others focus on a dozen and do them remarkably well. That is why Wavesweb Transcribe lets you choose the engine that fits your Mac and your recording instead of locking you into one.</p>
+      </div>
+      <div>
+        <h3>How local transcription became practical</h3>
+        <p>For years, accurate speech recognition required cloud servers because the models were too heavy for everyday laptops. That changed in September 2022 when OpenAI released Whisper as an open-weight model trained on 680,000 hours of real-world audio. Suddenly, a regular laptop could handle accents, background noise, and technical terms offline.</p>
+        <p>Since then, the field has shifted toward speed and efficiency: leaner architectures like Whisper Large V3 Turbo, Apple's own rebuilt speech framework in macOS 26, and newer open-weight models like Cohere Transcribe 2.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="story" aria-labelledby="silicon-title">
+  <div class="wrap">
+    <h2 id="silicon-title">Why M-series Macs shine at local speech models</h2>
+    <p class="lead">Running neural networks locally used to mean a loud desktop tower with a dedicated graphics card. Apple Silicon changed the equation for three simple reasons.</p>
+    <ul class="perk-list plain-list" role="list">
+      <li>
+        <div class="perk-pic" aria-hidden="true"><svg viewBox="0 0 200 64"><path class="p-ink" d="M35 22v18M100 22v18M165 22v18"/><rect class="p-ink" x="12" y="4" width="46" height="18" rx="5"/><rect class="p-ink" x="77" y="4" width="46" height="18" rx="5"/><rect class="p-ink" x="142" y="4" width="46" height="18" rx="5"/><rect class="p-wine" x="12" y="40" width="176" height="20" rx="6"/></svg></div>
+        <h3>Unified memory</h3>
+        <p>The CPU, GPU, and Neural Engine all share the same fast pool of memory. A multi-gigabyte speech model does not have to be copied back and forth between separate RAM and graphics memory.</p>
+      </li>
+      <li>
+        <div class="perk-pic" aria-hidden="true"><svg viewBox="0 0 200 64"><rect class="p-ink" x="4" y="6" width="38" height="52" rx="6"/><rect class="p-ink" x="158" y="6" width="38" height="52" rx="6"/><path class="p-wine" d="M54 14h92M54 26h92M54 38h92M54 50h92"/></svg></div>
+        <h3>High memory bandwidth</h3>
+        <p>A speech model reads its weights from memory again and again while it writes out the words, so it matters how quickly the chip can get to them. Apple's M-series chips deliver high bandwidth at a fraction of a desktop tower's power draw.</p>
+      </li>
+      <li>
+        <div class="perk-pic" aria-hidden="true"><svg viewBox="0 0 200 64"><rect class="p-ink" x="56" y="4" width="88" height="48" rx="6"/><path class="p-ink" d="M40 60h120"/><path class="p-wine" d="M72 28h10l6-9 8 18 8-18 8 18 6-9h10"/></svg></div>
+        <h3>Quiet, everyday performance</h3>
+        <p>Because the GPU and Neural Engine handle the heavy math efficiently, you can transcribe an hour-long meeting on a fanless MacBook Air while keeping the rest of your apps responsive.</p>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<section class="close" aria-labelledby="close-title">
+  <div class="wrap">
+    <div class="close-bar">
+      <h2 id="close-title">Try it on your next recording.</h2>
+      <div class="actions">
+        <a class="btn btn-light" href="https://github.com/loneborz/wavesweb-transcribe/releases/download/v0.11.0/WaveswebTranscribe-0.11.0.dmg">
+          <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 19.5h14"/></svg>
+          Download for Mac
+        </a>
+        <a class="wave-link" href="https://github.com/loneborz/wavesweb-transcribe/releases/tag/v0.11.0" target="_blank" rel="noopener noreferrer">Release notes</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+</main>
+
+<footer class="footer">
+  <div class="wrap footer-inner">
+    <p>
+      Free and open source under the <a href="https://github.com/loneborz/wavesweb-transcribe/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">MIT License</a>.
+      Notarized by Apple.
+      An independent <a href="https://wavesweb.nl/">Wavesweb</a> project, maintained without guaranteed support or a fixed release schedule.
+    </p>
+    <nav aria-label="Footer">
+      <a href="/use-cases/">Use cases</a>
+      <a href="/models/">Models</a>
+      <a href="/journal/">Journal</a>
+      <a href="https://github.com/loneborz/wavesweb-transcribe" target="_blank" rel="noopener noreferrer">GitHub</a>
+      <a href="mailto:info@wavesweb.nl">Contact</a>
+    </nav>
+  </div>
+</footer>
+
+<script src="/site.js?v=2026-12-16-tip" defer></script>
+
+</body>
+</html>

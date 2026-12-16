@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Whisper - Wavesweb Transcribe</title>
+<meta name="description" content="The open-source speech model from OpenAI that made accurate local transcription on a laptop possible.">
+<meta name="theme-color" content="#f3f0ea">
+<link rel="canonical" href="https://transcribe.wavesweb.nl/models/whisper/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Wavesweb Transcribe">
+<meta property="og:locale" content="en_US">
+<meta property="og:url" content="https://transcribe.wavesweb.nl/models/whisper/">
+<meta property="og:title" content="Whisper - Wavesweb Transcribe">
+<meta property="og:description" content="The open-source speech model from OpenAI that made accurate local transcription on a laptop possible.">
+<meta property="og:image" content="https://transcribe.wavesweb.nl/share.png?v=2026-12-15-hero">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="2400">
+<meta property="og:image:height" content="1260">
+<meta property="og:image:alt" content="Wavesweb Transcribe: Everything that was said. Turned into text. Locally on your Mac. The app shows folders, a transcript with timestamps and notes.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/styles.css?v=2026-12-16-models-2">
+<script>
+  // Light unless the visitor explicitly saved dark. The OS appearance is ignored.
+  (function () {
+    var root = document.documentElement;
+    root.classList.add("js");
+    try {
+      if (localStorage.getItem("lt-theme") === "dark") {
+        root.setAttribute("data-theme", "dark");
+        document.querySelector('meta[name="theme-color"]').content = "#171214";
+      }
+    } catch (e) {}
+  })();
+</script>
+</head>
+<body>
+
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="nav">
+  <div class="nav-inner">
+    <a class="brand" href="/" aria-label="Wavesweb Transcribe home">
+      <svg class="mark" viewBox="0 0 66 52" width="24" height="19" aria-hidden="true" focusable="false">
+        <rect x="0" y="19" width="6" height="14" rx="3"/>
+        <rect x="10" y="13" width="6" height="26" rx="3"/>
+        <rect x="20" y="7" width="6" height="38" rx="3"/>
+        <rect x="30" y="0" width="6" height="52" rx="3"/>
+        <rect x="40" y="7" width="6" height="38" rx="3"/>
+        <rect x="50" y="13" width="6" height="26" rx="3"/>
+        <rect x="60" y="19" width="6" height="14" rx="3"/>
+      </svg>
+      <span>Wavesweb Transcribe</span>
+    </a>
+    <nav class="nav-links" aria-label="Site">
+      <a class="nav-wide" href="/use-cases/">Use cases</a>
+      <a class="nav-wide" href="/models/" aria-current="true">Models</a>
+      <a class="nav-wide" href="/journal/">Journal</a>
+      <a class="nav-wide" href="https://github.com/loneborz/wavesweb-transcribe" target="_blank" rel="noopener noreferrer">GitHub</a>
+      <a class="nav-dl" href="https://github.com/loneborz/wavesweb-transcribe/releases/download/v0.11.0/WaveswebTranscribe-0.11.0.dmg">Download</a>
+    </nav>
+    <button class="theme-toggle" type="button" data-theme-toggle aria-pressed="false" aria-label="Dark theme">
+      <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 3.2v1.9M12 18.9v1.9M3.2 12h1.9M18.9 12h1.9M5.8 5.8l1.3 1.3M16.9 16.9l1.3 1.3M5.8 18.2l1.3-1.3M16.9 7.1l1.3-1.3"/></svg>
+      <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M18.6 14.8A7.4 7.4 0 1 1 9.2 5.4a6 6 0 0 0 9.4 9.4z"/></svg>
+    </button>
+  </div>
+</header>
+
+<main id="main" class="section journal">
+  <div class="wrap">
+    <article class="journal-grid" id="top">
+      <div>
+        <a class="back" href="/models/">&larr; Models</a>
+        <p class="journal-meta"><span class="kind">Model</span></p>
+      </div>
+      <div>
+        <h1>Whisper</h1>
+        <p class="lead">The open-source speech model from OpenAI that made accurate local transcription on a laptop possible.</p>
+        <div class="prose">
+          <h2>What is in Wavesweb Transcribe</h2>
+          <p>Wavesweb Transcribe uses <strong>Whisper Large V3 Turbo</strong>. It is optional: you download it once in Settings, about 1.6&nbsp;GB from Hugging Face, and the app checks every file before it installs the model. After that, transcribing with Whisper works offline.</p>
+          <p>The model runs on your Mac through <a href="https://github.com/argmaxinc/argmax-oss-swift" target="_blank" rel="noopener noreferrer">WhisperKit</a>, an open-source Swift package that prepares Whisper for Apple Silicon and lets the Neural Engine do most of the work. The first time you use it, your Mac needs a minute or more to get the model ready. Later runs start much sooner.</p>
+          <h2>Where Whisper came from and why Turbo matters</h2>
+          <p>OpenAI open-sourced Whisper in September 2022. That first release was trained on 680,000 hours of multilingual audio, and anyone could download it and run it on their own computer.</p>
+          <p>In late September 2024, OpenAI released <code>large-v3-turbo</code>, with about 809 million parameters. It keeps the full audio encoder of <code>large-v3</code>, the part that listens, and cuts the decoder, the part that writes, from 32 layers down to 4. Transcription gets much faster, with very little loss in accuracy for most languages.</p>
+          <h2>Where it shines</h2>
+          <ul>
+            <li><strong>Broad language coverage:</strong> The model knows about a hundred languages. Wavesweb Transcribe offers ten of them: Dutch, English, French, German, Italian, Portuguese, Russian, Spanish, Swedish, and Turkish. You choose the language for each file. That makes Whisper a good fallback for languages newer models do not cover yet, such as Russian, Swedish, and Turkish.</li>
+            <li><strong>Battle-tested on real audio:</strong> Years of use on noisy rooms, accents, and mixed recordings have shown what it handles well and where it slips.</li>
+            <li><strong>A well-understood, open ecosystem:</strong> Code and model weights are available under the MIT license, with years of public research and tools around them.</li>
+          </ul>
+          <h2>Honest limits</h2>
+          <ul>
+            <li><strong>It takes room:</strong> You need the one-time download, and Whisper uses noticeable memory while it runs, more so on long recordings. The app frees most of it when a transcript is done.</li>
+            <li><strong>It can invent words in silence:</strong> On long silent stretches or noise without speech, Whisper can write a stray word or phrase. Some tools cut the silence out first. Wavesweb Transcribe does not: it gives Whisper the whole recording, relies on Whisper's own check for parts without speech, and never rewrites the result afterward.</li>
+            <li><strong>Punctuation can drop out:</strong> Now and then a stretch comes back without capitals or punctuation.</li>
+            <li><strong>No speaker labels:</strong> It does not tell you who said what.</li>
+          </ul>
+          <p><em>Sources: <a href="https://openai.com/index/whisper/" target="_blank" rel="noopener noreferrer">OpenAI's Whisper announcement</a>, <a href="https://github.com/openai/whisper" target="_blank" rel="noopener noreferrer">the Whisper repository</a>, and <a href="https://github.com/openai/whisper/discussions/2363" target="_blank" rel="noopener noreferrer">OpenAI's notes on the Turbo model</a>.</em></p>
+        </div>
+        <nav aria-label="Models">
+          <a class="back" href="/models/">&larr; All models</a>
+          <a class="back" href="/models/apple-speech/">Apple Speech</a>
+          <a class="back" href="/models/cohere-transcribe-2/">Cohere Transcribe 2</a>
+        </nav>
+      </div>
+    </article>
+  </div>
+</main>
+
+<footer class="footer">
+  <div class="wrap footer-inner">
+    <p>
+      Free and open source under the <a href="https://github.com/loneborz/wavesweb-transcribe/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">MIT License</a>.
+      Notarized by Apple.
+      An independent <a href="https://wavesweb.nl/">Wavesweb</a> project, maintained without guaranteed support or a fixed release schedule.
+    </p>
+    <nav aria-label="Footer">
+      <a href="/use-cases/">Use cases</a>
+      <a href="/models/">Models</a>
+      <a href="/journal/">Journal</a>
+      <a href="https://github.com/loneborz/wavesweb-transcribe" target="_blank" rel="noopener noreferrer">GitHub</a>
+      <a href="mailto:info@wavesweb.nl">Contact</a>
+    </nav>
+  </div>
+</footer>
+
+<script src="/site.js?v=2026-12-16-tip" defer></script>
+
+</body>
+</html>
