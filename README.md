@@ -30,6 +30,8 @@ Meetings/
     Weekly Product Review.m4a          the recording (recordings only)
     Weekly Product Review.timing.json  the recognizer's timing, for playback
     entry.json                         created, pinned, archived
+    bookmarks.json                     your bookmarks (recordings with bookmarks only)
+    notes.rtf                          your own notes (only if you write any)
 ```
 
 - The Markdown is ordered by audio time and grouped by minute. Its header names the source, duration, language, and the engine and model that wrote it. The app does not summarize, index, rewrite or clean up what was said.
@@ -55,7 +57,9 @@ Found another one, or have an idea? Email [info@wavesweb.nl](mailto:info@waveswe
 ```bash
 git clone https://github.com/loneborz/wavesweb-transcribe.git
 cd wavesweb-transcribe
-scripts/dev.sh run
+swift test
 ```
+
+This runs the tests and needs no signing. To build the app, open `LocalTranscriber.xcodeproj` in Xcode and replace the Wavesweb team with your own under Signing & Capabilities (you need an Apple Development certificate). Then `scripts/dev.sh run` builds and opens Wavesweb Transcribe Dev.
 
 Released under the [MIT License](LICENSE). Wavesweb Transcribe is a free, independent Wavesweb Labs project, maintained without guaranteed support or a fixed release schedule. Issues and ideas are welcome; new features are considered when they fit the product's scope.
