@@ -158,8 +158,8 @@ code { font-size: 0.88em; }
 /* Navigation ------------------------------------------------------------
    The one glass surface, as on wavesweb.nl: a small floating pill with the
    mark, Use cases, Journal, GitHub, Download and the theme. Reading down moves it out of
-   the way (site.js); reading up brings it back. Phones keep the mark,
-   Download and the theme; the rest is in the footer. */
+   the way (site.js); reading up brings it back. Phones keep the mark and the
+   theme; the rest is in the footer. */
 
 .nav {
   position: sticky;
@@ -244,21 +244,10 @@ code { font-size: 0.88em; }
 :root[data-theme="dark"] .icon-sun { display: none; }
 :root[data-theme="dark"] .icon-moon { display: block; }
 
+@media (max-width: 767px) { .nav-links .nav-dl { display: none; } }
 @media (max-width: 660px) {
-  .nav-wide { display: none !important; }
+  .nav-links { display: none; }
   .brand { margin-right: 0.25rem; }
-}
-@media (max-width: 419px) {
-  .nav-inner { gap: 0; padding-left: 0.9rem; }
-  .brand { gap: 0.45rem; margin-right: 0; font-size: 1rem; }
-  .nav-links a { padding: 0 0.45rem; }
-}
-@media (max-width: 359px) {
-  .nav { padding-left: 8px; padding-right: 8px; }
-  .nav-inner { padding-left: 0.85rem; }
-  .brand { gap: 0.45rem; font-size: 1rem; }
-  .nav-links a { padding: 0 0.5rem; }
-  .brand .mark { display: none; }   /* the name, Download and the theme fit 320 px */
 }
 /* Short landscape screens: the pill scrolls away with the page. */
 @media (orientation: landscape) and (max-height: 520px) {
@@ -338,13 +327,14 @@ body:has(.hero) h2 { font-size: clamp(2.15rem, 3.1vw, 2.9rem); line-height: 0.98
 
 .hero-copy { text-align: center; }
 .hero h1 {
-  /* Wavesweb's display size, leading and tracking; each sentence keeps to one
-     line. Phones scale it, so only the first sentence takes two. */
+  /* Wavesweb's display size and tracking; each sentence keeps to one line, with
+     a little air between them. Phones scale it, so only the first takes two. */
   font-size: clamp(3.5rem, 2.85vw + 1.82rem, 4.4rem);
-  line-height: 0.94;
+  line-height: 1.05;
   letter-spacing: -0.025em;
 }
-.hero h1 > span { display: block; text-wrap: balance; }
+.hero h1 .block { display: block; text-wrap: balance; }
+.hero h1 .block + .block { margin-top: 0.25em; }
 @media (max-width: 699px) { .hero h1 { font-size: min(11vw, 3.35rem); } }
 .lead { font-size: 1.08rem; line-height: 1.6; max-width: 34rem; }
 .hero .lead { font-size: clamp(1.04rem, 0.3vw + 0.94rem, 1.1rem); line-height: 1.55; text-wrap: pretty; }
@@ -582,16 +572,17 @@ body:has(.hero) h2 { font-size: clamp(2.15rem, 3.1vw, 2.9rem); line-height: 0.98
 @media (hover: hover) { .rec-stop:hover { border-color: var(--wine); } }
 
 /* A chat as anyone knows it, in our colours. */
-.chat-bar { flex-wrap: wrap; justify-content: space-between; gap: 0.2rem 0.75rem; min-height: 44px; padding-block: 0.5rem; border-bottom: 1px solid var(--card-line); }
-.chat-bar > span { padding: 0.15rem 0.6rem; border: 1px solid var(--card-line); border-radius: 999px; background: var(--card); color: var(--wine); font-size: 0.78rem; font-weight: 600; white-space: nowrap; }
-@media (max-width: 359px) { .chat-bar > span { padding-inline: 0.45rem; font-size: 0.72rem; } }
-.chat-log { flex: 1; display: flex; flex-direction: column; justify-content: center; gap: 0.9rem; padding: 1rem; font-size: 0.95rem; line-height: 1.5; }
+.chat-bar { padding-block: 0.7rem; border-bottom: 1px solid color-mix(in srgb, var(--ink) 8%, transparent); color: var(--muted); font-size: 0.75rem; font-weight: 500; line-height: 1.4; }
+.chat-bar i { color: var(--wine); font-style: normal; }
+.chat-log { flex: 1; display: flex; flex-direction: column; justify-content: center; gap: 0.9rem; padding: 0.75rem 1rem 1rem; font-size: 0.95rem; line-height: 1.5; }
 .chat-you { align-self: flex-end; max-width: min(29rem, 92%); padding: 0.7rem 0.8rem 0.75rem; border-radius: 14px 14px 4px 14px; background: var(--cta); color: #fff; }
 .chat-file { display: flex; align-items: center; gap: 0.5rem; width: fit-content; margin-bottom: 0.5rem; padding: 0.25rem 0.65rem; border-radius: 8px; background: rgba(255, 255, 255, 0.16); font-size: 0.8rem; }
 .chat-file svg { flex: none; }
 .chat-file i { font-style: normal; white-space: nowrap; }
 .chat-file svg, .chat-ask svg { width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
-.chat-ai { max-width: 36rem; }
+/* The question on the right, the answer on the left, each with its own corner. */
+.chat-log .chat-you { max-width: min(27rem, 88%); padding: 0.75rem 0.9rem 0.8rem; border-radius: 18px 18px 5px 18px; }
+.chat-ai { align-self: flex-start; max-width: min(35rem, 94%); padding: 0.75rem 0.95rem 0.85rem; text-wrap: pretty; border: 1px solid var(--card-line); border-radius: 18px 18px 18px 5px; background: var(--card); }
 .chat-ai ul { margin: 0.4rem 0 0; padding-left: 1.1rem; }
 .chat-ai li { margin-top: 0.2rem; }
 .chat-ai li::marker { color: var(--wine); }
@@ -685,7 +676,7 @@ kbd {
   .experience-grid { grid-template-columns: minmax(0, 0.72fr) minmax(0, 1.28fr); align-items: center; gap: clamp(3rem, 5vw, 5rem); }
 }
 
-/* Four reasons, four across: a small picture of each, then the words. */
+/* Three reasons, three across: a small picture of each, then the words. */
 
 .perks { padding: clamp(4rem, 8vw, 6rem) 0 0; }
 .perk-list { display: grid; gap: 1rem; margin: clamp(1.75rem, 3vw, 2.5rem) 0 0; padding: 0; list-style: none; }
@@ -700,8 +691,8 @@ kbd {
 .perk-pic strong { color: var(--wine); font: 800 3.9rem/1 var(--display); letter-spacing: -0.04em; }
 .perk-list h3 { font: 700 clamp(1.25rem, 0.5vw + 0.95rem, 1.45rem)/1.15 var(--display); letter-spacing: -0.01em; text-wrap: balance; }
 .perk-list li > p { margin-top: 0.6rem; max-width: 34rem; color: var(--muted); line-height: 1.6; text-wrap: pretty; }
-@media (min-width: 640px) { .perk-list { grid-template-columns: 1fr 1fr; } }
-@media (min-width: 1100px) { .perk-list { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.25rem; } }
+@media (min-width: 768px) { .perk-list { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (min-width: 1100px) { .perk-list { gap: 1.25rem; } }
 
 /* Questions: native details, rules only between them (Wavesweb's FaqList). */
 
@@ -759,6 +750,57 @@ body:has(.hero, .cases) .close h2 { font-size: clamp(1.65rem, 2.35vw, 2.15rem); 
 .btn-light { background: var(--band-ink); color: var(--band); }
 .btn-light:hover { background: #fff; color: var(--band) !important; }
 :root[data-theme="dark"] .btn-light { color: #36222b; }
+
+/* Homepage on phones ------------------------------------------------------
+   One rhythm: 16px between the cards of a section, 72px between sections, with
+   a hairline halfway. The words come before the picture, the picture has no
+   frame of its own, and the wine runs from edge to edge. */
+
+@media (max-width: 767px) {
+  .reqs, .keys { display: none; }
+
+  .hero, .uses, .experience, .perks, .faq { padding-bottom: 0; }
+  .uses, .experience, .perks, .faq, .close { padding-top: 4.5rem; }
+  .uses, .perks, .faq {
+    background: linear-gradient(color-mix(in srgb, var(--ink) 8%, transparent) 0 0) center 2.25rem / calc(100% - 2 * var(--gutter)) 1px no-repeat;
+  }
+  .experience-grid { gap: 1.5rem; }
+
+  .tile > .pane { order: 1; margin: 1.1rem 0 0; padding: 0.8rem 0.85rem; border: 0; }
+  .pane-row { padding-inline: 0; }
+  .picker { flex-wrap: nowrap; gap: 0.25rem; padding-top: 0; }
+  .picker span { padding: 0 0.5rem; }
+  .flow { min-height: 7.5rem; }
+  .flow svg { height: 7.5rem; }
+  .rec-bar { padding-bottom: 0; }
+  .chat-bar { padding-top: 0; }
+  .chat-log { padding: 0.75rem 0 0; }
+  .chat-ai li:nth-child(3), .chat-ask { display: none; }
+  .talk-main { padding: 0 0 0.75rem; }
+  .talk-notes { padding: 0.85rem 0 0; background: none; }
+
+  .tile-langs {
+    margin: 2rem calc(-1 * var(--gutter)) 0;
+    padding: 3.25rem max(20px, var(--gutter));
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+  }
+  /* Rows of four, three and three, whatever the width. */
+  .pills { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 0.4rem; max-width: 27rem; }
+  .pills li { grid-column: span 4; padding-inline: 0; text-align: center; }
+  .pills li:nth-child(-n+4) { grid-column: span 3; }
+
+  .perk-list li { padding: 1rem; }
+  .perk-pic { height: 5rem; margin-bottom: 1rem; }
+  .perk-pic svg { height: 48px; }
+  .perk-pic kbd { padding: 0.35rem 0.65rem; font-size: 1.05rem; }
+  .perk-pic strong { font-size: 3rem; }
+}
+/* The picker stays on one line: the fourth app goes first. */
+@media (max-width: 449px) { .picker label:has(#rec-zoom) { display: none; } }
+@media (max-width: 399px) { .picker span { padding: 0 0.35rem; } }
+@media (max-width: 374px) { .picker label:has(#rec-whatsapp) { display: none; } }
 
 /* Use cases -------------------------------------------------------------
    A library that grows: equal cards with the same three parts, a picture, a

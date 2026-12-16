@@ -28,7 +28,7 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preload" href="/fonts/cabinet-grotesk-800.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="styles.css?v=2026-12-16-cases">
+<link rel="stylesheet" href="styles.css?v=2026-12-16-mobile">
 <script>
   // Light unless the visitor explicitly saved dark. The OS appearance is ignored.
   (function () {
@@ -80,7 +80,7 @@
      the page's centre: each step says what you do, and its capture shows it. -->
 <section class="hero" id="top">
   <div class="wrap hero-copy">
-    <h1><span>Everything that was said.</span> <span>Turned into text.</span></h1>
+    <h1><span class="block">Everything&nbsp;that was said.</span> <span class="block">Turned into text.</span></h1>
     <p class="lead">Put the local speech models on your Mac to work. Capture live audio from any app or drop in a media file, then organize transcripts in folders, search inside each one, bookmark key moments, and add your own&nbsp;notes.</p>
     <div class="actions">
       <a class="btn" href="https://github.com/loneborz/wavesweb-transcribe/releases/download/v0.10.0/WaveswebTranscribe-0.10.0.dmg">
@@ -178,7 +178,7 @@
       <article class="tile tile-lecture">
         <!-- Any chat tool, not a feature of the app: the copied transcript goes in, the gist comes out. -->
         <div class="pane chat">
-          <div class="pane-row chat-bar"><b>This could be your ChatGPT / Claude / Gemini</b><span>1-click copy <span aria-hidden="true">→</span> paste into any app</span></div>
+          <p class="pane-row chat-bar"><span>1-click copy <i aria-hidden="true">→</i> paste into any app</span></p>
           <div class="chat-log">
             <div class="chat-you">
               <p class="chat-file"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M9.3 1.8H4.6a1.2 1.2 0 0 0-1.2 1.2v10a1.2 1.2 0 0 0 1.2 1.2h6.8a1.2 1.2 0 0 0 1.2-1.2V5.1zm0 0v3.3h3.3"/></svg><span><b>Copied Markdown</b> <i>· x-lecture.md</i> <i>· 1:10:24</i></span></p>
@@ -354,7 +354,7 @@ Okay, let's start the weekly product review. The goal this week was to get the l
   </div>
 </section>
 
-<!-- 4. Four reasons, each with a small picture of itself. -->
+<!-- 4. Three reasons, each with a small picture of itself. -->
 <section class="perks" id="why" aria-labelledby="why-title">
   <div class="wrap">
     <h2 id="why-title">Fast, local, and yours.</h2>
@@ -372,16 +372,9 @@ Okay, let's start the weekly product review. The goal this week was to get the l
         <p>The full transcript, as plain text that works everywhere. Your AI tool, your notes, your editor. Wherever you were going with it.</p>
       </li>
       <li>
-        <div class="perk-pic" aria-hidden="true">
-          <svg viewBox="0 0 200 64" focusable="false"><rect class="p-ink" x="62" y="6" width="76" height="46" rx="5"/><path class="p-ink" d="M50 58h100"/><path class="p-wine" d="M82 25v8M91 20v18M100 14v30M109 20v18M118 25v8"/></svg>
-        </div>
-        <h3>No cloud, no&nbsp;account</h3>
-        <p>Your audio and text stay on your Mac. You need a connection only to fetch a speech model or language files. After that it works offline.</p>
-      </li>
-      <li>
         <div class="perk-pic" aria-hidden="true"><strong>€0</strong></div>
-        <h3>No monthly subscription</h3>
-        <p>This version is free to use, all of it. No trial that runs out, nothing to cancel.</p>
+        <h3>No cloud, no&nbsp;account,&nbsp;€0</h3>
+        <p>Your audio and text stay on your Mac. You only need a connection to download a speech model. Free to use, no account, no trial, nothing to cancel.</p>
       </li>
     </ul>
   </div>
@@ -391,8 +384,8 @@ Okay, let's start the weekly product review. The goal this week was to get the l
 <section class="faq" id="questions" aria-labelledby="questions-title">
   <div class="wrap faq-grid">
     <div>
-      <h2 id="questions-title">Fair questions.</h2>
-      <p class="faq-more">Another one? <a class="wave-link" href="mailto:info@wavesweb.nl">info@wavesweb.nl</a></p>
+      <h2 id="questions-title">Any questions?</h2>
+      <p class="faq-more">Let me know! <a class="wave-link" href="mailto:info@wavesweb.nl">info@wavesweb.nl</a></p>
     </div>
     <div class="faq-list">
       <details>
