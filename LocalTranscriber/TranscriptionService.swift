@@ -29,14 +29,7 @@ enum TranscriptionService {
         }
 
         let transcriptLocaleIdentifier = locale.identifier.replacingOccurrences(of: "_", with: "-")
-        let speechLocale = Self.exactSupportedLocale(
-            await SpeechTranscriber.supportedLocale(equivalentTo: locale),
-            matching: locale
-        )
-        let dictationLocale = Self.exactSupportedLocale(
-            await DictationTranscriber.supportedLocale(equivalentTo: locale),
-            matching: locale
-        )
+        let (speechLocale, dictationLocale) = await supportedLocales(for: locale)
 
         let transcriber: any SpeechModule
         let transcriptTranscriber: TranscriptTranscriber
@@ -211,6 +204,23 @@ enum TranscriptionService {
         UserDefaults.standard.set(LocaleReservations.used(locale.identifier, in: used), forKey: localeUseKey)
     }
 
+    // The menu languages macOS can transcribe on this Mac, with either model. Apple's
+    // list differs per macOS version, so it is asked, not written down here.
+    static func supportedLanguages() async -> Set<TranscriptionLanguage> {
+        var supported: Set<TranscriptionLanguage> = []
+        for language in TranscriptionLanguage.allCases {
+            let (speech, dictation) = await supportedLocales(for: language.locale)
+            if speech != nil || dictation != nil { supported.insert(language) }
+        }
+        return supported
+    }
+
+    // The exact locale in Apple's newer model and in its on-device dictation model.
+    private static func supportedLocales(for locale: Locale) async -> (speech: Locale?, dictation: Locale?) {
+        (exactSupportedLocale(await SpeechTranscriber.supportedLocale(equivalentTo: locale), matching: locale),
+         exactSupportedLocale(await DictationTranscriber.supportedLocale(equivalentTo: locale), matching: locale))
+    }
+
     private static func exactSupportedLocale(
         _ supportedLocale: Locale?,
         matching requestedLocale: Locale
@@ -250,8 +260,8 @@ enum TranscriptionService {
 
     // The per-run timing the recognizer attaches to its text (audioTimeRange),
     // kept as emitted. Runs without any timing are not split into units: the
-    // result then is segment-level data.
-    private static func recognitionResult(
+    // result then is segment-level data. Shared with Cohere, which reports the same attribute.
+    static func recognitionResult(
         from text: AttributedString,
         start: Double,
         end: Double
@@ -284,7 +294,7 @@ enum TranscriptionService {
     ) -> [TranscriptSegment] {
         segments.reduce(into: []) { result, segment in
             let text = segment.text.drop(while: \.isWhitespace)
-            let mark = text.prefix { ".,?!;:…".contains($0) }
+            let mark = text.prefix { ".,?!;:…،؟؛".contains($0) }
             guard !mark.isEmpty, let previous = result.popLast() else {
                 result.append(segment)
                 return

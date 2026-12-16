@@ -7,6 +7,7 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		000000000000000000000131 /* AnySpeechRecognizer in Frameworks */ = {isa = PBXBuildFile; productRef = 000000000000000000000151 /* AnySpeechRecognizer */; };
 		000000000000000000000130 /* WhisperKit in Frameworks */ = {isa = PBXBuildFile; productRef = 000000000000000000000150 /* WhisperKit */; };
 /* End PBXBuildFile section */
 
@@ -27,6 +28,7 @@
 			isa = PBXFrameworksBuildPhase;
 			files = (
 				000000000000000000000130 /* WhisperKit in Frameworks */,
+				000000000000000000000131 /* AnySpeechRecognizer in Frameworks */,
 			);
 		};
 /* End PBXFrameworksBuildPhase section */
@@ -68,6 +70,7 @@
 			name = LocalTranscriber;
 			packageProductDependencies = (
 				000000000000000000000150 /* WhisperKit */,
+				000000000000000000000151 /* AnySpeechRecognizer */,
 			);
 			productName = LocalTranscriber;
 			productReference = 000000000000000000000120 /* LocalTranscriber.app */;
@@ -99,6 +102,7 @@
 			minimizedProjectReferenceProxies = 1;
 			packageReferences = (
 				000000000000000000000140 /* XCRemoteSwiftPackageReference "argmax-oss-swift" */,
+				000000000000000000000141 /* XCRemoteSwiftPackageReference "AnySpeechRecognizer" */,
 			);
 			preferredProjectObjectVersion = 90;
 			productRefGroup = 000000000000000000000020 /* Products */;
@@ -414,6 +418,14 @@
 				version = 1.1.1;
 			};
 		};
+		000000000000000000000141 /* XCRemoteSwiftPackageReference "AnySpeechRecognizer" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/mattt/AnySpeechRecognizer";
+			requirement = {
+				kind = exactVersion;
+				version = 0.4.1;
+			};
+		};
 /* End XCRemoteSwiftPackageReference section */
 
 /* Begin XCSwiftPackageProductDependency section */
@@ -421,6 +433,11 @@
 			isa = XCSwiftPackageProductDependency;
 			package = 000000000000000000000140 /* XCRemoteSwiftPackageReference "argmax-oss-swift" */;
 			productName = WhisperKit;
+		};
+		000000000000000000000151 /* AnySpeechRecognizer */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 000000000000000000000141 /* XCRemoteSwiftPackageReference "AnySpeechRecognizer" */;
+			productName = AnySpeechRecognizer;
 		};
 /* End XCSwiftPackageProductDependency section */
 	};

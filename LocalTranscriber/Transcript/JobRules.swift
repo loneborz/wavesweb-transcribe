@@ -52,6 +52,8 @@ enum TranscriptionPhase: Sendable {
     case preparingVideo
     case preparingLanguage
     // Whisper: loading the model; the first load compiles it for this Mac.
+    // Cohere: until the first text, because the GPU prepares the model during the
+    // first segment (about 14 s for the large one).
     case preparingModel
     case transcribing
 
@@ -59,7 +61,7 @@ enum TranscriptionPhase: Sendable {
         switch self {
         case .preparingVideo: "Preparing audio…"
         case .preparingLanguage: "Preparing language…"
-        case .preparingModel: "Preparing Whisper model…"
+        case .preparingModel: "Loading model…"
         case .transcribing: "Transcribing…"
         }
     }

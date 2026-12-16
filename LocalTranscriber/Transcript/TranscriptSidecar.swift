@@ -10,7 +10,7 @@ import Foundation
 // {
 //   "schemaVersion": 1,
 //   "markdown": { "fileName": "Name.md", "sha256": "<hex of the exact saved bytes>" },
-//   "engine": { "name": "Apple SpeechAnalyzer" | "WhisperKit", "transcriber": "SpeechTranscriber" },
+//   "engine": { "name": "Apple SpeechAnalyzer" | "WhisperKit" | "AnySpeechRecognizer", "transcriber": "SpeechTranscriber" },
 //   "locale": "en-US",
 //   "durationSeconds": 13.14,                     (omitted when unknown)
 //   "timingGranularity": "word" | "segment" | "none",

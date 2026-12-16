@@ -58,7 +58,7 @@ final class WhisperLocalTokenizerTests: XCTestCase {
     }
 
     func testMissingFilesAreRefusedAndFailToParse() async throws {
-        for name in WhisperModelManifest.tokenizerFiles.map(\.path) {
+        for name in ModelManifest.whisperTokenizerFiles.map(\.path) {
             let url = folder.appending(path: name)
             let data = try Data(contentsOf: url)
             try FileManager.default.removeItem(at: url)

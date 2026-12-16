@@ -86,7 +86,7 @@ final class ReviewLinesTests: XCTestCase {
         let input = recognition([word("a", 0, 1), mark(",", at: 1), word("b", 1.1, 2), mark(".", at: 2), word("c", 9, 10)])
         let first = ReviewLines.group(input)
         for _ in 0..<20 { XCTAssertEqual(ReviewLines.group(input), first) }
-        XCTAssertEqual(ReviewLines.algorithmVersion, 1)
+        XCTAssertEqual(ReviewLines.algorithmVersion, 2)
     }
 
     func testZeroWidthPunctuationDoesNotMoveLineTimesOutsideTheWords() {

@@ -65,7 +65,7 @@ final class TranscriptionJob: Identifiable {
     // "English · Apple Speech": what this job was accepted with, not the current preference.
     var languageLabel: String {
         let title = TranscriptionLanguage.allCases.first { $0.locale == locale }?.title ?? locale.identifier
-        return "\(title) · \(engine == .whisper ? "Whisper" : "Apple Speech")"
+        return "\(title) · \(engine.shortTitle)"
     }
 
     // The entry folder's name: the media file's name.
@@ -135,9 +135,11 @@ final class BatchQueue {
 
     init(destination: OutputDestination) {
         self.destination = destination
-        // The one answer to whether the Whisper model may be removed (LTR-76).
-        WhisperModelStore.shared.jobsNeedModel = { [weak self] in
-            self?.jobs.contains { $0.engine == .whisper && !$0.isSettled } ?? false
+        // The one answer to whether a model may be removed (LTR-76).
+        for engine in TranscriptionEngine.allCases {
+            ModelStore.store(for: engine)?.jobsNeedModel = { [weak self] in
+                self?.jobs.contains { $0.engine == engine && !$0.isSettled } ?? false
+            }
         }
     }
     private var isRunning = false {
@@ -203,9 +205,9 @@ final class BatchQueue {
 
     // Turns a pending input into a job with the language chosen for it and the engine
     // preference read now. It starts at once, or after the jobs before it. Nil, with
-    // nothing changed, if the input is no longer pending or Whisper lacks its model.
+    // nothing changed, if the input is no longer pending or the engine lacks its model.
     func start(_ input: PendingInput, language: TranscriptionLanguage, requester: UUID) -> TranscriptionJob? {
-        guard let (queued, engine) = pending.admit(input.id, whisperInstalled: WhisperModelStore.shared.verifyInstalled())
+        guard let (queued, engine) = pending.admit(input.id, modelInstalled: { ModelStore.store(for: $0)?.verifyInstalled() == true })
         else { return nil }
         recentLanguages = RecentChoices.choosing(language, in: recentLanguages)
         UserDefaults.standard.set(recentLanguages.map(\.rawValue), forKey: Self.recentLanguagesKey)
@@ -278,9 +280,10 @@ final class BatchQueue {
         let locale = job.locale
         job.state = .transcribing(nil)
 
-        // This job's own engine; never the other one as a fallback.
+        // This job's own engine; never another one as a fallback.
         let transcribe = job.engine.transcriber(
-            appleSpeech: TranscriptionService.transcribe, whisper: WhisperTranscriptionService.transcribe)
+            appleSpeech: TranscriptionService.transcribe, whisper: WhisperTranscriptionService.transcribe,
+            cohereNano: CohereTranscriptionService.nano.transcribe, cohere: CohereTranscriptionService.large.transcribe)
 
         do {
             try Task.checkCancellation()

@@ -69,6 +69,10 @@ struct ContentView: View {
     @State private var windowID = UUID()
     // Opens the transcript this window asked for once the request settles (LTR-72).
     @State private var autoOpen = ReviewAutoOpen()
+    // The menu languages this Mac's macOS supports for Apple Speech, asked when the menu appears.
+    @State private var appleSpeechLanguages: Set<TranscriptionLanguage> = []
+    // The languages chosen in Settings › Languages, as stored.
+    @AppStorage(TranscriptionLanguage.enabledKey) private var enabledLanguages: String?
     // The waiting recording's title and folder in the language card (LTR-105); nil is Recent.
     @State private var pendingTitle = ""
     @State private var pendingFolder: URL?
@@ -698,7 +702,7 @@ struct ContentView: View {
     // toolbar's trailing item. No language is preselected and there is no Start button:
     // the menu's choice starts it.
     private func stagingView(_ input: PendingInput) -> some View {
-        let needsModel = !engine.canStartJob(whisperInstalled: WhisperModelStore.shared.isInstalled)
+        let needsModel = !engine.canStartJob { ModelStore.store(for: $0)?.isInstalled == true }
         return VStack(spacing: 0) {
             VStack(alignment: .leading, spacing: 3) {
                 if let recording = input.recording {
@@ -827,7 +831,7 @@ struct ContentView: View {
 
     private var modelMissingNotice: some View {
         HStack(spacing: 6) {
-            Text("Whisper Large V3 Turbo isn’t installed.")
+            Text("\(engine.title) isn’t installed.")
                 .foregroundStyle(.secondary)
             Button("Open Settings › Models") {
                 settingsPage = .models
@@ -839,21 +843,30 @@ struct ContentView: View {
     }
 
     private func languageMenu(for input: PendingInput, disabled: Bool) -> some View {
-        // Prominent like Home: this is the one thing to do here. A recent language
-        // is listed once, under Recent. Only languages the chosen engine supports.
+        // Prominent like Home: this is the one thing to do here. The recent languages
+        // come first, above a divider. Only languages the chosen engine supports, of those
+        // enabled in Settings › Languages.
         Menu("Choose Language") {
-            let usable = { (language: TranscriptionLanguage) in
-                engine == .appleSpeech || WhisperTranscriptionService.supports(language)
+            let menu = TranscriptionLanguage.menu(
+                enabled: TranscriptionLanguage.enabled(from: enabledLanguages), recent: queue.recentLanguages
+            ) { language in
+                switch engine {
+                // Empty until macOS has answered; a job checks its language again.
+                case .appleSpeech: appleSpeechLanguages.isEmpty || appleSpeechLanguages.contains(language)
+                case .whisper: WhisperTranscriptionService.supports(language)
+                case .cohereNano, .cohere: CohereTranscriptionService.supports(language)
+                }
             }
-            let recent = queue.recentLanguages.filter(usable)
-            let others = TranscriptionLanguage.byTitle.filter { !recent.contains($0) && usable($0) }
-            if recent.isEmpty {
-                languageButtons(others, for: input)
-            } else {
-                Section("Recent") { languageButtons(recent, for: input) }
-                Section("All Languages") { languageButtons(others, for: input) }
+            languageButtons(menu.recent, for: input)
+            if !menu.recent.isEmpty { Divider() }
+            languageButtons(menu.others, for: input)
+            Divider()
+            Button("Customize Languages…") {
+                settingsPage = .languages
+                openSettings()
             }
         }
+        .task { appleSpeechLanguages = await TranscriptionService.supportedLanguages() }
         .menuStyle(.button)
         .primaryAction()
         .buttonBorderShape(.roundedRectangle(radius: 10))   // Home's shape
@@ -1576,41 +1589,6 @@ private struct LiveWaveform: View {
                        style: StrokeStyle(lineWidth: width, lineCap: .round, lineJoin: .round))
     }
 }
-
-enum TranscriptionLanguage: String, CaseIterable, Identifiable {
-    case english = "en-US"
-    case dutch = "nl-NL"
-    case german = "de-DE"
-    case french = "fr-FR"
-    case russian = "ru-RU"
-    case spanish = "es-ES"
-    case italian = "it-IT"
-    case portuguese = "pt-BR"
-    case turkish = "tr-TR"
-    case swedish = "sv-SE"
-
-    var id: String { rawValue }
-    var locale: Locale { Locale(identifier: rawValue) }
-
-    // The language menu's full list.
-    static let byTitle = allCases.sorted { $0.title.localizedStandardCompare($1.title) == .orderedAscending }
-
-    var title: String {
-        switch self {
-        case .english: "English"
-        case .dutch: "Dutch"
-        case .german: "German"
-        case .french: "French"
-        case .russian: "Russian"
-        case .spanish: "Spanish"
-        case .italian: "Italian"
-        case .portuguese: "Portuguese"
-        case .turkish: "Turkish"
-        case .swedish: "Swedish"
-        }
-    }
-}
-
 
 // The alerts of the library actions: a name to type, a Trash confirmation, a failure.
 private struct LibraryPromptModifier: ViewModifier {
