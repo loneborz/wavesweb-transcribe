@@ -8,7 +8,7 @@ nonisolated enum ReviewDisplay {
 
     // One typography for the transcript (timed and untimed) and the Notes beside it
     // (LTR-104): the system font at the chosen ReviewTextSize, this extra space between
-    // wrapped lines, and line 1's top this far below the bars' shared hairline.
+    // wrapped lines, and line 1's top this far below their shared hairline.
     static let lineSpacing = 4.0
     static let firstLineTop = 16.0
 

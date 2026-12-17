@@ -48,23 +48,26 @@ struct TranscriptReviewView: View {
     static let inset: CGFloat = 16
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 10) {
-            // Header, notices and player sit on the window ground at the reader's inset;
-            // the reader below runs edge-to-edge (LTR-102).
+        // Around the header too: its search field scrolls the reader (LTR-124).
+        ScrollViewReader { proxy in
             VStack(alignment: .leading, spacing: 10) {
-                header
+                // Header, notices and player sit on the window ground at the reader's inset;
+                // the reader below runs edge-to-edge (LTR-102).
+                VStack(alignment: .leading, spacing: 10) {
+                    header(proxy: proxy)
 
-                if let copyError {
-                    Text(copyError)
-                        .font(.caption)
-                        .foregroundStyle(.red)
+                    if let copyError {
+                        Text(copyError)
+                            .font(.caption)
+                            .foregroundStyle(.red)
+                    }
+
+                    audioStatus
                 }
+                .padding(.horizontal, Self.inset)
 
-                audioStatus
+                transcript(proxy: proxy)
             }
-            .padding(.horizontal, Self.inset)
-
-            transcript
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
         .padding(.top, 12)
@@ -107,16 +110,21 @@ struct TranscriptReviewView: View {
 
     // MARK: header
 
-    // Pure editorial typography: title and metadata. Copy and Reveal in Finder are
-    // window toolbar items (LTR-104, see `actions`).
-    private var header: some View {
-        VStack(alignment: .leading, spacing: 3) {
-            Text(item.title)
-                .font(.title3.bold())
-                .lineLimit(2)
-                .truncationMode(.middle)
-                .textSelection(.enabled)
-                .accessibilityAddTraits(.isHeader)
+    // Title with the search field at its right, under the window's toolbar items (LTR-124),
+    // then the metadata over the full width, so a long line does not wrap beside the field.
+    private func header(proxy: ScrollViewProxy) -> some View {
+        VStack(alignment: .leading, spacing: 1) {
+            HStack(alignment: .top, spacing: 16) {
+                Text(item.title)
+                    .font(.title3.bold())
+                    .lineLimit(2)
+                    .truncationMode(.middle)
+                    .textSelection(.enabled)
+                    .accessibilityAddTraits(.isHeader)
+                    // A one-line title stands level with the field.
+                    .frame(maxWidth: .infinity, minHeight: Self.searchHeight, alignment: .leading)
+                if case .failed = phase {} else { searchField(proxy: proxy) }
+            }
             HStack(alignment: .firstTextBaseline, spacing: 4) {
                 Text(metadata)
                     .lineLimit(2)
@@ -134,11 +142,10 @@ struct TranscriptReviewView: View {
             .font(.caption.monospacedDigit())
             .foregroundStyle(.secondary)
         }
-        .frame(maxWidth: .infinity, alignment: .leading)
     }
 
     // Trailing window toolbar items, opposite the context title, only while a
-    // transcript is shown (LTR-104): Copy, Reveal in Finder and the Notes pane's switch.
+    // transcript is shown (LTR-104): Copy, Reveal in Finder, View Options and the Notes pane's switch.
     // Copy turns into a checkmark for a moment.
     @ToolbarContentBuilder
     private var actions: some ToolbarContent {
@@ -160,6 +167,21 @@ struct TranscriptReviewView: View {
             .keyboardShortcut("r", modifiers: [.command, .shift])
             .help("Reveal in Finder")
             .accessibilityLabel("Reveal transcript in Finder")
+
+            // A plain menu without its arrow, so the symbol matches its neighbours (LTR-124).
+            Menu {
+                Picker("Text Size", selection: $textSize) {
+                    ForEach(ReviewTextSize.allCases, id: \.self) { size in
+                        Text(size.title).tag(size)
+                    }
+                }
+                Toggle("Show Line Timestamps", isOn: $showsLineTimestamps)
+            } label: {
+                Label("View Options", systemImage: "textformat.size")
+            }
+            .menuIndicator(.hidden)
+            .help("View Options")
+            .accessibilityLabel("View Options")
 
             // The trailing pane's switch, as the sidebar's is at the leading end.
             Toggle(isOn: $showsNotes) {
@@ -196,7 +218,7 @@ struct TranscriptReviewView: View {
     // MARK: body
 
     @ViewBuilder
-    private var transcript: some View {
+    private func transcript(proxy: ScrollViewProxy) -> some View {
         switch phase {
         case .loading:
             ProgressView()
@@ -210,228 +232,206 @@ struct TranscriptReviewView: View {
                 .frame(maxWidth: .infinity, maxHeight: .infinity)
                 .padding(24)
         case .loaded(let review):
-            ScrollViewReader { proxy in
-                let placed = placedBookmarks(in: review)
-                let unanchored = placed.filter { $0.line == nil }
-                // Edge-to-edge (LTR-102): a full-width hairline under the player, then the
-                // transcript pane's flat toolbar continuing the Notes bar beside it (LTR-101).
-                // The window clips the bottom corners; there is no card of its own.
-                VStack(spacing: 0) {
-                    Theme.rule.frame(height: 1).accessibilityHidden(true)
-                    HSplitView {
-                        VStack(spacing: 0) {
-                            searchBar(proxy: proxy)
-                                .frame(height: NotesPane.barHeight)
-                            Theme.rule.frame(height: 1).accessibilityHidden(true)
-
-                            if !unanchored.isEmpty || review.bookmarks == .unreadable {
-                                VStack(alignment: .leading, spacing: 6) {
-                                    if !unanchored.isEmpty {
-                                        BookmarkStrip(title: "Bookmarks", placed: unanchored, canPlay: canSeek) { seek(to: $0, proxy: proxy) }
-                                    }
-                                    if review.bookmarks == .unreadable {
-                                        Text("This recording’s bookmarks can’t be read.")
-                                            .font(.caption)
-                                            .foregroundStyle(.secondary)
-                                    }
+            let placed = placedBookmarks(in: review)
+            let unanchored = placed.filter { $0.line == nil }
+            // Edge-to-edge (LTR-102): one full-width hairline under the header or player,
+            // then the transcript at once (LTR-124), with the Notes beside it.
+            // The window clips the bottom corners; there is no card of its own.
+            VStack(spacing: 0) {
+                Theme.rule.frame(height: 1).accessibilityHidden(true)
+                HSplitView {
+                    VStack(spacing: 0) {
+                        if !unanchored.isEmpty || review.bookmarks == .unreadable {
+                            VStack(alignment: .leading, spacing: 6) {
+                                if !unanchored.isEmpty {
+                                    BookmarkStrip(title: "Bookmarks", placed: unanchored, canPlay: canSeek) { seek(to: $0, proxy: proxy) }
                                 }
-                                .frame(maxWidth: .infinity, alignment: .leading)
-                                .padding(.horizontal, Self.inset)
-                                .padding(.vertical, 8)
-                                Theme.rule.frame(height: 1).opacity(0.6).accessibilityHidden(true)
-                            }
-
-                            ScrollView {
-                                LazyVStack(alignment: .leading, spacing: 0) {
-                                    switch review.body {
-                                    case .timed(let lines):
-                                        let anchored = Dictionary(grouping: placed.filter { $0.line != nil }) { $0.line! }
-                                        let gutter = ReviewDisplay.gutterTemplate(for: lines.map { $0.start.map(TimestampFormat.string) })
-                                        ForEach(Array(lines.enumerated()), id: \.offset) { index, line in
-                                            // Bookmarks between the lines, outside the row's tap area and
-                                            // independent of the timestamp gutter (LTR-53).
-                                            bookmarks(anchored[index], gutter: gutter, proxy: proxy)
-                                            TimedLineRow(
-                                                text: highlighted(line.text, row: index) ?? AttributedString(line.text),
-                                                font: transcriptFont,
-                                                timestamp: ReviewLineTimestamp(line, playableDuration: canSeek ? player.duration : nil),
-                                                showsTimestamp: showsLineTimestamps,
-                                                gutter: gutter,
-                                                isActive: ownsPlayer && player.activeLine == index,
-                                                onSeek: { seek(to: line, proxy: proxy) }
-                                            )
-                                            .id(index)
-                                            .onScrollVisibilityChange(threshold: 0.5) { visible in
-                                                noteVisibility(of: index, visible)
-                                            }
-                                        }
-                                        bookmarks(anchored[lines.count], gutter: gutter, proxy: proxy)
-                                    case .markdown(let blocks):
-                                        if blocks.isEmpty {
-                                            emptyTranscript
-                                        }
-                                        let gutter = ReviewDisplay.gutterTemplate(for: blocks.map { $0.heading.map(ReviewDisplay.headingLabel) })
-                                        ForEach(Array(blocks.enumerated()), id: \.offset) { index, block in
-                                            MarkdownBlockRow(
-                                                block: block, text: highlighted(block.text, row: index), font: transcriptFont,
-                                                showsHeading: showsLineTimestamps, gutter: gutter
-                                            )
-                                            .id(index)
-                                        }
-                                    }
-                                }
-                                // Row text starts at the header's inset; line 1's top sits
-                                // ReviewDisplay.firstLineTop under the hairline, level with
-                                // the Notes' first line (LTR-104); room below the last line.
-                                .padding(.leading, Self.inset - TimedLineRow.leadingInset)
-                                .padding(.trailing, Self.inset)
-                                .padding(.top, ReviewDisplay.firstLineTop - review.body.rowTopPadding)
-                                .padding(.bottom, 36)
-                            }
-                            // A phase of .interacting or .decelerating is the user's own scrolling;
-                            // scrollTo from here reports .animating (or nothing), so it never
-                            // turns follow-along off by mistake.
-                            .onScrollPhaseChange { _, phase in
-                                if phase == .interacting || phase == .decelerating { following = false }
-                            }
-                            .onChange(of: player.activeLine) { _, line in
-                                visibilityChanged()
-                                if following, player.isPlaying, let line { scroll(to: line, proxy: proxy) }
-                            }
-                            .onChange(of: player.isPlaying) { _, playing in
-                                if playing { following = true }
-                            }
-                            .frame(maxWidth: .infinity, maxHeight: .infinity)
-                            .overlay(alignment: .bottom) {
-                                if showsJump {
-                                    Button {
-                                        following = true
-                                        if let line = player.activeLine { scroll(to: line, proxy: proxy) }
-                                    } label: {
-                                        Label("Jump to Playing", systemImage: "arrow.down.to.line")
-                                    }
-                                    .controlSize(.small)
-                                    .buttonStyle(.bordered)
-                                    .background(.regularMaterial, in: Capsule())
-                                    .padding(.bottom, 10)
-                                    .help("Scroll to the line being played and follow it again")
+                                if review.bookmarks == .unreadable {
+                                    Text("This recording’s bookmarks can’t be read.")
+                                        .font(.caption)
+                                        .foregroundStyle(.secondary)
                                 }
                             }
+                            .frame(maxWidth: .infinity, alignment: .leading)
+                            .padding(.horizontal, Self.inset)
+                            .padding(.vertical, 8)
+                            Theme.rule.frame(height: 1).opacity(0.6).accessibilityHidden(true)
                         }
-                        // Wide enough for the whole search row while searching.
-                        .frame(minWidth: 320, maxWidth: .infinity, maxHeight: .infinity)
 
-                        // An iTerm-style split inside the reader's surface: the transcript
-                        // keeps its own scrolling, search and playback on the left.
-                        if showsNotes {
-                            NotesPane(editor: notes, textSize: textSize)
-                                .frame(minWidth: 240, idealWidth: 340, maxWidth: .infinity, maxHeight: .infinity)
+                        ScrollView {
+                            LazyVStack(alignment: .leading, spacing: 0) {
+                                switch review.body {
+                                case .timed(let lines):
+                                    let anchored = Dictionary(grouping: placed.filter { $0.line != nil }) { $0.line! }
+                                    let gutter = ReviewDisplay.gutterTemplate(for: lines.map { $0.start.map(TimestampFormat.string) })
+                                    ForEach(Array(lines.enumerated()), id: \.offset) { index, line in
+                                        // Bookmarks between the lines, outside the row's tap area and
+                                        // independent of the timestamp gutter (LTR-53).
+                                        bookmarks(anchored[index], gutter: gutter, proxy: proxy)
+                                        TimedLineRow(
+                                            text: highlighted(line.text, row: index) ?? AttributedString(line.text),
+                                            font: transcriptFont,
+                                            timestamp: ReviewLineTimestamp(line, playableDuration: canSeek ? player.duration : nil),
+                                            showsTimestamp: showsLineTimestamps,
+                                            gutter: gutter,
+                                            isActive: ownsPlayer && player.activeLine == index,
+                                            onSeek: { seek(to: line, proxy: proxy) }
+                                        )
+                                        .id(index)
+                                        .onScrollVisibilityChange(threshold: 0.5) { visible in
+                                            noteVisibility(of: index, visible)
+                                        }
+                                    }
+                                    bookmarks(anchored[lines.count], gutter: gutter, proxy: proxy)
+                                case .markdown(let blocks):
+                                    if blocks.isEmpty {
+                                        emptyTranscript
+                                    }
+                                    let gutter = ReviewDisplay.gutterTemplate(for: blocks.map { $0.heading.map(ReviewDisplay.headingLabel) })
+                                    ForEach(Array(blocks.enumerated()), id: \.offset) { index, block in
+                                        MarkdownBlockRow(
+                                            block: block, text: highlighted(block.text, row: index), font: transcriptFont,
+                                            showsHeading: showsLineTimestamps, gutter: gutter
+                                        )
+                                        .id(index)
+                                    }
+                                }
+                            }
+                            // Row text starts at the header's inset; line 1's top sits
+                            // ReviewDisplay.firstLineTop under the hairline, level with
+                            // the Notes' first line (LTR-104); room below the last line.
+                            .padding(.leading, Self.inset - TimedLineRow.leadingInset)
+                            .padding(.trailing, Self.inset)
+                            .padding(.top, ReviewDisplay.firstLineTop - review.body.rowTopPadding)
+                            .padding(.bottom, 36)
+                        }
+                        // A phase of .interacting or .decelerating is the user's own scrolling;
+                        // scrollTo from here reports .animating (or nothing), so it never
+                        // turns follow-along off by mistake.
+                        .onScrollPhaseChange { _, phase in
+                            if phase == .interacting || phase == .decelerating { following = false }
+                        }
+                        .onChange(of: player.activeLine) { _, line in
+                            visibilityChanged()
+                            if following, player.isPlaying, let line { scroll(to: line, proxy: proxy) }
+                        }
+                        .onChange(of: player.isPlaying) { _, playing in
+                            if playing { following = true }
+                        }
+                        .frame(maxWidth: .infinity, maxHeight: .infinity)
+                        .overlay(alignment: .bottom) {
+                            if showsJump {
+                                Button {
+                                    following = true
+                                    if let line = player.activeLine { scroll(to: line, proxy: proxy) }
+                                } label: {
+                                    Label("Jump to Playing", systemImage: "arrow.down.to.line")
+                                }
+                                .controlSize(.small)
+                                .buttonStyle(.bordered)
+                                .background(.regularMaterial, in: Capsule())
+                                .padding(.bottom, 10)
+                                .help("Scroll to the line being played and follow it again")
+                            }
                         }
                     }
-                    .background(Theme.raised)
+                    .frame(minWidth: 320, maxWidth: .infinity, maxHeight: .infinity)
+
+                    // An iTerm-style split inside the reader's surface: the transcript
+                    // keeps its own scrolling, search and playback on the left.
+                    if showsNotes {
+                        NotesPane(editor: notes, textSize: textSize)
+                            .frame(minWidth: 240, idealWidth: 340, maxWidth: .infinity, maxHeight: .infinity)
+                    }
                 }
+                .background(Theme.raised)
             }
         }
     }
 
     // MARK: search
 
-    // A field above the transcript, the match count, and previous and next.
+    private static let searchHeight: CGFloat = 24
+
+    // One compact field beside the title (LTR-124) that holds everything: the query, the
+    // match count and previous and next, at a fixed size, so typing never moves the layout.
     // Typing only highlights and counts, so playback and follow-along carry on;
     // Return or ⌘G moves to the next match, ⇧⌘G to the previous one (both wrap),
-    // ⌘F puts the cursor in the field and Escape clears it.
-    private func searchBar(proxy: ScrollViewProxy) -> some View {
-        HStack(spacing: 8) {
-            HStack(spacing: 6) {
-                // Also the ⌘F target; hidden from VoiceOver, which reaches the field itself.
-                Button {
-                    searchFocused = true
-                } label: {
-                    Image(systemName: "magnifyingglass")
-                }
-                .buttonStyle(.plain)
-                .foregroundStyle(.secondary)
-                .keyboardShortcut("f")
-                .help("Search this transcript (⌘F)")
-                .accessibilityHidden(true)
-
-                // Short, so it never clips beside the Notes pane (LTR-102).
-                TextField("Search…", text: $query)
-                    .textFieldStyle(.plain)
-                    .focused($searchFocused)
-                    .onSubmit { selectMatch(forward: true, proxy: proxy) }
-                    .onExitCommand { query = "" }
-                    .accessibilityLabel("Search transcript")
-                    .frame(minWidth: 50)
-
-                if !isBlank(query) {
-                    // The bare numbers when the Notes pane leaves little room, so the query stays readable.
-                    ViewThatFits(in: .horizontal) {
-                        Text(TranscriptSearch.status(count: matches.count, current: currentMatch)).fixedSize()
-                        Text(currentMatch.map { "\($0 + 1)/\(matches.count)" } ?? "\(matches.count)").fixedSize()
-                    }
-                    .font(.caption.monospacedDigit())
-                    .foregroundStyle(.secondary)
-                    .lineLimit(1)
-                    .accessibilityElement(children: .ignore)
-                    .accessibilityLabel("Matches")
-                    .accessibilityValue(TranscriptSearch.status(count: matches.count, current: currentMatch))
-                }
-                if !query.isEmpty {
-                    Button {
-                        query = ""
-                    } label: {
-                        Image(systemName: "xmark.circle.fill")
-                    }
-                    .buttonStyle(.plain)
-                    .foregroundStyle(.secondary)
-                    .help("Clear the search (Escape)")
-                    .accessibilityLabel("Clear search")
-                }
+    // ⌘F puts the cursor in the field; Escape clears it, and leaves it when it is empty.
+    private func searchField(proxy: ScrollViewProxy) -> some View {
+        HStack(spacing: 4) {
+            // Also the ⌘F target; hidden from VoiceOver, which reaches the field itself.
+            Button {
+                searchFocused = true
+            } label: {
+                Image(systemName: "magnifyingglass")
             }
+            .buttonStyle(.plain)
+            .foregroundStyle(.secondary)
+            .keyboardShortcut("f")
+            .help("Search this transcript (⌘F)")
+            .accessibilityHidden(true)
+
+            TextField("Search…", text: $query)
+                .textFieldStyle(.plain)
+                .focused($searchFocused)
+                .onSubmit { selectMatch(forward: true, proxy: proxy) }
+                .onExitCommand { if query.isEmpty { searchFocused = false } else { query = "" } }
+                .accessibilityLabel("Search transcript")
 
             // Only while there is something to step through: an empty search stays quiet.
             if !isBlank(query) {
-                HStack(spacing: 2) {
-                    Button {
-                        selectMatch(forward: false, proxy: proxy)
-                    } label: {
-                        Image(systemName: "chevron.up").frame(width: 14, height: 14)
-                    }
-                    .buttonStyle(QuietButtonStyle())
-                    .keyboardShortcut("g", modifiers: [.command, .shift])
-                    .disabled(matches.isEmpty)
-                    .help("Previous match (⇧⌘G)")
-                    .accessibilityLabel("Previous match")
+                let status = TranscriptSearch.status(count: matches.count, current: currentMatch)
+                // The bare numbers, so the query stays readable; in words for VoiceOver and the tooltip.
+                Text(TranscriptSearch.compactStatus(count: matches.count, current: currentMatch))
+                    .font(.caption.monospacedDigit())
+                    .foregroundStyle(.secondary)
+                    .fixedSize()
+                    .help(status)
+                    .accessibilityElement(children: .ignore)
+                    .accessibilityLabel("Matches")
+                    .accessibilityValue(status)
 
-                    Button {
-                        selectMatch(forward: true, proxy: proxy)
-                    } label: {
-                        Image(systemName: "chevron.down").frame(width: 14, height: 14)
-                    }
-                    .buttonStyle(QuietButtonStyle())
-                    .keyboardShortcut("g", modifiers: .command)
-                    .disabled(matches.isEmpty)
-                    .help("Next match (⌘G)")
-                    .accessibilityLabel("Next match")
+                HStack(spacing: 0) {
+                    stepButton("chevron.up", "Previous match", help: "Previous match (⇧⌘G)") { selectMatch(forward: false, proxy: proxy) }
+                        .keyboardShortcut("g", modifiers: [.command, .shift])
+                    stepButton("chevron.down", "Next match", help: "Next match (⌘G)") { selectMatch(forward: true, proxy: proxy) }
+                        .keyboardShortcut("g", modifiers: .command)
                 }
-
-                Theme.rule.frame(width: 1, height: 14).accessibilityHidden(true)
             }
-
-            Menu("View Options") {
-                Picker("Text Size", selection: $textSize) {
-                    ForEach(ReviewTextSize.allCases, id: \.self) { size in
-                        Text(size.title).tag(size)
-                    }
+            if !query.isEmpty {
+                Button {
+                    query = ""
+                } label: {
+                    Image(systemName: "xmark.circle.fill")
                 }
-                Toggle("Show Line Timestamps", isOn: $showsLineTimestamps)
+                .buttonStyle(.plain)
+                .foregroundStyle(.secondary)
+                .help("Clear the search (Escape)")
+                .accessibilityLabel("Clear search")
             }
-            .menuStyle(.button)
-            .buttonStyle(QuietButtonStyle())
-            .fixedSize()
         }
-        .padding(.horizontal, Self.inset)
+        .padding(.horizontal, 8)
+        .frame(width: 210, height: Self.searchHeight)
+        .background {
+            // A click beside the text focuses the field too.
+            Capsule().fill(Theme.rule.opacity(0.3)).onTapGesture { searchFocused = true }
+        }
+        .overlay {
+            Capsule()
+                .strokeBorder(searchFocused ? Color.accentColor : Theme.rule, lineWidth: 1)
+                .allowsHitTesting(false)
+        }
+    }
+
+    private func stepButton(_ symbol: String, _ label: String, help: String, action: @escaping () -> Void) -> some View {
+        Button(action: action) {
+            Image(systemName: symbol).font(.caption).frame(width: 8, height: 12)
+        }
+        .buttonStyle(QuietButtonStyle())
+        .disabled(matches.isEmpty)
+        .help(help)
+        .accessibilityLabel(label)
     }
 
     private func isBlank(_ text: String) -> Bool { text.allSatisfy(\.isWhitespace) }
