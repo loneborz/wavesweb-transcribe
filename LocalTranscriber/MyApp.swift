@@ -8,6 +8,7 @@ import SwiftUI
         _queue = State(initialValue: BatchQueue(destination: destination))
 
         AppAppearance.apply()
+        Self.keepDeleteToLineStartInText()
         QuitGuard.destination = destination
         // Nothing is running yet, so a video audio export is left over from a
         // crashed or killed run; a staged recording is recovered instead
@@ -83,19 +84,23 @@ import SwiftUI
 
             // Looks for transcripts in the output folder again (also automatic
             // on launch, folder change, save and app activation, and in the
-            // sidebar's Transcripts context menu).
+            // sidebar's empty-space menu).
             CommandGroup(after: .toolbar) {
                 Button("Refresh Transcripts") { refreshTranscripts?() }
                     .keyboardShortcut("r")
                     .disabled(refreshTranscripts == nil)
             }
 
-            // The library actions for the open transcript, for keyboard use; the
-            // sidebar's context menu offers the same.
+            // The library actions for the highlighted folder, else the open transcript, for
+            // keyboard use; the sidebar's context menus offer the same.
             CommandMenu("Transcript") {
                 let item = library?.selected.flatMap { $0.isManaged ? $0 : nil }
-                Button("Rename…") { item.map { library?.request(.rename($0)) } }
-                    .disabled(item == nil)
+                let folder = library?.folder
+                Button("Rename…") {
+                    item.map { library?.request(.rename($0)) }
+                    folder.map { library?.request(.renameFolder($0)) }
+                }
+                .disabled(item == nil && folder == nil)
                 Button(item?.isPinned == true ? "Unpin" : "Pin") { item.map { library?.request(.togglePin($0)) } }
                     .disabled(item == nil)
                 Button(item?.isArchived == true ? "Unarchive" : "Archive") { item.map { library?.request(.toggleArchive($0)) } }
@@ -105,9 +110,12 @@ import SwiftUI
                     .keyboardShortcut("n", modifiers: [.command, .shift])
                     .disabled(library?.canCreateFolder != true)
                 Divider()
-                Button("Move to Trash…") { item.map { library?.request(.trash($0)) } }
-                    .keyboardShortcut(.delete, modifiers: .command)
-                    .disabled(item == nil)
+                Button("Move to Trash…") {
+                    item.map { library?.request(.trash($0)) }
+                    folder.map { library?.request(.trashFolder($0)) }
+                }
+                .keyboardShortcut(.delete, modifiers: .command)
+                .disabled(item == nil && folder == nil)
             }
 
             #if DEBUG
@@ -119,6 +127,17 @@ import SwiftUI
         // entry opens the same window.
         Settings {
             SettingsView(destination: destination, page: $settingsPage)
+        }
+    }
+
+    // ⌘⌫ in a text being edited deletes to the start of the line, as everywhere on the Mac.
+    // Move to Trash… has the same shortcut and takes it first, also while it is disabled (LTR-122).
+    private static func keepDeleteToLineStartInText() {
+        NSEvent.addLocalMonitorForEvents(matching: .keyDown) { event in
+            guard event.keyCode == 51, event.modifierFlags.intersection([.command, .option, .control, .shift]) == .command,
+                  let text = event.window?.firstResponder as? NSTextView, text.isEditable else { return event }
+            text.doCommand(by: #selector(NSResponder.deleteToBeginningOfLine(_:)))
+            return nil
         }
     }
 

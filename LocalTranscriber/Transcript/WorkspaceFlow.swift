@@ -1,11 +1,5 @@
 import Foundation
 
-// The one rule the sidebar's selection follows. Pure, so it is tested.
-
-nonisolated enum SidebarSelectionRule {
-    static func next<S>(current: S?, proposed: S?) -> S? { proposed ?? current }
-}
-
 // Whether a window opens the transcript its own request produced (LTR-72). It is
 // armed when the user chooses a language in that window; the last transcript saved
 // for it since then opens once nothing is pending, waiting or running and the

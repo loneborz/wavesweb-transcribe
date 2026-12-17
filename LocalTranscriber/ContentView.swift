@@ -58,8 +58,8 @@ struct ContentView: View {
     // A folder row the user selected (LTR-93). Only the sidebar shows it: `selection`
     // keeps what the detail pane shows, so browsing folders never closes a transcript.
     @State private var selectedFolder: LibraryFolder.ID?
-    // Bumped when the List deselects the selected row, so it draws the selection again.
-    @State private var sidebarRefresh = 0
+    // The open transcript's new path while a rename or move takes the selection along.
+    @State private var movedTranscript: LibraryTranscript.ID?
     @State private var columnVisibility = NavigationSplitViewVisibility.all
     // The window's only audio player (see AudioReviewPlayer).
     @State private var player = AudioReviewPlayer()
@@ -117,7 +117,9 @@ struct ContentView: View {
                 recordingBanner: recorder.isIdle || selection == .newTranscription ? nil : AnyView(sidebarRecordingStatus),
                 library: library,
                 destination: destination.status,
-                selection: sidebarSelection,
+                selection: highlightedFolder.map { .folder($0.id) } ?? selection,
+                openItem: selection,
+                onSelect: sidebarSelects,
                 onRefresh: { refreshLibrary() },
                 onRequest: handle
             )
@@ -160,7 +162,8 @@ struct ContentView: View {
         .focusedSceneValue(\.addBookmark, bookmarkCommand)
         .focusedSceneValue(\.refreshTranscripts, WindowAction(window: windowID) { refreshLibrary() })
         .focusedSceneValue(\.libraryCommands, LibraryCommands(
-            window: windowID, selected: selectedTranscript, canCreateFolder: destination.isReady, request: handle))
+            window: windowID, selected: highlightedFolder == nil ? selectedTranscript : nil, folder: highlightedFolder,
+            canCreateFolder: destination.isReady, request: handle))
         .modifier(LibraryPromptModifier(prompt: $prompt, text: $promptText, commit: commit))
         // New Folder and Edit Icon… (LTR-94): name, icon and tint in one sheet.
         .sheet(item: $folderSheet) { request in
@@ -221,10 +224,13 @@ struct ContentView: View {
             #endif
         }
         // A transcript is new until it is opened: opening it (and only that) clears the badge.
-        .onChange(of: selection) { _, new in
+        .onChange(of: selection) { old, new in
             markOpened(new)
             // The app opened something (an automatic open, a vanished item): it is highlighted.
-            selectedFolder = nil
+            // The same transcript at a new path or on another row leaves a folder highlighted.
+            let isSame = new?.transcriptID.map { $0 == old?.transcriptID || $0 == movedTranscript } ?? false
+            if !isSame { selectedFolder = nil }
+            movedTranscript = nil
         }
         .onReceive(NotificationCenter.default.publisher(for: NSApplication.didBecomeActiveNotification)) { _ in
             refreshLibrary()
@@ -268,6 +274,10 @@ struct ContentView: View {
 
     private var selectedTranscript: LibraryTranscript? {
         selection?.transcriptID.flatMap { id in library.items.first { $0.id == id } }
+    }
+
+    private var highlightedFolder: LibraryFolder? {
+        selectedFolder.flatMap { id in library.folders.first { $0.id == id } }
     }
 
     // MARK: library actions
@@ -358,6 +368,7 @@ struct ContentView: View {
             attempt("Couldn’t move the folder “\(folder.name)” to the Trash") {
                 let inside = selection?.transcriptID?.hasPrefix(folder.url.libraryKey + "/") == true
                 try library.trashFolder(folder)
+                if selectedFolder == folder.id { selectedFolder = nil }
                 if inside { player.stop(); showNewTranscription() }
             }
         case .folderNeedsReview(let folder, _):
@@ -397,54 +408,41 @@ struct ContentView: View {
         }
     }
 
-    // A folder was renamed: an open transcript inside it follows to its new path.
+    // A folder was renamed: an open transcript inside it follows to its new path, its
+    // audio included.
     private func followFolder(_ old: LibraryFolder, to new: LibraryFolder) {
         if selectedFolder == old.id { selectedFolder = new.id }
         let oldPath = old.url.libraryKey
-        guard let current = selection, let id = current.transcriptID, id.hasPrefix(oldPath + "/") else { return }
-        if player.itemID == id { player.stop() }
-        selection = current.replacingTranscript(with: new.url.libraryKey + String(id.dropFirst(oldPath.count)))
+        guard let id = selection?.transcriptID, id.hasPrefix(oldPath + "/") else { return }
+        follow(from: id, to: new.url.libraryKey + String(id.dropFirst(oldPath.count)))
     }
 
     // A renamed or moved transcript keeps its place in the sidebar and in the
     // queue; its audio is reloaded from the new path at the same position, playing
     // or paused as it was (AudioReviewPlayer.carryOver).
     private func follow(_ old: LibraryTranscript, to new: LibraryTranscript) {
-        guard let current = selection, current.transcriptID == old.id else { return }
-        player.carryOver(from: old.id, to: new.id)
-        selection = current.replacingTranscript(with: new.id)
+        follow(from: old.id, to: new.id)
+    }
+
+    private func follow(from old: LibraryTranscript.ID, to new: LibraryTranscript.ID) {
+        guard old != new, let current = selection, current.transcriptID == old else { return }
+        player.carryOver(from: old, to: new)
+        movedTranscript = new
+        selection = current.replacingTranscript(with: new)
     }
 
     private func showNewTranscription() {
         selection = .newTranscription
     }
 
-    // The sidebar's own selection goes through the same rule; moves made by the
-    // app (an automatic open, a vanished item) do not.
-    private var sidebarSelection: Binding<SidebarSelection?> {
-        Binding(
-            get: {
-                _ = sidebarRefresh
-                if let id = selectedFolder, library.folders.contains(where: { $0.id == id }) { return .folder(id) }
-                return selection
-            },
-            set: { newValue in
-                if case .folder(let id)? = newValue {
-                    selectedFolder = id
-                    return
-                }
-                // A Command-click on the selected folder keeps it selected.
-                if newValue == nil, selectedFolder != nil {
-                    sidebarRefresh += 1
-                    return
-                }
-                selectedFolder = nil
-                // A Command-click on the selected row asks the List to deselect it: there is always a selection.
-                // The selection did not change, so the List is told to show it again.
-                guard let chosen = SidebarSelectionRule.next(current: selection, proposed: newValue) else { return }
-                if newValue == nil { sidebarRefresh += 1 }
-                userSelects(chosen)
-            })
+    // A row the user chose: a folder is only highlighted, anything else is shown.
+    private func sidebarSelects(_ chosen: SidebarSelection) {
+        if case .folder(let id) = chosen {
+            selectedFolder = id
+            return
+        }
+        selectedFolder = nil
+        userSelects(chosen)
     }
 
     // A move the user made: a job finishing later must not take the window elsewhere.
@@ -1151,7 +1149,7 @@ struct ContentView: View {
     private var sidebarRecordingStatus: some View {
         if case .recording(let since) = recorder.state {
             HStack(spacing: 6) {
-                Button { sidebarSelection.wrappedValue = .newTranscription } label: {
+                Button { sidebarSelects(.newTranscription) } label: {
                     HStack(spacing: 6) {
                         Image(systemName: "circle.fill")
                             .font(.system(size: 8))
