@@ -89,20 +89,20 @@ private struct JobActionsMenu: View {
             if job.saveError != nil, job.savedTranscriptURL == nil {
                 Button("Save Transcript…") { actions.save(job) }
             }
-        }
-        if job.status.canCancel {
-            Button("Cancel") { actions.cancel(job) }.disabled(job.cancelRequested)
+            Divider()
         }
         if job.canRetry {
             Button("Retry") { actions.retry(job) }
+            Divider()
         }
         switch job.source {
-        case .file(let url):
-            Button("Show Original") { NSWorkspace.shared.activateFileViewerSelecting([url]) }
+        case .file(let url): RevealButton(url: url)
         }
+        Divider()
         if job.status.canDismiss {
-            Divider()
             Button("Dismiss") { actions.dismiss(job) }
+        } else {
+            Button("Cancel") { actions.cancel(job) }.disabled(job.cancelRequested)
         }
     }
 }

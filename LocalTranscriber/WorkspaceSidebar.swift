@@ -1,35 +1,6 @@
 import AppKit
 import SwiftUI
 
-// What the sidebar has selected. New Transcription and an In progress job both
-// show the queue; a transcript shows the Review view. A pinned transcript is
-// listed twice (Pinned and its folder): the two rows are one transcript, and
-// `.pinned` only says which row carries the highlight. A folder row can be
-// selected too (LTR-93), but only in the sidebar: the detail pane keeps showing
-// what it showed (ContentView keeps that apart from the folder highlight).
-// A waiting input (LTR-106) opens in the staging view and a job in its Transcribing
-// view; New Transcription is the composer.
-enum SidebarSelection: Hashable {
-    case newTranscription
-    case pending(PendingInput.ID)
-    case job(UUID)
-    case transcript(LibraryTranscript.ID)
-    case pinned(LibraryTranscript.ID)
-    case folder(LibraryFolder.ID)
-
-    var transcriptID: LibraryTranscript.ID? {
-        switch self {
-        case .transcript(let id), .pinned(let id): id
-        case .newTranscription, .pending, .job, .folder: nil
-        }
-    }
-
-    // The same kind of row for another transcript (after a rename or move).
-    func replacingTranscript(with id: LibraryTranscript.ID) -> SidebarSelection {
-        if case .pinned = self { .pinned(id) } else { .transcript(id) }
-    }
-}
-
 // What a menu, a key or the Transcript menu asks the library to do. The window
 // carries it out (it owns the prompts, the selection and the player).
 enum LibraryRequest {
@@ -49,17 +20,18 @@ enum LibraryRequest {
     case trashRecording(PendingInput)
 }
 
-// What the Transcript menu can act on: the open transcript, if any. Equal when the
-// menu would show the same, from the same window; `request` is left out, like
-// WindowAction's closure (LTR-68).
+// What the Transcript menu can act on: the highlighted folder, else the open
+// transcript, never both (LTR-122). Equal when the menu would show the same, from the
+// same window; `request` is left out, like WindowAction's closure (LTR-68).
 struct LibraryCommands: Equatable {
     var window: UUID
     var selected: LibraryTranscript?
+    var folder: LibraryFolder?
     var canCreateFolder: Bool
     var request: (LibraryRequest) -> Void
 
     static func == (a: Self, b: Self) -> Bool {
-        a.window == b.window && a.selected == b.selected && a.canCreateFolder == b.canCreateFolder
+        a.window == b.window && a.selected == b.selected && a.folder == b.folder && a.canCreateFolder == b.canCreateFolder
     }
 }
 
@@ -67,7 +39,7 @@ struct LibraryCommands: Equatable {
 // not a List (LTR-103): no table row, so no system-blue right-click ring and no
 // row insets of its own. Every selectable row is one calm pill (SidebarPill) as wide
 // as the section headers, flush with their text and with the Folders + button.
-// Clicks, ↑/↓ and Delete are handled here, as the List did them.
+// Clicks and keys are handled here, as the List did them (the key rules: SidebarRows).
 // Library: Pinned, Folders (real folders), Recent (not in a folder), Archive.
 struct WorkspaceSidebar: View {
     let queue: BatchQueue
@@ -79,7 +51,10 @@ struct WorkspaceSidebar: View {
     let recordingBanner: AnyView?
     let library: LibraryStore
     let destination: OutputDestination.Status
-    @Binding var selection: SidebarSelection?
+    // The highlighted row, and what the detail pane shows: the same, unless a folder is highlighted.
+    let selection: SidebarSelection?
+    let openItem: SidebarSelection?
+    let onSelect: (SidebarSelection) -> Void
     let onRefresh: () -> Void
     let onRequest: (LibraryRequest) -> Void
 
@@ -95,84 +70,92 @@ struct WorkspaceSidebar: View {
     @State private var queueExpanded = true
     // The folder a drag is currently over, for the quiet highlight.
     @State private var dropTarget: String?
-    // Keys (↑/↓, Delete) go to the sidebar once a row is clicked.
+    // Where the open context menu was clicked, in the rows' space (LTR-122).
+    @State private var menuPoint: CGPoint?
+    // Keys go to the sidebar once a row is clicked.
     @FocusState private var isFocused: Bool
 
     var body: some View {
         let sections = library.sections
         ScrollViewReader { proxy in
-            ScrollView {
-                VStack(alignment: .leading, spacing: 2) {
-                    // The New Transcription workspace, as a row: selected while that
-                    // workspace is shown, and choosing it goes through the same rule.
-                    TranscribeRow(isActive: selection == .newTranscription, isRecording: isRecording) {
-                        select(.newTranscription)
-                    }
-                    .id(SidebarSelection.newTranscription)
+            GeometryReader { viewport in
+                ScrollView {
+                    VStack(alignment: .leading, spacing: 2) {
+                        // The New Transcription workspace, as a row: selected while that
+                        // workspace is shown, and choosing it goes through the same rule.
+                        TranscribeRow(isActive: selection == .newTranscription, isRecording: isRecording) {
+                            select(.newTranscription)
+                        }
+                        .id(SidebarSelection.newTranscription)
 
-                    // Inputs waiting for their language, then the jobs (LTR-106).
-                    if !jobs.isEmpty || !queue.pending.isEmpty {
-                        ProcessingSection(queue: queue, jobs: jobs, actions: processing, isExpanded: $queueExpanded,
-                                          selection: selection, select: select) {
-                            ForEach(queue.pending) { pendingRow($0) }
+                        // Inputs waiting for their language, then the jobs (LTR-106).
+                        if !jobs.isEmpty || !queue.pending.isEmpty {
+                            ProcessingSection(queue: queue, jobs: jobs, actions: processing, isExpanded: $queueExpanded,
+                                              selection: selection, select: select) {
+                                ForEach(queue.pending) { pendingRow($0) }
+                            }
+                        }
+
+                        if let recordingBanner {
+                            Text("Recording").sidebarHeader()
+                            recordingBanner.padding(SidebarPill.contentInsets)
+                        }
+
+                        if !sections.pinned.isEmpty {
+                            Text("Pinned").sidebarHeader()
+                            ForEach(sections.pinned) { row($0, showsFolder: true, tag: .pinned($0.id)) }
+                        }
+
+                        if !sections.recent.isEmpty || library.items.isEmpty && sections.folders.isEmpty {
+                            Text("Recent").sidebarHeader().contextMenu { containerMenu }
+                            if library.items.isEmpty {
+                                Text(emptyMessage)
+                                    .font(.caption)
+                                    .foregroundStyle(.secondary)
+                                    .lineLimit(4)
+                                    .padding(SidebarPill.contentInsets)
+                                    .contextMenu { containerMenu }
+                            } else {
+                                ForEach(sections.recent) { row($0, showsFolder: false, tag: .transcript($0.id)) }
+                            }
+                        }
+
+                        // Also without folders, so New Folder stays one click away.
+                        if !sections.folders.isEmpty || canAddFolder {
+                            foldersHeader
+                            ForEach(sections.folders, id: \.folder.id) { folderRows($0) }
+                        }
+
+                        if !sections.archived.isEmpty {
+                            SidebarDisclosureHeader(isExpanded: $archiveExpanded) { Text("Archive") }
+                            if archiveExpanded {
+                                ForEach(sections.archived) { row($0, showsFolder: true, tag: .transcript($0.id)) }
+                            }
                         }
                     }
-
-                    if let recordingBanner {
-                        Text("Recording").sidebarHeader()
-                        recordingBanner.padding(SidebarPill.contentInsets)
-                    }
-
-                    if !sections.pinned.isEmpty {
-                        Text("Pinned").sidebarHeader()
-                        ForEach(sections.pinned) { row($0, showsFolder: true, tag: .pinned($0.id)) }
-                    }
-
-                    if !sections.recent.isEmpty || library.items.isEmpty && sections.folders.isEmpty {
-                        // A header's menu covers only the header, so the rows carry it too.
-                        Text("Recent").sidebarHeader().contextMenu { refreshMenu }
-                        if library.items.isEmpty {
-                            Text(emptyMessage)
-                                .font(.caption)
-                                .foregroundStyle(.secondary)
-                                .lineLimit(4)
-                                .padding(SidebarPill.contentInsets)
-                                .contextMenu { refreshMenu }
-                        } else {
-                            ForEach(sections.recent) { row($0, showsFolder: false, tag: .transcript($0.id)) }
-                        }
-                    }
-
-                    // Also without folders, so New Folder stays one click away.
-                    if !sections.folders.isEmpty || canAddFolder {
-                        foldersHeader
-                        ForEach(sections.folders, id: \.folder.id) { folderRows($0) }
-                    }
-
-                    if !sections.archived.isEmpty {
-                        SidebarDisclosureHeader(isExpanded: $archiveExpanded) { Text("Archive") }
-                        if archiveExpanded {
-                            ForEach(sections.archived) { row($0, showsFolder: true, tag: .transcript($0.id)) }
-                        }
-                    }
+                    // Never wider than the sidebar: a wide row truncates instead of shifting the list.
+                    .frame(minWidth: 0, maxWidth: .infinity, alignment: .leading)
+                    // Headers and pills share these edges (LTR-103).
+                    .padding(.horizontal, 10)
+                    .padding(.vertical, 6)
+                    .background { MenuPointReader(point: $menuPoint) }
+                    .coordinateSpace(.named(SidebarPill.space))
+                    .environment(\.sidebarMenuPoint, menuPoint)
+                    // Empty space, down to the footer, has the container's menu. Behind the
+                    // rows, so a row without a menu (Transcribe) does not show it.
+                    .frame(minHeight: viewport.size.height, alignment: .top)
+                    .background { Color.clear.contentShape(Rectangle()).contextMenu { containerMenu } }
                 }
-                // Never wider than the sidebar: a wide row truncates instead of shifting the list.
-                .frame(minWidth: 0, maxWidth: .infinity, alignment: .leading)
-                // Headers and pills share these edges (LTR-103).
-                .padding(.horizontal, 10)
-                .padding(.vertical, 6)
-            }
-            .focusable()
-            .focused($isFocused)
-            .focusEffectDisabled()
-            .onKeyPress(.upArrow) { step(-1, proxy) }
-            .onKeyPress(.downArrow) { step(1, proxy) }
-            // The Delete key asks to move the selected transcript to the Trash.
-            .onDeleteCommand {
-                if let id = selection?.transcriptID,
-                   let item = library.items.first(where: { $0.id == id }), item.isManaged {
-                    onRequest(.trash(item))
+                .focusable()
+                .focused($isFocused)
+                .focusEffectDisabled()
+                .onKeyPress(keys: Set(Self.keys.keys), phases: [.down, .repeat]) { press in
+                    guard let key = Self.keys[press.key], press.modifiers.isDisjoint(with: [.command, .option, .control]) else { return .ignored }
+                    // A held Return or Esc acts once.
+                    if press.phase == .repeat, key == .rename || key == .escape { return .handled }
+                    return perform(key, proxy)
                 }
+                .onDeleteCommand { _ = perform(.trash, proxy) }
             }
         }
         // One warm ground for both appearances (see Theme.sidebar).
@@ -212,42 +195,50 @@ struct WorkspaceSidebar: View {
             .accessibilityLabel("New Folder")
         }
         .sidebarHeader()
+        .contextMenu { containerMenu }
         // Also offered as the heading's action (and as File › New Folder…, ⇧⌘N).
         .accessibilityAction(named: "New Folder") { onRequest(.newFolder(moving: nil)) }
     }
 
     private func select(_ tag: SidebarSelection) {
-        selection = tag
+        onSelect(tag)
         isFocused = true
     }
 
-    // ↑/↓ move through the visible rows in order, as the List did.
-    private func step(_ offset: Int, _ proxy: ScrollViewProxy) -> KeyPress.Result {
-        let order = visibleRows
-        let index = selection.flatMap { order.firstIndex(of: $0) }
-        let next = order[index.map { min(max($0 + offset, 0), order.count - 1) } ?? 0]
-        select(next)
-        proxy.scrollTo(next)
+    private static let keys: [KeyEquivalent: SidebarRows.Key] = [
+        .upArrow: .up, .downArrow: .down, .leftArrow: .left, .rightArrow: .right, .return: .rename, .escape: .escape,
+    ]
+
+    private func perform(_ key: SidebarRows.Key, _ proxy: ScrollViewProxy) -> KeyPress.Result {
+        let rows = SidebarRows(
+            queue: queueExpanded ? queue.pending.map { .pending($0.id) } + jobs.map { .job($0.id) } : [],
+            sections: library.sections, showsArchive: archiveExpanded, isOpen: isOpen)
+        switch rows.action(for: key, highlighted: selection, open: openItem) {
+        case .highlight(let tag):
+            select(tag)
+            proxy.scrollTo(tag)
+        case .setOpen(let id, let open): setOpen(id, open)
+        case .rename(let tag): requests(for: tag).map { onRequest($0.rename) }
+        case .trash(let tag): requests(for: tag).map { onRequest($0.trash) }
+        // Esc without a highlighted folder is not the sidebar's.
+        case nil: return key == .escape ? .ignored : .handled
+        }
         return .handled
     }
 
-    // The selectable rows, top to bottom (never empty: Transcribe is always there).
-    private var visibleRows: [SidebarSelection] {
-        let sections = library.sections
-        var rows: [SidebarSelection] = [.newTranscription]
-        if queueExpanded { rows += queue.pending.map { .pending($0.id) } + jobs.map { .job($0.id) } }
-        rows += sections.pinned.map { .pinned($0.id) }
-        rows += sections.recent.map { .transcript($0.id) }
-        for group in sections.folders {
-            rows.append(.folder(group.folder.id))
-            if isOpen(group) { rows += group.entries.map { .transcript($0.id) } }
+    // Nothing for a transcript in an older layout, which the app never changes.
+    private func requests(for tag: SidebarSelection) -> (rename: LibraryRequest, trash: LibraryRequest)? {
+        if case .folder(let id) = tag {
+            return library.folders.first { $0.id == id }.map { (.renameFolder($0), .trashFolder($0)) }
         }
-        if archiveExpanded { rows += sections.archived.map { .transcript($0.id) } }
-        return rows
+        guard let item = library.items.first(where: { $0.id == tag.transcriptID }), item.isManaged else { return nil }
+        return (.rename(item), .trash(item))
     }
 
-    private var canAddFolder: Bool {
-        if case .ready = destination { true } else { false }
+    private var canAddFolder: Bool { outputFolder != nil }
+
+    private var outputFolder: URL? {
+        if case .ready(let url) = destination { url } else { nil }
     }
 
     @ViewBuilder
@@ -255,7 +246,7 @@ struct WorkspaceSidebar: View {
         let base = SidebarTranscriptRow(item: item, showsFolder: showsFolder)
             // Inside a folder: indented within the row, so the pill keeps the full width.
             .padding(.leading, isIndented ? Self.folderIndent : 0)
-            .modifier(SidebarPill(isActive: selection == tag) { select(tag) })
+            .modifier(SidebarPill(isActive: selection == tag, isOpen: openItem == tag) { select(tag) })
             .contextMenu { entryMenu(item) }
             .id(tag)
         // The entry's id (its path) is the payload. Legacy v0.6 layouts are never
@@ -279,20 +270,26 @@ struct WorkspaceSidebar: View {
         let tag = SidebarSelection.pending(input.id)
         return PendingQueueRow(input: input)
             .modifier(SidebarPill(isActive: selection == tag) { select(tag) })
-        .contextMenu {
-            if input.recording != nil {
-                Button("Keep Audio") { onRequest(.discardPending(input)) }
+            .contextMenu {
+                if input.recording != nil {
+                    Button("Keep Audio") { onRequest(.discardPending(input)) }
+                }
+                switch input.source {
+                case .file(let url): RevealButton(url: url)
+                }
                 Divider()
-                Button("Move to Trash…", role: .destructive) { onRequest(.trashRecording(input)) }
-            } else {
-                Button("Remove from Queue") { onRequest(.discardPending(input)) }
+                if input.recording != nil {
+                    Button("Move to Trash…", role: .destructive) { onRequest(.trashRecording(input)) }
+                } else {
+                    Button("Remove from Queue") { onRequest(.discardPending(input)) }
+                }
             }
-        }
-        .id(tag)
+            .id(tag)
     }
 
-    // Transcripts inside a folder start below the folder's name.
-    private static let folderIndent: CGFloat = 18
+    // Transcripts inside a folder line up under the folder's name (LTR-122):
+    // the chevron (14), a gap (2), the badge (18) and a gap (6).
+    private static let folderIndent: CGFloat = 40
 
     // The whole row is one target (LTR-93): the chevron selects the folder and opens or
     // closes it at once; a click elsewhere selects an unselected folder and leaves it
@@ -302,7 +299,7 @@ struct WorkspaceSidebar: View {
     private func folderRows(_ group: LibrarySections.Group) -> some View {
         let id = group.folder.id
         let isOpen = isOpen(group)
-        HStack(spacing: 4) {
+        HStack(spacing: 2) {
             Button {
                 setOpen(id, !isOpen)
                 select(.folder(id))
@@ -321,10 +318,25 @@ struct WorkspaceSidebar: View {
                 FolderIconStore(data: iconData).icon(for: group.folder.url, in: $0)
             })
         }
-        .modifier(SidebarPill(isActive: selection == .folder(id)) {
+        .modifier(SidebarPill(isActive: selection == .folder(id), isDropTarget: dropTarget == id) {
             if selection == .folder(id) { setOpen(id, !isOpen) }
             select(.folder(id))
         })
+        // Organization folders are the only drop targets, over the whole pill. The drop is
+        // the same request as Move to, so its guards, collision rule and errors apply.
+        .dropDestination(for: String.self) { ids, _ in
+            // A drop ends the targeting whatever the outcome (isTargeted may not report
+            // the end when the move raises a prompt right away).
+            dropTarget = nil
+            guard ids.count == 1,
+                  let item = library.items.first(where: { $0.id == ids[0] }), item.isManaged else { return false }
+            // Already there: nothing to change on disk.
+            if item.group?.standardizedFileURL == group.folder.url.standardizedFileURL { return false }
+            onRequest(.move(item, to: group.folder))
+            return true
+        } isTargeted: { targeted in
+            if targeted { dropTarget = id } else if dropTarget == id { dropTarget = nil }
+        }
         .contextMenu { folderMenu(group.folder) }
         .id(SidebarSelection.folder(id))
         .accessibilityElement(children: .combine)
@@ -338,6 +350,9 @@ struct WorkspaceSidebar: View {
                     .foregroundStyle(.tertiary)
                     .padding(.leading, SidebarPill.contentInsets.leading + Self.folderIndent)
                     .padding(.vertical, 3)
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                    .contentShape(Rectangle())
+                    .contextMenu { containerMenu }
             }
             ForEach(group.entries) { row($0, showsFolder: false, tag: .transcript($0.id), isIndented: true) }
         }
@@ -359,38 +374,24 @@ struct WorkspaceSidebar: View {
     }
 
     private func folderLabel(_ folder: LibraryFolder, icon: FolderIcon?) -> some View {
-        Label { Text(folder.name) } icon: { FolderBadge(icon: icon) }
-            .font(.callout)
-            .lineLimit(1)
-            .truncationMode(.middle)
-            // The whole row, not just the icon and the name, is the drop target.
-            .frame(maxWidth: .infinity, alignment: .leading)
-            .contentShape(Rectangle())
-            .background(Color.accentColor.opacity(dropTarget == folder.id ? 0.18 : 0), in: RoundedRectangle(cornerRadius: 6))
-            // Organization folders are the only drop targets. The drop is the same
-            // request as Move to, so its guards, collision rule and errors apply.
-            .dropDestination(for: String.self) { ids, _ in
-                // A drop ends the targeting whatever the outcome (isTargeted may not report
-                // the end when the move raises a prompt right away).
-                dropTarget = nil
-                guard ids.count == 1,
-                      let item = library.items.first(where: { $0.id == ids[0] }), item.isManaged else { return false }
-                // Already there: nothing to change on disk.
-                if item.group?.standardizedFileURL == folder.url.standardizedFileURL { return false }
-                onRequest(.move(item, to: folder))
-                return true
-            } isTargeted: { targeted in
-                if targeted { dropTarget = folder.id } else if dropTarget == folder.id { dropTarget = nil }
-            }
+        HStack(spacing: 6) {
+            FolderBadge(icon: icon)
+                .frame(width: 18)
+                .accessibilityHidden(true)
+            Text(folder.name)
+                .truncationMode(.middle)
+        }
+        .font(.callout)
+        .lineLimit(1)
+        .frame(maxWidth: .infinity, alignment: .leading)
     }
 
     @ViewBuilder
     private func folderMenu(_ folder: LibraryFolder) -> some View {
-        Button("Rename Folder…") { onRequest(.renameFolder(folder)) }
+        Button("Rename…") { onRequest(.renameFolder(folder)) }
         Button("Edit Icon…") { onRequest(.editFolderIcon(folder)) }
-        Button("Reveal in Finder") {
-            NSWorkspace.shared.activateFileViewerSelecting([folder.url])
-        }
+        Divider()
+        RevealButton(url: folder.url)
         Divider()
         Button("Move to Trash…", role: .destructive) { onRequest(.trashFolder(folder)) }
     }
@@ -413,18 +414,21 @@ struct WorkspaceSidebar: View {
             }
             Divider()
         }
-        Button("Reveal in Finder") {
-            NSWorkspace.shared.activateFileViewerSelecting([item.markdownURL])
-        }
+        RevealButton(url: item.markdownURL)
         if item.isManaged {
+            Divider()
             Button("Move to Trash…", role: .destructive) { onRequest(.trash(item)) }
         }
-        Divider()
-        refreshMenu
     }
 
-    // The same refresh as View › Refresh Transcripts (⌘R).
-    private var refreshMenu: some View {
+    // What acts on the library as a whole: empty space, and the Recent and Folders headers.
+    @ViewBuilder
+    private var containerMenu: some View {
+        Button("New Folder…") { onRequest(.newFolder(moving: nil)) }
+            .disabled(!canAddFolder)
+        Divider()
+        RevealButton(title: "Reveal Output Folder in Finder", url: outputFolder)
+        // The same refresh as View › Refresh Transcripts (⌘R).
         Button("Refresh Transcripts", action: onRefresh)
     }
 
@@ -447,42 +451,112 @@ struct WorkspaceSidebar: View {
     }
 }
 
-// The calm selection of Transcribe (LTR-96), on every selectable row (LTR-100): a
-// faint accent pill while selected, an optional hover fill otherwise. Every row has
-// the same geometry: the pill spans the sidebar's content width, flush with the
-// section headers and the Folders + button (LTR-103). The whole pill takes the click
-// and the right-click; a right-click draws nothing of its own.
+// The one Finder action of the sidebar's menus; disabled without a place to show.
+struct RevealButton: View {
+    var title = "Reveal in Finder"
+    let url: URL?
+
+    var body: some View {
+        Button(title) {
+            if let url { NSWorkspace.shared.activateFileViewerSelecting([url]) }
+        }
+        .disabled(url == nil)
+    }
+}
+
+extension EnvironmentValues {
+    // Where the open context menu was clicked, in the sidebar rows' space; nil without one.
+    @Entry var sidebarMenuPoint: CGPoint?
+}
+
+// SwiftUI does not say which row a context menu opened on. The menu's own tracking
+// notifications and the click that opened it do (LTR-122): the row under that point
+// draws the outline. Not by hover, which is unset until the pointer moves after a menu.
+private struct MenuPointReader: NSViewRepresentable {
+    @Binding var point: CGPoint?
+
+    func makeNSView(context: Context) -> Reader { Reader() }
+    func updateNSView(_ view: Reader, context: Context) { view.report = { point = $0 } }
+
+    final class Reader: NSView {
+        var report: (CGPoint?) -> Void = { _ in }
+        // The rows' coordinates start at the top.
+        override var isFlipped: Bool { true }
+        override func hitTest(_ point: NSPoint) -> NSView? { nil }
+
+        override init(frame: NSRect) {
+            super.init(frame: frame)
+            let center = NotificationCenter.default
+            center.addObserver(self, selector: #selector(menuOpened), name: NSMenu.didBeginTrackingNotification, object: nil)
+            center.addObserver(self, selector: #selector(menuClosed), name: NSMenu.didEndTrackingNotification, object: nil)
+        }
+
+        required init?(coder: NSCoder) { nil }
+
+        @objc private func menuOpened() {
+            // A right-click or Control-click in this sidebar, not on a row that is scrolled under the footer.
+            guard let click = NSApp.currentEvent, [.rightMouseDown, .leftMouseDown].contains(click.type),
+                  let window, click.window === window, let scroll = enclosingScrollView,
+                  scroll.safeAreaRect.contains(scroll.convert(click.locationInWindow, from: nil)) else { return }
+            report(convert(click.locationInWindow, from: nil))
+        }
+
+        @objc private func menuClosed() { report(nil) }
+    }
+}
+
+// Every selectable row (LTR-96, LTR-100, LTR-103, LTR-122): one pill of the sidebar's
+// content width, flush with the section headers and the Folders + button, with one set
+// of states. The whole pill takes the click and the right-click.
 struct SidebarPill: ViewModifier {
     let isActive: Bool
-    var isHovered = false
+    // The transcript in the detail pane, while a folder is highlighted.
+    var isOpen = false
+    var isDropTarget = false
     let select: () -> Void
+    @State private var isHovered = false
+    @Environment(\.sidebarMenuPoint) private var menuPoint
+    @Environment(\.appearsActive) private var appearsActive
     @Environment(\.colorSchemeContrast) private var contrast
 
     // Content inset inside the pill; also used to line up non-pill rows with pill text.
     static let contentInsets = EdgeInsets(top: 5, leading: 8, bottom: 5, trailing: 6)
+    static let space = "sidebarRows"
 
     func body(content: Content) -> some View {
         content
             .frame(maxWidth: .infinity, alignment: .leading)
             .padding(Self.contentInsets)
             .background {
-                RoundedRectangle(cornerRadius: 8, style: .continuous)
-                    .fill(fill)
-                    .overlay {
-                        if isActive && contrast == .increased {
-                            RoundedRectangle(cornerRadius: 8, style: .continuous)
-                                .strokeBorder(Color.accentColor, lineWidth: 1)
-                        }
-                    }
+                GeometryReader { geometry in
+                    let isMenuTarget = menuPoint.map(geometry.frame(in: .named(Self.space)).contains) ?? false
+                    RoundedRectangle(cornerRadius: 8, style: .continuous)
+                        .fill(fill)
+                        .strokeBorder(border(isMenuTarget: isMenuTarget), lineWidth: isMenuTarget ? 1.5 : 1)
+                }
             }
             .contentShape(Rectangle())
             .onTapGesture(perform: select)
+            .onHover { isHovered = $0 }
             .accessibilityAddTraits(isActive ? [.isButton, .isSelected] : .isButton)
     }
 
+    private var isIncreased: Bool { contrast == .increased }
+
     private var fill: Color {
-        if isActive { return Color.accentColor.opacity(contrast == .increased ? 0.24 : 0.15) }
-        return isHovered ? Color.primary.opacity(0.06) : .clear
+        if isDropTarget { return .accentColor.opacity(isIncreased ? 0.36 : 0.28) }
+        if isActive {
+            return appearsActive ? .accentColor.opacity(isIncreased ? 0.24 : 0.15) : .primary.opacity(isIncreased ? 0.2 : 0.14)
+        }
+        if isOpen { return .primary.opacity(0.09) }
+        return isHovered ? .primary.opacity(0.05) : .clear
+    }
+
+    // At most one border: the right-click target's, else Increase Contrast's.
+    private func border(isMenuTarget: Bool) -> Color {
+        if isMenuTarget { return .accentColor.opacity(isIncreased ? 1 : 0.6) }
+        guard isIncreased, isActive || isOpen || isDropTarget else { return .clear }
+        return isDropTarget || isActive && appearsActive ? .accentColor : .primary.opacity(0.5)
     }
 }
 
@@ -492,7 +566,8 @@ extension View {
         font(.subheadline.weight(.semibold))
             .foregroundStyle(.secondary)
             .frame(maxWidth: .infinity, alignment: .leading)
-            .padding(.top, 12)
+            // With the rows' spacing of 2: 16 above and 4 below.
+            .padding(.top, 14)
             .padding(.bottom, 2)
             .accessibilityAddTraits(.isHeader)
     }
@@ -522,12 +597,11 @@ struct SidebarDisclosureHeader<Title: View>: View {
     }
 }
 
-// Transcribe as a calm navigation item (LTR-96), with a hover fill when not shown.
+// Transcribe as a calm navigation item (LTR-96). It has no menu.
 private struct TranscribeRow: View {
     let isActive: Bool
     let isRecording: Bool
     let select: () -> Void
-    @State private var isHovered = false
 
     var body: some View {
         HStack(spacing: 6) {
@@ -547,8 +621,7 @@ private struct TranscribeRow: View {
             }
         }
         .font(.callout)
-        .modifier(SidebarPill(isActive: isActive, isHovered: isHovered, select: select))
-        .onHover { isHovered = $0 }
+        .modifier(SidebarPill(isActive: isActive, select: select))
         .accessibilityElement(children: .combine)
         .accessibilityValue(isRecording ? "Recording" : "")
     }
@@ -640,20 +713,15 @@ private struct PendingQueueRow: View {
     }
 }
 
-// "New": saved by a transcription and not opened yet. Small and quiet; on a row with
-// the system highlight it turns white so it stays readable on the selection colour.
+// "New": saved by a transcription and not opened yet. Small and quiet.
 private struct NewBadge: View {
-    @Environment(\.backgroundProminence) private var prominence
-
     var body: some View {
         Text("New")
             .font(.caption2.weight(.semibold))
-            .foregroundStyle(prominence == .increased ? Color.white : Color.accentColor)
+            .foregroundStyle(Color.accentColor)
             .padding(.horizontal, 5)
             .padding(.vertical, 1)
-            .background(
-                (prominence == .increased ? Color.white : Color.accentColor).opacity(0.18),
-                in: Capsule())
+            .background(Color.accentColor.opacity(0.18), in: Capsule())
             .fixedSize()
     }
 }

@@ -260,19 +260,6 @@ final class LibraryScannerTests: TreeTestCase {
     }
 }
 
-final class SidebarSelectionRuleTests: XCTestCase {
-    func testADeselectOfTheSelectedRowChangesNothing() {
-        // Command-click on the selected row: the List proposes nil.
-        XCTAssertEqual(SidebarSelectionRule.next(current: "talk", proposed: nil), "talk")
-    }
-
-    func testClickingAnotherRowOrTheSameRowSelectsIt() {
-        XCTAssertEqual(SidebarSelectionRule.next(current: "talk", proposed: "other"), "other")
-        XCTAssertEqual(SidebarSelectionRule.next(current: "talk", proposed: "talk"), "talk")
-        XCTAssertEqual(SidebarSelectionRule.next(current: Optional<String>.none, proposed: "talk"), "talk")
-    }
-}
-
 // LTR-72: the transcript a window asked for opens once its request settles, and
 // never against the user's own navigation.
 final class ReviewAutoOpenTests: XCTestCase {
