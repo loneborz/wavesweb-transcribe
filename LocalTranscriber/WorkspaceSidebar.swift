@@ -123,7 +123,13 @@ struct WorkspaceSidebar: View {
                         // Also without folders, so New Folder stays one click away.
                         if !sections.folders.isEmpty || canAddFolder {
                             foldersHeader
-                            ForEach(sections.folders, id: \.folder.id) { folderRows($0) }
+                            ForEach(sections.folders, id: \.folder.id) { group in
+                                // One workspace ends before the next begins (LTR-123): with the
+                                // rows' spacing of 2, 12 after an open folder and 4 after a closed one.
+                                let isLast = group.folder.id == sections.folders.last?.folder.id
+                                VStack(alignment: .leading, spacing: 2) { folderRows(group) }
+                                    .padding(.bottom, isLast ? 0 : isOpen(group) ? 10 : 2)
+                            }
                         }
 
                         if !sections.archived.isEmpty {
@@ -287,9 +293,9 @@ struct WorkspaceSidebar: View {
             .id(tag)
     }
 
-    // Transcripts inside a folder line up under the folder's name (LTR-122):
-    // the chevron (14), a gap (2), the badge (18) and a gap (6).
-    private static let folderIndent: CGFloat = 40
+    // Transcripts inside a folder line up with the folder's icon (LTR-123):
+    // the chevron (14) and a gap (2).
+    private static let folderIndent: CGFloat = 16
 
     // The whole row is one target (LTR-93): the chevron selects the folder and opens or
     // closes it at once; a click elsewhere selects an unselected folder and leaves it
@@ -314,7 +320,7 @@ struct WorkspaceSidebar: View {
             .buttonStyle(.plain)
             .accessibilityHidden(true)
 
-            folderLabel(group.folder, icon: library.folder.flatMap {
+            folderLabel(group, icon: library.folder.flatMap {
                 FolderIconStore(data: iconData).icon(for: group.folder.url, in: $0)
             })
         }
@@ -344,17 +350,28 @@ struct WorkspaceSidebar: View {
         .accessibilityAction(named: isOpen ? "Collapse" : "Expand") { setOpen(id, !isOpen) }
 
         if isOpen {
-            if group.entries.isEmpty {
-                Text("No transcripts")
-                    .font(.caption)
-                    .foregroundStyle(.tertiary)
-                    .padding(.leading, SidebarPill.contentInsets.leading + Self.folderIndent)
-                    .padding(.vertical, 3)
-                    .frame(maxWidth: .infinity, alignment: .leading)
-                    .contentShape(Rectangle())
-                    .contextMenu { containerMenu }
+            VStack(alignment: .leading, spacing: 2) {
+                if group.entries.isEmpty {
+                    Text("No transcripts")
+                        .font(.caption)
+                        .foregroundStyle(.tertiary)
+                        .padding(.leading, SidebarPill.contentInsets.leading + Self.folderIndent)
+                        .padding(.vertical, 3)
+                        .frame(maxWidth: .infinity, alignment: .leading)
+                        .contentShape(Rectangle())
+                        .contextMenu { containerMenu }
+                }
+                ForEach(group.entries) { row($0, showsFolder: false, tag: .transcript($0.id), isIndented: true) }
             }
-            ForEach(group.entries) { row($0, showsFolder: false, tag: .transcript($0.id), isIndented: true) }
+            // What belongs to the folder: one hairline down from its chevron, behind the
+            // rows (LTR-123). The chevron's center is 7 into the pill's content.
+            .background(alignment: .leading) {
+                Theme.rule
+                    .frame(width: 1)
+                    .padding(.vertical, 4)
+                    .padding(.leading, SidebarPill.contentInsets.leading + 6.5)
+                    .allowsHitTesting(false)
+            }
         }
     }
 
@@ -373,13 +390,24 @@ struct WorkspaceSidebar: View {
         }
     }
 
-    private func folderLabel(_ folder: LibraryFolder, icon: FolderIcon?) -> some View {
+    private func folderLabel(_ group: LibrarySections.Group, icon: FolderIcon?) -> some View {
         HStack(spacing: 6) {
             FolderBadge(icon: icon)
                 .frame(width: 18)
                 .accessibilityHidden(true)
-            Text(folder.name)
+            Text(group.folder.name)
+                .fontWeight(.semibold)
                 .truncationMode(.middle)
+            Spacer(minLength: 0)
+            // The rows this folder opens to; nothing to count reads calmer than a 0 (LTR-123).
+            if !group.entries.isEmpty {
+                let count = group.entries.count
+                Text(count, format: .number)
+                    .font(.caption.monospacedDigit())
+                    .foregroundStyle(.secondary)
+                    .fixedSize()
+                    .accessibilityLabel(count == 1 ? "1 transcript" : "\(count) transcripts")
+            }
         }
         .font(.callout)
         .lineLimit(1)
