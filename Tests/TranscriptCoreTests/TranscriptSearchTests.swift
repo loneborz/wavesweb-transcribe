@@ -47,5 +47,8 @@ final class TranscriptSearchTests: XCTestCase {
         XCTAssertEqual(TranscriptSearch.status(count: 1, current: nil), "1 match")
         XCTAssertEqual(TranscriptSearch.status(count: 4, current: nil), "4 matches")
         XCTAssertEqual(TranscriptSearch.status(count: 4, current: 1), "2 of 4")
+        XCTAssertEqual(TranscriptSearch.compactStatus(count: 0, current: nil), "0")
+        XCTAssertEqual(TranscriptSearch.compactStatus(count: 4, current: nil), "4")
+        XCTAssertEqual(TranscriptSearch.compactStatus(count: 4, current: 1), "2/4")
     }
 }

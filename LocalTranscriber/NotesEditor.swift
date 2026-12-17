@@ -2,19 +2,13 @@ import AppKit
 import SwiftUI
 
 // Notes beside a transcript (LTR-99): a plain NSTextView with Bold, Italic and
-// Underline only. Storage is NotesFile (lazy, beside or inside the transcript);
+// Underline only, by shortcut and without visible controls (LTR-124). Storage is
+// NotesFile (lazy, beside or inside the transcript);
 // the transcript's own files are never written. RTF keeps the three styles but
 // no color: text is always drawn in the adaptive ink, so notes written in Light
 // read in Dark and back.
 @MainActor @Observable
 final class NotesEditor {
-    struct Format: Equatable {
-        var bold = false
-        var italic = false
-        var underline = false
-    }
-
-    private(set) var format = Format()
     private(set) var isEmpty = true
     // The open transcript has a notes file: the Notes toolbar button shows it while the pane is closed.
     private(set) var hasSavedNotes = false
@@ -74,7 +68,7 @@ final class NotesEditor {
         text.insertionPointColor = .labelColor
         text.typingAttributes = NotesTextView.baseAttributes
         text.onTextChange = { [weak self] in self?.textChanged() }
-        text.onFormatChange = { [weak self] in self?.updateFormat() }
+        text.setAccessibilityLabel("Notes")
         scroll.documentView = text
 
         textView = text
@@ -93,12 +87,6 @@ final class NotesEditor {
         }
         storage.endEditing()
         textView.typingAttributes = NotesTextView.styled(textView.typingAttributes)
-    }
-
-    func toggle(_ style: NotesTextView.Style) {
-        guard let textView else { return }
-        textView.window?.makeFirstResponder(textView)
-        textView.toggle(style)
     }
 
     // Writes now: on a pause in typing, closing the pane, switching transcripts,
@@ -151,7 +139,6 @@ final class NotesEditor {
         // Undo must never reach into another transcript's notes.
         textView.undoManager?.removeAllActions()
         isEmpty = storage.string.allSatisfy(\.isWhitespace)
-        updateFormat()
     }
 
     private func textChanged() {
@@ -162,17 +149,6 @@ final class NotesEditor {
             try? await Task.sleep(for: .seconds(1))
             if !Task.isCancelled { self?.save() }
         }
-    }
-
-    private func updateFormat() {
-        guard let textView else { return }
-        let attributes = textView.currentAttributes
-        let traits = (attributes[.font] as? NSFont)?.fontDescriptor.symbolicTraits ?? []
-        format = Format(
-            bold: traits.contains(.bold),
-            italic: traits.contains(.italic),
-            underline: (attributes[.underlineStyle] as? Int ?? 0) != 0
-        )
     }
 }
 
@@ -194,7 +170,6 @@ final class NotesTextView: NSTextView {
     }
 
     var onTextChange: (() -> Void)?
-    var onFormatChange: (() -> Void)?
 
     static func font(bold: Bool, italic: Bool) -> NSFont {
         let size = baseSize
@@ -275,7 +250,6 @@ final class NotesTextView: NSTextView {
             textStorage.endEditing()
             didChangeText()
         }
-        onFormatChange?()
     }
 
     // Pasted text takes the notes' own look; only the three styles are offered.
@@ -285,47 +259,22 @@ final class NotesTextView: NSTextView {
         super.didChangeText()
         onTextChange?()
     }
-
-    override func setSelectedRanges(_ ranges: [NSValue], affinity: NSSelectionAffinity, stillSelecting: Bool) {
-        super.setSelectedRanges(ranges, affinity: affinity, stillSelecting: stillSelecting)
-        onFormatChange?()
-    }
 }
 
-// The right side of the split: a quiet B / I / U bar over the text.
+// The right side of the split: only the text, its first line level with the transcript's (LTR-124).
 struct NotesPane: View {
-    // Shared with the transcript pane's toolbar, so both bars and their hairlines line up (LTR-101).
-    static let barHeight: CGFloat = 32
-
     let editor: NotesEditor
     let textSize: ReviewTextSize
 
     var body: some View {
         VStack(spacing: 0) {
-            HStack(spacing: 2) {
-                Text("Notes")
-                    .font(.caption)
-                    .foregroundStyle(.secondary)
-                    .accessibilityAddTraits(.isHeader)
-                Spacer(minLength: 8)
-                styleButton(.bold, active: editor.format.bold, help: "Bold (⌘B)") { Text("B").bold() }
-                styleButton(.italic, active: editor.format.italic, help: "Italic (⌘I)") { Text("I").italic() }
-                styleButton(.underline, active: editor.format.underline, help: "Underline (⌘U)") { Text("U").underline() }
-            }
-            .padding(.horizontal, 12)
-            // Trailing at the header's inset (LTR-102).
-            .padding(.trailing, TranscriptReviewView.inset - 12)
-            .frame(height: Self.barHeight)
-
-            Theme.rule.frame(height: 1).accessibilityHidden(true)
-
             if let error = editor.saveError {
                 Text(error)
                     .font(.caption)
                     .foregroundStyle(.red)
                     .frame(maxWidth: .infinity, alignment: .leading)
-                    .padding(.horizontal, 12)
-                    .padding(.vertical, 4)
+                    .padding(.horizontal, NotesTextView.horizontalInset + NotesTextView.lineFragmentPadding)
+                    .padding(.vertical, 8)
             }
 
             NotesTextHost(editor: editor)
@@ -343,23 +292,6 @@ struct NotesPane: View {
                 }
                 .onChange(of: textSize) { editor.applyTextSize() }
         }
-    }
-
-    private func styleButton<Label: View>(
-        _ style: NotesTextView.Style, active: Bool, help: String, @ViewBuilder label: () -> Label
-    ) -> some View {
-        Button { editor.toggle(style) } label: {
-            label()
-                .font(.system(size: 12, design: .serif))
-                .frame(width: 22, height: 20)
-                .foregroundStyle(active ? Theme.emphasis : .secondary)
-                .background(active ? Theme.rule.opacity(0.6) : .clear, in: RoundedRectangle(cornerRadius: QuietButtonStyle.cornerRadius))
-                .contentShape(Rectangle())
-        }
-        .buttonStyle(.plain)
-        .help(help)
-        .accessibilityLabel(help)
-        .accessibilityAddTraits(active ? .isSelected : [])
     }
 }
 

@@ -40,4 +40,9 @@ nonisolated enum TranscriptSearch {
         if let current { return "\(current + 1) of \(count)" }
         return count == 1 ? "1 match" : "\(count) matches"
     }
+
+    // The same in bare numbers, for the compact field beside the title (LTR-124).
+    static func compactStatus(count: Int, current: Int?) -> String {
+        current.map { "\($0 + 1)/\(count)" } ?? "\(count)"
+    }
 }
