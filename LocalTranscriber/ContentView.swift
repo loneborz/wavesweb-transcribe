@@ -49,6 +49,11 @@ struct ContentView: View {
     // One queue for the whole app (see MyApp); every window shows and feeds it.
     let queue: BatchQueue
     @State private var recorder = Recorder()
+    // The Live page's recognizer (LTR-125); it listens along with `recorder`.
+    @State private var live = LiveSession()
+    @AppStorage(TranscriptionLanguage.liveKey) private var liveLanguage: String?
+    // Why a Live recording waits in the Queue, for its staging view, by entry folder.
+    @State private var liveNote: (folderKey: String, text: String)?
     @State private var isTargeted = false
     @FocusState private var isImportZoneFocused: Bool
     @State private var notice: String?
@@ -112,9 +117,9 @@ struct ContentView: View {
                 queue: queue,
                 jobs: queue.jobs,
                 processing: processingActions,
-                isRecording: !recorder.isIdle,
-                // Not beside the composer, which has the full controls (LTR-95).
-                recordingBanner: recorder.isIdle || selection == .newTranscription ? nil : AnyView(sidebarRecordingStatus),
+                recordingPage: recorder.isIdle ? nil : recordingPage,
+                // Not beside its own page, which has the full controls (LTR-95).
+                recordingBanner: recorder.isIdle || selection == recordingPage ? nil : AnyView(sidebarRecordingStatus),
                 library: library,
                 destination: destination.status,
                 selection: highlightedFolder.map { .folder($0.id) } ?? selection,
@@ -136,6 +141,7 @@ struct ContentView: View {
                     guard case .pending(let id) = selection, !new.contains(id) else { return }
                     selection = PendingFocus.successor(of: id, old: old, remaining: new).map { .pending($0) } ?? .newTranscription
                 }
+                .onChange(of: recorder.isIdle) { endLiveWithoutRecording() }
                 // The shown job left the queue: its saved transcript opens, else the composer (LTR-106).
                 .onChange(of: queue.jobs.map(\.id)) { _, new in
                     guard case .job(let id) = selection, !new.contains(id) else { return }
@@ -187,6 +193,8 @@ struct ContentView: View {
         // Closing the window must not leave a recording running unseen.
         .onDisappear {
             recorder.cancel()
+            // One that is saving finishes on its own.
+            if live.flow.phase != .finishing { live.end() }
             player.stop()
         }
         .onReceive(NSWorkspace.shared.notificationCenter.publisher(for: NSWorkspace.didLaunchApplicationNotification)) { _ in
@@ -483,6 +491,7 @@ struct ContentView: View {
     private var contextTitle: String {
         switch selection {
         case .newTranscription, nil: return "New Transcription"
+        case .live: return "Live"
         case .pending, .job: return "Queue"
         case .folder: return "Library"
         case .pinned: return "Library / Pinned"
@@ -565,8 +574,83 @@ struct ContentView: View {
             } else {
                 Color.clear
             }
+        } else if selection == .live {
+            liveView
         } else {
             content
+        }
+    }
+
+    // MARK: Live (LTR-125)
+
+    // The page that shows the running or last recording's own controls.
+    private var recordingPage: SidebarSelection { recorder.isLive ? .live : .newTranscription }
+
+    private var liveView: some View {
+        let menu = languages(for: .appleSpeech)
+        let language = TranscriptionLanguage.live(stored: liveLanguage, menu: menu)
+        return LiveView(
+            live: live, recorder: recorder, menu: menu,
+            language: Binding(get: { language }, set: { liveLanguage = $0?.rawValue }),
+            blocked: !recorder.isIdle ? "Transcribe is recording. Stop it first to use Live."
+                : destination.isRecording ? "Another window is recording."
+                : folderBlocked ? Self.folderBlockedNotice : nil,
+            start: startLive, customize: customizeLanguages
+        ) {
+            messages(alignment: .center)
+        }
+        .task { appleSpeechLanguages = await TranscriptionService.supportedLanguages() }
+        .task(id: language) { await live.prepare(language) }
+    }
+
+    // Apple Speech first, then the microphone: no word is spoken before it can be heard.
+    private func startLive() {
+        notice = nil
+        Task {
+            guard let feed = await live.start() else { return }
+            // Something else began to record meanwhile.
+            guard !destination.isRecording else { return live.end() }
+            await recorder.record(to: destination, live: feed) { saveLive($0, startedAt: $1) }
+            if !recorder.isIdle { live.captureBegan() }
+            endLiveWithoutRecording()
+        }
+    }
+
+    // No capture and nothing left to save: there is nothing to be live about.
+    private func endLiveWithoutRecording() {
+        guard recorder.isIdle, recorder.unsavedRecording == nil,
+              live.flow.phase == .starting || live.flow.phase == .listening else { return }
+        live.end()
+    }
+
+    // The recording is in the library folder. Its live text becomes the transcript beside
+    // it and opens in Review; without complete text it waits in the Queue, like any recording.
+    private func saveLive(_ audio: URL, startedAt: Date) {
+        let folder = audio.deletingLastPathComponent()
+        let interruption = recorder.interruption
+        queue.claim(folder)
+        live.stop()
+        Task {
+            guard let transcript = await live.finish(audio: audio), let language = live.language else {
+                let lost = live.flow.text == .lost
+                live.end()
+                addRecording(audio, startedAt: startedAt)
+                liveNote = (folder.libraryKey, lost
+                    ? "Live text stopped during this recording. Choose its language to transcribe all of it."
+                    : "Live recognized no words in this recording. Choose its language to try again.")
+                return
+            }
+            let job = queue.saveLive(transcript, language: language, folder: folder, startedAt: startedAt)
+            if let saved = job.savedTranscriptURL {
+                followedTranscript = saved
+                openFollowedTranscript()
+                // The text stays on screen until the library lists its transcript.
+                for _ in 0..<40 where selection == .live { try? await Task.sleep(for: .milliseconds(50)) }
+            } else {
+                selection = .job(job.id)
+            }
+            live.end()
+            if let interruption { prompt = .failure(title: "The recording stopped early", reason: interruption) }
         }
     }
 
@@ -686,7 +770,7 @@ struct ContentView: View {
         // Last, so it is a control of its own; also there when the waveform is turned off.
         .overlay(alignment: .bottomLeading) {
             if isRecording {
-                bookmarkButton
+                BookmarkButton(recorder: recorder)
                     .padding(.leading, 8)
                     .padding(.bottom, 3)
             }
@@ -739,6 +823,13 @@ struct ContentView: View {
                         .foregroundStyle(.orange)
                         .multilineTextAlignment(.center)
                         .textSelection(.enabled)
+                        .fixedSize(horizontal: false, vertical: true)
+                }
+                if let liveNote, input.recording?.folder.libraryKey == liveNote.folderKey {
+                    Text(liveNote.text)
+                        .font(.caption)
+                        .foregroundStyle(.secondary)
+                        .multilineTextAlignment(.center)
                         .fixedSize(horizontal: false, vertical: true)
                 }
                 if let notice {
@@ -845,24 +936,12 @@ struct ContentView: View {
         // come first, above a divider. Only languages the chosen engine supports, of those
         // enabled in Settings › Languages.
         Menu("Choose Language") {
-            let menu = TranscriptionLanguage.menu(
-                enabled: TranscriptionLanguage.enabled(from: enabledLanguages), recent: queue.recentLanguages
-            ) { language in
-                switch engine {
-                // Empty until macOS has answered; a job checks its language again.
-                case .appleSpeech: appleSpeechLanguages.isEmpty || appleSpeechLanguages.contains(language)
-                case .whisper: WhisperTranscriptionService.supports(language)
-                case .cohereNano, .cohere: CohereTranscriptionService.supports(language)
-                }
-            }
+            let menu = languages(for: engine)
             languageButtons(menu.recent, for: input)
             if !menu.recent.isEmpty { Divider() }
             languageButtons(menu.others, for: input)
             Divider()
-            Button("Customize Languages…") {
-                settingsPage = .languages
-                openSettings()
-            }
+            Button("Customize Languages…", action: customizeLanguages)
         }
         .task { appleSpeechLanguages = await TranscriptionService.supportedLanguages() }
         .menuStyle(.button)
@@ -873,6 +952,24 @@ struct ContentView: View {
         .padding(.vertical, 2)
         .accessibilityLabel("Choose the language spoken in \(input.name)")
         .disabled(disabled)
+    }
+
+    private func languages(for engine: TranscriptionEngine) -> (recent: [TranscriptionLanguage], others: [TranscriptionLanguage]) {
+        TranscriptionLanguage.menu(
+            enabled: TranscriptionLanguage.enabled(from: enabledLanguages), recent: queue.recentLanguages
+        ) { language in
+            switch engine {
+            // Empty until macOS has answered; a job checks its language again.
+            case .appleSpeech: appleSpeechLanguages.isEmpty || appleSpeechLanguages.contains(language)
+            case .whisper: WhisperTranscriptionService.supports(language)
+            case .cohereNano, .cohere: CohereTranscriptionService.supports(language)
+            }
+        }
+    }
+
+    private func customizeLanguages() {
+        settingsPage = .languages
+        openSettings()
     }
 
     // Optional title and folder for a recording (LTR-105), one quiet row: a blank
@@ -987,6 +1084,14 @@ struct ContentView: View {
                         Spacer(minLength: 8)
                         recordButton
                     }
+                } else if recorder.isLive {
+                    // Its controls are on its own page (LTR-125).
+                    HStack(spacing: 8) {
+                        Text("Live is recording.")
+                            .foregroundStyle(.secondary)
+                        Spacer(minLength: 8)
+                        Button("Show Live") { sidebarSelects(.live) }
+                    }
                 } else {
                     recordingStatus
                 }
@@ -999,14 +1104,15 @@ struct ContentView: View {
         .padding(.vertical, 12)
     }
 
+    // The composer's own recording, not Live's.
     private var isRecording: Bool {
-        if case .recording = recorder.state { true } else { false }
+        if case .recording = recorder.state { !recorder.isLive } else { false }
     }
 
     private var showsWaveform: Bool { showsLiveWaveform && isRecording }
 
     private var isFinishing: Bool {
-        if case .finishing = recorder.state { true } else { false }
+        if case .finishing = recorder.state { !recorder.isLive } else { false }
     }
 
     private var appPicker: some View {
@@ -1085,7 +1191,7 @@ struct ContentView: View {
                     .fixedSize()
                     .padding(.leading, 6)
                 Spacer(minLength: 12)
-                stopButton
+                StopButton(recorder: recorder)
             }
             .accessibilityElement(children: .contain)
             .accessibilityLabel("Recording")
@@ -1099,57 +1205,13 @@ struct ContentView: View {
         }
     }
 
-    // The one way to stop, named and in the recording red, so it is never taken for
-    // a neutral button. Bookmark stands apart from it, on the waveform (doc-2, section 6).
-    private var stopButton: some View {
-        Button {
-            Task { await recorder.stop() }
-        } label: {
-            Label {
-                // The ordinary ink (`.primary` would follow the tint): red text is too light on cream.
-                Text("Stop").foregroundStyle(Color.primary)
-            } icon: {
-                // Red of its own: the tint is gone while another app is in front, as in most meetings.
-                Image(systemName: "stop.fill").foregroundStyle(Color.red)
-            }
-            .labelStyle(.titleAndIcon)
-        }
-        .buttonStyle(.bordered)
-        .tint(.red)
-        .fixedSize()
-        .help("Stop Recording")
-        .accessibilityLabel("Stop Recording")
-    }
-
-    // One Mark control (LTR-36), at the bottom leading corner of the waveform area,
-    // opposite its legend; ⌘B is the Add Bookmark menu command.
-    private var bookmarkButton: some View {
-        Button {
-            recorder.addBookmark()
-        } label: {
-            HStack(spacing: 4) {
-                Image(systemName: recorder.lastBookmark == nil ? "bookmark" : "bookmark.fill")
-                Text("Bookmark")
-                if let count = recorder.bookmarks?.bookmarks.count, count > 0 {
-                    Text("\(count)").monospacedDigit()
-                }
-            }
-            .font(.caption)
-        }
-        .buttonStyle(QuietButtonStyle())
-        .disabled(!recorder.canMark)
-        .help("Add Bookmark (⌘B)")
-        .accessibilityLabel("Add Bookmark")
-        .accessibilityValue(recorder.lastBookmark?.label ?? "")
-    }
-
     // The sidebar's compact status while another view is shown (LTR-95): the dot and
-    // time lead back to New Transcription, Stop is the composer's Stop.
+    // time lead back to New Transcription or Live, Stop is that page's Stop.
     @ViewBuilder
     private var sidebarRecordingStatus: some View {
         if case .recording(let since) = recorder.state {
             HStack(spacing: 6) {
-                Button { sidebarSelects(.newTranscription) } label: {
+                Button { sidebarSelects(recordingPage) } label: {
                     HStack(spacing: 6) {
                         Image(systemName: "circle.fill")
                             .font(.system(size: 8))
@@ -1162,9 +1224,9 @@ struct ContentView: View {
                     .contentShape(Rectangle())
                 }
                 .buttonStyle(.plain)
-                .help("Show New Transcription")
-                .accessibilityLabel("Show New Transcription")
-                stopButton
+                .help(recorder.isLive ? "Show Live" : "Show New Transcription")
+                .accessibilityLabel(recorder.isLive ? "Show Live" : "Show New Transcription")
+                StopButton(recorder: recorder)
                     .controlSize(.small)
             }
             .accessibilityElement(children: .contain)
@@ -1480,6 +1542,58 @@ struct ContentView: View {
             job.savedTranscriptURL = nil
             notice = error.localizedDescription
         }
+    }
+}
+
+// The one way to stop, named and in the recording red, so it is never taken for
+// a neutral button. Bookmark stands apart from it, on the waveform (doc-2, section 6).
+struct StopButton: View {
+    let recorder: Recorder
+
+    var body: some View {
+        Button {
+            Task { await recorder.stop() }
+        } label: {
+            Label {
+                // The ordinary ink (`.primary` would follow the tint): red text is too light on cream.
+                Text("Stop").foregroundStyle(Color.primary)
+            } icon: {
+                // Red of its own: the tint is gone while another app is in front, as in most meetings.
+                Image(systemName: "stop.fill").foregroundStyle(Color.red)
+            }
+            .labelStyle(.titleAndIcon)
+        }
+        .buttonStyle(.bordered)
+        .tint(.red)
+        .fixedSize()
+        .help("Stop Recording")
+        .accessibilityLabel("Stop Recording")
+    }
+}
+
+// One Mark control (LTR-36), at the bottom leading corner of the waveform area,
+// opposite its legend; ⌘B is the Add Bookmark menu command.
+struct BookmarkButton: View {
+    let recorder: Recorder
+
+    var body: some View {
+        Button {
+            recorder.addBookmark()
+        } label: {
+            HStack(spacing: 4) {
+                Image(systemName: recorder.lastBookmark == nil ? "bookmark" : "bookmark.fill")
+                Text("Bookmark")
+                if let count = recorder.bookmarks?.bookmarks.count, count > 0 {
+                    Text("\(count)").monospacedDigit()
+                }
+            }
+            .font(.caption)
+        }
+        .buttonStyle(QuietButtonStyle())
+        .disabled(!recorder.canMark)
+        .help("Add Bookmark (⌘B)")
+        .accessibilityLabel("Add Bookmark")
+        .accessibilityValue(recorder.lastBookmark?.label ?? "")
     }
 }
 

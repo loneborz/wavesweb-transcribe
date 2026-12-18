@@ -7,9 +7,10 @@ import Foundation
 // selected too (LTR-93), but only in the sidebar: the detail pane keeps showing
 // what it showed (ContentView keeps that apart from the folder highlight).
 // A waiting input (LTR-106) opens in the staging view and a job in its Transcribing
-// view; New Transcription is the composer.
+// view; New Transcription is the composer and Live the live page (LTR-125).
 nonisolated enum SidebarSelection: Hashable {
     case newTranscription
+    case live
     case pending(PendingInput.ID)
     case job(UUID)
     case transcript(LibraryTranscript.ID)
@@ -19,7 +20,7 @@ nonisolated enum SidebarSelection: Hashable {
     var transcriptID: LibraryTranscript.ID? {
         switch self {
         case .transcript(let id), .pinned(let id): id
-        case .newTranscription, .pending, .job, .folder: nil
+        case .newTranscription, .live, .pending, .job, .folder: nil
         }
     }
 
@@ -53,7 +54,7 @@ nonisolated struct SidebarRows {
 
     // `queue` is empty while the Queue section is closed.
     init(queue: [SidebarSelection], sections: LibrarySections, showsArchive: Bool, isOpen: (LibrarySections.Group) -> Bool) {
-        var rows = ([.newTranscription] + queue).map { Row(tag: $0) }
+        var rows = ([.newTranscription, .live] + queue).map { Row(tag: $0) }
         rows += sections.pinned.map { Row(tag: .pinned($0.id)) }
         rows += sections.recent.map { Row(tag: .transcript($0.id)) }
         for group in sections.folders {
@@ -89,7 +90,7 @@ nonisolated struct SidebarRows {
         case .rename, .trash:
             switch row.tag {
             case .transcript, .pinned, .folder: return key == .rename ? .rename(row.tag) : .trash(row.tag)
-            case .newTranscription, .pending, .job: return nil
+            case .newTranscription, .live, .pending, .job: return nil
             }
         case .escape: return nil
         }

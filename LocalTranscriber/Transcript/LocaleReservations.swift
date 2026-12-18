@@ -10,14 +10,18 @@ nonisolated enum LocaleReservations {
     // The reservations to release before `needed` can be reserved: none when it is
     // already reserved or there is room, otherwise the least recently used others
     // (those never used first). `recentlyUsed` is most recent first. `needed` is
-    // never among them.
-    static func toRelease(needed: String, reserved: [String], maximum: Int, recentlyUsed: [String]) -> [String] {
+    // never among them, and neither is a locale `inUse` by another recognition (LTR-125),
+    // even when that leaves too little room: then the request for `needed` fails instead.
+    static func toRelease(
+        needed: String, reserved: [String], maximum: Int, recentlyUsed: [String], inUse: [String] = []
+    ) -> [String] {
         let key = normalized(needed)
         guard !reserved.contains(where: { normalized($0) == key }) else { return [] }
         let excess = reserved.count - (maximum - 1)
         guard excess > 0 else { return [] }
         let rank = Dictionary(recentlyUsed.map(normalized).enumerated().map { ($1, $0) }, uniquingKeysWith: { first, _ in first })
-        let oldestFirst = reserved.sorted {
+        let inUse = Set(inUse.map(normalized))
+        let oldestFirst = reserved.filter { !inUse.contains(normalized($0)) }.sorted {
             let a = rank[normalized($0)] ?? .max, b = rank[normalized($1)] ?? .max
             return a == b ? $0 < $1 : a > b
         }

@@ -61,24 +61,18 @@ enum TranscriptionService {
             collectSegments = {
                 var collected = try await Self.collectSegments(from: dictationTranscriber, progress: reportPosition) { $0.text }
                 // Only the Markdown segments are adjusted; the raw recognition stays as emitted.
-                collected.segments = Self.reattachingLeadingPunctuation(collected.segments)
+                collected.segments = TranscriptSegment.reattachingLeadingMarks(collected.segments)
                 return collected
             }
         } else {
             throw TranscriptionError.unsupportedLocale(transcriptLocaleIdentifier)
         }
 
-        // The installation request reserves the locale if it is not yet reserved, and
-        // throws when the app's reservations are used up (LTR-73).
+        // Held while this job uses it, so Live cannot release it either.
         let assetLocale = speechLocale ?? dictationLocale ?? locale
-        await Self.makeRoomForReservation(of: assetLocale)
-        if let installationRequest = try await AssetInventory.assetInstallationRequest(
-            supporting: [transcriber]
-        ) {
-            onPhaseChange(.preparingLanguage)
-            try await installationRequest.downloadAndInstall()
-        }
-        Self.recordUse(of: assetLocale)
+        let hold = Self.hold(assetLocale)
+        defer { Self.release(hold) }
+        try await Self.installAssets(for: transcriber, locale: assetLocale) { _ in onPhaseChange(.preparingLanguage) }
 
         let analyzer = SpeechAnalyzer(modules: [transcriber])
         async let segments = try await collectSegments()
@@ -181,17 +175,43 @@ enum TranscriptionService {
     // UserDefaults key: the locales prepared by this app, most recently used first.
     private static let localeUseKey = "speechLocalesByUse"
 
+    // The locales in use by the running job and by Live, which run side by side
+    // (LTR-125): none of them is released to make room for another.
+    private static var heldLocales: [UUID: String] = [:]
+
+    static func hold(_ locale: Locale) -> UUID {
+        let hold = UUID()
+        heldLocales[hold] = locale.identifier
+        return hold
+    }
+
+    static func release(_ hold: UUID) { heldLocales[hold] = nil }
+
+    // Makes sure the language's files are on this Mac; `onDownload` is called only when
+    // they have to be downloaded. The installation request reserves the locale if it is
+    // not yet reserved, and throws when the app's reservations are used up (LTR-73).
+    static func installAssets(
+        for module: any SpeechModule, locale: Locale, onDownload: @MainActor (Progress) -> Void
+    ) async throws {
+        await makeRoomForReservation(of: locale)
+        if let request = try await AssetInventory.assetInstallationRequest(supporting: [module]) {
+            onDownload(request.progress)
+            try await request.downloadAndInstall()
+        }
+        recordUse(of: locale)
+    }
+
     // Releases the least recently used other reservations when the app's allowance
     // would not fit this locale; nothing while there is room, so prepared languages
-    // keep their assets. Jobs run one at a time (BatchQueue), so no recognition is
-    // using a released locale. A release that fails leaves the request to throw.
+    // keep their assets. A release that fails leaves the request to throw.
     private static func makeRoomForReservation(of locale: Locale) async {
         let reserved = await AssetInventory.reservedLocales
         let release = LocaleReservations.toRelease(
             needed: locale.identifier,
             reserved: reserved.map(\.identifier),
             maximum: AssetInventory.maximumReservedLocales,
-            recentlyUsed: UserDefaults.standard.stringArray(forKey: localeUseKey) ?? []
+            recentlyUsed: UserDefaults.standard.stringArray(forKey: localeUseKey) ?? [],
+            inUse: Array(heldLocales.values)
         )
         log.info("assets: need \(locale.identifier, privacy: .public); reserved \(reserved.map(\.identifier), privacy: .public) of \(AssetInventory.maximumReservedLocales, privacy: .public); releasing \(release, privacy: .public)")
         for reservedLocale in reserved where release.contains(reservedLocale.identifier) {
@@ -216,7 +236,7 @@ enum TranscriptionService {
     }
 
     // The exact locale in Apple's newer model and in its on-device dictation model.
-    private static func supportedLocales(for locale: Locale) async -> (speech: Locale?, dictation: Locale?) {
+    static func supportedLocales(for locale: Locale) async -> (speech: Locale?, dictation: Locale?) {
         (exactSupportedLocale(await SpeechTranscriber.supportedLocale(equivalentTo: locale), matching: locale),
          exactSupportedLocale(await DictationTranscriber.supportedLocale(equivalentTo: locale), matching: locale))
     }
@@ -287,31 +307,6 @@ enum TranscriptionService {
         )
     }
 
-    // DictationTranscriber starts each result after the first with the previous
-    // sentence's closing mark (". De temperatuur"); move it back to where it belongs.
-    private static func reattachingLeadingPunctuation(
-        _ segments: [TranscriptSegment]
-    ) -> [TranscriptSegment] {
-        segments.reduce(into: []) { result, segment in
-            let text = segment.text.drop(while: \.isWhitespace)
-            let mark = text.prefix { ".,?!;:…،؟؛".contains($0) }
-            guard !mark.isEmpty, let previous = result.popLast() else {
-                result.append(segment)
-                return
-            }
-            result.append(TranscriptSegment(
-                startTime: previous.startTime,
-                endTime: previous.endTime,
-                text: previous.text + mark
-            ))
-            result.append(TranscriptSegment(
-                startTime: segment.startTime,
-                endTime: segment.endTime,
-                text: String(text.dropFirst(mark.count))
-            ))
-        }
-    }
-
     private static func exportAudio(from url: URL, to outputURL: URL) async throws -> TimeInterval {
         let asset = AVURLAsset(url: url)
         let audioTracks = try await asset.loadTracks(withMediaType: .audio)
@@ -371,7 +366,7 @@ enum TranscriptionService {
     }
 }
 
-private enum TranscriptionError: LocalizedError {
+enum TranscriptionError: LocalizedError {
     case noAudioTrack
     case invalidSourceDuration
     case unsupportedLocale(String)

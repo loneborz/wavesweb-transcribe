@@ -52,8 +52,9 @@ final class Recorder {
     }
     @ObservationIgnored private let keepAwake = KeepAwake(reason: "Recording")
     // App audio (ScreenCaptureKit) also keeps the display awake: an idle screen lock
-    // ends the capture. Microphone only lets the display sleep.
-    @ObservationIgnored private let displayAwake = KeepAwake(reason: "Recording app audio", keepsDisplayAwake: true)
+    // ends the capture. So does Live, whose text is being read. Microphone only lets
+    // the display sleep.
+    @ObservationIgnored private let displayAwake = KeepAwake(reason: "Recording app audio or Live", keepsDisplayAwake: true)
     // Why the last recording ended early; what was captured was still saved (LTR-81).
     private(set) var interruption: String?
     private(set) var apps: [RunningApp] = []
@@ -79,6 +80,8 @@ final class Recorder {
     // The current or last recording's sources, for the live waveform's lines and legend (LTR-98).
     private(set) var recordingAppName: String?
     private(set) var recordingIncludesMicrophone = false
+    // The current or last recording belongs to the Live page (LTR-125).
+    private(set) var isLive = false
 
     private var capture: Capture?
     // Bumped by every Record and by cancel(), so an in-flight start or a late
@@ -187,8 +190,10 @@ final class Recorder {
         }
     }
 
-    func record(to destination: OutputDestination, onSaved: @escaping (URL, Date) -> Void) async {
-        guard canRecord else { return }
+    // With `live` it records the microphone, whatever the composer has selected, and
+    // passes a copy of the audio on for the live text (LTR-125).
+    func record(to destination: OutputDestination, live: LiveAudioFeed? = nil, onSaved: @escaping (URL, Date) -> Void) async {
+        guard live == nil ? canRecord : isIdle && unsavedRecording == nil else { return }
         error = nil
         silenceWarning = nil
         interruption = nil
@@ -215,8 +220,9 @@ final class Recorder {
         title = ""
         targetFolder = nil
 
-        let app = selectedApp
-        let withMicrophone = includesMicrophone
+        isLive = live != nil
+        let app = isLive ? nil : selectedApp
+        let withMicrophone = isLive || includesMicrophone
         recordingLabel = [app?.name, withMicrophone ? "Microphone" : nil]
             .compactMap { $0 }
             .joined(separator: " + ")
@@ -224,11 +230,12 @@ final class Recorder {
         recordingIncludesMicrophone = withMicrophone
         let formatter = DateFormatter()
         formatter.dateFormat = "yyyy-MM-dd HH.mm.ss"
-        baseName = "Recording \(formatter.string(from: .now)) (\(recordingLabel))"
+        baseName = (isLive ? "Live \(formatter.string(from: .now))" : "Recording \(formatter.string(from: .now)) (\(recordingLabel))")
             .replacingOccurrences(of: "/", with: "-")
             .replacingOccurrences(of: ":", with: "-")
         state = .starting
-        if app != nil { displayAwake.hold() }
+        // Live text is read while speaking, without touching the Mac.
+        if app != nil || isLive { displayAwake.hold() }
 
         let staging = FileManager.default.temporaryDirectory
             .appendingPathComponent("LocalTranscriber-recording", isDirectory: true)
@@ -265,7 +272,7 @@ final class Recorder {
                     onSessionStart: onSessionStart
                 )
             } else {
-                started = try await startMicrophoneCapture(in: staging, onFailure: onFailure, onSessionStart: onSessionStart)
+                started = try await startMicrophoneCapture(in: staging, live: live, onFailure: onFailure, onSessionStart: onSessionStart)
             }
         } catch {
             try? FileManager.default.removeItem(at: staging)
@@ -503,6 +510,7 @@ final class Recorder {
     // the default input through AVCaptureSession, never ScreenCaptureKit.
     private func startMicrophoneCapture(
         in staging: URL,
+        live: LiveAudioFeed?,
         onFailure: @escaping @Sendable () -> Void,
         onSessionStart: @escaping @Sendable (CMTime) -> Void
     ) async throws -> Capture {
@@ -525,6 +533,7 @@ final class Recorder {
             onFailure: onFailure
         )
         writer.onSessionStart = onSessionStart
+        if let live { writer.onAudio = live.append }
         let session = AVCaptureSession()
         guard session.canAddInput(input), session.canAddOutput(output) else { throw RecorderError.microphoneDidNotStart }
         session.addInput(input)
