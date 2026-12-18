@@ -173,6 +173,23 @@ final class BatchQueue {
         }
     }
 
+    // Live saves this recording's transcript itself, moments after its audio: a library
+    // scan in between must not offer it here (LTR-125).
+    func claim(_ recording: URL) { removedRecordings.insert(recording.libraryKey) }
+
+    // Saves the transcript Live made of a recording (LTR-125), as a job of the queue would
+    // be saved. It is listed only while something needs attention: a failed save keeps
+    // the transcript here for Save Transcript…, with the audio already safe.
+    func saveLive(_ transcript: Transcript, language: TranscriptionLanguage, folder: URL, startedAt: Date) -> TranscriptionJob {
+        let job = TranscriptionJob(source: .file(transcript.sourceURL), locale: language.locale, engine: .appleSpeech)
+        job.recording = (folder, startedAt)
+        job.state = .complete(transcript, processingDuration: .zero)
+        save(transcript, for: job, mediaURL: transcript.sourceURL)
+        if job.saveError != nil || job.sidecarWarning != nil { jobs.append(job) }
+        NotificationCenter.default.post(name: .libraryDidChange, object: nil)
+        return job
+    }
+
     // Forgets a pending input. Its media is not touched. A recording is also marked
     // dismissed in its entry.json, so it is not offered at later launches (LTR-91);
     // if that write fails, the input is still gone for this session and the error is thrown.

@@ -46,6 +46,16 @@ nonisolated enum TranscriptionLanguage: String, CaseIterable, Identifiable, Send
         return changed.count == allCases.count ? nil : allCases.filter(changed.contains).map(\.rawValue).joined(separator: ",")
     }
 
+    // MARK: Live (LTR-125)
+
+    // The last language chosen in Live, for Live only.
+    static let liveKey = "liveLanguage"
+
+    // Live's language: the stored one while the menu still lists it, else none yet.
+    static func live(stored: String?, menu: (recent: [Self], others: [Self])) -> Self? {
+        stored.flatMap(Self.init).flatMap { (menu.recent + menu.others).contains($0) ? $0 : nil }
+    }
+
     // MARK: the language menu (LTR-72)
 
     // Up to this many languages are one plain list, without the recent ones on top.

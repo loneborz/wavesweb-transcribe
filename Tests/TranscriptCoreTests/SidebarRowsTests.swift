@@ -28,20 +28,21 @@ final class SidebarRowsTests: ManagedLibraryCase {
     func testRowsFollowTheSidebarAndLeaveOutWhatIsClosed() throws {
         let job = SidebarSelection.job(UUID())
         let all = rows(queue: [job], archive: true, open: [work]).rows.map(\.tag)
-        XCTAssertEqual(all.prefix(5), [.newTranscription, job, .pinned(try id("Star")), .transcript(try id("Loose")), .folder(empty)])
-        XCTAssertEqual(all[5], .folder(work))
-        XCTAssertEqual(Set(all[6...7]), [.transcript(try id("Inside")), .transcript(try id("Star"))])
-        XCTAssertEqual(all[8...], [.transcript(try id("Old"))])
+        XCTAssertEqual(all.prefix(6), [.newTranscription, .live, job, .pinned(try id("Star")), .transcript(try id("Loose")), .folder(empty)])
+        XCTAssertEqual(all[6], .folder(work))
+        XCTAssertEqual(Set(all[7...8]), [.transcript(try id("Inside")), .transcript(try id("Star"))])
+        XCTAssertEqual(all[9...], [.transcript(try id("Old"))])
 
         XCTAssertEqual(rows(open: []).rows.map(\.tag),
-                       [.newTranscription, .pinned(try id("Star")), .transcript(try id("Loose")), .folder(empty), .folder(work)])
+                       [.newTranscription, .live, .pinned(try id("Star")), .transcript(try id("Loose")), .folder(empty), .folder(work)])
     }
 
     func testUpAndDownStopAtTheEndsAndStartAtTheTop() throws {
         let rows = rows(open: [])
         let star = SidebarSelection.pinned(try id("Star"))
-        XCTAssertEqual(rows.action(for: .down, highlighted: .newTranscription, open: nil), .highlight(star))
-        XCTAssertEqual(rows.action(for: .up, highlighted: star, open: nil), .highlight(.newTranscription))
+        XCTAssertEqual(rows.action(for: .down, highlighted: .newTranscription, open: nil), .highlight(.live))
+        XCTAssertEqual(rows.action(for: .down, highlighted: .live, open: nil), .highlight(star))
+        XCTAssertEqual(rows.action(for: .up, highlighted: star, open: nil), .highlight(.live))
         XCTAssertEqual(rows.action(for: .up, highlighted: .newTranscription, open: nil), .highlight(.newTranscription))
         XCTAssertEqual(rows.action(for: .down, highlighted: .folder(work), open: nil), .highlight(.folder(work)))
         // Hidden in a closed folder.
@@ -69,7 +70,7 @@ final class SidebarRowsTests: ManagedLibraryCase {
         // The folder, never the transcript that is open meanwhile.
         XCTAssertEqual(rows.action(for: .trash, highlighted: .folder(work), open: loose), .trash(.folder(work)))
         XCTAssertEqual(rows.action(for: .rename, highlighted: .folder(work), open: loose), .rename(.folder(work)))
-        for tag in [inside, .newTranscription, rows.rows[1].tag] {
+        for tag in [inside, .newTranscription, .live, rows.rows[2].tag] {
             XCTAssertNil(rows.action(for: .trash, highlighted: tag, open: tag))
             XCTAssertNil(rows.action(for: .rename, highlighted: tag, open: tag))
         }

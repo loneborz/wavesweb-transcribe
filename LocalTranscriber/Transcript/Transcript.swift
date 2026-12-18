@@ -40,3 +40,30 @@ struct TranscriptSegment: Sendable {
     let endTime: TimeInterval
     let text: String
 }
+
+extension TranscriptSegment {
+    // DictationTranscriber starts each result after the first with the previous
+    // sentence's closing mark (". De temperatuur"), or sends that mark by itself.
+    static func splittingLeadingMark(_ text: String) -> (mark: String, text: String) {
+        let trimmed = text.drop(while: \.isWhitespace)
+        let mark = trimmed.prefix { ".,?!;:…،؟؛".contains($0) }
+        return mark.isEmpty ? ("", text) : (String(mark), String(trimmed.dropFirst(mark.count)))
+    }
+
+    // Moves those marks back to where they belong. After a long pause the same mark can
+    // come twice, each time by itself: it is written once (LTR-125).
+    static func reattachingLeadingMarks(_ segments: [TranscriptSegment]) -> [TranscriptSegment] {
+        segments.reduce(into: []) { result, segment in
+            let (mark, text) = splittingLeadingMark(segment.text)
+            guard !mark.isEmpty, let previous = result.popLast() else {
+                result.append(segment)
+                return
+            }
+            result.append(TranscriptSegment(
+                startTime: previous.startTime, endTime: previous.endTime,
+                text: previous.text.hasSuffix(mark) ? previous.text : previous.text + mark))
+            guard !text.isEmpty else { return }
+            result.append(TranscriptSegment(startTime: segment.startTime, endTime: segment.endTime, text: text))
+        }
+    }
+}

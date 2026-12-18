@@ -73,10 +73,15 @@ nonisolated final class AudioTrackWriter: NSObject, SCStreamOutput, SCStreamDele
     // Called once, on `queue`, with the first accepted sample's timestamp (the
     // session start that bookmarks are measured from). Set before capture starts.
     var onSessionStart: (@Sendable (CMTime) -> Void)?
+    // A copy of the audio for live text (LTR-125), on `queue`, after the writer has it:
+    // each buffer with its place in the file in seconds. It must return at once and
+    // cannot fail the recording. Set before capture starts.
+    var onAudio: ((CMSampleBuffer, Double) -> Void)?
     // Replaced only by tests: a real writer cannot be made busy on demand.
     var isReady: (AVAssetWriterInput) -> Bool = { $0.isReadyForMoreMediaData }
     // Touched only on `queue`.
     private var isStarted = false
+    private var origin = 0.0
     private var isFinishing = false
     private var failure: Error?
     private var lastSound: Date?
@@ -176,17 +181,20 @@ nonisolated final class AudioTrackWriter: NSObject, SCStreamOutput, SCStreamDele
             guard writer.startWriting() else { return latch(writer.error ?? RecorderError.writeFailed) }
             writer.startSession(atSourceTime: sampleBuffer.presentationTimeStamp)
             isStarted = true
+            origin = start
             for track in inputs.keys { timelines[track] = TrackTimeline(start: start) }
             onSessionStart?(sampleBuffer.presentationTimeStamp)
         }
         let written = timelines[track]?.end ?? start
-        let silence = timelines[track]?.add(start: start, duration: Double(sampleBuffer.numSamples) / rate) ?? 0
+        let duration = Double(sampleBuffer.numSamples) / rate
+        let silence = timelines[track]?.add(start: start, duration: duration) ?? 0
         guard silence <= Self.longestHole else { return latch(RecorderError.audioStopped) }
         if silence > 0 {
             pending[track, default: []].append(.silence(start: written, frames: Int((silence * rate).rounded()), format: format))
         }
         pending[track, default: []].append(.sound(sampleBuffer))
         writePending()
+        onAudio?(sampleBuffer, (timelines[track]?.end ?? start + duration) - duration - origin)
 
         if Self.containsSound(sampleBuffer) {
             lastSound = .now

@@ -45,9 +45,10 @@ struct WorkspaceSidebar: View {
     let queue: BatchQueue
     let jobs: [TranscriptionJob]
     let processing: ProcessingActions
-    // While this window records: a quiet dot on Transcribe, and, while another view is
-    // shown, a compact status with Stop (LTR-95; the full controls are in the composer).
-    let isRecording: Bool
+    // While this window records: a quiet dot on Transcribe or Live, whichever records, and,
+    // while another view is shown, a compact status with Stop (LTR-95; the full controls
+    // are on that page).
+    let recordingPage: SidebarSelection?
     let recordingBanner: AnyView?
     let library: LibraryStore
     let destination: OutputDestination.Status
@@ -83,10 +84,9 @@ struct WorkspaceSidebar: View {
                     VStack(alignment: .leading, spacing: 2) {
                         // The New Transcription workspace, as a row: selected while that
                         // workspace is shown, and choosing it goes through the same rule.
-                        TranscribeRow(isActive: selection == .newTranscription, isRecording: isRecording) {
-                            select(.newTranscription)
-                        }
-                        .id(SidebarSelection.newTranscription)
+                        workspaceRow("Transcribe", symbol: "waveform", page: .newTranscription)
+                        // Speak and read along (LTR-125).
+                        workspaceRow("Live", symbol: "text.bubble", page: .live)
 
                         // Inputs waiting for their language, then the jobs (LTR-106).
                         if !jobs.isEmpty || !queue.pending.isEmpty {
@@ -148,7 +148,7 @@ struct WorkspaceSidebar: View {
                     .coordinateSpace(.named(SidebarPill.space))
                     .environment(\.sidebarMenuPoint, menuPoint)
                     // Empty space, down to the footer, has the container's menu. Behind the
-                    // rows, so a row without a menu (Transcribe) does not show it.
+                    // rows, so a row without a menu (Transcribe, Live) does not show it.
                     .frame(minHeight: viewport.size.height, alignment: .top)
                     .background { Color.clear.contentShape(Rectangle()).contextMenu { containerMenu } }
                 }
@@ -181,6 +181,11 @@ struct WorkspaceSidebar: View {
         .onChange(of: expandedFolders) { _, folders in
             UserDefaults.standard.set(folders.sorted(), forKey: Self.expandedFoldersKey)
         }
+    }
+
+    private func workspaceRow(_ title: String, symbol: String, page: SidebarSelection) -> some View {
+        WorkspaceRow(title: title, symbol: symbol, isActive: selection == page, isRecording: recordingPage == page) { select(page) }
+            .id(page)
     }
 
     // The section's action at the trailing edge, quiet like the header (LTR-96).
@@ -625,8 +630,10 @@ struct SidebarDisclosureHeader<Title: View>: View {
     }
 }
 
-// Transcribe as a calm navigation item (LTR-96). It has no menu.
-private struct TranscribeRow: View {
+// Transcribe and Live as calm navigation items (LTR-96, LTR-125). They have no menu.
+private struct WorkspaceRow: View {
+    let title: String
+    let symbol: String
     let isActive: Bool
     let isRecording: Bool
     let select: () -> Void
@@ -634,10 +641,10 @@ private struct TranscribeRow: View {
     var body: some View {
         HStack(spacing: 6) {
             Label {
-                Text("Transcribe")
+                Text(title)
                     .fontWeight(isActive ? .semibold : .regular)
             } icon: {
-                Image(systemName: "waveform")
+                Image(systemName: symbol)
                     .foregroundStyle(Color.accentColor)
             }
             Spacer(minLength: 0)
