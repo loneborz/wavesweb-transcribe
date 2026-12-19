@@ -26,7 +26,7 @@ STEPS = ["record", "review", "read", "note"]
 FILES = {"record": "hero-record", "review": "hero-review", "read": "hero-transcript", "note": "hero-note"}
 
 # The window: the app's smallest width, and the least height at which every step is calm.
-WIDTH, HEIGHT = 830, 520
+WIDTH, HEIGHT = 832, 520
 
 # The story. "me" is the microphone, "them" the call in Safari.
 TITLE, CREATED, LENGTH = "Project Kickoff", "2026-12-07T10:30:00+01:00", 140.3
@@ -71,18 +71,17 @@ LINES = [
 NOTES = [("Decisions", ["Five pages in phase one", "Online shop in phase two", "Live before March 2", "10% of the budget in reserve"]),
          ("Follow-ups", ["Proposal by Thursday", "Texts and photos by January 8 (Priya)", "Designs to sales, end of January", "Check-in on Tuesdays at 10"])]
 
-# (folder or None for Recent, title, created, seconds, pinned)
+# (folder or None for Recent, title, created, seconds, pinned). Three folders: a fourth is cut off by the footer.
 OTHERS = [
     # Pinned, and not in a folder: beside a folder's name the 190 pt sidebar cuts off the length.
-    (None, "Client Interview — Maya", "2026-12-03T14:00:00+01:00", 3252, True),
+    (None, "Interview with Maya", "2026-12-03T14:00:00+01:00", 3252, True),
     ("Interviews", "Portrait of a Baker", "2026-11-26T10:00:00+01:00", 2710, False),
     (None, "Morning Walk Notes", "2026-12-07T07:45:00+01:00", 252, False),
     ("Meetings", "Budget Review", "2026-12-02T09:00:00+01:00", 1930, False),
     ("Lectures", "Introduction to Economics", "2026-12-01T13:15:00+01:00", 4815, False),
-    ("Voice Notes", "Ideas for the Weekend", "2026-11-28T18:20:00+01:00", 95, False),
 ]
 ICONS = {"Meetings": ("person.2.fill", "wine"), "Interviews": ("quote.bubble.fill", "slate"),
-         "Lectures": ("graduationcap.fill", "ochre"), "Voice Notes": ("mic.fill", "sage")}
+         "Lectures": ("graduationcap.fill", "ochre")}
 
 ENGINE = "openai_whisper-large-v3-v20240930_turbo"
 RATE, LEVEL_INTERVAL = 22050, 0.055
