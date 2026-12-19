@@ -684,6 +684,7 @@ struct TranscriptReviewView: View {
             if player.itemID != item.id || player.phase == .loading { await prepareAudio(for: loaded) }
             return
         }
+        notes.open(NotesFile.url(for: item), transcript: number)
         phase = .loading
         loadedFile = nil
         updateMatches()

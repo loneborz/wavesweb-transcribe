@@ -170,9 +170,11 @@ private struct ProcessingRow: View {
 
 // How a job is named and described in the Queue and its Transcribing view.
 extension TranscriptionJob {
-    // A recording by its entry's name, without ".m4a"; a file by its own name.
+    // A transcript made again by its title, a recording by its entry's name, without
+    // ".m4a"; a file by its own name.
     var title: String {
-        recording != nil ? (displayName as NSString).deletingPathExtension : displayName
+        if let replacing { return replacing.item.title }
+        return recording != nil ? (displayName as NSString).deletingPathExtension : displayName
     }
 
     var languageTitle: String {

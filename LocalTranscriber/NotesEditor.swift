@@ -25,7 +25,11 @@ final class NotesEditor {
     // Called when another transcript is shown, or this one was renamed or moved. `transcript`
     // is the Markdown file's identity on disk, which a rename or move keeps.
     func open(_ newURL: URL, transcript newTranscript: UInt64?) {
-        guard newURL != url else { return }
+        guard newURL != url else {
+            // The transcript was made again in place (LTR-120): the same notes, a new file.
+            transcript = newTranscript
+            return
+        }
         // The notes moved along: the text, the cursor and undo stay as they are, and edits
         // not saved yet belong at the new place.
         if let newTranscript, newTranscript == transcript {

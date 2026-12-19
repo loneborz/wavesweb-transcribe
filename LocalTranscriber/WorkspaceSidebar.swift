@@ -10,6 +10,8 @@ enum LibraryRequest {
     // `nil` moves the entry out of its folder, to the top level.
     case move(LibraryTranscript, to: LibraryFolder?)
     case newFolder(moving: LibraryTranscript?)
+    // Make the transcript again from its recording (LTR-120).
+    case retranscribe(LibraryTranscript)
     case trash(LibraryTranscript)
     case renameFolder(LibraryFolder)
     case editFolderIcon(LibraryFolder)
@@ -28,10 +30,13 @@ struct LibraryCommands: Equatable {
     var selected: LibraryTranscript?
     var folder: LibraryFolder?
     var canCreateFolder: Bool
+    // The transcript, or one in the folder, is being made again: it stays where it is.
+    var isBusy: Bool
     var request: (LibraryRequest) -> Void
 
     static func == (a: Self, b: Self) -> Bool {
-        a.window == b.window && a.selected == b.selected && a.folder == b.folder && a.canCreateFolder == b.canCreateFolder
+        a.window == b.window && a.selected == b.selected && a.folder == b.folder
+            && a.canCreateFolder == b.canCreateFolder && a.isBusy == b.isBusy
     }
 }
 
@@ -421,18 +426,23 @@ struct WorkspaceSidebar: View {
 
     @ViewBuilder
     private func folderMenu(_ folder: LibraryFolder) -> some View {
+        let isBusy = queue.isRetranscribing(folder.id)
         Button("Rename…") { onRequest(.renameFolder(folder)) }
+            .disabled(isBusy)
         Button("Edit Icon…") { onRequest(.editFolderIcon(folder)) }
         Divider()
         RevealButton(url: folder.url)
         Divider()
         Button("Move to Trash…", role: .destructive) { onRequest(.trashFolder(folder)) }
+            .disabled(isBusy)
     }
 
     @ViewBuilder
     private func entryMenu(_ item: LibraryTranscript) -> some View {
+        let isBusy = queue.isRetranscribing(item.id)
         if item.isManaged {
             Button("Rename…") { onRequest(.rename(item)) }
+                .disabled(isBusy)
             Button(item.isPinned ? "Unpin" : "Pin") { onRequest(.togglePin(item)) }
             Button(item.isArchived ? "Unarchive" : "Archive") { onRequest(.toggleArchive(item)) }
             Menu("Move to") {
@@ -445,12 +455,19 @@ struct WorkspaceSidebar: View {
                 Divider()
                 Button("New Folder…") { onRequest(.newFolder(moving: item)) }
             }
+            .disabled(isBusy)
             Divider()
+            if item.recordingURL != nil {
+                Button("Re-transcribe…") { onRequest(.retranscribe(item)) }
+                    .disabled(isBusy)
+                Divider()
+            }
         }
         RevealButton(url: item.markdownURL)
         if item.isManaged {
             Divider()
             Button("Move to Trash…", role: .destructive) { onRequest(.trash(item)) }
+                .disabled(isBusy)
         }
     }
 

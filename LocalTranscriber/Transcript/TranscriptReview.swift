@@ -121,11 +121,16 @@ nonisolated struct TranscriptReview: Equatable, Sendable {
         guard lines.contains(where: { $0.start != nil }) else { return (.noUsableTiming, []) }
 
         // Same words in the same order, whatever the whitespace.
-        let reviewText = lines.map(\.text).joined().filter { !$0.isWhitespace }
         let markdownText = blocks.map(\.text).joined().filter { !$0.isWhitespace }
-        guard reviewText == markdownText else { return (.textMismatch, []) }
+        func spellsMarkdown(_ lines: [ReviewLine]) -> Bool {
+            lines.map(\.text).joined().filter { !$0.isWhitespace } == markdownText
+        }
+        if spellsMarkdown(lines) { return (.valid, lines) }
 
-        return (.valid, lines)
+        // The Markdown has a closing mark once that the recognizer sent twice (LTR-127). Tried
+        // second: Markdown saved up to 0.11.0 has both.
+        let single = ReviewLines.group(decoded.recognition.withoutRepeatedMarks, duration: decoded.durationSeconds)
+        return spellsMarkdown(single) ? (.valid, single) : (.textMismatch, [])
     }
 
     // Lowercase hex, as the sidecar stores it.

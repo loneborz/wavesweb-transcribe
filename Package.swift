@@ -29,7 +29,7 @@ let package = Package(
                 "SettingsView.swift", "Theme.swift", "TranscriptReviewView.swift",
                 "TranscriptionService.swift", "ModelDeveloperMenu.swift", "WhisperTranscriptionService.swift", "CohereTranscriptionService.swift",
                 "WorkspaceSidebar.swift", "FolderIconSheet.swift", "NotesEditor.swift", "StagingView.swift", "DemoScene.swift",
-                "LiveSession.swift", "LiveView.swift", "RecordingTitler.swift",
+                "LiveSession.swift", "LiveView.swift", "RecordingTitler.swift", "RetranscribeSheet.swift",
             ],
             sources: ["Transcript", "ModelStore.swift", "WhisperLocalTokenizer.swift", "WaveformLoader.swift", "AudioTrackWriter.swift", "LiveAudioFeed.swift"],
             // Same as the app target (SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor).

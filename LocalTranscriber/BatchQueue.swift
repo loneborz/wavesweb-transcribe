@@ -1,3 +1,4 @@
+import AVFoundation
 import Foundation
 import Observation
 import os
@@ -43,6 +44,8 @@ final class TranscriptionJob: Identifiable {
     // Set for a recording: the entry folder that already holds its audio, and
     // when the recording started (the entry's creation time).
     var recording: (folder: URL, startedAt: Date)?
+    // Set when this job makes a saved transcript again, in place (LTR-120).
+    var replacing: Retranscription.Target?
     // When processing began (elapsed time is shown from this).
     var startedAt: Date?
     // How far into the audio the recognizer has delivered results (nil until the
@@ -101,7 +104,7 @@ final class TranscriptionJob: Identifiable {
     func markdown(for transcript: Transcript) -> String {
         let body = TranscriptMarkdownRenderer.render(transcript)
         guard exportedWithFrontmatter else { return body }
-        return TranscriptMarkdownRenderer.frontmatter(for: transcript, recorded: recording?.startedAt) + body
+        return TranscriptMarkdownRenderer.frontmatter(for: transcript, recorded: recording?.startedAt ?? replacing?.item.createdAt) + body
     }
 
     var canRetry: Bool { status.canRetry }
@@ -238,6 +241,29 @@ final class BatchQueue {
         return job
     }
 
+    // Makes a saved transcript again from its own recording (LTR-120), with the engine and
+    // language chosen for this run only: neither Settings nor the recent languages change.
+    // Nil, with nothing changed, when it is already under way or the engine lacks its model.
+    func retranscribe(
+        _ item: LibraryTranscript, engine: TranscriptionEngine, language: TranscriptionLanguage, requester: UUID
+    ) -> TranscriptionJob? {
+        guard let audio = item.recordingURL, !isRetranscribing(item.id),
+              engine.canStartJob(modelInstalled: { ModelStore.store(for: $0)?.verifyInstalled() == true }) else { return nil }
+        titler.discard(item.id)
+        let job = TranscriptionJob(source: .file(audio), locale: language.locale, engine: engine)
+        job.replacing = Retranscription.Target(item)
+        job.requester = requester
+        jobs.append(job)
+        startRunner()
+        return job
+    }
+
+    // Whether this transcript, or one inside this folder, is being made again. Until that
+    // is done the app does not rename, move or trash it.
+    func isRetranscribing(_ id: String) -> Bool {
+        jobs.contains { !$0.isSettled && $0.replacing?.isAt(id) == true }
+    }
+
     // Removes a job that has not started, failed, or whose transcript was not saved
     // (the caller asks first: the unsaved transcript is lost). A running job cannot be dismissed.
     func dismiss(_ job: TranscriptionJob) {
@@ -306,6 +332,7 @@ final class BatchQueue {
 
         do {
             try Task.checkCancellation()
+            if let item = job.replacing?.item { try await checkRecording(mediaURL, of: item) }
             let transcript = try await transcribe(
                 mediaURL,
                 locale,
@@ -322,6 +349,8 @@ final class BatchQueue {
             )
             // Cancelled while the transcript was arriving: discard it, save nothing.
             try Task.checkCancellation()
+            // Never put nothing in the place of a transcript.
+            if job.replacing != nil, !transcript.hasWords { throw RetranscriptionError.noWords }
             job.state = .complete(transcript, processingDuration: startedAt.duration(to: clock.now))
             save(transcript, for: job, mediaURL: mediaURL)
             if job.savedTranscriptURL != nil { lastSaved = job }
@@ -343,6 +372,26 @@ final class BatchQueue {
         }
     }
 
+    // The file must still be the recording the transcript was made from, as for playback.
+    private func checkRecording(_ audio: URL, of item: LibraryTranscript) async throws {
+        let length = try await AVURLAsset(url: audio).load(.duration).seconds
+        guard AudioResolution.durationsAgree(audio: length, transcript: item.header.duration) else {
+            throw RetranscriptionError.otherRecording(audio.lastPathComponent)
+        }
+    }
+
+    private enum RetranscriptionError: LocalizedError {
+        case noWords
+        case otherRecording(String)
+
+        var errorDescription: String? {
+            switch self {
+            case .noWords: "No words were recognized."
+            case .otherRecording(let name): "“\(name)” is not the recording this transcript was made from."
+            }
+        }
+    }
+
     // A failed save never fails the job: it stays Complete with its transcript
     // in memory, and the error is recorded for the manual Save fallback.
     private func save(_ transcript: Transcript, for job: TranscriptionJob, mediaURL: URL) {
@@ -350,6 +399,7 @@ final class BatchQueue {
         job.exportedWithFrontmatter = UserDefaults.standard.bool(forKey: Self.frontmatterKey)
 
         job.sidecarWarning = nil
+        if let target = job.replacing { return replace(target, with: transcript, for: job) }
         var metadataWarning: String?
 
         do {
@@ -375,6 +425,22 @@ final class BatchQueue {
             job.sidecarWarning = [saved.sidecarWarning, metadataWarning].compactMap { $0 }.joined(separator: "\n")
             if job.sidecarWarning?.isEmpty == true { job.sidecarWarning = nil }
             titler.name(job, transcript)
+        } catch {
+            job.saveError = error.localizedDescription
+        }
+    }
+
+    // In place of the transcript it was made again from (LTR-120). It keeps its title, so
+    // none is made. When this fails the old transcript is still there.
+    private func replace(_ target: Retranscription.Target, with transcript: Transcript, for job: TranscriptionJob) {
+        do {
+            let markdown = Data(job.markdown(for: transcript).utf8)
+            let sidecar = TranscriptSidecar(
+                recognition: transcript.recognition, transcriber: transcript.transcriber, locale: transcript.localeIdentifier,
+                duration: transcript.duration, markdownFileName: target.item.markdownURL.lastPathComponent, markdown: markdown)
+            try destination.replaceTranscript(target, markdown: markdown, sidecar: try sidecar.encoded())
+            job.savedTranscriptURL = target.item.markdownURL
+            job.saveError = nil
         } catch {
             job.saveError = error.localizedDescription
         }

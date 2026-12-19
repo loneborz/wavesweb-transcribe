@@ -1,7 +1,8 @@
 import Foundation
 
 // Everything the app does to the files of the library, as plain Foundation so it
-// is tested as it is. Nothing here rewrites a Markdown file or a timing sidecar:
+// is tested as it is. Nothing here rewrites a Markdown file or a timing sidecar (only
+// Retranscription.replace does, when the user asks for it):
 // writing a new entry creates files, every other operation only renames or moves
 // whole files and folders, or edits `entry.json`. Nothing deletes permanently.
 nonisolated enum LibraryOperations {

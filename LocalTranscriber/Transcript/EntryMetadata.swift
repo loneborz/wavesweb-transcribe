@@ -212,6 +212,7 @@ nonisolated enum LibraryError: LocalizedError, Equatable {
     case tooManyCollisions
     case folderHasOtherFiles(String)
     case notARecording(String)
+    case movedMeanwhile(String)
 
     var errorDescription: String? {
         switch self {
@@ -223,6 +224,7 @@ nonisolated enum LibraryError: LocalizedError, Equatable {
         case .metadataUnsupported: "The entry’s entry.json is from a newer version, so it was left as it is."
         case .folderHasOtherFiles(let name): "“\(name)” holds files that Wavesweb Transcribe didn’t create, so it wasn’t moved to the Trash."
         case .notARecording(let name): "“\(name)” is not a recording waiting for a transcript, so it wasn’t moved to the Trash."
+        case .movedMeanwhile(let name): "“\(name)” was moved or renamed outside the app meanwhile, so it wasn’t replaced."
         case .tooManyCollisions: "Too many items with this name already exist."
         case .missing(let name): "“\(name)” is no longer there. Refresh the library."
         }

@@ -58,8 +58,12 @@ struct ContentView: View {
     @FocusState private var isImportZoneFocused: Bool
     @State private var notice: String?
     @State private var folderSheet: FolderSheetRequest?
+    // The transcript the Re-transcribe sheet is about (LTR-120).
+    @State private var retranscribing: LibraryTranscript?
     @State private var library = LibraryStore()
     @State private var selection: SidebarSelection? = .newTranscription
+    // Transcribe or Live, whichever was shown last (LTR-127).
+    @State private var lastPage = SidebarSelection.newTranscription
     // A folder row the user selected (LTR-93). Only the sidebar shows it: `selection`
     // keeps what the detail pane shows, so browsing folders never closes a transcript.
     @State private var selectedFolder: LibraryFolder.ID?
@@ -169,7 +173,8 @@ struct ContentView: View {
         .focusedSceneValue(\.refreshTranscripts, WindowAction(window: windowID) { refreshLibrary() })
         .focusedSceneValue(\.libraryCommands, LibraryCommands(
             window: windowID, selected: highlightedFolder == nil ? selectedTranscript : nil, folder: highlightedFolder,
-            canCreateFolder: destination.isReady, request: handle))
+            canCreateFolder: destination.isReady,
+            isBusy: (highlightedFolder?.id ?? selectedTranscript?.id).map(queue.isRetranscribing) ?? false, request: handle))
         .modifier(LibraryPromptModifier(prompt: $prompt, text: $promptText, commit: commit))
         // New Folder and Edit Icon… (LTR-94): name, icon and tint in one sheet.
         .sheet(item: $folderSheet) { request in
@@ -177,6 +182,7 @@ struct ContentView: View {
                 finishFolderSheet(request, name: name, icon: icon)
             }
         }
+        .sheet(item: $retranscribing, content: retranscribeSheet)
         .modifier(LibraryNotifications(didChange: libraryDidChange, renamed: followRename))
         .onAppear {
             // Makes this window's work count in the app-wide guards (Settings, folder).
@@ -230,6 +236,7 @@ struct ContentView: View {
         }
         // A transcript is new until it is opened: opening it (and only that) clears the badge.
         .onChange(of: selection) { old, new in
+            lastPage = .lastPage(lastPage, showing: new)
             markOpened(new)
             // The app opened something (an automatic open, a vanished item): it is highlighted.
             // The same transcript at a new path or on another row leaves a folder highlighted.
@@ -240,8 +247,8 @@ struct ContentView: View {
         .onReceive(NotificationCenter.default.publisher(for: NSApplication.didBecomeActiveNotification)) { _ in
             refreshLibrary()
         }
-        // A selection that no longer exists (job joined to its library entry, item
-        // removed outside the app, folder changed) goes back to New Transcription.
+        // A selection that no longer exists (item removed outside the app, folder changed)
+        // goes back to the last page.
         .onChange(of: library.items) { selectionStillExists() }
         // Audio belongs to the open transcript only: any other selection silences it.
         .onChange(of: selection) { _, new in
@@ -288,6 +295,12 @@ struct ContentView: View {
     // MARK: library actions
 
     private func handle(_ request: LibraryRequest) {
+        // Keys and drags ask too; the menus are already disabled (LTR-120).
+        if let name = heldInPlace(request) {
+            prompt = .failure(title: "“\(name)” is being transcribed again",
+                              reason: "It can be renamed, moved or trashed once that is done. To do it now, cancel the job in the Queue first.")
+            return
+        }
         // The user decides about this transcript: a title still being made is dropped (LTR-126).
         switch request {
         case .rename(let item), .trash(let item), .move(let item, _), .newFolder(moving: let item?): queue.titler.discard(item.id)
@@ -301,6 +314,9 @@ struct ContentView: View {
             folderSheet = .new(moving: moving)
         case .editFolderIcon(let folder):
             folderSheet = .edit(folder)
+        case .retranscribe(let item):
+            queue.titler.discard(item.id)
+            retranscribing = item
         case .trash(let item):
             prompt = .trash(item)
         case .togglePin(let item):
@@ -330,6 +346,46 @@ struct ContentView: View {
         }
     }
 
+    // What would be renamed, moved or trashed while its transcript is being made again.
+    private func heldInPlace(_ request: LibraryRequest) -> String? {
+        switch request {
+        case .rename(let item), .trash(let item), .move(let item, _), .newFolder(moving: let item?):
+            queue.isRetranscribing(item.id) ? item.title : nil
+        case .renameFolder(let folder), .trashFolder(let folder):
+            queue.isRetranscribing(folder.id) ? folder.name : nil
+        default: nil
+        }
+    }
+
+    private func retranscribeSheet(_ item: LibraryTranscript) -> some View {
+        RetranscribeSheet(
+            item: item, preferred: engine,
+            languages: { engine in
+                let menu = languages(for: engine)
+                return menu.recent + menu.others
+            },
+            supports: supports,
+            openModels: {
+                settingsPage = .models
+                openSettings()
+            },
+            start: { retranscribe(item, with: $0, in: $1) })
+            .task { appleSpeechLanguages = await TranscriptionService.supportedLanguages() }
+    }
+
+    // The job opens in its Transcribing view, and the new transcript when it is done.
+    private func retranscribe(_ item: LibraryTranscript, with engine: TranscriptionEngine, in language: TranscriptionLanguage) {
+        attempt("Couldn’t re-transcribe “\(item.title)”") {
+            // As it is now: another window may have moved it while the sheet was open.
+            guard let item = library.items.first(where: { $0.id == item.id }) else { throw LibraryError.missing(item.title) }
+            guard let job = queue.retranscribe(item, engine: engine, language: language, requester: windowID) else {
+                throw RetranscribeRefusal(engine: engine)
+            }
+            autoOpen.languageChosen()
+            selection = .job(job.id)
+        }
+    }
+
     // Keep Audio or Remove (LTR-72, LTR-91): the input is no longer offered. The card's
     // title and folder apply to the recording they were filled in for (LTR-105).
     private func discardPending(_ input: PendingInput) {
@@ -349,6 +405,7 @@ struct ContentView: View {
 
     // The library folder a job's transcript goes to, when it isn't the top level.
     private func folderName(of job: TranscriptionJob) -> String? {
+        if let item = job.replacing?.item { return item.group?.lastPathComponent }
         guard let parent = job.recording?.folder.deletingLastPathComponent(),
               parent.libraryKey != destination.readyFolder?.libraryKey else { return nil }
         return parent.lastPathComponent
@@ -367,7 +424,7 @@ struct ContentView: View {
             attempt("Couldn’t move “\(item.title)” to the Trash") {
                 try library.trash(item)
                 if player.itemID == item.id { player.stop() }
-                if selection?.transcriptID == item.id { showNewTranscription() }
+                if selection?.transcriptID == item.id { selection = lastPage }
             }
         case .renameFolder(let folder):
             attempt("Couldn’t rename the folder “\(folder.name)”") {
@@ -379,7 +436,7 @@ struct ContentView: View {
                 let inside = selection?.transcriptID?.hasPrefix(folder.url.libraryKey + "/") == true
                 try library.trashFolder(folder)
                 if selectedFolder == folder.id { selectedFolder = nil }
-                if inside { player.stop(); showNewTranscription() }
+                if inside { player.stop(); selection = lastPage }
             }
         case .folderNeedsReview(let folder, _):
             NSWorkspace.shared.activateFileViewerSelecting([folder.url])
@@ -544,6 +601,10 @@ struct ContentView: View {
                 if case .complete = job.state, job.savedTranscriptURL == nil {
                     prompt = .discardUnsaved(job)
                 } else {
+                    // Back to the transcript that is still there (LTR-120).
+                    if selection == .job(job.id), let item = job.replacing?.item, library.items.contains(where: { $0.id == item.id }) {
+                        selection = .transcript(item.id)
+                    }
                     queue.dismiss(job)
                 }
             },
@@ -563,7 +624,7 @@ struct ContentView: View {
             // Keep the highlight on a row that exists: a pinned entry that was unpinned
             // or archived leaves Pinned; a loose entry that was pinned leaves Recent.
             guard let item = library.items.first(where: { $0.id == id }) else {
-                selection = .newTranscription
+                selection = lastPage
                 return
             }
             let inPinned = item.isPinned && !item.isArchived
@@ -973,13 +1034,15 @@ struct ContentView: View {
     private func languages(for engine: TranscriptionEngine) -> (recent: [TranscriptionLanguage], others: [TranscriptionLanguage]) {
         TranscriptionLanguage.menu(
             enabled: TranscriptionLanguage.enabled(from: enabledLanguages), recent: queue.recentLanguages
-        ) { language in
-            switch engine {
-            // Empty until macOS has answered; a job checks its language again.
-            case .appleSpeech: appleSpeechLanguages.isEmpty || appleSpeechLanguages.contains(language)
-            case .whisper: WhisperTranscriptionService.supports(language)
-            case .cohereNano, .cohere: CohereTranscriptionService.supports(language)
-            }
+        ) { supports(engine, $0) }
+    }
+
+    private func supports(_ engine: TranscriptionEngine, _ language: TranscriptionLanguage) -> Bool {
+        switch engine {
+        // Empty until macOS has answered; a job checks its language again.
+        case .appleSpeech: appleSpeechLanguages.isEmpty || appleSpeechLanguages.contains(language)
+        case .whisper: WhisperTranscriptionService.supports(language)
+        case .cohereNano, .cohere: CohereTranscriptionService.supports(language)
         }
     }
 
