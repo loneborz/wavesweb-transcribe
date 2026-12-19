@@ -1,0 +1,10 @@
+Okay, let's start the weekly product review.
+The goal this week was to get the language choice ready for the beta.
+First the good news.
+Every file now asks which language is spoken before it starts, and the early feedback from the design team has been very positive.
+Second, the library.
+Transcripts can now be moved into folders, and the sidebar shows what it's still processing.
+One open question is the empty state.
+We agreed to keep it simple for now and look at it again next week.
+That's everything for the day.
+Thanks, everyone.
