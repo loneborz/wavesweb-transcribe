@@ -34,7 +34,7 @@ nonisolated enum AudioResolution {
         }
     }
 
-    private static func namedAudioURL(for item: LibraryTranscript) -> URL? {
+    static func namedAudioURL(for item: LibraryTranscript) -> URL? {
         let name = item.header.source
         guard isPlainFileName(name),
               supportedExtensions.contains((name as NSString).pathExtension.lowercased()) else { return nil }

@@ -199,6 +199,16 @@ final class OutputDestination {
         return try SidecarFile.write(data, besides: markdownURL)
     }
 
+    // Replaces a saved transcript with one made again from its recording (LTR-120).
+    func replaceTranscript(_ target: Retranscription.Target, markdown: Data, sidecar: Data) throws {
+        guard case .ready(let folder) = status else { throw OutputError.notConfigured }
+
+        let didStart = folder.startAccessingSecurityScopedResource()
+        defer { if didStart { folder.stopAccessingSecurityScopedResource() } }
+
+        try Retranscription.replace(target, markdown: markdown, sidecar: sidecar)
+    }
+
     // Moves a finished recording out of app-local staging into a new entry
     // folder of its own, where its transcript is added later. Returns the audio.
     // Into `chosen` (an organization folder) while it exists, else the top level (LTR-105).

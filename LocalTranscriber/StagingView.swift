@@ -246,12 +246,15 @@ struct TranscribingView: View {
                 .foregroundStyle(.secondary)
             case .failed(let stage, let reason):
                 message("\(stage.failureTitle): \(reason)", color: .red)
+                if job.replacing != nil { message("The current transcript is unchanged.", color: .secondary) }
             case .cancelled:
-                message("Nothing was saved; Retry starts again from the beginning.", color: .secondary)
+                message(job.replacing == nil ? "Nothing was saved; Retry starts again from the beginning."
+                    : "The current transcript is unchanged; Retry starts again from the beginning.", color: .secondary)
             case .complete(let transcript, let processingDuration):
                 message(MetricsFormat.completion(for: transcript, processingDuration: processingDuration), color: .secondary)
                 if job.savedTranscriptURL == nil, let saveError = job.saveError {
                     message("Not saved: \(saveError)", color: .red)
+                    if job.replacing != nil { message("The current transcript is unchanged.", color: .secondary) }
                 }
                 if let warning = job.sidecarWarning {
                     message(warning, color: .orange)

@@ -47,12 +47,17 @@ nonisolated enum TranscriptionEngine: String, Sendable, CaseIterable, Identifiab
     // The name a transcript header's Transcriber line is shown with (LTR-101): the
     // engine's own title for a known recognizer, else the recorded text as it is.
     static func displayName(forTranscriber recorded: String) -> String {
+        engine(forTranscriber: recorded)?.title ?? recorded
+    }
+
+    // The engine behind a transcript header's Transcriber line; nil when it is not known.
+    static func engine(forTranscriber recorded: String) -> TranscriptionEngine? {
         switch TranscriptTranscriber(rawValue: recorded) {
-        case .whisperLargeV3Turbo?: TranscriptionEngine.whisper.title
-        case .cohereTranscribe2Nano?: TranscriptionEngine.cohereNano.title
-        case .cohereTranscribe2?: TranscriptionEngine.cohere.title
-        case .speechTranscriber?, .dictationTranscriber?: TranscriptionEngine.appleSpeech.title
-        case nil: recorded
+        case .whisperLargeV3Turbo?: .whisper
+        case .cohereTranscribe2Nano?: .cohereNano
+        case .cohereTranscribe2?: .cohere
+        case .speechTranscriber?, .dictationTranscriber?: .appleSpeech
+        case nil: nil
         }
     }
 

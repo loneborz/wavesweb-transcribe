@@ -30,6 +30,8 @@ struct Transcript: Sendable {
     // Markdown is rendered from `segments` only.
     var recognition = TimedRecognition()
 
+    var hasWords: Bool { segments.contains { $0.text.contains { $0.isLetter || $0.isNumber } } }
+
     var characterCount: Int {
         segments.reduce(0) { $0 + $1.text.count }
     }

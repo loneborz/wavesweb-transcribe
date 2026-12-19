@@ -96,15 +96,19 @@ import SwiftUI
             CommandMenu("Transcript") {
                 let item = library?.selected.flatMap { $0.isManaged ? $0 : nil }
                 let folder = library?.folder
+                let isBusy = library?.isBusy == true
                 Button("Rename…") {
                     item.map { library?.request(.rename($0)) }
                     folder.map { library?.request(.renameFolder($0)) }
                 }
-                .disabled(item == nil && folder == nil)
+                .disabled(item == nil && folder == nil || isBusy)
                 Button(item?.isPinned == true ? "Unpin" : "Pin") { item.map { library?.request(.togglePin($0)) } }
                     .disabled(item == nil)
                 Button(item?.isArchived == true ? "Unarchive" : "Archive") { item.map { library?.request(.toggleArchive($0)) } }
                     .disabled(item == nil)
+                Divider()
+                Button("Re-transcribe…") { item.map { library?.request(.retranscribe($0)) } }
+                    .disabled(item?.recordingURL == nil || isBusy)
                 Divider()
                 Button("New Folder…") { library?.request(.newFolder(moving: nil)) }
                     .keyboardShortcut("n", modifiers: [.command, .shift])
@@ -115,7 +119,7 @@ import SwiftUI
                     folder.map { library?.request(.trashFolder($0)) }
                 }
                 .keyboardShortcut(.delete, modifiers: .command)
-                .disabled(item == nil && folder == nil)
+                .disabled(item == nil && folder == nil || isBusy)
             }
 
             #if DEBUG

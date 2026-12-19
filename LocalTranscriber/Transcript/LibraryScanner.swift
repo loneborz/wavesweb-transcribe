@@ -36,6 +36,8 @@ nonisolated struct LibraryTranscript: Identifiable, Equatable, Sendable {
     var group: URL? = nil
     // What `entry.json` said (entries only).
     var metadata: EntryMetadata.State = .missing
+    // The audio its Source line names is in the entry folder (entries only).
+    var hasRecording = false
 
     var id: String { markdownURL.libraryKey }
 
@@ -52,6 +54,12 @@ nonisolated struct LibraryTranscript: Identifiable, Equatable, Sendable {
 
     // Beside the Markdown, named after it (see SidecarFile).
     var sidecarURL: URL { SidecarFile.url(besides: markdownURL) }
+
+    // The recording this transcript can be made from again (LTR-120). Like playback, only
+    // with a known length to check the audio against.
+    var recordingURL: URL? {
+        hasRecording && header.duration != nil ? AudioResolution.namedAudioURL(for: self) : nil
+    }
 
     // Only managed entries can be renamed, pinned, archived, moved or deleted.
     var isManaged: Bool { kind == .entry }
@@ -211,7 +219,10 @@ nonisolated enum LibraryScanner {
         func entry(_ name: String, kind: LibraryTranscript.Kind) -> LibraryTranscript? {
             guard names.contains(name), var found = item(at: folder.appendingPathComponent(name), kind: kind) else { return nil }
             found.group = group
-            if kind == .entry { found.metadata = EntryMetadata.read(in: folder) }
+            if kind == .entry {
+                found.metadata = EntryMetadata.read(in: folder)
+                found.hasRecording = AudioResolution.namedAudioURL(for: found).map { names.contains($0.lastPathComponent) } ?? false
+            }
             return found
         }
 
