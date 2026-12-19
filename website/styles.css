@@ -370,13 +370,13 @@ body:has(.hero) h2 { font-size: clamp(2.15rem, 3.1vw, 2.9rem); line-height: 0.98
 }
 .reqs li:not(:last-child)::after { content: "\00b7"; margin: 0 0.65em; }
 
-/* The app's window: 830 x 520 points, captured at 2x and never shown larger, so
+/* The app's window: 832 x 520 points, captured at 2x and never shown larger, so
    on a Retina display each of its pixels is one of the screen's. The frame holds
    the corners, the hairline and the shadow; the captures fade inside it, so the
    shadow never pulses. Its colour is the app's paper, under the corners' edge. */
 .shot {
-  max-width: 830px;
-  aspect-ratio: 830 / 520;
+  max-width: 832px;
+  aspect-ratio: 832 / 520;
   overflow: hidden;
   border-radius: 2.29% / 3.65%;   /* 19 points, macOS's own corner */
   background: #eae5dc;
@@ -454,7 +454,7 @@ body:has(.hero) h2 { font-size: clamp(2.15rem, 3.1vw, 2.9rem); line-height: 0.98
 
 @media (min-width: 1100px) {
   .hero { padding-top: clamp(3.75rem, 8svh, 7rem); }
-  .walk { grid-template-columns: clamp(17rem, 100% - 830px - 1.25rem, 24rem) minmax(0, 830px); justify-content: center; gap: 0.9rem 1.25rem; margin-top: clamp(1.75rem, 4svh, 3.25rem); }
+  .walk { grid-template-columns: clamp(17rem, 100% - 832px - 1.25rem, 24rem) minmax(0, 832px); justify-content: center; gap: 0.9rem 1.25rem; margin-top: clamp(1.75rem, 4svh, 3.25rem); }
   .walk-rail { gap: 0.25rem; }   /* four rows share the window's height */
   .walk-rail button { padding-block: 0.5rem; }
   .walk .reqs { grid-column: 2; margin-top: 0; font-size: 0.8rem; }
@@ -470,11 +470,11 @@ body:has(.hero) h2 { font-size: clamp(2.15rem, 3.1vw, 2.9rem); line-height: 0.98
   .walk .steps { order: -1; }
 }
 @media (min-width: 700px) and (max-width: 1099px) {
-  .walk-rail { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.5rem; width: 100%; max-width: 830px; margin: 0.75rem auto 0; }
+  .walk-rail { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.5rem; width: 100%; max-width: 832px; margin: 0.75rem auto 0; }
   .walk-rail button { justify-content: start; padding: 1rem; }
   .walk-copy { font-size: 0.9rem; }
 }
-/* Phones: the main pane only (the sidebar is 190 of 830 points), so the
+/* Phones: the main pane only (the sidebar is 192 of 832 points), so the
    interface reads a third larger; then the steps. */
 @media (max-width: 699px) {
   .shot { aspect-ratio: 640 / 520; border-radius: 2.97% / 3.65%; box-shadow: 0 0 0 1px rgba(45, 32, 35, 0.15), 0 10px 24px -8px rgba(45, 32, 35, 0.18); }
@@ -796,10 +796,10 @@ body:has(.hero, .cases) .close h2 { font-size: clamp(1.65rem, 2.35vw, 2.15rem); 
     border-radius: 0;
     box-shadow: none;
   }
-  /* Rows of four, three and three, whatever the width. */
+  /* Two rows of four short names, then three of three, whatever the width. */
   .pills { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 0.4rem; max-width: 27rem; }
   .pills li { grid-column: span 4; padding-inline: 0; text-align: center; }
-  .pills li:nth-child(-n+4) { grid-column: span 3; }
+  .pills li:nth-child(-n+8) { grid-column: span 3; }
 
   .perk-list li { padding: 1rem; }
   .perk-pic { height: 5rem; margin-bottom: 1rem; }
