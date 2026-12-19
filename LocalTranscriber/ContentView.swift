@@ -60,6 +60,8 @@ struct ContentView: View {
     @State private var folderSheet: FolderSheetRequest?
     @State private var library = LibraryStore()
     @State private var selection: SidebarSelection? = .newTranscription
+    // Transcribe or Live, whichever was shown last (LTR-127).
+    @State private var lastPage = SidebarSelection.newTranscription
     // A folder row the user selected (LTR-93). Only the sidebar shows it: `selection`
     // keeps what the detail pane shows, so browsing folders never closes a transcript.
     @State private var selectedFolder: LibraryFolder.ID?
@@ -230,6 +232,7 @@ struct ContentView: View {
         }
         // A transcript is new until it is opened: opening it (and only that) clears the badge.
         .onChange(of: selection) { old, new in
+            lastPage = .lastPage(lastPage, showing: new)
             markOpened(new)
             // The app opened something (an automatic open, a vanished item): it is highlighted.
             // The same transcript at a new path or on another row leaves a folder highlighted.
@@ -240,8 +243,8 @@ struct ContentView: View {
         .onReceive(NotificationCenter.default.publisher(for: NSApplication.didBecomeActiveNotification)) { _ in
             refreshLibrary()
         }
-        // A selection that no longer exists (job joined to its library entry, item
-        // removed outside the app, folder changed) goes back to New Transcription.
+        // A selection that no longer exists (item removed outside the app, folder changed)
+        // goes back to the last page.
         .onChange(of: library.items) { selectionStillExists() }
         // Audio belongs to the open transcript only: any other selection silences it.
         .onChange(of: selection) { _, new in
@@ -367,7 +370,7 @@ struct ContentView: View {
             attempt("Couldn’t move “\(item.title)” to the Trash") {
                 try library.trash(item)
                 if player.itemID == item.id { player.stop() }
-                if selection?.transcriptID == item.id { showNewTranscription() }
+                if selection?.transcriptID == item.id { selection = lastPage }
             }
         case .renameFolder(let folder):
             attempt("Couldn’t rename the folder “\(folder.name)”") {
@@ -379,7 +382,7 @@ struct ContentView: View {
                 let inside = selection?.transcriptID?.hasPrefix(folder.url.libraryKey + "/") == true
                 try library.trashFolder(folder)
                 if selectedFolder == folder.id { selectedFolder = nil }
-                if inside { player.stop(); showNewTranscription() }
+                if inside { player.stop(); selection = lastPage }
             }
         case .folderNeedsReview(let folder, _):
             NSWorkspace.shared.activateFileViewerSelecting([folder.url])
@@ -563,7 +566,7 @@ struct ContentView: View {
             // Keep the highlight on a row that exists: a pinned entry that was unpinned
             // or archived leaves Pinned; a loose entry that was pinned leaves Recent.
             guard let item = library.items.first(where: { $0.id == id }) else {
-                selection = .newTranscription
+                selection = lastPage
                 return
             }
             let inPinned = item.isPinned && !item.isArchived

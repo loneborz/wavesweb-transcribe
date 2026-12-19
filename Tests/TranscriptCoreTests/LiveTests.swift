@@ -249,6 +249,59 @@ final class LiveTranscriptTests: ManagedLibraryCase {
         XCTAssertEqual(transcript.recognition.results.count, 4, "the raw results stay as they came")
     }
 
+    // Saves what Apple Speech sent, result by result, as Stop does, and classifies it as Review does.
+    private func review(_ results: [[String]], markdown edit: (String) -> String = { $0 }) throws -> (markdown: String, state: SidecarState, lines: [String]) {
+        var live = LiveTranscript()
+        for (index, units) in results.enumerated() {
+            let start = Double(index) * 2
+            live.settle(
+                TranscriptSegment(startTime: start, endTime: start + 2, text: units.joined()),
+                RecognitionResult(start: start, end: start + 2, units: units.map { text in
+                    let kind = RecognitionUnit.classify(text)
+                    return RecognitionUnit(text: text, kind: kind, start: kind == .word ? start : nil, end: kind == .word ? start + 1 : nil)
+                }))
+        }
+        let transcript = live.transcript(audio: folder, localeIdentifier: "nl-NL", transcriber: .dictationTranscriber, duration: 60)
+        let markdown = edit(TranscriptMarkdownRenderer.render(transcript))
+        let sidecar = TranscriptSidecar(recognition: transcript.recognition, transcriber: .dictationTranscriber, locale: "nl-NL",
+                                        duration: 60, markdownFileName: "x.md", markdown: Data(markdown.utf8))
+        let blocks = try XCTUnwrap(TranscriptMarkdown.parse(markdown)).blocks
+        let (state, lines) = TranscriptReview.classify(markdown: Data(markdown.utf8), blocks: blocks, sidecar: try sidecar.encoded())
+        return (blocks.map(\.text).joined(separator: "|"), state, lines.map(\.text))
+    }
+
+    // LTR-127: the timing data kept both marks, so Review dropped every timestamp.
+    func testAClosingMarkSentTwiceShowsOnceWithExactTimes() throws {
+        for results in [
+            [["Dat", " was"], ["."], [".", " En", " nu"]],
+            [["Dat", " was"], ["."], ["."], [" En", " nu"]],
+            [["Dat", " was."], [".", " En", " nu"]],
+            [["Dat", " was"], ["..", " En", " nu"]],
+            [["Dat", " was"], [".", ".", " En", " nu"]],
+            [["Dat", " was"], [" ", "..", " En", " nu"]],
+        ] {
+            let review = try review(results)
+            XCTAssertEqual(review.markdown, "Dat was. En nu", "\(results)")
+            XCTAssertEqual(review.state, .valid, "\(results)")
+            XCTAssertEqual(review.lines, ["Dat was.", "En nu"], "\(results)")
+        }
+    }
+
+    func testAnEllipsisAndDifferentMarksStay() throws {
+        for (mark, text) in [("...", "Dat was... En nu"), ("…", "Dat was… En nu"), ("?!", "Dat was?! En nu")] {
+            let review = try review([["Dat", " was"], [mark, " En", " nu"]])
+            XCTAssertEqual(review.markdown, text)
+            XCTAssertEqual(review.state, .valid)
+        }
+    }
+
+    // Up to 0.11.0 the Markdown got both marks; such a transcript keeps its times.
+    func testMarkdownSavedWithBothMarksKeepsItsTimes() throws {
+        let review = try review([["Dat", " was"], ["."], [".", " En", " nu"]]) { $0.replacingOccurrences(of: "was.", with: "was..") }
+        XCTAssertEqual(review.state, .valid)
+        XCTAssertEqual(review.lines, ["Dat was..", "En nu"])
+    }
+
     // What Stop does: the recording with its bookmarks, then the live text beside it.
     func testStopSavesMarkdownTimingAudioAndBookmarksTogether() throws {
         let staging = folder.appendingPathComponent("staging", isDirectory: true)

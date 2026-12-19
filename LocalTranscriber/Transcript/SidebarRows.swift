@@ -24,6 +24,12 @@ nonisolated enum SidebarSelection: Hashable {
         }
     }
 
+    // Where the window returns when the open transcript is gone (LTR-127): the page, Transcribe
+    // or Live, that was shown last.
+    static func lastPage(_ last: SidebarSelection, showing new: SidebarSelection?) -> SidebarSelection {
+        new == .newTranscription || new == .live ? new! : last
+    }
+
     // The same kind of row for another transcript (after a rename or move).
     func replacingTranscript(with id: LibraryTranscript.ID) -> SidebarSelection {
         if case .pinned = self { .pinned(id) } else { .transcript(id) }

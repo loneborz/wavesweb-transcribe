@@ -83,4 +83,15 @@ final class SidebarRowsTests: ManagedLibraryCase {
         XCTAssertNil(rows.action(for: .escape, highlighted: inside, open: inside))
         XCTAssertNil(rows.action(for: .escape, highlighted: .newTranscription, open: .newTranscription))
     }
+
+    // LTR-127: deleting the open transcript returns to the page the user came from.
+    func testTheLastPageIsTranscribeOrLiveWhicheverWasShownLast() {
+        func last(_ shown: [SidebarSelection?]) -> SidebarSelection {
+            shown.reduce(.newTranscription) { .lastPage($0, showing: $1) }
+        }
+        XCTAssertEqual(last([]), .newTranscription)
+        XCTAssertEqual(last([.live, .transcript("/a"), .transcript("/renamed"), .pinned("/b")]), .live)
+        XCTAssertEqual(last([.live, .newTranscription, .transcript("/a")]), .newTranscription)
+        XCTAssertEqual(last([.live, .pending(UUID()), .job(UUID()), nil]), .live)
+    }
 }
