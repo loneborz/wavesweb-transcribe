@@ -22,6 +22,11 @@ nonisolated struct ReviewAutoOpen {
         if isArmed { target = transcript }
     }
 
+    // The app named the transcript before it was opened (LTR-126).
+    mutating func renamed(from old: URL, to new: URL) {
+        if target?.libraryKey == old.libraryKey { target = new }
+    }
+
     // The transcript to open now, if any. A failed-only request leaves nothing to open.
     mutating func transcriptToOpen(isQuiet: Bool, isListed: (URL) -> Bool) -> URL? {
         guard isArmed, isQuiet, let target, isListed(target) else { return nil }

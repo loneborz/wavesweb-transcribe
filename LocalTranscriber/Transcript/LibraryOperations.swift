@@ -322,6 +322,20 @@ nonisolated enum LibraryOperations {
         return renamed
     }
 
+    // A name the app chose itself (LTR-126): when it is taken it becomes "<name> 2",
+    // "<name> 3", … instead of being refused.
+    static func renameAutomatically(_ item: LibraryTranscript, to raw: String) throws -> LibraryTranscript {
+        let name = EntryName.sanitized(raw, fallback: item.title)
+        for attempt in 1...9999 {
+            do {
+                return try rename(item, to: attempt == 1 ? name : "\(name) \(attempt)")
+            } catch LibraryError.nameTaken {
+                continue
+            }
+        }
+        throw LibraryError.tooManyCollisions
+    }
+
     // Moves the whole entry folder into the top level (`root`) or into an
     // organization folder directly below it. Nothing inside it changes.
     static func move(_ item: LibraryTranscript, to destination: URL, root: URL) throws -> LibraryTranscript {

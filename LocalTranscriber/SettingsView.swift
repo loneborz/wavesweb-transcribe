@@ -41,8 +41,11 @@ struct SettingsView: View {
 private struct GeneralSettings: View {
     @AppStorage(AppAppearance.key) private var appearance = AppAppearance.system
     @AppStorage(LiveLevel.preferenceKey) private var showsLiveWaveform = true
+    @AppStorage(SmartTitle.preferenceKey) private var namesRecordings = true
 
     var body: some View {
+        // Read here, so the page follows Apple Intelligence being turned on or off.
+        let titles = RecordingTitler.availability
         VStack(spacing: 12) {
             SettingsCard {
                 SettingRow(symbol: "circle.lefthalf.filled", title: "Appearance", labelsControl: true) {
@@ -63,6 +66,26 @@ private struct GeneralSettings: View {
                         .toggleStyle(.switch)
                         .labelsHidden()
                         .controlSize(.small)
+                }
+            }
+
+            // Smart titles (LTR-126). Read when a recording is saved, so it never needs a lock.
+            if titles != .unsupported {
+                SettingsCard {
+                    let title = "Name Recordings Automatically"
+                    SettingRow(symbol: "character.cursor.ibeam", title: title, labelsControl: true) {
+                        if case .unavailable(let reason) = titles {
+                            Text(reason)
+                        } else {
+                            Text("New Dutch and English recordings get a short title, made on this Mac.")
+                        }
+                    } trailing: {
+                        Toggle(title, isOn: $namesRecordings)
+                            .toggleStyle(.switch)
+                            .labelsHidden()
+                            .controlSize(.small)
+                    }
+                    .disabled(titles != .available)
                 }
             }
         }

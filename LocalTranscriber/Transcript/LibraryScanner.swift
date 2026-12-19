@@ -1,8 +1,12 @@
 import Foundation
 
-// A completed transcript found in the output folder. It is a snapshot of what
-// the files said at scan time; nothing about it is stored anywhere.
 extension URL {
+    // The file's or folder's identity on disk, which a rename or move keeps. Nil when it
+    // is not there. Asked each time: a URL caches the resource values it has read.
+    nonisolated var fileNumber: UInt64? {
+        (try? FileManager.default.attributesOfItem(atPath: path))?[.systemFileNumber] as? UInt64
+    }
+
     // The path an entry or folder is identified by. `standardizedFileURL` drops the
     // `/private` of `/tmp`, `/var` and `/etc` only while the file exists, so the same
     // entry had two ids once it moved. This drops it always.
@@ -14,6 +18,8 @@ extension URL {
     }
 }
 
+// A completed transcript found in the output folder. It is a snapshot of what
+// the files said at scan time; nothing about it is stored anywhere.
 nonisolated struct LibraryTranscript: Identifiable, Equatable, Sendable {
     // `flat` and `package` are the layouts of v0.6.x: listed and readable, never
     // changed by the app. `entry` is the managed layout: a folder named after
@@ -76,15 +82,13 @@ nonisolated struct LibraryFolder: Identifiable, Equatable, Sendable {
 
     // The folder at `url` as it is now.
     static func current(at url: URL) -> LibraryFolder {
-        let number = (try? FileManager.default.attributesOfItem(atPath: url.path))?[.systemFileNumber] as? UInt64
-        return LibraryFolder(url: url, fileNumber: number)
+        LibraryFolder(url: url, fileNumber: url.fileNumber)
     }
 
     // Whether the folder at this path is still the one that was listed.
     var isUnchanged: Bool {
         guard let fileNumber else { return true }
-        let now = (try? FileManager.default.attributesOfItem(atPath: url.path))?[.systemFileNumber] as? UInt64
-        return now == fileNumber
+        return url.fileNumber == fileNumber
     }
 }
 
