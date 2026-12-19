@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>0.10.0: A new name and a second engine - Wavesweb Transcribe Journal</title>
+<meta name="description" content="0.9.0 asked which language is spoken. 0.10.0 adds Whisper beside Apple's speech recognition, search, bookmarks and notes in the transcript, and a Queue where every waiting file has its own waveform. It no longer takes YouTube links, and it has a new name: Wavesweb Transcribe.">
+<meta name="theme-color" content="#f3f0ea">
+<link rel="canonical" href="https://transcribe.wavesweb.nl/journal/0.10.0/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Wavesweb Transcribe">
+<meta property="og:locale" content="en_US">
+<meta property="og:url" content="https://transcribe.wavesweb.nl/journal/0.10.0/">
+<meta property="og:title" content="0.10.0: A new name and a second engine - Wavesweb Transcribe Journal">
+<meta property="og:description" content="0.9.0 asked which language is spoken. 0.10.0 adds Whisper beside Apple's speech recognition, search, bookmarks and notes in the transcript, and a Queue where every waiting file has its own waveform. It no longer takes YouTube links, and it has a new name: Wavesweb Transcribe.">
+<meta property="og:image" content="https://transcribe.wavesweb.nl/share.png?v=2026-12-19">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="2400">
+<meta property="og:image:height" content="1260">
+<meta property="og:image:alt" content="Wavesweb Transcribe: Everything that was said. Turned into text. Locally on your Mac. The app shows folders, a transcript with timestamps and notes.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/styles.css?v=2026-12-19">
+<script>
+  // Light unless the visitor explicitly saved dark. The OS appearance is ignored.
+  (function () {
+    var root = document.documentElement;
+    root.classList.add("js");
+    try {
+      if (localStorage.getItem("lt-theme") === "dark") {
+        root.setAttribute("data-theme", "dark");
+        document.querySelector('meta[name="theme-color"]').content = "#171214";
+      }
+    } catch (e) {}
+  })();
+</script>
+</head>
+<body>
+
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="nav">
+  <div class="nav-inner">
+    <a class="brand" href="/" aria-label="Wavesweb Transcribe home">
+      <svg class="mark" viewBox="0 0 66 52" width="24" height="19" aria-hidden="true" focusable="false">
+        <rect x="0" y="19" width="6" height="14" rx="3"/>
+        <rect x="10" y="13" width="6" height="26" rx="3"/>
+        <rect x="20" y="7" width="6" height="38" rx="3"/>
+        <rect x="30" y="0" width="6" height="52" rx="3"/>
+        <rect x="40" y="7" width="6" height="38" rx="3"/>
+        <rect x="50" y="13" width="6" height="26" rx="3"/>
+        <rect x="60" y="19" width="6" height="14" rx="3"/>
+      </svg>
+      <span>Wavesweb Transcribe</span>
+    </a>
+    <nav class="nav-links" aria-label="Site">
+      <a class="nav-wide" href="/use-cases/">Use cases</a>
+      <a class="nav-wide" href="/models/">Models</a>
+      <a class="nav-wide" href="/journal/" aria-current="page">Journal</a>
+      <a class="nav-wide" href="https://github.com/loneborz/wavesweb-transcribe" target="_blank" rel="noopener noreferrer">GitHub</a>
+      <a class="nav-dl wave-link" href="https://github.com/loneborz/wavesweb-transcribe/releases/download/v0.12.0/WaveswebTranscribe-0.12.0.dmg">Download</a>
+    </nav>
+    <button class="theme-toggle" type="button" data-theme-toggle aria-pressed="false" aria-label="Dark theme">
+      <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 3.2v1.9M12 18.9v1.9M3.2 12h1.9M18.9 12h1.9M5.8 5.8l1.3 1.3M16.9 16.9l1.3 1.3M5.8 18.2l1.3-1.3M16.9 7.1l1.3-1.3"/></svg>
+      <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M18.6 14.8A7.4 7.4 0 1 1 9.2 5.4a6 6 0 0 0 9.4 9.4z"/></svg>
+    </button>
+  </div>
+</header>
+
+<main id="main" class="section journal">
+  <div class="wrap">
+    <article class="journal-grid" id="top">
+      <div class="rail">
+        <a class="back" href="/journal/">&larr; Journal</a>
+        <p class="journal-meta"><strong>0.10.0</strong><br>Dec 7, 2026<br><a href="https://github.com/loneborz/wavesweb-transcribe/releases/tag/v0.10.0" target="_blank" rel="noopener noreferrer">GitHub Release</a></p>
+      </div>
+      <div>
+        <h1>A new name and a second engine</h1>
+        <p class="lead">Local Transcriber is now called Wavesweb Transcribe. The name is the smallest change in this version. There is a second speech model to choose from, more to do inside a transcript, and a Queue that shows what is waiting. One feature is gone: the app no longer takes YouTube links.</p>
+        <div class="prose">
+          <h2>Whisper beside Apple Speech</h2>
+          <p>Several of these stories ended with the same sentence: Dutch transcripts can still come back thin. There is now something else to try. Whisper Large V3 Turbo, OpenAI's open model, runs on the Mac next to Apple's speech recognition. I choose the engine in Settings, and it applies to everything I start after that. If a run fails, the app says so. It never switches engines behind my back.</p>
+          <p>The model is a download of about 1.6 GB. It starts only when I click Download, and every file is checked before the model is installed. After that it works offline. The first run takes a minute or more extra, because the Mac has to prepare the model. Whisper has weak spots of its own: it can drop punctuation for a stretch, or write a stray word in a silence.</p>
+          <h2>Finding the moment again</h2>
+          <p>A transcript of an hour is a lot of text. ⌘F now searches in the open transcript, counts the matches and steps through them. While recording, ⌘B sets a numbered bookmark, and in the transcript a click on it plays from that moment.</p>
+          <p>Next to the transcript there is room for my own notes, in bold, italic or underlined if I want. They are saved in a file of their own, so they never mix with what was said. The size of the text can change, and the timestamps can be hidden.</p>
+          <h2>A Queue I can see</h2>
+          <p>Files used to wait behind a counter. Now each one has a row in the sidebar under Queue, and its own page: the title, a large waveform I can play and scrub, the folder it goes to, and the language menu. I can listen first and decide later, in any order. A transcription that is running can be cancelled.</p>
+          <p>Recording shows a moving line for the microphone and one for the app, so I can see that both come in. And where a crash or a force quit used to lose a recording, the app now saves what it had at the next launch. At most about the last ten seconds are missing.</p>
+          <h2>Goodbye to YouTube links</h2>
+          <p>Pasting a YouTube link has worked since 0.2, but it meant carrying a complete Python and a downloader inside the app, for sites that change all the time and under App Store rules that don't allow it. It is gone, and the download shrank from almost 16 MB to under 3 MB. Transcripts made from a link before still open and play.</p>
+          <p>The app now does one thing: it turns a file or a recording on my Mac into text on my Mac. For web videos there is <a href="/journal/transcribe-youtube-and-web-videos/">a guide with a separate tool</a>.</p>
+        </div>
+        <nav class="article-nav" aria-label="Journal">
+          <a class="back" href="/journal/">&larr; Back to Journal</a>
+          <div>
+            <a class="back" href="/journal/0.9.0/" rel="prev"><span>Previous</span> 0.9.0</a>
+            <a class="back" href="/journal/0.11.0/" rel="next"><span>Next</span> 0.11.0</a>
+          </div>
+        </nav>
+      </div>
+    </article>
+  </div>
+</main>
+
+<footer class="footer">
+  <div class="wrap footer-inner">
+    <p>
+      Free and open source under the <a href="https://github.com/loneborz/wavesweb-transcribe/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">MIT License</a>.
+      Notarized by Apple.
+      An independent <a href="https://wavesweb.nl/">Wavesweb</a> project, maintained without guaranteed support or a fixed release schedule.
+    </p>
+    <nav aria-label="Footer">
+      <a href="/use-cases/">Use cases</a>
+      <a href="/models/">Models</a>
+      <a href="/journal/">Journal</a>
+      <a href="https://github.com/loneborz/wavesweb-transcribe" target="_blank" rel="noopener noreferrer">GitHub</a>
+      <a href="mailto:info@wavesweb.nl">Contact</a>
+    </nav>
+  </div>
+</footer>
+
+<script src="/site.js?v=2026-12-16-journal" defer></script>
+
+</body>
+</html>

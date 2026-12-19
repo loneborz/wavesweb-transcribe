@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>0.11.0: Keep what was recorded - Wavesweb Transcribe Journal</title>
+<meta name="description" content="0.10.0 added a lot to look at. 0.11.0 is about the recording underneath: short hiccups no longer end it, what was captured is kept when something goes wrong, quiet audio plays louder, and the recording and Queue pages are calmer.">
+<meta name="theme-color" content="#f3f0ea">
+<link rel="canonical" href="https://transcribe.wavesweb.nl/journal/0.11.0/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Wavesweb Transcribe">
+<meta property="og:locale" content="en_US">
+<meta property="og:url" content="https://transcribe.wavesweb.nl/journal/0.11.0/">
+<meta property="og:title" content="0.11.0: Keep what was recorded - Wavesweb Transcribe Journal">
+<meta property="og:description" content="0.10.0 added a lot to look at. 0.11.0 is about the recording underneath: short hiccups no longer end it, what was captured is kept when something goes wrong, quiet audio plays louder, and the recording and Queue pages are calmer.">
+<meta property="og:image" content="https://transcribe.wavesweb.nl/share.png?v=2026-12-19">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="2400">
+<meta property="og:image:height" content="1260">
+<meta property="og:image:alt" content="Wavesweb Transcribe: Everything that was said. Turned into text. Locally on your Mac. The app shows folders, a transcript with timestamps and notes.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/styles.css?v=2026-12-19">
+<script>
+  // Light unless the visitor explicitly saved dark. The OS appearance is ignored.
+  (function () {
+    var root = document.documentElement;
+    root.classList.add("js");
+    try {
+      if (localStorage.getItem("lt-theme") === "dark") {
+        root.setAttribute("data-theme", "dark");
+        document.querySelector('meta[name="theme-color"]').content = "#171214";
+      }
+    } catch (e) {}
+  })();
+</script>
+</head>
+<body>
+
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="nav">
+  <div class="nav-inner">
+    <a class="brand" href="/" aria-label="Wavesweb Transcribe home">
+      <svg class="mark" viewBox="0 0 66 52" width="24" height="19" aria-hidden="true" focusable="false">
+        <rect x="0" y="19" width="6" height="14" rx="3"/>
+        <rect x="10" y="13" width="6" height="26" rx="3"/>
+        <rect x="20" y="7" width="6" height="38" rx="3"/>
+        <rect x="30" y="0" width="6" height="52" rx="3"/>
+        <rect x="40" y="7" width="6" height="38" rx="3"/>
+        <rect x="50" y="13" width="6" height="26" rx="3"/>
+        <rect x="60" y="19" width="6" height="14" rx="3"/>
+      </svg>
+      <span>Wavesweb Transcribe</span>
+    </a>
+    <nav class="nav-links" aria-label="Site">
+      <a class="nav-wide" href="/use-cases/">Use cases</a>
+      <a class="nav-wide" href="/models/">Models</a>
+      <a class="nav-wide" href="/journal/" aria-current="page">Journal</a>
+      <a class="nav-wide" href="https://github.com/loneborz/wavesweb-transcribe" target="_blank" rel="noopener noreferrer">GitHub</a>
+      <a class="nav-dl wave-link" href="https://github.com/loneborz/wavesweb-transcribe/releases/download/v0.12.0/WaveswebTranscribe-0.12.0.dmg">Download</a>
+    </nav>
+    <button class="theme-toggle" type="button" data-theme-toggle aria-pressed="false" aria-label="Dark theme">
+      <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 3.2v1.9M12 18.9v1.9M3.2 12h1.9M18.9 12h1.9M5.8 5.8l1.3 1.3M16.9 16.9l1.3 1.3M5.8 18.2l1.3-1.3M16.9 7.1l1.3-1.3"/></svg>
+      <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M18.6 14.8A7.4 7.4 0 1 1 9.2 5.4a6 6 0 0 0 9.4 9.4z"/></svg>
+    </button>
+  </div>
+</header>
+
+<main id="main" class="section journal">
+  <div class="wrap">
+    <article class="journal-grid" id="top">
+      <div class="rail">
+        <a class="back" href="/journal/">&larr; Journal</a>
+        <p class="journal-meta"><strong>0.11.0</strong><br>Dec 16, 2026<br><a href="https://github.com/loneborz/wavesweb-transcribe/releases/tag/v0.11.0" target="_blank" rel="noopener noreferrer">GitHub Release</a></p>
+      </div>
+      <div>
+        <h1>Keep what was recorded</h1>
+        <p class="lead">A transcript can be made again. A conversation can't. This version goes through the things that can go wrong while recording, and makes sure more is left afterward. The speech recognition is the same as in 0.10.</p>
+        <div class="prose">
+          <h2>When the sound stutters</h2>
+          <p>A recording can have small holes: a Mac that is busy for a moment, a microphone that skips. Such a hiccup could end a recording, or push everything after it a little forward. Now a gap is written as silence of the same length. The microphone and the app stay in step, and a bookmark still points at the moment I set it.</p>
+          <h2>When something really stops</h2>
+          <p>If the microphone is unplugged, or the app I am recording quits, the recording ends. The part until then is saved with "(incomplete)" in its name, an alert sound plays and the app says why. Before, losing one of two sources could go unnoticed as long as the other still had sound.</p>
+          <p>A full disk is the awkward one, because there is no room to save anything. The capture then stays where it is, and the app tries again at the next launch.</p>
+          <h2>Quiet voices, louder</h2>
+          <p>Someone at the far end of a table is hard to hear when listening back. Quiet recordings now play louder by themselves, and a sudden loud moment is held back. Only the playback changes. The audio file stays exactly as it was recorded.</p>
+          <h2>Bookmarks between the lines, and calmer pages</h2>
+          <p>Bookmarks used to stand together above the transcript. They are now between the lines, at the time where they belong, so I see what was said around them.</p>
+          <p>While recording, Bookmark sits next to the live waveform and there is one red Stop button. The Queue page lost its bottom bar, and Notes is a button in the toolbar.</p>
+          <p>Recordings of several hours are still not proven. I would test one before relying on it.</p>
+        </div>
+        <nav class="article-nav" aria-label="Journal">
+          <a class="back" href="/journal/">&larr; Back to Journal</a>
+          <div>
+            <a class="back" href="/journal/0.10.0/" rel="prev"><span>Previous</span> 0.10.0</a>
+            <a class="back" href="/journal/0.12.0/" rel="next"><span>Next</span> 0.12.0</a>
+          </div>
+        </nav>
+      </div>
+    </article>
+  </div>
+</main>
+
+<footer class="footer">
+  <div class="wrap footer-inner">
+    <p>
+      Free and open source under the <a href="https://github.com/loneborz/wavesweb-transcribe/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">MIT License</a>.
+      Notarized by Apple.
+      An independent <a href="https://wavesweb.nl/">Wavesweb</a> project, maintained without guaranteed support or a fixed release schedule.
+    </p>
+    <nav aria-label="Footer">
+      <a href="/use-cases/">Use cases</a>
+      <a href="/models/">Models</a>
+      <a href="/journal/">Journal</a>
+      <a href="https://github.com/loneborz/wavesweb-transcribe" target="_blank" rel="noopener noreferrer">GitHub</a>
+      <a href="mailto:info@wavesweb.nl">Contact</a>
+    </nav>
+  </div>
+</footer>
+
+<script src="/site.js?v=2026-12-16-journal" defer></script>
+
+</body>
+</html>
