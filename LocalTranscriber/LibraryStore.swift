@@ -98,6 +98,12 @@ final class LibraryStore {
         replace(item, with: try LibraryOperations.rename(item, to: name))
     }
 
+    // The app named this transcript itself (LTR-126): shown at its new path at once.
+    func follow(_ rename: TranscriptRename) {
+        if let index = items.firstIndex(where: { $0.id == rename.old.libraryKey }) { items[index].markdownURL = rename.new }
+        refresh(folder: folder)
+    }
+
     func setPinned(_ item: LibraryTranscript, _ pinned: Bool) throws {
         replace(item, with: try LibraryOperations.setPinned(item, pinned))
     }

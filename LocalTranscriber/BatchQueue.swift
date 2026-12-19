@@ -132,6 +132,8 @@ final class BatchQueue {
     static let frontmatterKey = "markdownFrontmatter"
 
     let destination: OutputDestination
+    // Names new recordings after they are saved (LTR-126).
+    let titler = RecordingTitler()
 
     init(destination: OutputDestination) {
         self.destination = destination
@@ -372,6 +374,7 @@ final class BatchQueue {
             job.saveError = nil
             job.sidecarWarning = [saved.sidecarWarning, metadataWarning].compactMap { $0 }.joined(separator: "\n")
             if job.sidecarWarning?.isEmpty == true { job.sidecarWarning = nil }
+            titler.name(job, transcript)
         } catch {
             job.saveError = error.localizedDescription
         }

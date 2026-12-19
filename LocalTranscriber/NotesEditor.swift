@@ -15,27 +15,28 @@ final class NotesEditor {
     private(set) var saveError: String?
 
     @ObservationIgnored private var url: URL?
+    @ObservationIgnored private var transcript: UInt64?
     @ObservationIgnored private var dirty = false
     @ObservationIgnored private var pendingSave: Task<Void, Never>?
     // Made the first time the pane shows; until then nothing is read.
     @ObservationIgnored private var textView: NotesTextView?
     @ObservationIgnored private var scrollView: NSScrollView?
 
-    // Called when another transcript is shown, or this one was renamed or moved.
-    func open(_ newURL: URL?) {
+    // Called when another transcript is shown, or this one was renamed or moved. `transcript`
+    // is the Markdown file's identity on disk, which a rename or move keeps.
+    func open(_ newURL: URL, transcript newTranscript: UInt64?) {
         guard newURL != url else { return }
-        if dirty, let old = url {
-            // A rename or move takes the entry folder, notes included, along: the
-            // edits not saved yet belong at the new place, and the text stays as it is.
-            if let newURL, !FileManager.default.fileExists(atPath: old.deletingLastPathComponent().path) {
-                url = newURL
-                save()
-                return
-            }
+        // The notes moved along: the text, the cursor and undo stay as they are, and edits
+        // not saved yet belong at the new place.
+        if let newTranscript, newTranscript == transcript {
+            url = newURL
             save()
+            return
         }
+        save()
         url = newURL
-        hasSavedNotes = newURL.map(NotesFile.exists) ?? false
+        transcript = newTranscript
+        hasSavedNotes = NotesFile.exists(at: newURL)
         if textView != nil { load() }
     }
 

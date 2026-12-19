@@ -18,6 +18,8 @@ struct TranscriptReviewView: View {
     }
 
     @State private var phase = Phase.loading
+    // The file that was loaded, to tell the same one under a new name from another one.
+    @State private var loadedFile: (number: UInt64, savedAt: Date)?
     // Confirmation lives in this view only; every click restarts the reset task.
     @State private var copied = false
     @State private var copyClicks = 0
@@ -84,7 +86,9 @@ struct TranscriptReviewView: View {
         }
         // Notes follow the transcript: unsaved edits are written before another one
         // opens, when the pane closes, the view goes away, or the app is left or quit.
-        .onChange(of: NotesFile.url(for: item), initial: true) { _, url in notes.open(url) }
+        .onChange(of: NotesFile.url(for: item), initial: true) { _, url in
+            notes.open(url, transcript: item.markdownURL.fileNumber)
+        }
         .onChange(of: showsNotes) { _, shown in if !shown { notes.save() } }
         .onDisappear { notes.save() }
         .onReceive(NotificationCenter.default.publisher(for: NSApplication.willResignActiveNotification)) { _ in notes.save() }
@@ -673,7 +677,15 @@ struct TranscriptReviewView: View {
     }
 
     private func load() async {
+        let number = item.markdownURL.fileNumber
+        // Only renamed or moved (LTR-126): what is shown stays, with its scroll position,
+        // notes and playback. Audio that was still loading starts again from the new path.
+        if let loaded, let loadedFile, loadedFile.number == number, loadedFile.savedAt == item.savedAt {
+            if player.itemID != item.id || player.phase == .loading { await prepareAudio(for: loaded) }
+            return
+        }
         phase = .loading
+        loadedFile = nil
         updateMatches()
         copied = false
         copyError = nil
@@ -686,15 +698,12 @@ struct TranscriptReviewView: View {
         switch result {
         case .success(let review):
             phase = .loaded(review)
+            loadedFile = number.map { ($0, item.savedAt) }
             // A query typed earlier stays and is matched against this transcript.
             updateMatches()
             following = true
             visibleLines.rows.removeAll()
-            // Only valid, matching timing makes lines seekable; otherwise audio (if any)
-            // plays but no line is a seek target.
-            var lines: [ReviewLine] = []
-            if case .timed(let timed) = review.body { lines = timed }
-            await player.prepare(for: item, transcriptDuration: review.header.duration, lines: lines)
+            await prepareAudio(for: review)
             #if DEBUG
             if let demo = DemoScene.current {
                 query = demo.query
@@ -704,6 +713,14 @@ struct TranscriptReviewView: View {
         case .failure(let error):
             phase = .failed("This transcript can’t be opened: \(error.localizedDescription)")
         }
+    }
+
+    // Only valid, matching timing makes lines seekable; otherwise audio (if any)
+    // plays but no line is a seek target.
+    private func prepareAudio(for review: TranscriptReview) async {
+        var lines: [ReviewLine] = []
+        if case .timed(let timed) = review.body { lines = timed }
+        await player.prepare(for: item, transcriptDuration: review.header.duration, lines: lines)
     }
 }
 

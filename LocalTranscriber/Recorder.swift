@@ -228,11 +228,7 @@ final class Recorder {
             .joined(separator: " + ")
         recordingAppName = app?.name
         recordingIncludesMicrophone = withMicrophone
-        let formatter = DateFormatter()
-        formatter.dateFormat = "yyyy-MM-dd HH.mm.ss"
-        baseName = (isLive ? "Live \(formatter.string(from: .now))" : "Recording \(formatter.string(from: .now)) (\(recordingLabel))")
-            .replacingOccurrences(of: "/", with: "-")
-            .replacingOccurrences(of: ":", with: "-")
+        baseName = DefaultRecordingName.make(isLive: isLive, source: recordingLabel, at: .now)
         state = .starting
         // Live text is read while speaking, without touching the Mac.
         if app != nil || isLive { displayAwake.hold() }

@@ -177,10 +177,7 @@ struct ContentView: View {
                 finishFolderSheet(request, name: name, icon: icon)
             }
         }
-        // Another window changed files: look again.
-        .onReceive(NotificationCenter.default.publisher(for: .libraryDidChange)) { note in
-            if (note.object as? LibraryStore) !== library { refreshLibrary(recheckFolder: false) }
-        }
+        .modifier(LibraryNotifications(didChange: libraryDidChange, renamed: followRename))
         .onAppear {
             // Makes this window's work count in the app-wide guards (Settings, folder).
             destination.register(queue, recorder)
@@ -248,7 +245,7 @@ struct ContentView: View {
         .onChange(of: library.items) { selectionStillExists() }
         // Audio belongs to the open transcript only: any other selection silences it.
         .onChange(of: selection) { _, new in
-            if let id = new?.transcriptID, player.itemID == id || player.isCarrying(to: id) { return }
+            if let id = new?.transcriptID, player.itemID == id { return }
             // The staging view loads its input's audio, which replaces any other (LTR-106).
             if case .pending = new { return }
             player.stop()
@@ -291,6 +288,11 @@ struct ContentView: View {
     // MARK: library actions
 
     private func handle(_ request: LibraryRequest) {
+        // The user decides about this transcript: a title still being made is dropped (LTR-126).
+        switch request {
+        case .rename(let item), .trash(let item), .move(let item, _), .newFolder(moving: let item?): queue.titler.discard(item.id)
+        default: break
+        }
         switch request {
         case .rename(let item):
             promptText = item.title
@@ -426,17 +428,31 @@ struct ContentView: View {
     }
 
     // A renamed or moved transcript keeps its place in the sidebar and in the
-    // queue; its audio is reloaded from the new path at the same position, playing
-    // or paused as it was (AudioReviewPlayer.carryOver).
+    // queue; its audio plays on (AudioReviewPlayer.follow).
     private func follow(_ old: LibraryTranscript, to new: LibraryTranscript) {
         follow(from: old.id, to: new.id)
     }
 
     private func follow(from old: LibraryTranscript.ID, to new: LibraryTranscript.ID) {
         guard old != new, let current = selection, current.transcriptID == old else { return }
-        player.carryOver(from: old, to: new)
+        player.follow(from: old, to: new)
         movedTranscript = new
         selection = current.replacingTranscript(with: new)
+    }
+
+    // Another window changed files: look again.
+    private func libraryDidChange(_ note: Notification) {
+        if (note.object as? LibraryStore) !== library { refreshLibrary(recheckFolder: false) }
+    }
+
+    // The app named a new recording (LTR-126): this window follows it wherever it has it,
+    // also when it has yet to open it.
+    private func followRename(_ note: Notification) {
+        guard let rename = note.object as? TranscriptRename else { return }
+        library.follow(rename)
+        follow(from: rename.old.libraryKey, to: rename.new.libraryKey)
+        autoOpen.renamed(from: rename.old, to: rename.new)
+        if followedTranscript?.libraryKey == rename.old.libraryKey { followedTranscript = rename.new }
     }
 
     private func showNewTranscription() {
@@ -1699,6 +1715,19 @@ private struct LiveWaveform: View {
         let gradient = Gradient(colors: [line.color.opacity(0.12 * opacity), line.color.opacity(opacity)])
         context.stroke(path, with: .linearGradient(gradient, startPoint: .zero, endPoint: CGPoint(x: size.width * 0.6, y: 0)),
                        style: StrokeStyle(lineWidth: width, lineCap: .round, lineJoin: .round))
+    }
+}
+
+// What the app's other parts tell every window about the library. Apart from
+// ContentView's body, which is at the limit of what the compiler can type-check.
+private struct LibraryNotifications: ViewModifier {
+    let didChange: (Notification) -> Void
+    let renamed: (Notification) -> Void
+
+    func body(content: Content) -> some View {
+        content
+            .onReceive(NotificationCenter.default.publisher(for: .libraryDidChange), perform: didChange)
+            .onReceive(NotificationCenter.default.publisher(for: .transcriptRenamed), perform: renamed)
     }
 }
 
