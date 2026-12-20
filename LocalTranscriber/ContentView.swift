@@ -365,10 +365,7 @@ struct ContentView: View {
                 return menu.recent + menu.others
             },
             supports: supports,
-            openModels: {
-                settingsPage = .models
-                openSettings()
-            },
+            openModels: openModels,
             start: { retranscribe(item, with: $0, in: $1) })
             .task { appleSpeechLanguages = await TranscriptionService.supportedLanguages() }
     }
@@ -999,11 +996,8 @@ struct ContentView: View {
         HStack(spacing: 6) {
             Text("\(engine.title) isn’t installed.")
                 .foregroundStyle(.secondary)
-            Button("Open Settings › Models") {
-                settingsPage = .models
-                openSettings()
-            }
-            .buttonStyle(.link)
+            Button("Open Settings › Models", action: openModels)
+                .buttonStyle(.link)
         }
         .font(.caption)
     }
@@ -1019,6 +1013,8 @@ struct ContentView: View {
             languageButtons(menu.others, for: input)
             Divider()
             Button("Customize Languages…", action: customizeLanguages)
+            // Beside the caution under Dutch (LTR-129).
+            if engine == .appleSpeech { Button("Change Engine…", action: openModels) }
         }
         .task { appleSpeechLanguages = await TranscriptionService.supportedLanguages() }
         .menuStyle(.button)
@@ -1044,6 +1040,11 @@ struct ContentView: View {
         case .whisper: WhisperTranscriptionService.supports(language)
         case .cohereNano, .cohere: CohereTranscriptionService.supports(language)
         }
+    }
+
+    private func openModels() {
+        settingsPage = .models
+        openSettings()
     }
 
     private func customizeLanguages() {
@@ -1125,7 +1126,11 @@ struct ContentView: View {
 
     private func languageButtons(_ languages: [TranscriptionLanguage], for input: PendingInput) -> some View {
         ForEach(languages) { language in
-            Button(language.title) { start(input, in: language) }
+            // A second text is the menu item's subtitle.
+            Button { start(input, in: language) } label: {
+                Text(language.title)
+                if let caution = engine.caution(for: language) { Text(caution) }
+            }
         }
     }
 

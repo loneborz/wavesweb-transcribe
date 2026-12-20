@@ -56,6 +56,12 @@ nonisolated enum TranscriptionLanguage: String, CaseIterable, Identifiable, Send
         stored.flatMap(Self.init).flatMap { (menu.recent + menu.others).contains($0) ? $0 : nil }
     }
 
+    // The tip under Start (LTR-129). Live always uses Apple Speech, which can miss words;
+    // only a language Cohere supports gets it, else nothing.
+    static func liveTip(for language: Self?, cohereSupports: (Self) -> Bool) -> String? {
+        language.flatMap { cohereSupports($0) ? "Notice any words missing? Re-transcribe with Cohere Transcribe 2 (or Nano) for best results." : nil }
+    }
+
     // MARK: the language menu (LTR-72)
 
     // Up to this many languages are one plain list, without the recent ones on top.
