@@ -246,6 +246,8 @@ struct ContentView: View {
         }
         .onReceive(NotificationCenter.default.publisher(for: NSApplication.didBecomeActiveNotification)) { _ in
             refreshLibrary()
+            // Which apps play sound may have changed while another app was in front (LTR-130).
+            recorder.refreshApps()
         }
         // A selection that no longer exists (item removed outside the app, folder changed)
         // goes back to the last page.
@@ -1199,18 +1201,49 @@ struct ContentView: View {
         if case .finishing = recorder.state { !recorder.isLive } else { false }
     }
 
+    // Apps playing sound first, then call apps and browsers, the rest in a submenu (LTR-130).
+    // Inline pickers in a menu, as `folderMenu`: a pop-up picker can't hold a submenu.
     private var appPicker: some View {
-        Picker("App audio", selection: $recorder.selectedAppID) {
-            Text("No app audio").tag(String?.none)
-            Divider()
-            ForEach(recorder.apps) { app in
-                Text(app.name).tag(String?.some(app.id))
+        let selection = Binding(get: { recorder.selectedAppID }, set: { recorder.chooseApp($0) })
+        let groups = recorder.appGroups
+        let name = recorder.apps.first { $0.id == recorder.selectedAppID }?.name
+        return Menu {
+            Picker("App audio", selection: selection) {
+                Text("No app audio").tag(String?.none)
+                appSection("Playing Now", groups.playing)
+                appSection("Calls and Browsers", groups.calls)
+            }
+            .pickerStyle(.inline)
+            .labelsHidden()
+            if !groups.other.isEmpty {
+                Divider()
+                Menu("Other Apps") {
+                    Picker("Other apps", selection: selection) {
+                        ForEach(groups.other) { Text($0.name).tag(String?.some($0.id)) }
+                    }
+                    .pickerStyle(.inline)
+                    .labelsHidden()
+                }
+            }
+        } label: {
+            Text(name ?? "No app audio")
+                .lineLimit(1)
+                .truncationMode(.middle)
+        }
+        .menuStyle(.button)
+        .accessibilityLabel("App audio")
+        .accessibilityValue(name ?? "No app audio")
+        // The full name of a selected app, which the menu may truncate.
+        .help(name ?? "")
+    }
+
+    @ViewBuilder
+    private func appSection(_ title: String, _ apps: [RunningApp]) -> some View {
+        if !apps.isEmpty {
+            Section(title) {
+                ForEach(apps) { Text($0.name).tag(String?.some($0.id)) }
             }
         }
-        .labelsHidden()
-        .pickerStyle(.menu)
-        // The full name of a selected app, which the picker may truncate.
-        .help(recorder.apps.first { $0.id == recorder.selectedAppID }?.name ?? "")
     }
 
     private var micToggle: some View {

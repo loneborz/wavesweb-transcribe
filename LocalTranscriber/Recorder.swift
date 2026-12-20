@@ -1,5 +1,6 @@
 import AppKit
 import AVFoundation
+import CoreAudio
 import ScreenCaptureKit
 import os
 
@@ -14,11 +15,6 @@ final class Recorder {
         case starting
         case recording(since: Date)
         case finishing
-    }
-
-    struct RunningApp: Identifiable, Hashable {
-        let id: String // bundle identifier
-        let name: String
     }
 
     // Mic only uses AVCaptureSession, so it needs only the microphone permission,
@@ -58,7 +54,9 @@ final class Recorder {
     // Why the last recording ended early; what was captured was still saved (LTR-81).
     private(set) var interruption: String?
     private(set) var apps: [RunningApp] = []
-    var selectedAppID: String?
+    // The App Audio menu's groups (LTR-130).
+    private(set) var appGroups = AppAudioChoices.Groups()
+    private(set) var selectedAppID: String?
     var includesMicrophone = true
     private(set) var error: String?
     private(set) var silenceWarning: String?
@@ -175,19 +173,70 @@ final class Recorder {
         apps.first { $0.id == selectedAppID }
     }
 
-    // NSWorkspace needs no permission, so the list can be shown before Record.
+    // A choice in the App Audio menu, remembered for the next launch; No app audio forgets it.
+    func chooseApp(_ id: String?) {
+        selectedAppID = id
+        UserDefaults.standard.set(id, forKey: AppAudioChoices.rememberedKey)
+    }
+
+    // NSWorkspace and Core Audio's process list need no permission, so the list can be
+    // shown before Record. Neither build of this app is listed (LTR-130).
     func refreshApps() {
         var seen = Set<String>()
         apps = NSWorkspace.shared.runningApplications
-            .filter { $0.activationPolicy == .regular && $0 != .current }
+            .filter { $0.activationPolicy == .regular }
             .compactMap { app in
-                guard let id = app.bundleIdentifier, seen.insert(id).inserted else { return nil }
+                guard let id = app.bundleIdentifier, !AppAudioChoices.isOwn(id), seen.insert(id).inserted else { return nil }
                 return RunningApp(id: id, name: app.localizedName ?? id)
             }
             .sorted { $0.name.localizedStandardCompare($1.name) == .orderedAscending }
-        if selectedApp == nil {
-            selectedAppID = nil
+        appGroups = AppAudioChoices.groups(apps, playing: Self.playingBundleIDs())
+        selectedAppID = AppAudioChoices.selection(
+            current: selectedAppID,
+            remembered: UserDefaults.standard.string(forKey: AppAudioChoices.rememberedKey),
+            among: apps
+        )
+    }
+
+    private static let appAudioLog = Logger(subsystem: "nl.wavesweb.LocalTranscriber", category: "appAudio")
+
+    // Bundle ids of the processes playing sound now, from Core Audio's process list.
+    // Empty when the list can't be read: the menu then has no Playing Now group.
+    private static func playingBundleIDs() -> Set<String> {
+        let system = AudioObjectID(kAudioObjectSystemObject)
+        var address = AudioObjectPropertyAddress(
+            mSelector: kAudioHardwarePropertyProcessObjectList,
+            mScope: kAudioObjectPropertyScopeGlobal,
+            mElement: kAudioObjectPropertyElementMain
+        )
+        var size: UInt32 = 0
+        var status = AudioObjectGetPropertyDataSize(system, &address, 0, nil, &size)
+        var processes = [AudioObjectID](repeating: 0, count: Int(size) / MemoryLayout<AudioObjectID>.size)
+        if status == noErr {
+            status = AudioObjectGetPropertyData(system, &address, 0, nil, &size, &processes)
         }
+        guard status == noErr else {
+            appAudioLog.error("process list unreadable: OSStatus \(status, privacy: .public)")
+            return []
+        }
+        var playing = Set<String>()
+        var outputs = 0, unreadable = 0
+        for process in processes.prefix(Int(size) / MemoryLayout<AudioObjectID>.size) {
+            var isPlaying: UInt32 = 0
+            var valueSize = UInt32(MemoryLayout<UInt32>.size)
+            address.mSelector = kAudioProcessPropertyIsRunningOutput
+            guard AudioObjectGetPropertyData(process, &address, 0, nil, &valueSize, &isPlaying) == noErr else { unreadable += 1; continue }
+            guard isPlaying != 0 else { continue }
+            outputs += 1
+            var bundleID: Unmanaged<CFString>?
+            valueSize = UInt32(MemoryLayout<Unmanaged<CFString>?>.size)
+            address.mSelector = kAudioProcessPropertyBundleID
+            guard AudioObjectGetPropertyData(process, &address, 0, nil, &valueSize, &bundleID) == noErr,
+                  let id = bundleID?.takeRetainedValue() as String?, !id.isEmpty else { continue }
+            playing.insert(id)
+        }
+        appAudioLog.info("process list read: \(processes.count, privacy: .public) processes, \(unreadable, privacy: .public) unreadable, \(outputs, privacy: .public) with output, \(playing.count, privacy: .public) apps playing")
+        return playing
     }
 
     // With `live` it records the microphone, whatever the composer has selected, and
@@ -573,7 +622,7 @@ final class Recorder {
         guard !withMicrophone || microphone != nil else { throw RecorderError.microphoneDidNotStart }
         // Helper apps such as "<bundle id>.helper" belong to the selected app.
         let targets = content.applications.filter {
-            $0.bundleIdentifier == app.id || $0.bundleIdentifier.hasPrefix(app.id + ".")
+            AppAudioChoices.belongs($0.bundleIdentifier, to: app.id)
         }
         guard !targets.isEmpty else { throw RecorderError.appNotCapturable(app.name) }
         guard let display = content.displays.first else { throw RecorderError.noDisplay }
