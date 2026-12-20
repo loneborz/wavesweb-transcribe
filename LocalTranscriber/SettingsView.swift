@@ -113,6 +113,7 @@ private struct ModelsSettings: View {
                 VStack(alignment: .leading, spacing: 4) {
                     note("Engine changes apply when an input is added to the queue. Already queued or running jobs keep their assigned engine.")
                     note("Apple Speech is built into macOS. macOS manages its language files and may download one the first time a language is used.")
+                    note("Arabic, Dutch, Greek, Polish, Russian, Swedish, Turkish and Vietnamese use Apple’s dictation model. In Dutch conversations it can miss words.")
                     note("The other models are downloaded from Hugging Face (a fixed version) only when you choose Download, and checked file by file. Transcription itself never uses the network.")
                 }
                 .cardNote()

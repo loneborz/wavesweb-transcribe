@@ -72,6 +72,12 @@ nonisolated enum TranscriptionEngine: String, Sendable, CaseIterable, Identifiab
         }
     }
 
+    // The line under a language in Choose Language. Dutch only: measured on a real
+    // conversation, where Apple's model wrote about two thirds of the words (LTR-80).
+    func caution(for language: TranscriptionLanguage) -> String? {
+        self == .appleSpeech && language == .dutch ? "May miss words. Cohere Transcribe 2 is more complete." : nil
+    }
+
     // The language code for a locale identifier ("nl-NL" -> "nl"), or nil when the
     // engine does not support that language. `supported` is the runtime's own list
     // (WhisperKit's Constants.languages values, CohereSpeechModel.supportedLanguageCodes).

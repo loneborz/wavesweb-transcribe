@@ -29,7 +29,7 @@ struct LiveView<Messages: View>: View {
                 Text("Speak and read along")
                     .font(.title3.bold())
                     .accessibilityAddTraits(.isHeader)
-                Text("Your words appear as you speak. Stop saves the transcript with its audio.")
+                Text("Your words appear as you speak using Apple Speech and your microphone. Stop saves the transcript with its audio.")
                     .font(.callout)
                     .foregroundStyle(.secondary)
             }
@@ -41,11 +41,11 @@ struct LiveView<Messages: View>: View {
                     .disabled(live.readiness != .ready || blocked != nil || recorder.unsavedRecording != nil)
             }
             .controlSize(.large)
-            // One line whatever it says, so nothing above it moves.
+            // Room for two lines, also when it is empty, so nothing above it moves.
             readiness
                 .font(.caption)
                 .foregroundStyle(.secondary)
-                .frame(minHeight: 20)
+                .frame(minHeight: 32, alignment: .top)
             messages
         }
         .multilineTextAlignment(.center)
@@ -84,8 +84,12 @@ struct LiveView<Messages: View>: View {
             Text(blocked)
         } else {
             switch live.readiness {
-            case .none, .ready:
-                Text("Live uses Apple Speech and your microphone")
+            case .none:
+                EmptyView()
+            case .ready:
+                if let tip = TranscriptionLanguage.liveTip(for: language, cohereSupports: CohereTranscriptionService.supports) {
+                    Text(tip)
+                }
             case .checking:
                 HStack(spacing: 6) {
                     ProgressView().controlSize(.mini)

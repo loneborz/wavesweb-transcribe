@@ -33,6 +33,23 @@ final class TranscriptionLanguageTests: XCTestCase {
         XCTAssertEqual(Set(Language.allCases).subtracting(offered), [.russian, .swedish, .turkish])
     }
 
+    // LTR-129: only where the loss was measured.
+    func testOnlyDutchWithAppleSpeechHasACaution() {
+        for engine in TranscriptionEngine.allCases {
+            XCTAssertEqual(Language.allCases.filter { engine.caution(for: $0) != nil }, engine == .appleSpeech ? [.dutch] : [])
+        }
+        XCTAssertEqual(TranscriptionEngine.appleSpeech.caution(for: .dutch), "May miss words. Cohere Transcribe 2 is more complete.")
+    }
+
+    func testLiveTipsReTranscribeOnlyWhereCohereCanDoIt() {
+        let tip = "Notice any words missing? Re-transcribe with Cohere Transcribe 2 (or Nano) for best results."
+        let tipped = Language.allCases.filter { Language.liveTip(for: $0, cohereSupports: supports(cohere)) != nil }
+        XCTAssertEqual(tipped.count, 14)
+        XCTAssertEqual(all.subtracting(tipped), [.russian, .swedish, .turkish])
+        XCTAssertEqual(Language.liveTip(for: .dutch, cohereSupports: supports(cohere)), tip)
+        XCTAssertNil(Language.liveTip(for: nil, cohereSupports: { _ in true }))
+    }
+
     // What macOS answers decides the Apple Speech menu, for instance on an older version.
     func testAppleSpeechOffersOnlyWhatMacOSReports() {
         let reported: Set<Language> = [.english, .japanese, .arabic]
