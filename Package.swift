@@ -7,10 +7,10 @@ import PackageDescription
 let package = Package(
     name: "TranscriptCore",
     platforms: [.macOS(.v26)],
-    // The app's WhisperKit pin (Xcode Package.resolved: 1.1.1, 1bbc57cb), for
+    // The app's WhisperKit pin (Xcode Package.resolved: 1.2.0, a2e6e622), for
     // the local tokenizer's parity and fail-closed tests.
     dependencies: [
-        .package(url: "https://github.com/argmaxinc/argmax-oss-swift", exact: "1.1.1"),
+        .package(url: "https://github.com/argmaxinc/argmax-oss-swift", exact: "1.2.0"),
     ],
     targets: [
         .target(

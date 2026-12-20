@@ -71,7 +71,7 @@ enum WhisperTranscriptionService {
         } catch {
             throw WhisperTranscriptionError.recognitionFailed(error.localizedDescription)
         }
-        let mapped = WhisperRecognition.map(segments)
+        let mapped = WhisperRecognition.map(segments, duration: duration)
         return Transcript(
             sourceURL: url,
             localeIdentifier: localeIdentifier,
@@ -116,10 +116,7 @@ enum WhisperTranscriptionService {
                 Task { @MainActor in onProgress(min(Double(end), duration), duration) }
             }
         }
-        let options = DecodingOptions(
-            task: .transcribe, language: language, temperature: 0,
-            usePrefillPrompt: true, detectLanguage: false, wordTimestamps: true
-        )
+        let options = LocalWhisperKit.decodingOptions(language: language)
         let start = ContinuousClock.now
         let results: [TranscriptionResult]
         do {

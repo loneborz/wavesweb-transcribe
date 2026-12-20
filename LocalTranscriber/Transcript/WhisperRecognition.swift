@@ -20,9 +20,11 @@ nonisolated struct WhisperWord: Sendable, Equatable {
 }
 
 // Maps Whisper output to the engine-independent shapes the Markdown and the
-// timing sidecar are written from. Segments stay as Whisper made them; no
-// time is repaired. Each segment's Markdown text is spelled from its units, so
-// Review's text parity check holds by construction.
+// timing sidecar are written from. Segments stay as Whisper made them, except
+// at the end of the audio: Whisper fills its last 30 s window with silence and can
+// invent a line there (LTR-80), so a segment that starts at or after the end is left
+// out and no time runs past it. No other time is repaired. Each segment's Markdown
+// text is spelled from its units, so Review's text parity check holds by construction.
 nonisolated enum WhisperRecognition {
     // "<|startoftranscript|>", "<|nl|>", "<|1.06|>", …
     static func removingSpecialTokens(_ text: String) -> String {
@@ -46,15 +48,17 @@ nonisolated enum WhisperRecognition {
         }
     }
 
-    static func map(_ segments: [WhisperSegment]) -> (segments: [TranscriptSegment], recognition: TimedRecognition) {
+    static func map(_ segments: [WhisperSegment], duration: TimeInterval?) -> (segments: [TranscriptSegment], recognition: TimedRecognition) {
         var transcriptSegments: [TranscriptSegment] = []
         var recognition = TimedRecognition()
+        func time(_ value: Float) -> Double { duration.map { min(seconds(value), $0) } ?? seconds(value) }
         for segment in segments {
+            if let duration, seconds(segment.start) >= duration { continue }
             let units: [RecognitionUnit]
             if let words = segment.words, !words.isEmpty {
                 units = mergedWords(words).map {
                     RecognitionUnit(text: $0.text, kind: RecognitionUnit.classify($0.text),
-                                    start: seconds($0.start), end: seconds($0.end))
+                                    start: time($0.start), end: time($0.end))
                 }
             } else {
                 let text = removingSpecialTokens(segment.text)
@@ -62,7 +66,7 @@ nonisolated enum WhisperRecognition {
             }
             let text = units.map(\.text).joined().trimmingCharacters(in: .whitespacesAndNewlines)
             guard !text.isEmpty else { continue }
-            let start = seconds(segment.start), end = seconds(segment.end)
+            let start = time(segment.start), end = time(segment.end)
             transcriptSegments.append(TranscriptSegment(startTime: start, endTime: end, text: text))
             recognition.results.append(RecognitionResult(start: start, end: end, units: units))
         }

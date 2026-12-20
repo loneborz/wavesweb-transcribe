@@ -15,10 +15,12 @@ import WhisperKit
 //
 // Compatibility: LocalWhisperTokenizer reproduces WhisperTokenizerWrapper, and
 // LocalWhisperKit the decoder setup of loadTokenizerIfNeeded(), of WhisperKit
-// 1.1.1 (argmax-oss-swift 1bbc57cb, Sources/WhisperKit/Core/Models.swift and
+// 1.2.0 (argmax-oss-swift a2e6e622, Sources/WhisperKit/Core/Models.swift and
 // WhisperKit.swift). WhisperTokenizerWrapper's initializer is internal, so it
 // cannot be built from the app. Recheck both, and WhisperLocalTokenizerTests,
-// on any WhisperKit upgrade.
+// on any WhisperKit upgrade. One difference: WhisperTokenizerWrapper also tries
+// <|nocaptions|>, the older vocabularies' name for <|nospeech|>; the bundled
+// large-v3 files only have <|nospeech|>.
 // Adapted from WhisperKit, Copyright (c) 2024 argmax, inc., MIT License (see Credits).
 
 nonisolated enum WhisperLocalTokenizerError: LocalizedError, Equatable {
@@ -191,6 +193,17 @@ nonisolated final class LocalWhisperTokenizer: WhisperTokenizer, Sendable {
 // WhisperKit does. modelVariant (private(set), only used to pick a tokenizer to
 // load) and the tokenizer load timing stay at their defaults.
 nonisolated final class LocalWhisperKit: WhisperKit {
+    // Here, and not in WhisperTranscriptionService, so that `swift test` compiles it.
+    static func decodingOptions(language: String) -> DecodingOptions {
+        DecodingOptions(
+            task: .transcribe, language: language, temperature: 0,
+            usePrefillPrompt: true, detectLanguage: false, wordTimestamps: true,
+            // Never reject a window for its first word: a window that failed every
+            // retry was skipped, 30 s of speech with no text (LTR-80).
+            firstTokenLogProbThreshold: nil
+        )
+    }
+
     override func loadTokenizerIfNeeded() async throws {
         guard let tokenizer else { throw WhisperLocalTokenizerError.tokenizerNotSet }
         guard let logitsDim = textDecoder.logitsSize, audioEncoder.embedSize != nil else {

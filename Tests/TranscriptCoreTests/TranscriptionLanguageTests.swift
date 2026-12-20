@@ -151,7 +151,7 @@ final class TranscriptionLanguageTests: XCTestCase {
         let mapped = WhisperRecognition.map([
             WhisperSegment(start: 0, end: 7, text: "", words: words),
             WhisperSegment(start: 7, end: 8, text: "", words: [WhisperWord(text: "再见", start: 7, end: 8)]),
-        ])
+        ], duration: 8)
         XCTAssertEqual(mapped.recognition.results[0].units.map(\.text), words.map(\.text))
         let transcript = Transcript(sourceURL: URL(fileURLWithPath: "/tmp/a.m4a"), localeIdentifier: "zh-CN", transcriber: .whisperLargeV3Turbo,
                                     duration: 8, segments: mapped.segments, recognition: mapped.recognition)

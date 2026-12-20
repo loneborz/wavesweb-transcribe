@@ -21,7 +21,7 @@ final class WhisperRecognitionTests: XCTestCase {
     ]
 
     func testNumberPiecesMergeIntoOneTimedWordAndSpecialTokensNeverShow() {
-        let (transcriptSegments, recognition) = WhisperRecognition.map(segments)
+        let (transcriptSegments, recognition) = WhisperRecognition.map(segments, duration: nil)
 
         XCTAssertEqual(transcriptSegments.map(\.text), ["It costs 1,5 euro.", "At nine o'clock."])
         XCTAssertEqual(transcriptSegments.map(\.startTime), [0, 4.22])
@@ -41,7 +41,7 @@ final class WhisperRecognitionTests: XCTestCase {
             WhisperSegment(start: 0, end: 1, text: "<|0.00|> A<|1.00|>", words: [WhisperWord(text: " A", start: 0, end: 1)]),
             WhisperSegment(start: 1, end: 2, text: "<|1.00|>.5<|2.00|>", words: [WhisperWord(text: ".5", start: 1, end: 2)]),
             WhisperSegment(start: 2, end: 3, text: "<|2.00|><|3.00|>", words: []),
-        ])
+        ], duration: nil)
         XCTAssertEqual(transcriptSegments.map(\.text), ["A", ".5"])
         XCTAssertEqual(recognition.results.count, 2)
     }
@@ -49,12 +49,40 @@ final class WhisperRecognitionTests: XCTestCase {
     func testSegmentWithoutWordTimingIsSegmentLevelData() {
         let (transcriptSegments, recognition) = WhisperRecognition.map([
             WhisperSegment(start: 2, end: 5, text: "<|2.00|> Hallo wereld.<|5.00|>", words: nil),
-        ])
+        ], duration: nil)
         XCTAssertEqual(transcriptSegments.map(\.text), ["Hallo wereld."])
         XCTAssertEqual(recognition.results, [
             RecognitionResult(start: 2, end: 5, units: [RecognitionUnit(text: " Hallo wereld.", kind: .segment)]),
         ])
         XCTAssertEqual(recognition.granularity, .segment)
+    }
+
+    // LTR-80: a real podcast of 4765.94 s got one invented line at 4792.94 s.
+    func testSegmentsStartingAtOrAfterTheEndOfTheAudioAreLeftOut() {
+        let segments = [4763.1, 4765.94, 4792.94].map { (start: Float) in
+            WhisperSegment(start: start, end: start + 0.5, text: "", words: [WhisperWord(text: " \(start)", start: start, end: start + 0.5)])
+        }
+        let mapped = WhisperRecognition.map(segments, duration: 4765.94)
+        XCTAssertEqual(mapped.segments.map(\.text), ["4763.1"])
+        XCTAssertEqual(mapped.recognition.results.map(\.start), [4763.1])
+        XCTAssertEqual(WhisperRecognition.map(segments, duration: nil).segments.count, 3)
+    }
+
+    // A last line that runs past the end keeps its words, and every one can be played.
+    func testTimesOfTheLastLineStopAtTheEndOfTheAudio() {
+        let (transcriptSegments, recognition) = WhisperRecognition.map([
+            WhisperSegment(start: 5, end: 8, text: "", words: [
+                WhisperWord(text: " Tot", start: 5, end: 5.4),
+                WhisperWord(text: " ziens", start: 5.4, end: 7),
+                WhisperWord(text: " allemaal.", start: 7, end: 8),
+            ]),
+        ], duration: 6.1)
+        XCTAssertEqual(transcriptSegments.map(\.text), ["Tot ziens allemaal."])
+        XCTAssertEqual(transcriptSegments.map(\.endTime), [6.1])
+        XCTAssertEqual(recognition.results.first?.end, 6.1)
+        XCTAssertEqual(recognition.results.first?.units.map(\.start), [5, 5.4, 6.1])
+        XCTAssertEqual(recognition.results.first?.units.map(\.end), [5.4, 6.1, 6.1])
+        XCTAssertEqual(ReviewLines.group(recognition, duration: 6.1), [ReviewLine(text: "Tot ziens allemaal.", start: 5, end: 6.1)])
     }
 
     func testFloatTimesKeepTheirShortestDecimalForm() {
@@ -64,7 +92,7 @@ final class WhisperRecognitionTests: XCTestCase {
 
     // Whisper's Markdown is found by the library, and Review trusts its sidecar.
     func testWhisperTranscriptIsReadableWithValidTiming() throws {
-        let (transcriptSegments, recognition) = WhisperRecognition.map(segments)
+        let (transcriptSegments, recognition) = WhisperRecognition.map(segments, duration: 6.5)
         let transcript = Transcript(
             sourceURL: URL(fileURLWithPath: "/x/Talk.wav"), localeIdentifier: "en-US",
             transcriber: .whisperLargeV3Turbo, duration: 6.5, segments: transcriptSegments, recognition: recognition

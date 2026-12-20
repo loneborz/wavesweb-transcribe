@@ -6,7 +6,7 @@ import Foundation
 // the copy verified in LTR-66.
 nonisolated extension ModelManifest {
     // The tokenizer bundled with the app (Vendor/WhisperTokenizer/README.md).
-    // WhisperKit 1.1.1 downloads a tokenizer from the Hub when its local one is
+    // WhisperKit downloads a tokenizer from the Hub when its local one is
     // missing or fails to load (ModelUtilities.loadTokenizer), whatever its
     // `download` setting says, so these are checked before every load.
     static let whisperTokenizerFiles: [File] = [

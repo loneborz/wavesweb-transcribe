@@ -4,7 +4,7 @@ import XCTest
 
 // The app loads the Whisper tokenizer itself and never through WhisperKit's
 // loader, whose failure path downloads from Hugging Face (LTR-76 F1). These tests
-// hold the adapter to WhisperKit 1.1.1's own WhisperTokenizerWrapper (built here
+// hold the adapter to WhisperKit 1.2.0's own WhisperTokenizerWrapper (built here
 // through @testable, as its initializer is internal) and check that every failure
 // throws locally.
 final class WhisperLocalTokenizerTests: XCTestCase {
@@ -53,6 +53,7 @@ final class WhisperLocalTokenizerTests: XCTestCase {
         let tokenizer = try await LocalWhisperTokenizer.load(from: vendored)
         XCTAssertEqual(tokenizer.specialTokens.startOfTranscriptToken, 50258)
         XCTAssertEqual(tokenizer.specialTokens.timeTokenBegin, 50365)
+        XCTAssertEqual(tokenizer.specialTokens.noSpeechToken, 50363)
         XCTAssertEqual(tokenizer.convertTokenToId("<|30.00|>"), 51865)
         XCTAssertNotNil(tokenizer.convertTokenToId("<|nl|>"))
     }
@@ -167,6 +168,18 @@ final class WhisperLocalTokenizerTests: XCTestCase {
             }
             XCTAssertFalse(kit.textDecoder.isModelMultilingual)
         }
+    }
+
+    // Set by the app, whatever WhisperKit's default is (LTR-80).
+    func testDecodingOptionsNeverRejectAWindowForItsFirstWord() {
+        let options = LocalWhisperKit.decodingOptions(language: "ru")
+        XCTAssertNil(options.firstTokenLogProbThreshold)
+        XCTAssertEqual(options.language, "ru")
+        XCTAssertEqual(options.task, .transcribe)
+        XCTAssertEqual(options.temperature, 0)
+        XCTAssertTrue(options.usePrefillPrompt)
+        XCTAssertFalse(options.detectLanguage)
+        XCTAssertTrue(options.wordTimestamps)
     }
 
     // MARK: Parity with WhisperTokenizerWrapper (G-J)
