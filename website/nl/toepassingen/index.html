@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Toepassingen: lokaal transcriberen op je Mac - Wavesweb Transcribe</title>
+<meta name="description" content="Lokaal transcriberen op je Mac: klantgesprekken, interviews, coaching, adviesgesprekken en spraaknotities. Audio en tekst blijven op je eigen Mac.">
+<meta name="theme-color" content="#f3f0ea">
+<link rel="canonical" href="https://transcribe.wavesweb.nl/nl/toepassingen/">
+<link rel="alternate" hreflang="en" href="https://transcribe.wavesweb.nl/use-cases/">
+<link rel="alternate" hreflang="nl" href="https://transcribe.wavesweb.nl/nl/toepassingen/">
+<link rel="alternate" hreflang="x-default" href="https://transcribe.wavesweb.nl/use-cases/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Wavesweb Transcribe">
+<meta property="og:locale" content="nl_NL">
+<meta property="og:url" content="https://transcribe.wavesweb.nl/nl/toepassingen/">
+<meta property="og:title" content="Toepassingen: lokaal transcriberen op je Mac - Wavesweb Transcribe">
+<meta property="og:description" content="Lokaal transcriberen op je Mac: klantgesprekken, interviews, coaching, adviesgesprekken en spraaknotities. Audio en tekst blijven op je eigen Mac.">
+<meta property="og:image" content="https://transcribe.wavesweb.nl/share.png?v=2026-12-19">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="2400">
+<meta property="og:image:height" content="1260">
+<meta property="og:image:alt" content="Wavesweb Transcribe, met de Engelse tekst: Everything that was said. Turned into text. Locally on your Mac. De app toont mappen, een transcript met tijden en notities.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="/fonts/cabinet-grotesk-800.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/styles.css?v=2026-12-23-cases">
+<script>
+  // Light unless the visitor explicitly saved dark. The OS appearance is ignored.
+  (function () {
+    var root = document.documentElement;
+    root.classList.add("js");
+    try {
+      if (localStorage.getItem("lt-theme") === "dark") {
+        root.setAttribute("data-theme", "dark");
+        document.querySelector('meta[name="theme-color"]').content = "#171214";
+      }
+    } catch (e) {}
+  })();
+</script>
+</head>
+<body>
+
+<a class="skip" href="#main">Naar de inhoud</a>
+
+<header class="nav">
+  <div class="nav-inner">
+    <a class="brand" href="/nl/" aria-label="Wavesweb Transcribe, naar de homepage">
+      <svg class="mark" viewBox="0 0 66 52" width="24" height="19" aria-hidden="true" focusable="false">
+        <rect x="0" y="19" width="6" height="14" rx="3"/>
+        <rect x="10" y="13" width="6" height="26" rx="3"/>
+        <rect x="20" y="7" width="6" height="38" rx="3"/>
+        <rect x="30" y="0" width="6" height="52" rx="3"/>
+        <rect x="40" y="7" width="6" height="38" rx="3"/>
+        <rect x="50" y="13" width="6" height="26" rx="3"/>
+        <rect x="60" y="19" width="6" height="14" rx="3"/>
+      </svg>
+      <span>Wavesweb Transcribe</span>
+    </a>
+    <button class="nav-toggle" type="button" data-nav-toggle aria-expanded="false" aria-controls="nav-menu" aria-label="Menu openen">
+      <svg class="icon-menu" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 8h12M6 12h12M6 16h12"/></svg>
+      <svg class="icon-close" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 7l10 10M17 7 7 17"/></svg>
+    </button>
+    <div class="nav-menu" id="nav-menu"><div class="nav-menu-body">
+        <nav class="nav-links" aria-label="Site">
+          <a class="nav-wide" href="/nl/toepassingen/" aria-current="page">Toepassingen</a>
+          <a class="nav-wide" href="/nl/modellen/">Modellen</a>
+          <a class="nav-wide" href="/journal/" hreflang="en" title="In het Engels">Journal<span class="nav-note">(Engels)</span></a>
+          <a class="nav-wide" href="https://github.com/loneborz/wavesweb-transcribe" target="_blank" rel="noopener noreferrer">GitHub</a>
+          <a class="nav-dl wave-link" href="https://github.com/loneborz/wavesweb-transcribe/releases/download/v0.12.0/WaveswebTranscribe-0.12.0.dmg">Download</a>
+        </nav>
+        <nav class="lang" aria-label="Taal">
+          <a href="/use-cases/" hreflang="en" lang="en" aria-label="EN, English">EN</a><span aria-hidden="true">/</span><a href="/nl/toepassingen/" hreflang="nl" lang="nl" aria-label="NL, Nederlands" aria-current="page">NL</a>
+        </nav>
+    </div></div>
+    <button class="theme-toggle" type="button" data-theme-toggle aria-pressed="false" aria-label="Donker thema">
+      <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 3.2v1.9M12 18.9v1.9M3.2 12h1.9M18.9 12h1.9M5.8 5.8l1.3 1.3M16.9 16.9l1.3 1.3M5.8 18.2l1.3-1.3M16.9 7.1l1.3-1.3"/></svg>
+      <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M18.6 14.8A7.4 7.4 0 1 1 9.2 5.4a6 6 0 0 0 9.4 9.4z"/></svg>
+    </button>
+  </div>
+</header>
+
+<main id="main">
+
+<!-- The Dutch counterpart of /use-cases/: the same tiles and pictures, with its own
+     copy and Dutch examples. A change to the parts goes to both pages. -->
+<section class="cases" id="top" aria-labelledby="cases-title">
+  <div class="wrap">
+    <h1 id="cases-title">Toepassingen.</h1>
+    <p class="lead">Voor gesprekken die tussen jou en de ander blijven. Opgenomen en uitgeschreven op je eigen Mac.</p>
+    <div class="bento">
+
+      <article class="tile tile-call" id="klantgesprekken">
+        <div class="pane">
+          <p class="pane-row find-bar"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><circle cx="7" cy="7" r="4.5"/><path d="m10.5 10.5 3.5 3.5"/></svg><b>offerte</b> <span>1 resultaat in Intake Studio Haven · 41:20</span></p>
+          <div class="quotes found">
+            <ol>
+              <li><span class="q-time">12:31</span><span>We beginnen met de vijf pagina’s. De webshop kan wachten.</span></li>
+              <li class="is-marked"><span class="q-time">12:38</span><span>Als de <mark>offerte</mark> er vóór donderdag is, kan ik vrijdag akkoord geven.</span></li>
+              <li><span class="q-time">12:47</span><span>Dan houd ik de week erna vrij voor de aftrap.</span></li>
+            </ol>
+          </div>
+          <p class="pane-row rec-bar"><span class="key-mic">Je mic</span><span class="key-app">Zoom</span></p>
+        </div>
+        <div class="tile-text">
+          <h2>Klantgesprekken en intakes</h2>
+          <p>Tijdens een intake wil je doorvragen, niet meetypen. Neem Zoom, Teams of een andere app op, samen met je eigen microfoon. Dat gebeurt op je Mac, dus er schuift geen bot aan als extra deelnemer. Vertel je klant wel even dat je opneemt. Zoek later op ‘offerte’ of ‘deadline’ en lees terug wat jullie hebben afgesproken.</p>
+        </div>
+      </article>
+
+      <article class="tile tile-interview" id="interviews">
+        <div class="pane">
+          <div class="pic-marks" aria-hidden="true">
+            <p><span><svg viewBox="0 0 10 14"><path d="M1.5 0h7A1.5 1.5 0 0 1 10 1.5V14L5 10.2 0 14V1.5A1.5 1.5 0 0 1 1.5 0z"/></svg>1 · 14:15</span><span><svg viewBox="0 0 10 14"><path d="M1.5 0h7A1.5 1.5 0 0 1 10 1.5V14L5 10.2 0 14V1.5A1.5 1.5 0 0 1 1.5 0z"/></svg>2 · 39:40</span></p>
+            <svg class="bars" viewBox="0 0 304 48" preserveAspectRatio="none"><path class="b-soft" d="M2 19.0V29.0M8 11.2V36.8M14 15.9V32.1M20 13.9V34.1M26 13.7V34.3M32 7.7V40.3M38 9.1V38.9M44 13.4V34.6M50 12.0V36.0M56 15.8V32.2M62 13.8V34.2M68 16.4V31.6M74 5.5V42.5M86 10.2V37.8M92 14.7V33.3M98 15.6V32.4M104 15.3V32.7M110 11.6V36.4M116 7.9V40.1M122 11.0V37.0M128 10.7V37.3M134 15.0V33.0M140 15.6V32.4M146 17.7V30.3M152 9.3V38.7M158 13.7V34.3M164 6.6V41.4M170 14.7V33.3M176 12.3V35.7M182 15.9V32.1M188 15.0V33.0M194 10.5V37.5M200 11.4V36.6M206 6.6V41.4M212 17.1V30.9M218 11.4V36.6M230 13.5V34.5M236 14.8V33.2M242 6.5V41.5M248 10.9V37.1M254 12.1V35.9M260 12.8V35.2M266 16.0V32.0M272 13.9V34.1M278 14.6V33.4M284 5.6V42.4M290 16.0V32.0M296 10.0V38.0M302 15.6V32.4"/><path class="b-wine" d="M80 2V46M224 2V46"/></svg>
+          </div>
+          <div class="quotes found">
+            <ol>
+              <li><span class="q-time">14:08</span><span>‘Wanneer hoorde u daar voor het eerst van?’</span></li>
+              <li class="is-marked"><span class="q-time">14:15</span><span>In maart. Ik heb het diezelfde week nog op papier gezet, en nooit antwoord gekregen.</span></li>
+              <li><span class="q-time">14:26</span><span>‘Mag ik dat zo opschrijven?’</span></li>
+            </ol>
+          </div>
+          <p class="pane-row take-bar"><kbd>⌘B</kbd> <span>zet een bladwijzer tijdens het opnemen</span></p>
+        </div>
+        <div class="tile-text">
+          <h2>Interviews en bronbescherming</h2>
+          <p>Hoor je een uitspraak die je wilt gebruiken, druk dan op ⌘B. Met die bladwijzer vind je de plek later zo terug. Klik op de regel en luister hoe het gezegd werd: aarzelend, lachend of juist heel stellig. Zo controleer je ook of een citaat letterlijk klopt voordat je publiceert. Audio en tekst blijven op je Mac, dus er is geen transcriptiedienst die weet wie je bron is.</p>
+        </div>
+      </article>
+
+      <article class="tile tile-whole" id="coaching">
+        <div class="pane">
+          <div class="tree">
+            <p class="tree-path"><svg class="f-icon" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M1.8 12.8V3.5h4l1.5 1.7h6.9v7.6z"/></svg><span>Coaching</span></p>
+            <p class="tree-path tree-sub"><svg class="f-icon" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M1.8 12.8V3.5h4l1.5 1.7h6.9v7.6z"/></svg><span>Cliënt Eva / Sessie 3</span></p>
+            <ul>
+              <li><svg class="f-icon" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4 1.8h5.2L12.5 5v9.2H4z"/><path d="M9 1.8V5h3.5"/></svg><span>Sessie 3.md</span><span>het transcript</span></li>
+              <li><svg class="f-icon" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M2 8h0M5 5v6M8 2.5v11M11 5v6M14 8h0"/></svg><span>Sessie 3.m4a</span><span>de opname</span></li>
+              <li><svg class="f-icon" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4 1.8h5.2L12.5 5v9.2H4z"/><path d="M9 1.8V5h3.5"/></svg><span>notes.rtf</span><span>je eigen notities</span></li>
+            </ul>
+          </div>
+          <p class="pane-row take-bar"><span>Op je Mac, in een map die je zelf kiest</span></p>
+        </div>
+        <div class="tile-text">
+          <h2>Coaching en vertrouwelijke <span style="white-space: nowrap">1-op-1’s</span></h2>
+          <p>In een coachgesprek, een mediation of een lastig HR-gesprek merkt de ander het als je zit te typen. Spreek vooraf af dat je opneemt en leg je pen weg. Na afloop staan de opname en de tekst in de map van je cliënt, op je eigen Mac. Er komt geen transcriptiedienst aan te pas. Vraagt iemand met een beroep op de AVG welke gegevens je bewaart, dan weet je waar je moet kijken. En jij bepaalt wanneer het weg kan.</p>
+        </div>
+      </article>
+
+      <article class="tile tile-file" id="overleggen">
+        <div class="pane">
+          <div class="talk">
+            <div class="talk-main">
+              <div class="quotes">
+                <ol>
+                  <li><span class="q-time">08:06</span><span>Er zijn dus twee opties: schikken of bezwaar maken.</span></li>
+                  <li class="is-marked"><span class="q-time">08:14</span><span>Het bezwaar moet vóór 14 februari binnen zijn.</span></li>
+                  <li><span class="q-time">08:23</span><span>Dan vraag ik deze week het dossier op.</span></li>
+                </ol>
+              </div>
+            </div>
+            <div class="talk-notes">
+              <p>Notities</p>
+              <ul><li>Bezwaar indienen vóór 14 feb</li><li>Deze week dossier opvragen</li><li>Volmacht controleren</li></ul>
+            </div>
+          </div>
+          <p class="pane-row take-bar"><kbd>⇧⌘C</kbd> <span>kopieert alles als Markdown, met je notities erbij</span></p>
+        </div>
+        <div class="tile-text">
+          <h2>Overleggen, advies en dossiers</h2>
+          <p>Na een overleg of adviesgesprek zet je je eigen notities naast het transcript. Zo zie je in één oogopslag wat er gezegd is en wat jij ermee moet. Met één klik kopieer je alles als Markdown: platte tekst met eenvoudige opmaak, die je zo in je verslag, het dossier of je vaste notitie-app plakt.</p>
+        </div>
+      </article>
+
+      <article class="tile tile-memo" id="spraaknotities">
+        <div class="pane">
+          <ul class="queue">
+            <li><svg class="f-icon" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M2 8h0M5 5v6M8 2.5v11M11 5v6M14 8h0"/></svg><b>Spraakmemo h3.m4a</b><span>Klaar</span><span class="queue-meta">Nederlands · 12:08</span></li>
+            <li><svg class="f-icon" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4 1.8h5.2L12.5 5v9.2H4z"/><path d="M9 1.8V5h3.5"/></svg><b>Webinar pensioen.mp4</b><span>Bezig…</span><span class="queue-meta">Nederlands · 58:20</span><i class="run-bar" aria-hidden="true"></i></li>
+            <li><svg class="f-icon" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M2 8h0M5 5v6M8 2.5v11M11 5v6M14 8h0"/></svg><b>Gastcollege.mp3</b><span>Wacht</span><span class="queue-meta">Engels · 46:35</span></li>
+          </ul>
+        </div>
+        <div class="tile-text">
+          <h2>Spraaknotities en lezingen</h2>
+          <p>Een inval die je onderweg op je telefoon insprak, een gastcollege, een webinar dat je liever leest dan terugkijkt. Sleep het bestand naar de app, kies de taal en je krijgt doorzoekbare tekst.</p>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<section class="invite" aria-labelledby="invite-title">
+  <div class="wrap">
+    <h2 id="invite-title">Staat jouw situatie er niet bij?</h2>
+    <p>Vertel ons waar jij spraak en tekst voor gebruikt, ook als de app het nog niet kan. Waar jij tegenaan loopt, helpt ons kiezen wat we hierna bouwen.</p>
+    <div class="actions">
+      <a class="btn" href="mailto:info@wavesweb.nl?subject=Mijn%20situatie&amp;body=Wat%20wil%20je%20doen%3F%0D%0A%0D%0A%0D%0AHoe%20doe%20je%20dat%20nu%3F%0D%0A%0D%0A%0D%0AWaar%20loop%20je%20tegenaan%3F%0D%0A%0D%0A">Stuur je situatie door</a>
+    </div>
+  </div>
+</section>
+
+<section class="close" aria-labelledby="close-title">
+  <div class="wrap">
+    <div class="close-bar">
+      <h2 id="close-title">Probeer het bij je volgende gesprek.</h2>
+      <div class="actions">
+        <a class="btn btn-light" href="https://github.com/loneborz/wavesweb-transcribe/releases/download/v0.12.0/WaveswebTranscribe-0.12.0.dmg">
+          <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 19.5h14"/></svg>
+          Download voor Mac
+        </a>
+        <a class="wave-link" href="https://github.com/loneborz/wavesweb-transcribe/releases/tag/v0.12.0" hreflang="en" target="_blank" rel="noopener noreferrer">Wat is er nieuw (Engels)</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="footer">
+  <div class="wrap footer-inner">
+    <p>
+      Wavesweb Transcribe is gemaakt door <a href="https://wavesweb.nl/">Wavesweb</a>.
+      Door Apple gecontroleerd op malware. Open source onder de <a href="https://github.com/loneborz/wavesweb-transcribe/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">MIT-licentie</a>.
+    </p>
+    <nav aria-label="Voettekst">
+      <a href="/nl/toepassingen/">Toepassingen</a>
+      <a href="/nl/modellen/">Modellen</a>
+      <a href="/journal/" hreflang="en">Journal (Engels)</a>
+      <a href="https://github.com/loneborz/wavesweb-transcribe" target="_blank" rel="noopener noreferrer">GitHub</a>
+      <a href="/privacy/" hreflang="en">Privacy (Engels)</a>
+      <a href="mailto:info@wavesweb.nl">Contact</a>
+    </nav>
+  </div>
+</footer>
+
+<script src="/site.js?v=2026-12-23-cases" defer></script>
+
+</body>
+</html>

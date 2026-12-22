@@ -26,7 +26,7 @@ HOMES = {
     "nl/": {"lang": "nl", "description": ONE_LINER_NL, "system": "macOS 26 of nieuwer"},
 }
 
-SECTIONS = ["", "nl/", "use-cases/", "models/", "journal/", "privacy/"]  # the order in the sitemap and in llms-full.txt
+SECTIONS = ["", "nl/", "nl/toepassingen/", "nl/modellen/", "use-cases/", "models/", "journal/", "privacy/"]  # the order in the sitemap and in llms-full.txt
 MODELS = ["cohere-transcribe-2", "whisper", "apple-speech"]  # the order of the cards on /models/
 
 
@@ -245,6 +245,9 @@ def main():
         p["h1"] = f"{p['path'].split('/')[1]}: {p['h1']}"
     for p in homes:   # their h1 is the hero line, not a name
         p["h1"] = NAME if p is home else f"{NAME} in Dutch (Nederlands)"
+    for p in rest:
+        if p["path"].startswith("nl/") and p not in homes:
+            p["h1"] += " (Dutch)"
     (SITE / "llms.txt").write_text(f"""{intro}
 ## Pages
 
@@ -264,7 +267,7 @@ def main():
     for p in rest + releases:
         if p is releases[0]:
             parts.append("---\n\nThe release notes below describe each version at its own time. Later versions changed or removed some of it.\n")
-        language = "\nLanguage: Dutch, the same product as on the homepage" if p["path"] == "nl/" else ""
+        language = "\nLanguage: Dutch, the counterpart of the English page" if p["path"].startswith("nl/") else ""
         parts.append(f"---\n\nSource: {p['url']}{language}\n\n{p['text']}\n")
     (SITE / "llms-full.txt").write_text("\n".join(parts))
     print(f"{len(pages)} pages, version {version}")

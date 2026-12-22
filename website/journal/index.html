@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Journal: local transcription for Mac - Wavesweb Transcribe</title>
-<meta name="description" content="Release notes and practical guides from Wavesweb Transcribe, local transcription for Mac: what changed in each version, and why.">
+<meta name="description" content="Release notes of Wavesweb Transcribe, local transcription for Mac: what changed in each version, and why.">
 <meta name="theme-color" content="#f3f0ea">
 <link rel="canonical" href="https://transcribe.wavesweb.nl/journal/">
 <meta property="og:type" content="website">
@@ -12,7 +12,7 @@
 <meta property="og:locale" content="en_US">
 <meta property="og:url" content="https://transcribe.wavesweb.nl/journal/">
 <meta property="og:title" content="Journal: local transcription for Mac - Wavesweb Transcribe">
-<meta property="og:description" content="Release notes and practical guides from Wavesweb Transcribe, local transcription for Mac: what changed in each version, and why.">
+<meta property="og:description" content="Release notes of Wavesweb Transcribe, local transcription for Mac: what changed in each version, and why.">
 <meta property="og:image" content="https://transcribe.wavesweb.nl/share.png?v=2026-12-19">
 <meta property="og:image:type" content="image/png">
 <meta property="og:image:width" content="2400">
@@ -24,7 +24,7 @@
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preload" href="/fonts/cabinet-grotesk-800.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/styles.css?v=2026-12-22-menu">
+<link rel="stylesheet" href="/styles.css?v=2026-12-23-cases">
 <script>
   // Light unless the visitor explicitly saved dark. The OS appearance is ignored.
   (function () {
@@ -79,103 +79,90 @@
 
 <main id="main">
 
-<!-- Releases are rows with a version and a date; guides are cards without a date. -->
+<!-- One row per release, newest first: version, date, title and summary. -->
 <section class="cases" id="top" aria-labelledby="journal-title">
   <div class="wrap">
     <h1 id="journal-title">Journal.</h1>
-    <p class="lead">Release notes, local workflows, and lessons from building Wavesweb Transcribe.</p>
-    <!-- Works without JavaScript: styles.css hides the other kind by data-kind. -->
-    <fieldset class="filter">
-      <legend class="visually-hidden">Show</legend>
-      <label><input type="radio" name="kind" value="all" checked><span>All</span></label>
-      <label><input type="radio" name="kind" value="guide"><span>Guides</span></label>
-      <label><input type="radio" name="kind" value="release"><span>Releases</span></label>
-    </fieldset>
-
+    <p class="lead">What changed in each version of Wavesweb Transcribe, and why.</p>
     <ol class="entries">
-      <li class="entry entry-guide" data-kind="guide">
-        <h2><a href="/journal/transcribe-youtube-and-web-videos/">Transcribing YouTube, X, and web videos locally</a></h2>
-        <p>Why you cannot paste video links into Wavesweb Transcribe, and the simple local workflow we use instead.</p>
-        <span class="entry-cue" aria-hidden="true">Read guide <i>&rarr;</i></span>
-      </li>
-      <li class="entry entry-release journal-grid" data-kind="release">
+      <li class="entry journal-grid">
         <p class="journal-meta"><strong>0.12.0</strong><br>Dec 19, 2026</p>
         <div>
           <h2><a href="/journal/0.12.0/">Reading along</a></h2>
           <p>0.11.0 made recordings safer. 0.12.0 adds Live, where the words appear while you speak, two Cohere models and seven more languages, a way to transcribe a recording again, and short titles for recordings without a name.</p>
         </div>
       </li>
-      <li class="entry entry-release journal-grid" data-kind="release">
+      <li class="entry journal-grid">
         <p class="journal-meta"><strong>0.11.0</strong><br>Dec 16, 2026</p>
         <div>
           <h2><a href="/journal/0.11.0/">Keep what was recorded</a></h2>
           <p>0.10.0 added a lot to look at. 0.11.0 is about the recording underneath: short hiccups no longer end it, what was captured is kept when something goes wrong, quiet audio plays louder, and the recording and Queue pages are calmer.</p>
         </div>
       </li>
-      <li class="entry entry-release journal-grid" data-kind="release">
+      <li class="entry journal-grid">
         <p class="journal-meta"><strong>0.10.0</strong><br>Dec 7, 2026</p>
         <div>
           <h2><a href="/journal/0.10.0/">A new name and a second engine</a></h2>
           <p>0.9.0 asked which language is spoken. 0.10.0 adds Whisper beside Apple's speech recognition, search, bookmarks and notes in the transcript, and a Queue where every waiting file has its own waveform. It no longer takes YouTube links, and it has a new name: Wavesweb Transcribe.</p>
         </div>
       </li>
-      <li class="entry entry-release journal-grid" data-kind="release">
+      <li class="entry journal-grid">
         <p class="journal-meta"><strong>0.9.0</strong><br>Oct 25, 2026</p>
         <div>
           <h2><a href="/journal/0.9.0/">Transcription, in your language</a></h2>
           <p>0.8.0 kept recordings safe on the way out. 0.9.0 asks which language is spoken in every file, link and recording, keeps a recording until it has one, opens the transcript when it is done, and tidies the place where it all starts.</p>
         </div>
       </li>
-      <li class="entry entry-release journal-grid" data-kind="release">
+      <li class="entry journal-grid">
         <p class="journal-meta"><strong>0.8.0</strong><br>Oct 17–25, 2026</p>
         <div>
           <h2><a href="/journal/0.8.0/">Nothing lost on the way out</a></h2>
           <p>0.7.0 gave transcripts a place to live. 0.8.0 makes sure a recording survives closing the window, lets you drag transcripts into folders, adds an optional YAML header for Obsidian and stops the idle window from keeping a CPU core busy.</p>
         </div>
       </li>
-      <li class="entry entry-release journal-grid" data-kind="release">
+      <li class="entry journal-grid">
         <p class="journal-meta"><strong>0.7.0</strong><br>Oct 15–17, 2026</p>
         <div>
           <h2><a href="/journal/0.7.0/">Where transcripts live</a></h2>
           <p>0.6.0 could read and play a transcript but not keep transcripts in order. 0.7.0 gives each one its own folder in a library you can organize, and starts a transcription as soon as you add something. The recognition is the same.</p>
         </div>
       </li>
-      <li class="entry entry-release journal-grid" data-kind="release">
+      <li class="entry journal-grid">
         <p class="journal-meta"><strong>0.6.0</strong><br>Oct 12–15, 2026</p>
         <div>
           <h2><a href="/journal/0.6.0/">Listening back</a></h2>
           <p>A Dutch transcript that came back almost empty turned into a different question: how do you check any transcript against the recording? 0.6.0 adds a library, a viewer and playback from the timestamps. The recognition is the same.</p>
         </div>
       </li>
-      <li class="entry entry-release journal-grid" data-kind="release">
+      <li class="entry journal-grid">
         <p class="journal-meta"><strong>0.5.0</strong><br>Oct 7–8, 2026</p>
         <div>
           <h2><a href="/journal/0.5.0/">The same tool, finished</a></h2>
           <p>0.5.0 keeps everything Local Transcriber could already do and refines how it looks, reads and is operated: the look and voice of the site it comes from, with the Mac's own controls.</p>
         </div>
       </li>
-      <li class="entry entry-release journal-grid" data-kind="release">
+      <li class="entry journal-grid">
         <p class="journal-meta"><strong>0.4.0</strong><br>Oct 6–7, 2026</p>
         <div>
           <h2><a href="/journal/0.4.0/">Making its own media</a></h2>
           <p>Local Transcriber used to transcribe media that already existed. 0.4.0 lets it record its own and hands the recording to the same queue as everything else.</p>
         </div>
       </li>
-      <li class="entry entry-release journal-grid" data-kind="release">
+      <li class="entry journal-grid">
         <p class="journal-meta"><strong>0.3.0</strong><br>Oct 2–6, 2026</p>
         <div>
           <h2><a href="/journal/0.3.0/">Leaving the development machine</a></h2>
           <p>Signing, notarization, a DMG and a test as a new user: the work that took Local Transcriber from the Mac it was built on to a download other people can run.</p>
         </div>
       </li>
-      <li class="entry entry-release journal-grid" data-kind="release">
+      <li class="entry journal-grid">
         <p class="journal-meta"><strong>0.2.0</strong><br>Sep 30 – Oct 1, 2026</p>
         <div>
           <h2><a href="/journal/0.2.0/">One file was no longer enough</a></h2>
           <p>Several recordings meant choosing the language, saving and starting over every time. 0.2 turned that routine into a queue that runs without me.</p>
         </div>
       </li>
-      <li class="entry entry-release journal-grid" data-kind="release">
+      <li class="entry journal-grid">
         <p class="journal-meta"><strong>0.1.0</strong><br>Sep 27–28, 2026</p>
         <div>
           <h2><a href="/journal/0.1.0/">It started with one file</a></h2>
@@ -220,7 +207,7 @@
   </div>
 </footer>
 
-<script src="/site.js?v=2026-12-22-menu" defer></script>
+<script src="/site.js?v=2026-12-23-cases" defer></script>
 
 </body>
 </html>

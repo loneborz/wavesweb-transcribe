@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Modellen: lokaal transcriberen op je Mac - Wavesweb Transcribe</title>
+<meta name="description" content="De spraakmodellen achter lokaal transcriberen op je Mac: Cohere Transcribe 2, Whisper en Apple Speech. Welk model past bij jouw opname en jouw Mac?">
+<meta name="theme-color" content="#f3f0ea">
+<link rel="canonical" href="https://transcribe.wavesweb.nl/nl/modellen/">
+<link rel="alternate" hreflang="en" href="https://transcribe.wavesweb.nl/models/">
+<link rel="alternate" hreflang="nl" href="https://transcribe.wavesweb.nl/nl/modellen/">
+<link rel="alternate" hreflang="x-default" href="https://transcribe.wavesweb.nl/models/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Wavesweb Transcribe">
+<meta property="og:locale" content="nl_NL">
+<meta property="og:url" content="https://transcribe.wavesweb.nl/nl/modellen/">
+<meta property="og:title" content="Modellen: lokaal transcriberen op je Mac - Wavesweb Transcribe">
+<meta property="og:description" content="De spraakmodellen achter lokaal transcriberen op je Mac: Cohere Transcribe 2, Whisper en Apple Speech. Welk model past bij jouw opname en jouw Mac?">
+<meta property="og:image" content="https://transcribe.wavesweb.nl/share.png?v=2026-12-19">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="2400">
+<meta property="og:image:height" content="1260">
+<meta property="og:image:alt" content="Wavesweb Transcribe, met de Engelse tekst: Everything that was said. Turned into text. Locally on your Mac. De app toont mappen, een transcript met tijden en notities.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="/fonts/cabinet-grotesk-800.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/styles.css?v=2026-12-23-cases">
+<script>
+  // Light unless the visitor explicitly saved dark. The OS appearance is ignored.
+  (function () {
+    var root = document.documentElement;
+    root.classList.add("js");
+    try {
+      if (localStorage.getItem("lt-theme") === "dark") {
+        root.setAttribute("data-theme", "dark");
+        document.querySelector('meta[name="theme-color"]').content = "#171214";
+      }
+    } catch (e) {}
+  })();
+</script>
+</head>
+<body>
+
+<a class="skip" href="#main">Naar de inhoud</a>
+
+<header class="nav">
+  <div class="nav-inner">
+    <a class="brand" href="/nl/" aria-label="Wavesweb Transcribe, naar de homepage">
+      <svg class="mark" viewBox="0 0 66 52" width="24" height="19" aria-hidden="true" focusable="false">
+        <rect x="0" y="19" width="6" height="14" rx="3"/>
+        <rect x="10" y="13" width="6" height="26" rx="3"/>
+        <rect x="20" y="7" width="6" height="38" rx="3"/>
+        <rect x="30" y="0" width="6" height="52" rx="3"/>
+        <rect x="40" y="7" width="6" height="38" rx="3"/>
+        <rect x="50" y="13" width="6" height="26" rx="3"/>
+        <rect x="60" y="19" width="6" height="14" rx="3"/>
+      </svg>
+      <span>Wavesweb Transcribe</span>
+    </a>
+    <button class="nav-toggle" type="button" data-nav-toggle aria-expanded="false" aria-controls="nav-menu" aria-label="Menu openen">
+      <svg class="icon-menu" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 8h12M6 12h12M6 16h12"/></svg>
+      <svg class="icon-close" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 7l10 10M17 7 7 17"/></svg>
+    </button>
+    <div class="nav-menu" id="nav-menu"><div class="nav-menu-body">
+        <nav class="nav-links" aria-label="Site">
+          <a class="nav-wide" href="/nl/toepassingen/">Toepassingen</a>
+          <a class="nav-wide" href="/nl/modellen/" aria-current="page">Modellen</a>
+          <a class="nav-wide" href="/journal/" hreflang="en" title="In het Engels">Journal<span class="nav-note">(Engels)</span></a>
+          <a class="nav-wide" href="https://github.com/loneborz/wavesweb-transcribe" target="_blank" rel="noopener noreferrer">GitHub</a>
+          <a class="nav-dl wave-link" href="https://github.com/loneborz/wavesweb-transcribe/releases/download/v0.12.0/WaveswebTranscribe-0.12.0.dmg">Download</a>
+        </nav>
+        <nav class="lang" aria-label="Taal">
+          <a href="/models/" hreflang="en" lang="en" aria-label="EN, English">EN</a><span aria-hidden="true">/</span><a href="/nl/modellen/" hreflang="nl" lang="nl" aria-label="NL, Nederlands" aria-current="page">NL</a>
+        </nav>
+    </div></div>
+    <button class="theme-toggle" type="button" data-theme-toggle aria-pressed="false" aria-label="Donker thema">
+      <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 3.2v1.9M12 18.9v1.9M3.2 12h1.9M18.9 12h1.9M5.8 5.8l1.3 1.3M16.9 16.9l1.3 1.3M5.8 18.2l1.3-1.3M16.9 7.1l1.3-1.3"/></svg>
+      <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M18.6 14.8A7.4 7.4 0 1 1 9.2 5.4a6 6 0 0 0 9.4 9.4z"/></svg>
+    </button>
+  </div>
+</header>
+
+<main id="main">
+
+<!-- The Dutch counterpart of /models/: the same cards and drawings, with its own copy
+     and one part more, the choice per situation. The pages per model are in English. -->
+<section class="cases" id="top" aria-labelledby="models-title">
+  <div class="wrap">
+    <h1 id="models-title">Modellen.</h1>
+    <p class="lead">De spraakmodellen achter Wavesweb Transcribe, en waarom je Mac daar geen cloud voor nodig heeft.</p>
+    <h2 class="visually-hidden">De drie spraakmodellen</h2>
+    <ul class="perk-list model-list" role="list">
+      <li>
+        <a class="model-card" href="/models/cohere-transcribe-2/" hreflang="en" aria-labelledby="cohere-transcribe-2-name" aria-describedby="cohere-transcribe-2-text cohere-transcribe-2-facts">
+          <h3 id="cohere-transcribe-2-name">Cohere Transcribe 2</h3>
+          <p id="cohere-transcribe-2-text">Onze aanrader als nauwkeurigheid telt, zeker voor Nederlands en voor lange gesprekken. Kies het volledige 2B-model, of 450M Nano als je Mac 16&nbsp;GB geheugen of minder heeft. Je downloadt het eenmalig in Settings.</p>
+          <div class="model-foot">
+            <p class="model-facts" id="cohere-transcribe-2-facts">Aanbevolen · 14 talen · eenmalig 2,2 of 0,9&nbsp;GB</p>
+            <span class="wave-link" aria-hidden="true">Lees meer (Engels)</span>
+          </div>
+        </a>
+      </li>
+      <li>
+        <a class="model-card" href="/models/whisper/" hreflang="en" aria-labelledby="whisper-name" aria-describedby="whisper-text whisper-facts">
+          <h3 id="whisper-name">Whisper Large V3 Turbo</h3>
+          <p id="whisper-text">Voor alle 17 talen in de app, dus ook Russisch, Turks en Zweeds, en voor lastige opnames met accenten of rumoer op de achtergrond. Je downloadt het eenmalig in Settings.</p>
+          <div class="model-foot">
+            <p class="model-facts" id="whisper-facts">17 talen · eenmalig 1,6&nbsp;GB</p>
+            <span class="wave-link" aria-hidden="true">Lees meer (Engels)</span>
+          </div>
+        </a>
+      </li>
+      <li>
+        <a class="model-card" href="/models/apple-speech/" hreflang="en" aria-labelledby="apple-speech-name" aria-describedby="apple-speech-text apple-speech-facts">
+          <h3 id="apple-speech-name">Apple Speech</h3>
+          <p id="apple-speech-text">Staat standaard aan en werkt meteen, zonder dat je in de app een model downloadt. Het vraagt ook weinig geheugen. Op zijn best in de negen talen van Apples nieuwste model. Nederlands zit daar niet bij: in Nederlandse gesprekken kan het woorden missen.</p>
+          <div class="model-foot">
+            <p class="model-facts" id="apple-speech-facts">Standaard · tot 17 talen · onderdeel van macOS</p>
+            <span class="wave-link" aria-hidden="true">Lees meer (Engels)</span>
+          </div>
+        </a>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<section class="story" aria-labelledby="choose-title">
+  <div class="wrap story-split">
+    <h2 id="choose-title">Welk model past bij jouw opname?</h2>
+    <dl class="choose">
+      <div><dt>Een Nederlands gesprek of interview</dt><dd><b>Cohere Transcribe 2 (2B).</b> Dit is het volledige model. Het vraagt van alle modellen het meeste geheugen, dus liefst op een Mac met meer dan 16&nbsp;GB.</dd></div>
+      <div><dt>Een Mac met 16&nbsp;GB geheugen of minder</dt><dd><b>Cohere Transcribe 2 Nano (450M).</b> Een stuk kleiner en lichter, met dezelfde 14 talen. Ook hiermee kun je Nederlands transcriberen.</dd></div>
+      <div><dt>Russisch, Turks of Zweeds, of veel rumoer</dt><dd><b>Whisper Large V3 Turbo.</b> Deze drie talen kent Cohere niet. De eerste keer heeft je Mac een minuut of langer nodig om Whisper klaar te zetten.</dd></div>
+      <div><dt>Meteen beginnen, of meelezen terwijl je praat</dt><dd><b>Apple Speech.</b> Live werkt altijd met dit model. Was het een Nederlandse opname en mis je woorden, laat die dan achteraf opnieuw transcriberen met Cohere Transcribe 2.</dd></div>
+    </dl>
+  </div>
+</section>
+
+<section class="story" aria-labelledby="story-title">
+  <div class="wrap story-split">
+    <h2 id="story-title">Waarom het model ertoe doet.</h2>
+    <div>
+      <p>Een spraakmodel is een getraind neuraal netwerk dat als bestand op je Mac staat. Je geeft het geluid, en het voorspelt welke woorden er gezegd zijn en wanneer. Daar komt geen server aan te pas. Geen enkel model is overal het beste in: het ene is sneller, het andere kent meer talen. Daarom kun je kiezen wat bij je Mac en je opname past.</p>
+      <p>Jarenlang had je voor een goed transcript een server nodig. Dat veranderde in september 2022, toen OpenAI Whisper vrijgaf en een gewone laptop ook zonder internet alledaagse spraak bleek aan te kunnen. Sindsdien zijn de modellen compacter en beter geworden, van Whisper Large V3 Turbo tot de vernieuwde spraakherkenning van Apple in macOS&nbsp;26 en Cohere Transcribe 2.</p>
+    </div>
+  </div>
+</section>
+
+<section class="story" aria-labelledby="silicon-title">
+  <div class="wrap">
+    <h2 id="silicon-title">Waarom een Mac met M-chip dit zo goed kan</h2>
+    <p class="lead">Wie een neuraal netwerk op zijn eigen computer wilde draaien, had vroeger een luidruchtige desktop met een losse videokaart nodig. Met de chips van Apple hoeft dat niet meer. Dat heeft drie redenen.</p>
+    <ul class="case-list case-thirds" role="list">
+      <li class="case">
+        <div class="case-pic" role="img" aria-label="Tekening van een M-chip: de CPU, de GPU, de Neural Engine en de cache zijn onderling verbonden, en één brede verbinding loopt naar het gedeelde geheugen in dezelfde behuizing.">
+          <svg class="die" viewBox="0 0 280 140" aria-hidden="true">
+            <rect class="d-frame" x="1" y="1" width="278" height="138" rx="10"/>
+            <path class="d-wire" d="M56.5 31.5h6M56.5 37.5h6M56.5 43.5h6M56.5 97.5h6M56.5 103.5h6M56.5 109.5h6M81.5 31.5h6M81.5 37.5h6M81.5 43.5h6M81.5 97.5h6M81.5 103.5h6M81.5 109.5h6"/>
+            <rect class="d-box" x="10.5" y="10.5" width="46" height="53" rx="3"/>
+            <rect class="d-box" x="10.5" y="76.5" width="46" height="53" rx="3"/>
+            <rect class="d-box" x="62.5" y="10.5" width="19" height="119" rx="3"/>
+            <rect class="d-box" x="87.5" y="10.5" width="84" height="53" rx="3"/>
+            <rect class="d-box" x="87.5" y="76.5" width="84" height="53" rx="3"/>
+            <rect class="d-box d-hot" x="180.5" y="10.5" width="89" height="119" rx="3"/>
+            <path class="d-cell" stroke-width="8" stroke-dasharray="8 4" d="M17.5 38h32M17.5 50h32M95 38h68M95 50h68"/>
+            <path class="d-cell" stroke-width="2" d="M17.5 104h32M17.5 110h32M17.5 116h32"/>
+            <path class="d-cell" stroke-width="20" stroke-dasharray="2 4" d="M95 110h68"/>
+            <path class="d-cell d-hot" stroke-width="12" stroke-dasharray="34 5" d="M188.5 60h73M188.5 78h73M188.5 96h73M188.5 114h73"/>
+            <path class="d-bus" d="M81.5 70h99"/>
+            <text x="17.5" y="25.5">CPU</text>
+            <text x="17.5" y="91.5">Cache</text>
+            <text x="94.5" y="25.5">GPU</text>
+            <text x="94.5" y="91.5">Neural Engine</text>
+            <text x="188.5" y="25.5">Gedeeld</text>
+            <text x="188.5" y="38.5">geheugen</text>
+            <text transform="translate(75.7 70) rotate(-90)" text-anchor="middle">Fabric</text>
+          </svg>
+        </div>
+        <h3>Gedeeld geheugen</h3>
+        <p>De CPU, de GPU en de Neural Engine gebruiken hetzelfde snelle geheugen. Een spraakmodel van een paar gigabyte blijft daardoor op één plek staan. Het hoeft niet heen en weer tussen het werkgeheugen en een aparte videokaart.</p>
+      </li>
+      <li class="case">
+        <div class="case-pic" role="img" aria-label="Zeven parallelle banen vol gegevens lopen van het geheugen naar de M-chip.">
+          <svg class="die" viewBox="0 0 280 140" aria-hidden="true">
+            <rect class="d-box" x="0.5" y="12.5" width="62" height="115" rx="3"/>
+            <rect class="d-box" x="217.5" y="12.5" width="62" height="115" rx="3"/>
+            <path class="d-cell" stroke-width="12" stroke-dasharray="20 6" d="M8.5 42h46M8.5 60h46M8.5 78h46M8.5 96h46M8.5 114h46"/>
+            <path class="d-cell" stroke-width="12" stroke-dasharray="7 6" d="M225.5 42h46M225.5 60h46M225.5 78h46M225.5 96h46M225.5 114h46"/>
+            <path class="d-track" d="M63 28h154M63 42h154M63 56h154M63 70h154M63 84h154M63 98h154M63 112h154"/>
+            <path class="d-burst" d="M72 28h24M146 42h12M98 56h32M80 70h54M154 84h46M88 98h14M180 98h24M156 112h30"/>
+            <path class="d-burst d-soft" d="M144 28h42M71 56h10M188 70h18M106 84h28M74 112h34"/>
+            <path class="d-burst d-cream" d="M110 28h8M178 42h28M156 56h38M152 70h16M71 84h18M126 112h10"/>
+            <path class="d-burst d-cream d-soft" d="M86 42h44M120 98h40"/>
+            <text x="5.5" y="27.5">Geheugen</text>
+            <text x="225.5" y="27.5">M-chip</text>
+          </svg>
+        </div>
+        <h3>Veel bandbreedte</h3>
+        <p>Terwijl een spraakmodel de woorden uitschrijft, leest het zijn gegevens steeds opnieuw uit het geheugen. Dat moet dus snel gaan. De M-chips halen een hoge bandbreedte en verbruiken maar een fractie van de stroom van een zware desktop.</p>
+      </li>
+      <li class="case">
+        <div class="case-pic" role="img" aria-label="Een MacBook Air die bezig is met een transcript van 58:20.">
+          <div aria-hidden="true">
+            <p class="rec-pill run-pill"><i></i>Bezig · 58:20 <b>MacBook Air</b><span class="run-bar"></span></p>
+          </div>
+        </div>
+        <h3>Stil aan het werk</h3>
+        <p>De GPU en de Neural Engine doen het rekenwerk zuinig. Een overleg van een uur transcribeer je daardoor gewoon op een MacBook Air, die niet eens een ventilator heeft. Je andere apps blijven intussen vlot werken.</p>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<section class="story" aria-labelledby="current-title">
+  <div class="wrap story-split">
+    <h2 id="current-title">Zo blijven de modellen actueel.</h2>
+    <div>
+      <p>Spraakmodellen voor je eigen Mac ontwikkelen zich snel. Apple Speech wordt door Apple zelf bijgewerkt, via macOS en in Apples eigen tempo. Bij open modellen als Whisper en Cohere Transcribe 2, en de alternatieven die er steeds bij komen, gaat het anders. De makers brengen een nieuwe versie uit, en jij krijgt die zodra wij hem in de app zetten.</p>
+      <p>We volgen dit op de voet en testen modellen met echte opnames. Een nieuw model komt in de app als het daar merkbaar beter uit komt. We beloven geen vast schema en nemen niet elke versie over. Zo blijft de keuze klein en heeft elk model een reden om erin te zitten.</p>
+    </div>
+  </div>
+</section>
+
+<section class="close" aria-labelledby="close-title">
+  <div class="wrap">
+    <div class="close-bar">
+      <h2 id="close-title">Probeer het bij je volgende gesprek.</h2>
+      <div class="actions">
+        <a class="btn btn-light" href="https://github.com/loneborz/wavesweb-transcribe/releases/download/v0.12.0/WaveswebTranscribe-0.12.0.dmg">
+          <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 19.5h14"/></svg>
+          Download voor Mac
+        </a>
+        <a class="wave-link" href="https://github.com/loneborz/wavesweb-transcribe/releases/tag/v0.12.0" hreflang="en" target="_blank" rel="noopener noreferrer">Wat is er nieuw (Engels)</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="footer">
+  <div class="wrap footer-inner">
+    <p>
+      Wavesweb Transcribe is gemaakt door <a href="https://wavesweb.nl/">Wavesweb</a>.
+      Door Apple gecontroleerd op malware. Open source onder de <a href="https://github.com/loneborz/wavesweb-transcribe/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">MIT-licentie</a>.
+    </p>
+    <nav aria-label="Voettekst">
+      <a href="/nl/toepassingen/">Toepassingen</a>
+      <a href="/nl/modellen/">Modellen</a>
+      <a href="/journal/" hreflang="en">Journal (Engels)</a>
+      <a href="https://github.com/loneborz/wavesweb-transcribe" target="_blank" rel="noopener noreferrer">GitHub</a>
+      <a href="/privacy/" hreflang="en">Privacy (Engels)</a>
+      <a href="mailto:info@wavesweb.nl">Contact</a>
+    </nav>
+  </div>
+</footer>
+
+<script src="/site.js?v=2026-12-23-cases" defer></script>
+
+</body>
+</html>

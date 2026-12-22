@@ -149,13 +149,13 @@ There isn’t one. The app as it is today is free to use, and open source under 
 ---
 
 Source: https://transcribe.wavesweb.nl/nl/
-Language: Dutch, the same product as on the homepage
+Language: Dutch, the counterpart of the English page
 
 ## Alles wat gezegd is. Zwart op wit.
 
 Voor klantgesprekken, interviews en coachsessies die vertrouwelijk moeten blijven. Neem een gesprek op je Mac op of voeg een audio- of videobestand toe. Je krijgt er doorzoekbare tekst van, gewoon in je eigen mappen. Er wordt niets geüpload.
 
-[Voorbeelden uit de praktijk (Engels)](https://transcribe.wavesweb.nl/use-cases/)
+[Voorbeelden uit de praktijk](https://transcribe.wavesweb.nl/nl/toepassingen/)
 
 Opnemen: Kies een app op je Mac, zet je microfoon aan en druk op Record. Je ziet direct dat beide kanalen binnenkomen.
 
@@ -272,7 +272,7 @@ M4A, MP3, WAV, MP4 en MOV, vanaf je eigen Mac. Een link plakken kan niet. Je heb
 
 ### Is de app in het Nederlands?
 
-Nee, de app zelf is Engelstalig. Nederlandse gesprekken transcriberen kan wel, met alle drie de spraakmodellen. Ook de pagina’s Toepassingen, Modellen en Journal op deze site zijn in het Engels.
+Nee, de app zelf is Engelstalig. Nederlandse gesprekken transcriberen kan wel, met alle drie de spraakmodellen. Op deze site zijn nog drie onderdelen alleen in het Engels: de Journal, de uitgebreide pagina per spraakmodel en het privacybeleid.
 
 ### Kan ik het transcript in mijn eigen AI-tool gebruiken?
 
@@ -292,33 +292,130 @@ De huidige versie is gratis en open source (MIT-licentie). Komen er ooit betaald
 
 ---
 
+Source: https://transcribe.wavesweb.nl/nl/toepassingen/
+Language: Dutch, the counterpart of the English page
+
+## Toepassingen.
+
+Voor gesprekken die tussen jou en de ander blijven. Opgenomen en uitgeschreven op je eigen Mac.
+
+### Klantgesprekken en intakes
+
+Tijdens een intake wil je doorvragen, niet meetypen. Neem Zoom, Teams of een andere app op, samen met je eigen microfoon. Dat gebeurt op je Mac, dus er schuift geen bot aan als extra deelnemer. Vertel je klant wel even dat je opneemt. Zoek later op ‘offerte’ of ‘deadline’ en lees terug wat jullie hebben afgesproken.
+
+### Interviews en bronbescherming
+
+Hoor je een uitspraak die je wilt gebruiken, druk dan op ⌘B. Met die bladwijzer vind je de plek later zo terug. Klik op de regel en luister hoe het gezegd werd: aarzelend, lachend of juist heel stellig. Zo controleer je ook of een citaat letterlijk klopt voordat je publiceert. Audio en tekst blijven op je Mac, dus er is geen transcriptiedienst die weet wie je bron is.
+
+### Coaching en vertrouwelijke 1-op-1’s
+
+In een coachgesprek, een mediation of een lastig HR-gesprek merkt de ander het als je zit te typen. Spreek vooraf af dat je opneemt en leg je pen weg. Na afloop staan de opname en de tekst in de map van je cliënt, op je eigen Mac. Er komt geen transcriptiedienst aan te pas. Vraagt iemand met een beroep op de AVG welke gegevens je bewaart, dan weet je waar je moet kijken. En jij bepaalt wanneer het weg kan.
+
+### Overleggen, advies en dossiers
+
+Na een overleg of adviesgesprek zet je je eigen notities naast het transcript. Zo zie je in één oogopslag wat er gezegd is en wat jij ermee moet. Met één klik kopieer je alles als Markdown: platte tekst met eenvoudige opmaak, die je zo in je verslag, het dossier of je vaste notitie-app plakt.
+
+### Spraaknotities en lezingen
+
+Een inval die je onderweg op je telefoon insprak, een gastcollege, een webinar dat je liever leest dan terugkijkt. Sleep het bestand naar de app, kies de taal en je krijgt doorzoekbare tekst.
+
+### Staat jouw situatie er niet bij?
+
+Vertel ons waar jij spraak en tekst voor gebruikt, ook als de app het nog niet kan. Waar jij tegenaan loopt, helpt ons kiezen wat we hierna bouwen.
+
+---
+
+Source: https://transcribe.wavesweb.nl/nl/modellen/
+Language: Dutch, the counterpart of the English page
+
+## Modellen.
+
+De spraakmodellen achter Wavesweb Transcribe, en waarom je Mac daar geen cloud voor nodig heeft.
+
+### De drie spraakmodellen
+
+#### Cohere Transcribe 2
+
+Onze aanrader als nauwkeurigheid telt, zeker voor Nederlands en voor lange gesprekken. Kies het volledige 2B-model, of 450M Nano als je Mac 16 GB geheugen of minder heeft. Je downloadt het eenmalig in Settings.
+
+Aanbevolen · 14 talen · eenmalig 2,2 of 0,9 GB
+
+#### Whisper Large V3 Turbo
+
+Voor alle 17 talen in de app, dus ook Russisch, Turks en Zweeds, en voor lastige opnames met accenten of rumoer op de achtergrond. Je downloadt het eenmalig in Settings.
+
+17 talen · eenmalig 1,6 GB
+
+#### Apple Speech
+
+Staat standaard aan en werkt meteen, zonder dat je in de app een model downloadt. Het vraagt ook weinig geheugen. Op zijn best in de negen talen van Apples nieuwste model. Nederlands zit daar niet bij: in Nederlandse gesprekken kan het woorden missen.
+
+Standaard · tot 17 talen · onderdeel van macOS
+
+### Welk model past bij jouw opname?
+
+- Een Nederlands gesprek of interview: **Cohere Transcribe 2 (2B).** Dit is het volledige model. Het vraagt van alle modellen het meeste geheugen, dus liefst op een Mac met meer dan 16 GB.
+- Een Mac met 16 GB geheugen of minder: **Cohere Transcribe 2 Nano (450M).** Een stuk kleiner en lichter, met dezelfde 14 talen. Ook hiermee kun je Nederlands transcriberen.
+- Russisch, Turks of Zweeds, of veel rumoer: **Whisper Large V3 Turbo.** Deze drie talen kent Cohere niet. De eerste keer heeft je Mac een minuut of langer nodig om Whisper klaar te zetten.
+- Meteen beginnen, of meelezen terwijl je praat: **Apple Speech.** Live werkt altijd met dit model. Was het een Nederlandse opname en mis je woorden, laat die dan achteraf opnieuw transcriberen met Cohere Transcribe 2.
+
+### Waarom het model ertoe doet.
+
+Een spraakmodel is een getraind neuraal netwerk dat als bestand op je Mac staat. Je geeft het geluid, en het voorspelt welke woorden er gezegd zijn en wanneer. Daar komt geen server aan te pas. Geen enkel model is overal het beste in: het ene is sneller, het andere kent meer talen. Daarom kun je kiezen wat bij je Mac en je opname past.
+
+Jarenlang had je voor een goed transcript een server nodig. Dat veranderde in september 2022, toen OpenAI Whisper vrijgaf en een gewone laptop ook zonder internet alledaagse spraak bleek aan te kunnen. Sindsdien zijn de modellen compacter en beter geworden, van Whisper Large V3 Turbo tot de vernieuwde spraakherkenning van Apple in macOS 26 en Cohere Transcribe 2.
+
+### Waarom een Mac met M-chip dit zo goed kan
+
+Wie een neuraal netwerk op zijn eigen computer wilde draaien, had vroeger een luidruchtige desktop met een losse videokaart nodig. Met de chips van Apple hoeft dat niet meer. Dat heeft drie redenen.
+
+#### Gedeeld geheugen
+
+De CPU, de GPU en de Neural Engine gebruiken hetzelfde snelle geheugen. Een spraakmodel van een paar gigabyte blijft daardoor op één plek staan. Het hoeft niet heen en weer tussen het werkgeheugen en een aparte videokaart.
+
+#### Veel bandbreedte
+
+Terwijl een spraakmodel de woorden uitschrijft, leest het zijn gegevens steeds opnieuw uit het geheugen. Dat moet dus snel gaan. De M-chips halen een hoge bandbreedte en verbruiken maar een fractie van de stroom van een zware desktop.
+
+#### Stil aan het werk
+
+De GPU en de Neural Engine doen het rekenwerk zuinig. Een overleg van een uur transcribeer je daardoor gewoon op een MacBook Air, die niet eens een ventilator heeft. Je andere apps blijven intussen vlot werken.
+
+### Zo blijven de modellen actueel.
+
+Spraakmodellen voor je eigen Mac ontwikkelen zich snel. Apple Speech wordt door Apple zelf bijgewerkt, via macOS en in Apples eigen tempo. Bij open modellen als Whisper en Cohere Transcribe 2, en de alternatieven die er steeds bij komen, gaat het anders. De makers brengen een nieuwe versie uit, en jij krijgt die zodra wij hem in de app zetten.
+
+We volgen dit op de voet en testen modellen met echte opnames. Een nieuw model komt in de app als het daar merkbaar beter uit komt. We beloven geen vast schema en nemen niet elke versie over. Zo blijft de keuze klein en heeft elk model een reden om erin te zitten.
+
+---
+
 Source: https://transcribe.wavesweb.nl/use-cases/
 
 ## Use cases.
 
-Everyday moments worth having in writing. Recorded and transcribed on your Mac.
+For conversations that stay between you and the other person. Recorded and transcribed on your Mac.
 
-### Listen first, write later
+### Client calls and intakes
 
-Typing along in a client call, an interview or a coaching session pulls you out of the conversation. Record the app and your own microphone, keep your attention on the other person, and read the full transcript afterward. The audio and the text stay on your Mac.
+In an intake, your attention belongs with the client. Record Zoom, Teams or any other app together with your own microphone. It happens on your Mac, so no bot joins the call as an extra guest. Do tell your client that you’re recording. Later, search for “quote” or “deadline” and read back what you agreed.
 
-### 5 seconds that matter
+### Interviews and source protection
 
-In an hour-long call or lecture, the one remark you actually need flies by in seconds. Tap ⌘B the moment you hear it, stay focused, and jump straight back to 18:00 or 52:00 weeks later, with your own notes right beside the text.
+When you hear a line you want to use, press ⌘B. The bookmark takes you back to it later. Click the line and listen to how it was said: hesitant, laughing or dead certain. That is also how you check a quote word for word before it goes to print. The audio and the text stay on your Mac, so there is no transcription service that knows who your source is.
 
-### A rubber duck that remembers
+### Coaching and confidential one-on-ones
 
-Talking a messy problem out loud works, right up until you forget half of what you just figured out. Hit record, pace the room, and ramble without a filter for forty minutes. Then drop the raw transcript into Claude or ChatGPT to find the thread and push back on your blind spots.
+In a coaching session, a mediation or a difficult HR conversation, people notice when you’re typing. Agree beforehand that you’ll record, and put your pen down. Afterward, the recording and the text are in your client’s folder on your own Mac, without a transcription service in between. If someone asks what you keep about them under the GDPR, you know where to look. And you decide when it goes.
 
-### Getting to the point
+### Meetings, advice and case files
 
-Most long podcasts and talks hide ten minutes of real insight inside two hours of speaking. Drop the audio or video file into the app, turn it into clean text locally, and feed it to ChatGPT, Claude, or Gemini to pull out what actually matters. [Transcribing YouTube or X videos locally](https://transcribe.wavesweb.nl/journal/transcribe-youtube-and-web-videos/)
+After a meeting or a consultation, put your own notes beside the transcript, so what was said and what you need to do about it are in one view. One click copies it all as Markdown: plain text with simple formatting, ready for your minutes, your case file or the notes app you already use.
 
-**What is rubber ducking?**
+### Voice memos and lectures
 
-A classic software engineering trick: explaining a stuck problem out loud to a toy duck on your desk. In cognitive psychology, this taps into the self-explanation effect. Forcing messy thoughts into spoken words exposes gaps in your logic and helps solutions click.
+A thought you recorded on your phone while walking, a guest lecture, a webinar you’d rather read than watch. Drop the file into the app, choose the language and get text you can search.
 
-### Have a voice-to-text workflow we missed?
+### Is your situation missing?
 
 Tell us about any everyday situation with speech and text, even if the app can’t handle it yet. What gets in your way helps decide what we build next.
 
@@ -500,11 +597,7 @@ Source: https://transcribe.wavesweb.nl/journal/
 
 ## Journal.
 
-Release notes, local workflows, and lessons from building Wavesweb Transcribe.
-
-### [Transcribing YouTube, X, and web videos locally](https://transcribe.wavesweb.nl/journal/transcribe-youtube-and-web-videos/)
-
-Why you cannot paste video links into Wavesweb Transcribe, and the simple local workflow we use instead.
+What changed in each version of Wavesweb Transcribe, and why.
 
 - **0.12.0** Dec 19, 2026
 
@@ -577,56 +670,6 @@ Several recordings meant choosing the language, saving and starting over every t
 ### [It started with one file](https://transcribe.wavesweb.nl/journal/0.1.0/)
 
 The smallest version that worked: drop in a recording, pick a language and get timestamped Markdown back, all on the Mac.
-
----
-
-Source: https://transcribe.wavesweb.nl/journal/transcribe-youtube-and-web-videos/
-
-## Transcribing YouTube, X, and web videos locally
-
-Why you cannot paste video links into Wavesweb Transcribe, and the simple local workflow we use instead.
-
-### Why link pasting is not built into the app
-
-Earlier builds of Wavesweb Transcribe let you paste a YouTube link straight into the app. Under the hood, it downloaded the audio with `yt-dlp` and transcribed it locally.
-
-As we moved toward Apple TestFlight and the Mac App Store, that feature had to come out. App Store rules restrict downloading media from third-party platforms, and bundling video scrapers inside a transcription app is fragile anyway because streaming sites change constantly. Keeping the app focused on local audio and video files keeps it reliable.
-
-### A note on `yt-dlp`
-
-Wavesweb Transcribe is not affiliated with `yt-dlp` or its maintainers in any way. We just appreciate well-maintained, community-driven open-source tools, and `yt-dlp` happens to be what we use ourselves in Terminal. Only download content you have the rights or permission to keep locally.
-
-### Grab just the audio to save disk space
-
-A two-hour 4K video can easily take several gigabytes on your Mac, even though you only need the spoken track to get a transcript. With `yt-dlp`, you can pull down just the audio as an `.m4a` or `.mp3` file from YouTube, X, and hundreds of other video sources in seconds.
-
-#### 1 Install `yt-dlp` with Homebrew
-
-If you use Homebrew on your Mac, install `yt-dlp` together with `ffmpeg`, which it needs to extract and convert the audio:
-
-```
-brew install yt-dlp ffmpeg
-```
-
-#### 2 Download audio only
-
-Save as `.m4a` (compact, fast, and native to macOS):
-
-```
-yt-dlp -x --audio-format m4a "https://example.com/your-video-url"
-```
-
-Prefer `.mp3`? Swap `m4a` for `mp3`:
-
-```
-yt-dlp -x --audio-format mp3 "https://example.com/your-video-url"
-```
-
-By default, the file lands in whichever folder your Terminal is currently open in (for example `~/Downloads` if you run `cd ~/Downloads` first).
-
-#### 3 Drop it into Wavesweb Transcribe
-
-Drag the saved `.m4a` or `.mp3` file straight into Wavesweb Transcribe, choose its language, and let your Mac turn the whole talk into clean, searchable text. The engine is the one you chose in Settings: Apple Speech, Whisper, or [Cohere Transcribe 2](https://transcribe.wavesweb.nl/models/cohere-transcribe-2/). Once it is done, you can delete the audio file if you only wanted the notes.
 
 ---
 
@@ -814,7 +857,7 @@ Recording shows a moving line for the microphone and one for the app, so I can s
 
 Pasting a YouTube link has worked since 0.2, but it meant carrying a complete Python and a downloader inside the app, for sites that change all the time and under App Store rules that don't allow it. It is gone, and the download shrank from almost 16 MB to under 3 MB. Transcripts made from a link before still open and play.
 
-The app now does one thing: it turns a file or a recording on my Mac into text on my Mac. For web videos there is [a guide with a separate tool](https://transcribe.wavesweb.nl/journal/transcribe-youtube-and-web-videos/).
+The app now does one thing: it turns a file or a recording on my Mac into text on my Mac.
 
 ---
 

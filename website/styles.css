@@ -252,7 +252,7 @@ code { font-size: 0.88em; }
 :root[data-theme="dark"] .icon-sun { display: none; }
 :root[data-theme="dark"] .icon-moon { display: block; }
 
-/* EN / NL, on / and /nl/ only: two plain links. */
+/* EN / NL, on every page with a Dutch version: two plain links. */
 .lang { display: flex; align-items: center; flex: none; font: 400 0.78rem/1 var(--mono); color: var(--muted); }
 .lang a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 0.3rem; text-decoration: none; }
 .lang a:hover { color: var(--wine); }
@@ -563,7 +563,7 @@ body:has(.hero) h2 { font-size: clamp(2.15rem, 3.1vw, 2.9rem); line-height: 0.98
   background: var(--card);
   box-shadow: var(--card-shadow);
 }
-.tile h3 {
+.tile :is(h2, h3) {
   font: 700 clamp(1.45rem, 2vw + 0.05rem, 1.85rem)/1.08 var(--display);
   letter-spacing: -0.01em;
   text-wrap: balance;
@@ -571,8 +571,8 @@ body:has(.hero) h2 { font-size: clamp(2.15rem, 3.1vw, 2.9rem); line-height: 0.98
 .tile > p, .tile-text p { margin-top: 0.7rem; max-width: 36rem; color: var(--muted); line-height: 1.6; text-wrap: pretty; }
 @media (min-width: 1000px) {
   .bento { grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 1.25rem; }
-  .tile-call, .tile-langs { grid-column: span 5; }
-  .tile-client, .tile-interview { grid-column: span 7; }
+  .tile-call, .tile-langs, .tile-memo { grid-column: span 5; }
+  .tile-client, .tile-interview, .tile-file { grid-column: span 7; }
 }
 
 /* The pane: the picture inside a tile. It takes the room that is left, so the
@@ -649,14 +649,8 @@ body:has(.hero) h2 { font-size: clamp(2.15rem, 3.1vw, 2.9rem); line-height: 0.98
 .quotes mark { padding: 0 0.12em; border-radius: 3px; background: color-mix(in srgb, var(--wine) 24%, transparent); color: inherit; }
 .take-bar { border-top: 1px solid var(--card-line); color: var(--muted); }
 
-/* A chat as anyone knows it, in our colours: the pictures on Use cases. */
-.chat-you { align-self: flex-end; max-width: min(29rem, 92%); padding: 0.7rem 0.8rem 0.75rem; border-radius: 14px 14px 4px 14px; background: var(--cta); color: #fff; }
-.chat-file { display: flex; align-items: center; gap: 0.5rem; width: fit-content; margin-bottom: 0.5rem; padding: 0.25rem 0.65rem; border-radius: 8px; background: rgba(255, 255, 255, 0.16); font-size: 0.8rem; }
-.chat-file svg { flex: none; }
-.chat-file i { font-style: normal; white-space: nowrap; }
-.chat-file svg { width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
-
-.talk { min-height: 15rem; }
+.talk { display: flex; flex-direction: column; min-height: 15rem; }
+.pane > .talk { flex: 1; }
 .talk-main { flex: 1; display: flex; flex-direction: column; min-width: 0; padding: 1rem 1.1rem 1.1rem; }
 /* The interview as one line, with its bookmarks on it. */
 .marks { display: none; }
@@ -842,6 +836,7 @@ body:has(.hero, .cases) .close h2 { font-size: clamp(1.65rem, 2.35vw, 2.15rem); 
   .find-bar { padding-top: 0; }
   .quotes.found { padding-inline: 0; }
   .take-bar { padding-bottom: 0; }
+  .tile :is(.pic-marks, .queue, .tree) { padding-inline: 0; padding-top: 0; }
   .talk-main { padding: 0 0 0.75rem; }
   .talk-notes { padding: 0.85rem 0 0; background: none; }
 
@@ -868,142 +863,96 @@ body:has(.hero, .cases) .close h2 { font-size: clamp(1.65rem, 2.35vw, 2.15rem); 
 @media (max-width: 374px) { .picker label:has(#rec-whatsapp) { display: none; } }
 
 /* Use cases -------------------------------------------------------------
-   A library that grows: equal cards with the same three parts, a picture, a
-   title and a paragraph. The parts share their rows (subgrid), so they line up
-   across a row of cards. The page is centred, like the homepage's hero. */
+   The homepage's bento, light on the canvas: 5 and 7 columns, one full row, 7
+   and 5. In a row the pictures and the titles line up (subgrid). The page is
+   centred, like the homepage's hero. .case is the card of the M-series on Models. */
 
 .cases { padding: clamp(2.5rem, 5vw, 4rem) 0 clamp(4rem, 8vw, 6rem); }
-.cases h1 { font-size: clamp(3rem, 2.85vw + 1.82rem, 4.4rem); line-height: 0.94; letter-spacing: -0.025em; text-align: center; }
+.cases h1 { font-size: clamp(min(3rem, 14vw), 2.85vw + 1.82rem, 4.4rem); line-height: 0.94; letter-spacing: -0.025em; text-align: center; }
 .cases .lead { max-width: 36rem; margin: 1.35rem auto 0; text-align: center; text-wrap: balance; }
+.cases .bento { margin-top: clamp(2.25rem, 4vw, 3.25rem); }
+.cases .tile { scroll-margin-top: 6rem; }
+@media (min-width: 1000px) {
+  .cases .tile { display: grid; grid-row: span 2; grid-template-rows: subgrid; row-gap: 0; }
+  .cases .tile-whole { grid-column: 1 / -1; grid-row: auto; grid-template: auto / minmax(0, 5fr) minmax(0, 7fr); align-items: center; column-gap: clamp(1.75rem, 3vw, 2.75rem); }
+  .tile-whole > .pane { order: 1; margin-bottom: 0; }
+}
+
+/* An interview as one line, with its two bookmarks and the words at the first. */
+.pic-marks { padding: 1rem 1.1rem 0; }
+.pic-marks p { position: relative; height: 2rem; margin-bottom: 0.4rem; font-size: 0.9rem; line-height: 1.4; }
+.pic-marks p span { position: absolute; left: 26.3%; display: flex; align-items: center; gap: 0.45rem; transform: translateX(-50%); font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.pic-marks p span + span { left: 73.7%; }
+.pic-marks p svg { flex: none; width: 10px; height: 14px; fill: var(--wine); }
+.bars { display: block; width: 100%; height: 4.5rem; fill: none; stroke-linecap: round; }
+.bars path { vector-effect: non-scaling-stroke; }
+.b-soft { stroke: var(--line-art); stroke-width: 2; opacity: 0.6; }
+.b-wine { stroke: var(--wine); stroke-width: 3; }
+
+/* Files in line: one is being transcribed, the next one waits. */
+.queue { flex: 1; display: grid; align-content: center; margin: 0; padding: 0.4rem 1rem; list-style: none; }
+.queue li { display: grid; grid-template-columns: 17px minmax(0, 1fr) auto; align-items: center; gap: 0.1rem 0.7rem; padding: 0.85rem 0; }
+.queue li + li { border-top: 1px solid var(--card-line); }
+.queue b { font: 500 0.86rem/1.45 var(--mono); }
+.queue span { color: var(--muted); font-size: 0.84rem; line-height: 1.45; }
+.queue .queue-meta { grid-column: 2 / -1; }
+.queue .run-bar { grid-column: 2 / -1; margin-top: 0.45rem; }
+
 .case-list { display: grid; gap: 1.25rem; margin-top: clamp(2.25rem, 4vw, 3.25rem); padding: 0; list-style: none; }
 .case {
   display: grid;
   grid-row: span 3;
   grid-template-rows: subgrid;
   row-gap: 0;
-  overflow: hidden;
+  padding: clamp(1.1rem, 1.5vw, 1.35rem);
   border: 1px solid var(--card-line);
   border-radius: 16px;
   background: var(--card);
   box-shadow: var(--card-shadow);
-  scroll-margin-top: 6rem;
 }
-.case > :is(h2, h3, p) { padding-inline: clamp(1.4rem, 2vw, 1.85rem); }
-.case > :is(h2, h3) { padding-top: 1.6rem; font-size: clamp(1.55rem, 0.9vw + 1.05rem, 1.9rem); line-height: 1.05; }
-.case > h3, .model-card h3 { font-family: var(--display); font-weight: 800; letter-spacing: -0.02em; text-wrap: balance; }
-.case > p { padding-block: 0.85rem 1.9rem; text-wrap: pretty; }
+.case > h3 { font-size: clamp(1.55rem, 0.9vw + 1.05rem, 1.9rem); line-height: 1.05; }
+.case > h3, .model-card h3 { font-family: var(--display); font-weight: 700; letter-spacing: -0.01em; text-wrap: balance; }
+.case > p { padding-top: 0.7rem; }
+.case > p, .model-card > p { color: var(--muted); line-height: 1.6; text-wrap: pretty; }
 @media (min-width: 700px) {
   .case-list { grid-template-columns: repeat(4, minmax(0, 1fr)); }
   .case { grid-column: span 2; }
   .case:last-child:nth-child(odd) { grid-column: 2 / span 2; }   /* same size, centred */
 }
-/* Wide screens: the first and last card take the full row, with the picture
-   beside the text: on the right, or flipped to the left. */
-@media (min-width: 1100px) {
-  .case-wide { grid-column: 1 / -1; grid-row: auto; grid-template: 1fr auto auto 1fr / minmax(0, 1fr) 48%; min-height: 20rem; }
-  .case-wide > .case-pic { grid-area: 1 / 2 / -1 / 3; }
-  .case-wide > .case-pic > div { zoom: 1.15; }   /* the same drawing, at the size of its panel */
-  .case-wide > h2 { grid-area: 2 / 1; padding-top: 0; }
-  .case-wide > p { grid-area: 3 / 1; max-width: 39rem; padding-bottom: 0; }
-  .case-flip { grid-template-columns: 48% minmax(0, 1fr); }
-  .case-flip > .case-pic { grid-column: 1 / 2; }
-  .case-flip > :is(h2, p) { grid-column: 2; }
-}
 
-/* One link under a card's text. Where the card is narrow it breaks into two even
-   lines (the spaces in each half don't break), as wide as the wave under them. */
-.case-link { display: flex; width: fit-content; margin-top: 0.4rem; color: var(--ink); font-size: 0.95rem; font-weight: 700; line-height: 1.4; }
-@media (max-width: 479px), (min-width: 700px) and (max-width: 959px) {
-  .case-link { width: min-content; margin-top: 0.75rem; padding-bottom: 0.7rem; white-space: normal; }
-}
-
-/* The pictures: one height at least, one measure, straight on the pane's paper. */
-.case-pic { display: grid; place-items: center; min-height: 14rem; padding: 1.1rem 1.4rem; background: var(--pane); font-size: 0.9rem; line-height: 1.4; }
+/* The pictures: a pane in the card. Narrow sides, so a drawing keeps its own size. */
+.case-pic { display: grid; place-items: center; min-height: 13rem; margin-bottom: 1.25rem; padding: 1.1rem 0.4rem; border: 1px solid var(--card-line); border-radius: 8px; background: var(--pane); font-size: 0.9rem; line-height: 1.4; }
 .case-pic > div { width: 100%; max-width: 19rem; }
 .case-pic span { color: var(--muted); }
 .case-pic svg { flex: none; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
 
-.pic-marks p { position: relative; height: 2rem; margin-bottom: 0.6rem; }
-.pic-marks p span { position: absolute; left: 26.3%; display: flex; align-items: center; gap: 0.45rem; transform: translateX(-50%); color: var(--ink); font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap; }
-.pic-marks p span + span { left: 73.7%; }
-.pic-marks p svg { width: 10px; height: 14px; fill: var(--wine); stroke: none; }
-.bars { display: block; width: 100%; }
-.b-soft { stroke: var(--line-art); stroke-width: 2; opacity: 0.6; }
-.b-wine { stroke: var(--wine); stroke-width: 3; }
-
-/* A short chat: the question on the right, the answer on the left. */
-.case-pic > .pic-chat { display: grid; gap: 0.7rem; }
-.pic-chat .chat-you { justify-self: end; max-width: 90%; }
-.pic-chat .chat-file { gap: 0.35rem; }
-.pic-chat .chat-ai { justify-self: start; max-width: 90%; padding: 0.7rem 0.8rem 0.75rem; border: 0; border-radius: 14px 14px 14px 4px; background: var(--act-bg); white-space: nowrap; }
-
-/* The recording pill, with one quiet line under it. */
-.pic-rec { display: grid; grid-template-columns: minmax(0, 1fr); justify-items: center; gap: 0.85rem; text-align: center; }
+/* The recording pill of the app. */
 .rec-pill { display: flex; align-items: center; gap: 0.55rem; padding: 0.45rem 0.5rem 0.45rem 0.95rem; border-radius: 99px; background: var(--act-bg); font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap; }
 .rec-pill i { width: 8px; height: 8px; border-radius: 50%; background: var(--wine); }
 .rec-pill b { margin-left: 0.5rem; padding: 0.2rem 0.65rem; border-radius: 99px; background: var(--act-bg); font-size: 0.8rem; font-weight: 500; }
-.pic-answer { color: var(--muted); font-size: 0.84rem; }
 @media (max-width: 359px) { .rec-pill { gap: 0.4rem; padding-left: 0.75rem; font-size: 0.84rem; } .rec-pill b { margin-left: 0; padding-inline: 0.5rem; } }
 
-/* A transcript, and the question that goes with it. */
-.case-pic > .pic-flow { display: grid; justify-items: center; gap: 0.5rem; max-width: 17rem; }
-.flow-file { display: flex; align-items: center; gap: 0.35rem; padding: 0.3rem 0.7rem; border-radius: 8px; background: var(--act-bg); font-size: 0.84rem; white-space: nowrap; }
-.flow-file svg { width: 15px; height: 15px; }
-.flow-file b { font-weight: 600; }
-.flow-down { width: 10px; height: 22px; color: var(--muted); }
-.pic-flow .chat-you { max-width: none; }
-
 /* On Models: two drawings in the style of a chip's block diagram, shown at their
-   own size so the hairlines stay sharp. Rose marks the memory and its traffic. */
-.die { width: 280px; max-width: 100%; height: auto; }
+   own size so the hairlines stay sharp. Wine marks the memory and its traffic. Dark
+   lines on paper need more ink than light lines on dark, so each theme has its own. */
+.die { --d-line: 62%; --d-fill: 30%; --d-hot: 42%; --d-other: var(--second-wave); width: 280px; max-width: 100%; height: auto; }
+:root[data-theme="dark"] .die { --d-line: 45%; --d-fill: 22%; --d-hot: 36%; --d-other: var(--ink); }
 .die text { fill: var(--ink); stroke: none; font: 600 10.5px var(--sans); }
 .d-frame { stroke: color-mix(in srgb, var(--wine) 60%, var(--ink)); }
-.d-box { fill: color-mix(in srgb, var(--ink) 5%, transparent); stroke: color-mix(in srgb, var(--ink) 40%, transparent); stroke-width: 1; }
+.d-box { fill: color-mix(in srgb, var(--ink) 5%, transparent); stroke: color-mix(in srgb, var(--ink) var(--d-line), transparent); stroke-width: 1; }
 .d-box.d-hot { fill: var(--act-bg); stroke: var(--wine); stroke-width: 1.5; }
-.d-cell { stroke: color-mix(in srgb, var(--ink) 18%, transparent); stroke-linecap: butt; }
-.d-cell.d-hot { stroke: color-mix(in srgb, var(--wine) 32%, transparent); }
-.d-wire { stroke: color-mix(in srgb, var(--ink) 60%, transparent); stroke-width: 1; stroke-linecap: butt; }
+.d-cell { stroke: color-mix(in srgb, var(--ink) var(--d-fill), transparent); stroke-linecap: butt; }
+.d-cell.d-hot { stroke: color-mix(in srgb, var(--wine) var(--d-hot), transparent); }
+.d-wire { stroke: color-mix(in srgb, var(--ink) 65%, transparent); stroke-width: 1; stroke-linecap: butt; }
 .d-bus { stroke: var(--wine); stroke-width: 3; stroke-linecap: butt; }
-.d-track { stroke: color-mix(in srgb, var(--ink) 16%, transparent); stroke-width: 1; stroke-linecap: butt; }
+.d-track { stroke: color-mix(in srgb, var(--ink) var(--d-fill), transparent); stroke-width: 1; stroke-linecap: butt; }
 .d-burst { stroke: var(--wine); stroke-width: 4; }
-.d-cream { stroke: var(--ink); }
-.d-soft { opacity: 0.45; }
+.d-cream { stroke: var(--d-other); }
+.d-soft { opacity: 0.5; }
 /* The recording pill, with its progress on a second row. */
 .run-pill { flex-wrap: wrap; gap: 0.75rem 0.5rem; padding: 0.7rem 0.85rem 0.85rem; border-radius: 14px; font-size: 0.84rem; }
 .run-pill b { margin-left: auto; padding-inline: 0.5rem; }
-.run-bar { flex: 0 0 100%; height: 4px; border-radius: 2px; background: linear-gradient(90deg, var(--wine) 68%, var(--act-bg) 0); }
-
-/* A word in a title that explains itself: the links' wave, at the title's size. */
-.case > h2:has(.term) { padding-bottom: 0.2rem; }
-@media (max-width: 1099px) { .case > h2:has(.term) { padding-top: calc(1.6rem - 0.18em); line-height: 1.4; } }   /* room for the wave between two lines */
-.term { display: inline-block; min-height: 0; padding: 0; border: 0; background: none; color: inherit; font: inherit; line-height: 1.05; letter-spacing: inherit; cursor: pointer; }
-.term::after { bottom: -0.3em; }
-.term::before { bottom: -0.12em; }
-.term[aria-expanded="true"]::after { opacity: 0; }
-.term[aria-expanded="true"]::before { opacity: 1; }
-.tip { width: min(22rem, 100vw - 2rem); padding: 1rem 1.15rem 1.1rem; border: 1px solid var(--card-line); border-radius: 12px; background: var(--card); box-shadow: 0 18px 40px -12px rgba(23, 18, 20, 0.5); color: var(--ink); font-size: 0.92rem; line-height: 1.5; text-wrap: pretty; }
-.js .tip { position: absolute; inset: auto; margin: 0; }   /* site.js puts it at its word */
-.tip p + p { margin-top: 0.3rem; color: var(--muted); }
-:root[data-theme="dark"] .tip { background: var(--band); border-color: var(--rule-strong); }
-:root[data-theme="dark"] .tip p + p { color: #cbb9b4; }
-
-/* By day the cards are the wine of the closing strip, with light details on
-   them: the picture one step deeper, the title brightest, the text softer. The
-   wine accents are a step lighter than in dark, to stand off the wine ground.
-   The engine cards on Models share it. */
-:root:not([data-theme="dark"]) :is(.case, .model-list li) {
-  --card: var(--band);
-  --pane: #35181f;
-  --card-line: var(--band);
-  --ink: #faf8f3;
-  --muted: #cbb9b4;
-  --wine: #e4b5bf;
-  --cta: #a94d61;
-  --line-art: #ab9490;
-  --act-bg: rgba(228, 181, 191, 0.2);
-  color: var(--ink);
-}
-:root:not([data-theme="dark"]) :is(.case, .model-card) > p { color: #e6dcd5; }
+.run-bar { flex: 0 0 100%; height: 4px; border-radius: 2px; background: linear-gradient(90deg, var(--wine) 68%, color-mix(in srgb, var(--wine) 22%, transparent) 0); }
 
 .invite { padding-bottom: clamp(4rem, 8vw, 6rem); text-align: center; }
 .invite h2 { max-width: 10.5em; margin-inline: auto; font-size: clamp(2.15rem, 3.1vw, 2.9rem); line-height: 0.98; }
@@ -1011,21 +960,21 @@ body:has(.hero, .cases) .close h2 { font-size: clamp(1.65rem, 2.35vw, 2.15rem); 
 .invite .actions { justify-content: center; }
 
 /* Models ----------------------------------------------------------------
-   The hub: the page of Use cases, with its cards. Each card is one link: it
+   The hub: centred like Use cases. Each card is one link: it
    lifts on hover and its wave straightens. */
 
 .model-list { margin-top: clamp(2.25rem, 4vw, 3.25rem); }
 .model-list li { padding: 0; }
-.model-card { display: flex; flex-direction: column; height: 100%; padding: 1.6rem clamp(1.4rem, 2vw, 1.85rem) 1.9rem; border-radius: inherit; text-decoration: none; }
+.model-card { display: flex; flex-direction: column; height: 100%; padding: clamp(1.4rem, 2vw, 1.85rem); border-radius: inherit; text-decoration: none; }
 .model-card:hover { color: inherit; }
-.model-card:focus-visible { outline-offset: -8px; }   /* on the card: the light outline is lost on the page's paper */
 .model-card h3 { font-size: clamp(1.5rem, 0.9vw + 1.05rem, 1.9rem); line-height: 1.05; }
-.model-card > p { margin-top: 0.85rem; text-wrap: pretty; }
+.model-card > p { margin-top: 0.7rem; }
 .model-foot { margin-top: auto; padding-top: 1.5rem; }
 .model-facts { margin-bottom: 0.35rem; color: var(--muted); font: 0.8rem/1.6 var(--mono); }
 @media (hover: hover) {
   .model-list li { transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease; }
-  .model-list li:hover { transform: translateY(-4px); border-color: color-mix(in srgb, var(--wine) 45%, var(--card)); box-shadow: 0 20px 36px -12px rgba(23, 18, 20, 0.5); }
+  .model-list li:hover { transform: translateY(-4px); border-color: color-mix(in srgb, var(--wine) 45%, var(--card)); box-shadow: 0 18px 34px -10px rgba(48, 32, 35, 0.2); }
+  :root[data-theme="dark"] .model-list li:hover { box-shadow: 0 20px 36px -12px rgba(0, 0, 0, 0.5); }
   .model-card:hover .wave-link::after { opacity: 0; }
   .model-card:hover .wave-link::before { opacity: 1; }
 }
@@ -1041,6 +990,15 @@ body:has(.hero, .cases) .close h2 { font-size: clamp(1.65rem, 2.35vw, 2.15rem); 
   .case-thirds > .case:nth-child(n) { grid-column: span 2; }
   .case-thirds > .case > h3, .model-card h3 { font-size: clamp(1.35rem, 2.03vw, 1.85rem); }
 }
+
+/* On /nl/modellen/: which model for which recording. Rules only between the rows. */
+.choose { max-width: 44rem; }
+.choose div { padding: 1.1rem 0; }
+.choose div:first-child { padding-top: 0; }
+.choose div + div { border-top: 1px solid var(--rule); }
+.choose dt { font: 700 1.25rem/1.25 var(--display); letter-spacing: -0.01em; }
+.choose dd { margin-top: 0.35rem; color: var(--muted); text-wrap: pretty; }
+.choose b { color: var(--ink); }
 
 /* The text between the cards: the title on the left, the story on the right. */
 .story { padding-bottom: clamp(4rem, 8vw, 6rem); }
@@ -1502,11 +1460,12 @@ body:has(.hero, .cases) .close h2 { font-size: clamp(1.65rem, 2.35vw, 2.15rem); 
   .toc a:hover { color: var(--wine); }
 }
 
-/* Index: newest first. The title's link covers the whole entry. Releases are
-   rows with a rule between them, guides are cards (the homepage's surface). */
-.entries { max-width: 60rem; margin: 2rem auto 0; padding: 0; list-style: none; }
-.entry { position: relative; padding: 2rem 0; border-top: 1px solid var(--rule); }
-.entry-guide + .entry { border-top: 0; }
+/* Index: newest first, rows with a rule between them. The title's link covers the
+   whole entry. An entry has its own room on top, so the list starts closer to the
+   intro and the text at the distance of the cards on Use cases and Models. */
+.entries { max-width: 60rem; margin: clamp(0.25rem, 4vw - 2rem, 1.25rem) auto 0; padding: 0; list-style: none; }
+.entry { position: relative; padding: 2rem 0; }
+.entry + .entry { border-top: 1px solid var(--rule); }
 .entry h2 { font-size: clamp(1.6rem, 2.6vw, 2.1rem); line-height: 1.1; margin-bottom: 0.75rem; }
 .entry h2 a { text-decoration: none; transition: color 0.18s ease; }
 .entry h2 a::after { content: ""; position: absolute; inset: 0; }
@@ -1514,35 +1473,18 @@ body:has(.hero, .cases) .close h2 { font-size: clamp(1.65rem, 2.35vw, 2.15rem); 
 .entry:has(a:focus-visible) { outline: 2px solid var(--wine); outline-offset: 3px; border-radius: 16px; }
 .entry h2 + p { max-width: 38rem; color: var(--muted); text-wrap: pretty; }
 .journal-meta strong { color: var(--ink); font-size: 0.95rem; font-weight: 500; }
-.entry-release::after { content: "\2192"; content: "\2192" / ""; position: absolute; top: 1.9rem; right: 0; color: var(--wine); font-size: 1.25rem; line-height: 1.5; transition: opacity 0.18s ease, transform 0.18s ease; }
-.entry.entry-guide { margin-block: 0.75rem; padding: clamp(1.25rem, 1.8vw, 1.6rem); border: 1px solid var(--card-line); border-radius: 16px; background: var(--card); box-shadow: var(--card-shadow); transition: border-color 0.15s ease; }
-.entry-cue { display: block; margin-top: 1rem; color: var(--wine); font-size: 0.94rem; font-weight: 700; }
-.entry-cue i { display: inline-block; font-style: normal; transition: transform 0.18s ease; }
+.entry::after { content: "\2192"; content: "\2192" / ""; position: absolute; top: 1.9rem; right: 0; color: var(--wine); font-size: 1.25rem; line-height: 1.5; transition: opacity 0.18s ease, transform 0.18s ease; }
 @media (min-width: 720px) {
-  .entry-release { padding-inline: clamp(1.25rem, 1.8vw, 1.6rem); }   /* the card's, so their texts line up */
-  .entry-release > :last-child { padding-right: 2.5rem; }
-  .entry-release.journal-grid { grid-template-columns: 11rem minmax(0, 1fr); }
-  .entry-release::after { top: calc(50% - 0.95rem); right: clamp(1.25rem, 1.8vw, 1.6rem); }
+  .entry { padding-inline: clamp(1.25rem, 1.8vw, 1.6rem); }
+  .entry > :last-child { padding-right: 2.5rem; }
+  .entry.journal-grid { grid-template-columns: 11rem minmax(0, 1fr); }
+  .entry::after { top: calc(50% - 0.95rem); right: clamp(1.25rem, 1.8vw, 1.6rem); }
 }
 @media (hover: hover) {
-  .entry-release::after { opacity: 0; transform: translateX(-0.6rem); }
-  .entry-release:is(:hover, :focus-within)::after { opacity: 1; transform: none; }
+  .entry::after { opacity: 0; transform: translateX(-0.6rem); }
+  .entry:is(:hover, :focus-within)::after { opacity: 1; transform: none; }
   .entry:hover h2 a { color: var(--wine); }
-  .entry.entry-guide:hover { border-color: var(--wine); }
-  .entry-guide:hover .entry-cue i { transform: translateX(0.25rem); }
 }
-
-/* All, Guides or Releases: radio buttons, the chosen one carries the wave. */
-.filter { display: flex; justify-content: center; gap: 1.75rem; min-width: 0; margin: 1.5rem 0 0; padding: 0; border: 0; }
-.filter label { position: relative; }
-.filter input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
-.filter span { position: relative; display: flex; align-items: center; min-height: 44px; color: var(--muted); font-weight: 700; }
-.filter label:hover span, .filter :checked + span { color: var(--ink); }
-.filter :checked + span::after { content: ""; position: absolute; inset: auto 0 0; height: 10px; background: var(--wine); -webkit-mask: var(--wave-tile) repeat-x 0 0 / 18px 10px; mask: var(--wave-tile) repeat-x 0 0 / 18px 10px; }
-.filter :focus-visible + span { outline: 2px solid var(--wine); outline-offset: 3px; border-radius: 4px; }
-.cases:has([value="guide"]:checked) .entry:not([data-kind="guide"]),
-.cases:has([value="release"]:checked) .entry:not([data-kind="release"]) { display: none; }
-.kind { display: inline-block; margin-bottom: 0.35rem; padding: 0 0.55rem; border: 1px solid var(--rule-strong); border-radius: 99px; font-size: 0.74rem; }
 
 /* Article */
 .journal .lead { margin-bottom: 2.5rem; }
@@ -1562,23 +1504,6 @@ body:has(.hero, .cases) .close h2 { font-size: clamp(1.65rem, 2.35vw, 2.15rem); 
 .prose ul, .prose ol { padding-left: 1.25rem; }
 .prose li + li { margin-top: 0.4em; }
 .prose a { text-decoration: underline; text-decoration-color: var(--wine); }
-.prose :is(h2, h3) code { font-size: 0.85em; letter-spacing: -0.03em; }
-/* A terminal command, one per block, on the wine of the cards on Use cases. The
-   prompt is drawn here, so it is never selected; one click selects the command.
-   site.js adds the Copy button. Long commands scroll between the two. */
-.cmd { display: flex; align-items: center; gap: 0.75rem; padding: 0.5rem 0.6rem 0.5rem 1.25rem; border-radius: 12px; background: var(--band); color: var(--band-ink); font: 0.86rem/1.6 var(--mono); }
-.cmd::before { content: "$"; content: "$" / ""; flex: none; color: var(--band-accent); opacity: 0.7; -webkit-user-select: none; user-select: none; }
-.cmd pre { flex: 1; min-width: 0; overflow-x: auto; padding: 0.75rem 0; }
-.cmd code { font-size: inherit; -webkit-user-select: all; user-select: all; }
-.cmd button { flex: none; min-width: 4.75rem; min-height: 44px; padding: 0 0.75rem; border: 0; border-radius: 8px; background: none; color: var(--band-muted); font: 600 0.82rem/1 var(--sans); cursor: pointer; transition: background-color 0.15s ease; }
-.cmd button:hover { background: rgba(243, 240, 234, 0.1); color: var(--band-ink); }
-.cmd :focus-visible { outline-color: var(--band-ink); outline-offset: 0; }
-/* An aside to the reader, such as whose tool this is. */
-.prose .callout { margin-top: 2.5rem; padding: 1.25rem 1.4rem 1.35rem; border-left: 2px solid var(--wine); border-radius: 0 12px 12px 0; background: color-mix(in srgb, var(--wine) 8%, transparent); }
-.prose .callout h2 { margin-top: 0; font-size: 1.25rem; }
-/* A numbered step. */
-.prose .step { display: flex; gap: 0.7rem; margin-top: 2.25rem; line-height: 1.6rem; }
-.step > :first-child { flex: none; width: 1.6rem; height: 1.6rem; border-radius: 50%; background: var(--cta); color: #fff; font-size: 0.82rem; letter-spacing: 0; text-align: center; }
 .prose blockquote {
   margin-left: 0;
   margin-right: 0;

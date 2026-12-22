@@ -4,15 +4,18 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Use cases: local transcription for Mac - Wavesweb Transcribe</title>
-<meta name="description" content="Local transcription for Mac in daily use: stay present in a client call or interview, find the moment that matters again, or get through a long podcast.">
+<meta name="description" content="Local transcription for Mac for client calls, interviews, coaching, case files and voice memos. The audio and the text stay on your own Mac.">
 <meta name="theme-color" content="#f3f0ea">
 <link rel="canonical" href="https://transcribe.wavesweb.nl/use-cases/">
+<link rel="alternate" hreflang="en" href="https://transcribe.wavesweb.nl/use-cases/">
+<link rel="alternate" hreflang="nl" href="https://transcribe.wavesweb.nl/nl/toepassingen/">
+<link rel="alternate" hreflang="x-default" href="https://transcribe.wavesweb.nl/use-cases/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Wavesweb Transcribe">
 <meta property="og:locale" content="en_US">
 <meta property="og:url" content="https://transcribe.wavesweb.nl/use-cases/">
 <meta property="og:title" content="Use cases: local transcription for Mac - Wavesweb Transcribe">
-<meta property="og:description" content="Local transcription for Mac in daily use: stay present in a client call or interview, find the moment that matters again, or get through a long podcast.">
+<meta property="og:description" content="Local transcription for Mac for client calls, interviews, coaching, case files and voice memos. The audio and the text stay on your own Mac.">
 <meta property="og:image" content="https://transcribe.wavesweb.nl/share.png?v=2026-12-19">
 <meta property="og:image:type" content="image/png">
 <meta property="og:image:width" content="2400">
@@ -24,7 +27,7 @@
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preload" href="/fonts/cabinet-grotesk-800.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/styles.css?v=2026-12-22-menu">
+<link rel="stylesheet" href="/styles.css?v=2026-12-23-cases">
 <script>
   // Light unless the visitor explicitly saved dark. The OS appearance is ignored.
   (function () {
@@ -69,6 +72,9 @@
           <a class="nav-wide" href="https://github.com/loneborz/wavesweb-transcribe" target="_blank" rel="noopener noreferrer">GitHub</a>
           <a class="nav-dl wave-link" href="https://github.com/loneborz/wavesweb-transcribe/releases/download/v0.12.0/WaveswebTranscribe-0.12.0.dmg">Download</a>
         </nav>
+        <nav class="lang" aria-label="Language">
+          <a href="/use-cases/" hreflang="en" lang="en" aria-label="EN, English" aria-current="page">EN</a><span aria-hidden="true">/</span><a href="/nl/toepassingen/" hreflang="nl" lang="nl" aria-label="NL, Nederlands">NL</a>
+        </nav>
     </div></div>
     <button class="theme-toggle" type="button" data-theme-toggle aria-pressed="false" aria-label="Dark theme">
       <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 3.2v1.9M12 18.9v1.9M3.2 12h1.9M18.9 12h1.9M5.8 5.8l1.3 1.3M16.9 16.9l1.3 1.3M5.8 18.2l1.3-1.3M16.9 7.1l1.3-1.3"/></svg>
@@ -79,77 +85,124 @@
 
 <main id="main">
 
-<!-- Every card has the same three parts: a small picture, a title about the
-     moment, and one short paragraph. To add one, copy a whole <li class="case">
-     and give it its own id. From 1100 px up a card is half the row;
-     case-wide takes the full row with the picture on the right, case-flip on the
-     left. The pictures are drawn after the app, with demo
-     content. Only features of the released app. -->
+<!-- Five situations for people with confidential conversations (BRAND.md), on the
+     homepage's tiles: a small picture drawn after the app with demo content, a title
+     and one paragraph. From 1000 px up: 5 and 7 columns, one full row, 7 and 5. All
+     light: the closing strip is the one dark block. Only features of the released app.
+     /nl/toepassingen/ has the same parts in Dutch. -->
 <section class="cases" id="top" aria-labelledby="cases-title">
   <div class="wrap">
     <h1 id="cases-title">Use cases.</h1>
-    <p class="lead">Everyday moments worth having in writing. Recorded and transcribed on your Mac.</p>
-    <ul class="case-list" role="list">
-      <li class="case case-wide" id="calls">
-        <div class="case-pic" role="img" aria-label="A recording in progress at 24:15, of an app and the microphone. Captured locally, stays on your Mac.">
-          <div class="pic-rec" aria-hidden="true">
-            <p class="rec-pill"><i></i>Recording · 24:15 <b>App + Mic</b></p>
-            <p class="pic-answer">Captured locally · Stays&nbsp;on&nbsp;your&nbsp;Mac</p>
+    <p class="lead">For conversations that stay between you and the other person. Recorded and transcribed on your Mac.</p>
+    <div class="bento">
+
+      <article class="tile tile-call" id="calls">
+        <div class="pane">
+          <p class="pane-row find-bar"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><circle cx="7" cy="7" r="4.5"/><path d="m10.5 10.5 3.5 3.5"/></svg><b>quote</b> <span>1 match in Intake Harbour Studio · 41:20</span></p>
+          <div class="quotes found">
+            <ol>
+              <li><span class="q-time">12:31</span><span>We’ll start with the five pages. The webshop can wait.</span></li>
+              <li class="is-marked"><span class="q-time">12:38</span><span>If the <mark>quote</mark> is in before Thursday, I can approve it on Friday.</span></li>
+              <li><span class="q-time">12:47</span><span>Then I’ll keep the week after free for the kickoff.</span></li>
+            </ol>
           </div>
+          <p class="pane-row rec-bar"><span class="key-mic">Your mic</span><span class="key-app">Zoom</span></p>
         </div>
-        <h2>Listen first, write later</h2>
-        <p>Typing along in a client call, an interview or a coaching session pulls you out of the conversation. Record the app and your own microphone, keep your attention on the other person, and read the full transcript afterward. The audio and the text stay on your Mac.</p>
-      </li>
-      <li class="case" id="lecture">
-        <div class="case-pic" role="img" aria-label="A recording’s timeline with two bookmarks, 1 at 18:00 and 2 at 52:00.">
+        <div class="tile-text">
+          <h2>Client calls and intakes</h2>
+          <p>In an intake, your attention belongs with the client. Record Zoom, Teams or any other app together with your own microphone. It happens on your Mac, so no bot joins the call as an extra guest. Do tell your client that you’re recording. Later, search for “quote” or “deadline” and read back what you agreed.</p>
+        </div>
+      </article>
+
+      <article class="tile tile-interview" id="interviews">
+        <div class="pane">
           <div class="pic-marks" aria-hidden="true">
-            <p><span><svg viewBox="0 0 10 14" aria-hidden="true"><path d="M1.5 0h7A1.5 1.5 0 0 1 10 1.5V14L5 10.2 0 14V1.5A1.5 1.5 0 0 1 1.5 0z"/></svg>1 · 18:00</span><span><svg viewBox="0 0 10 14" aria-hidden="true"><path d="M1.5 0h7A1.5 1.5 0 0 1 10 1.5V14L5 10.2 0 14V1.5A1.5 1.5 0 0 1 1.5 0z"/></svg>2 · 52:00</span></p>
-            <svg class="bars" viewBox="0 0 304 48"><path class="b-soft" d="M2 19.0V29.0M8 11.2V36.8M14 15.9V32.1M20 13.9V34.1M26 13.7V34.3M32 7.7V40.3M38 9.1V38.9M44 13.4V34.6M50 12.0V36.0M56 15.8V32.2M62 13.8V34.2M68 16.4V31.6M74 5.5V42.5M86 10.2V37.8M92 14.7V33.3M98 15.6V32.4M104 15.3V32.7M110 11.6V36.4M116 7.9V40.1M122 11.0V37.0M128 10.7V37.3M134 15.0V33.0M140 15.6V32.4M146 17.7V30.3M152 9.3V38.7M158 13.7V34.3M164 6.6V41.4M170 14.7V33.3M176 12.3V35.7M182 15.9V32.1M188 15.0V33.0M194 10.5V37.5M200 11.4V36.6M206 6.6V41.4M212 17.1V30.9M218 11.4V36.6M230 13.5V34.5M236 14.8V33.2M242 6.5V41.5M248 10.9V37.1M254 12.1V35.9M260 12.8V35.2M266 16.0V32.0M272 13.9V34.1M278 14.6V33.4M284 5.6V42.4M290 16.0V32.0M296 10.0V38.0M302 15.6V32.4"/><path class="b-wine" d="M80 2V46M224 2V46"/></svg>
+            <p><span><svg viewBox="0 0 10 14"><path d="M1.5 0h7A1.5 1.5 0 0 1 10 1.5V14L5 10.2 0 14V1.5A1.5 1.5 0 0 1 1.5 0z"/></svg>1 · 14:15</span><span><svg viewBox="0 0 10 14"><path d="M1.5 0h7A1.5 1.5 0 0 1 10 1.5V14L5 10.2 0 14V1.5A1.5 1.5 0 0 1 1.5 0z"/></svg>2 · 39:40</span></p>
+            <svg class="bars" viewBox="0 0 304 48" preserveAspectRatio="none"><path class="b-soft" d="M2 19.0V29.0M8 11.2V36.8M14 15.9V32.1M20 13.9V34.1M26 13.7V34.3M32 7.7V40.3M38 9.1V38.9M44 13.4V34.6M50 12.0V36.0M56 15.8V32.2M62 13.8V34.2M68 16.4V31.6M74 5.5V42.5M86 10.2V37.8M92 14.7V33.3M98 15.6V32.4M104 15.3V32.7M110 11.6V36.4M116 7.9V40.1M122 11.0V37.0M128 10.7V37.3M134 15.0V33.0M140 15.6V32.4M146 17.7V30.3M152 9.3V38.7M158 13.7V34.3M164 6.6V41.4M170 14.7V33.3M176 12.3V35.7M182 15.9V32.1M188 15.0V33.0M194 10.5V37.5M200 11.4V36.6M206 6.6V41.4M212 17.1V30.9M218 11.4V36.6M230 13.5V34.5M236 14.8V33.2M242 6.5V41.5M248 10.9V37.1M254 12.1V35.9M260 12.8V35.2M266 16.0V32.0M272 13.9V34.1M278 14.6V33.4M284 5.6V42.4M290 16.0V32.0M296 10.0V38.0M302 15.6V32.4"/><path class="b-wine" d="M80 2V46M224 2V46"/></svg>
           </div>
-        </div>
-        <h2>5 seconds that matter</h2>
-        <p>In an hour-long call or lecture, the one remark you actually need flies by in seconds. Tap ⌘B the moment you hear it, stay focused, and jump straight back to 18:00 or 52:00 weeks later, with your own notes right beside the text.</p>
-      </li>
-      <li class="case" id="rubber-duck">
-        <div class="case-pic" role="img" aria-label="The transcript brainstorm-v2.md, 42:15 long, goes into a chat with your AI tool: Here is my unfiltered ramble. Pull out the core argument and poke holes in what I am missing.">
-          <div class="pic-flow" aria-hidden="true">
-            <p class="flow-file"><svg viewBox="0 0 16 16"><path d="M9.3 1.8H4.6a1.2 1.2 0 0 0-1.2 1.2v10a1.2 1.2 0 0 0 1.2 1.2h6.8a1.2 1.2 0 0 0 1.2-1.2V5.1zm0 0v3.3h3.3"/></svg><b>brainstorm-v2.md</b> <span>· 42:15</span></p>
-            <svg class="flow-down" viewBox="0 0 10 22"><path d="M5 1v20M1.5 17.5 5 21l3.5-3.5"/></svg>
-            <p class="chat-you">Here is my unfiltered ramble. Pull out the core argument and poke holes in what I am missing.</p>
+          <div class="quotes found">
+            <ol>
+              <li><span class="q-time">14:08</span><span>“When did you first hear about it?”</span></li>
+              <li class="is-marked"><span class="q-time">14:15</span><span>In March. I put it in writing that same week, and nobody ever replied.</span></li>
+              <li><span class="q-time">14:26</span><span>“Would you say that again, on the record?”</span></li>
+            </ol>
           </div>
+          <p class="pane-row take-bar"><kbd>⌘B</kbd> <span>sets a bookmark while you record</span></p>
         </div>
-        <h2>A <button class="wave-link term" type="button" popovertarget="duck-tip" aria-controls="duck-tip" aria-describedby="duck-tip" aria-expanded="false" data-tip>rubber duck</button> that remembers</h2>
-        <p>Talking a messy problem out loud works, right up until you forget half of what you just figured out. Hit record, pace the room, and ramble without a filter for forty minutes. Then drop the raw transcript into Claude or ChatGPT to find the thread and push back on your blind spots.</p>
-      </li>
-      <li class="case case-wide case-flip" id="podcast">
-        <div class="case-pic" role="img" aria-label="A chat with your AI tool: the pasted transcript podcast-ep142.md, 58:20 long, with the question: Worth my time? The answer: Good thing you checked. 70% content-mill hype, one real point at 28:10.">
-          <div class="pic-chat" aria-hidden="true">
-            <div class="chat-you">
-              <p class="chat-file"><svg viewBox="0 0 16 16"><path d="M9.3 1.8H4.6a1.2 1.2 0 0 0-1.2 1.2v10a1.2 1.2 0 0 0 1.2 1.2h6.8a1.2 1.2 0 0 0 1.2-1.2V5.1zm0 0v3.3h3.3"/></svg><b>podcast-ep142.md</b> <i>· 58:20</i></p>
-              <p>Worth my time?</p>
+        <div class="tile-text">
+          <h2>Interviews and source protection</h2>
+          <p>When you hear a line you want to use, press ⌘B. The bookmark takes you back to it later. Click the line and listen to how it was said: hesitant, laughing or dead certain. That is also how you check a quote word for word before it goes to print. The audio and the text stay on your Mac, so there is no transcription service that knows who your source is.</p>
+        </div>
+      </article>
+
+      <article class="tile tile-whole" id="coaching">
+        <div class="pane">
+          <div class="tree">
+            <p class="tree-path"><svg class="f-icon" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M1.8 12.8V3.5h4l1.5 1.7h6.9v7.6z"/></svg><span>Coaching</span></p>
+            <p class="tree-path tree-sub"><svg class="f-icon" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M1.8 12.8V3.5h4l1.5 1.7h6.9v7.6z"/></svg><span>Client Eva / Session 3</span></p>
+            <ul>
+              <li><svg class="f-icon" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4 1.8h5.2L12.5 5v9.2H4z"/><path d="M9 1.8V5h3.5"/></svg><span>Session 3.md</span><span>the transcript</span></li>
+              <li><svg class="f-icon" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M2 8h0M5 5v6M8 2.5v11M11 5v6M14 8h0"/></svg><span>Session 3.m4a</span><span>the recording</span></li>
+              <li><svg class="f-icon" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4 1.8h5.2L12.5 5v9.2H4z"/><path d="M9 1.8V5h3.5"/></svg><span>notes.rtf</span><span>your own notes</span></li>
+            </ul>
+          </div>
+          <p class="pane-row take-bar"><span>On your Mac, in a folder you choose</span></p>
+        </div>
+        <div class="tile-text">
+          <h2>Coaching and confidential one-on-ones</h2>
+          <p>In a coaching session, a mediation or a difficult HR conversation, people notice when you’re typing. Agree beforehand that you’ll record, and put your pen down. Afterward, the recording and the text are in your client’s folder on your own Mac, without a transcription service in between. If someone asks what you keep about them under the GDPR, you know where to look. And you decide when it goes.</p>
+        </div>
+      </article>
+
+      <article class="tile tile-file" id="meetings">
+        <div class="pane">
+          <div class="talk">
+            <div class="talk-main">
+              <div class="quotes">
+                <ol>
+                  <li><span class="q-time">08:06</span><span>So there are two options: settle, or object.</span></li>
+                  <li class="is-marked"><span class="q-time">08:14</span><span>The objection has to be in before 14 February.</span></li>
+                  <li><span class="q-time">08:23</span><span>Then I’ll request the file this week.</span></li>
+                </ol>
+              </div>
             </div>
-            <p class="chat-ai">Good thing you checked.<br>70% content-mill hype,<br>one real point at 28:10.</p>
+            <div class="talk-notes">
+              <p>Notes</p>
+              <ul><li>Object before 14 Feb</li><li>Request the file this week</li><li>Check the power of attorney</li></ul>
+            </div>
           </div>
+          <p class="pane-row take-bar"><kbd>⇧⌘C</kbd> <span>copies everything as Markdown, notes included</span></p>
         </div>
-        <h2>Getting to the point</h2>
-        <p>Most long podcasts and talks hide ten minutes of real insight inside two hours of speaking. Drop the audio or video file into the app, turn it into clean text locally, and feed it to ChatGPT, Claude, or Gemini to pull out what actually matters. <a class="wave-link case-link" href="/journal/transcribe-youtube-and-web-videos/">Transcribing&nbsp;YouTube or&nbsp;X&nbsp;videos&nbsp;locally</a></p>
-      </li>
-    </ul>
-    <!-- Outside the card, so it takes the page's colours and reads after the text. -->
-    <div class="tip" id="duck-tip" popover role="note">
-      <p><b>What is rubber ducking?</b></p>
-      <p>A classic software engineering trick: explaining a stuck problem out loud to a toy duck on your desk. In cognitive psychology, this taps into the self-explanation effect. Forcing messy thoughts into spoken words exposes gaps in your logic and helps solutions click.</p>
+        <div class="tile-text">
+          <h2>Meetings, advice and case files</h2>
+          <p>After a meeting or a consultation, put your own notes beside the transcript, so what was said and what you need to do about it are in one view. One click copies it all as Markdown: plain text with simple formatting, ready for your minutes, your case file or the notes app you already use.</p>
+        </div>
+      </article>
+
+      <article class="tile tile-memo" id="memos">
+        <div class="pane">
+          <ul class="queue">
+            <li><svg class="f-icon" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M2 8h0M5 5v6M8 2.5v11M11 5v6M14 8h0"/></svg><b>Voice memo ch. 3.m4a</b><span>Done</span><span class="queue-meta">English · 12:08</span></li>
+            <li><svg class="f-icon" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4 1.8h5.2L12.5 5v9.2H4z"/><path d="M9 1.8V5h3.5"/></svg><b>Webinar pensions.mp4</b><span>Transcribing…</span><span class="queue-meta">English · 58:20</span><i class="run-bar" aria-hidden="true"></i></li>
+            <li><svg class="f-icon" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M2 8h0M5 5v6M8 2.5v11M11 5v6M14 8h0"/></svg><b>Guest lecture.mp3</b><span>Waiting</span><span class="queue-meta">German · 46:35</span></li>
+          </ul>
+        </div>
+        <div class="tile-text">
+          <h2>Voice memos and lectures</h2>
+          <p>A thought you recorded on your phone while walking, a guest lecture, a webinar you’d rather read than watch. Drop the file into the app, choose the language and get text you can search.</p>
+        </div>
+      </article>
+
     </div>
   </div>
 </section>
 
 <section class="invite" aria-labelledby="invite-title">
   <div class="wrap">
-    <h2 id="invite-title">Have a <span style="white-space: nowrap">voice-to-text</span> workflow we missed?</h2>
+    <h2 id="invite-title">Is your situation missing?</h2>
     <p>Tell us about any everyday situation with speech and text, even if the app can’t handle it yet. What gets in your way helps decide what we build next.</p>
     <div class="actions">
-      <a class="btn" href="mailto:info@wavesweb.nl?subject=My%20voice-to-text%20use%20case&amp;body=What%20are%20you%20trying%20to%20do%3F%0D%0A%0D%0A%0D%0AHow%20do%20you%20do%20it%20now%3F%0D%0A%0D%0A%0D%0AWhat%20gets%20in%20the%20way%3F%0D%0A%0D%0A">Send your use case</a>
-      <a class="wave-link" href="https://github.com/loneborz/wavesweb-transcribe/issues/new" target="_blank" rel="noopener noreferrer">Open a GitHub issue</a>
+      <a class="btn" href="mailto:info@wavesweb.nl?subject=My%20use%20case&amp;body=What%20are%20you%20trying%20to%20do%3F%0D%0A%0D%0A%0D%0AHow%20do%20you%20do%20it%20now%3F%0D%0A%0D%0A%0D%0AWhat%20gets%20in%20the%20way%3F%0D%0A%0D%0A">Send your use case</a>
     </div>
   </div>
 </section>
@@ -189,7 +242,7 @@
   </div>
 </footer>
 
-<script src="/site.js?v=2026-12-22-menu" defer></script>
+<script src="/site.js?v=2026-12-23-cases" defer></script>
 
 </body>
 </html>
