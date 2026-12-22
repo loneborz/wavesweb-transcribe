@@ -3,24 +3,24 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Wavesweb Transcribe - Everything that was said. Turned into text.</title>
-<meta name="description" content="Local transcription for Mac. Capture audio from any app or drop in a media file, organize transcripts in folders, search inside each one, bookmark key moments, and add your own notes.">
+<title>Wavesweb Transcribe - Local transcription for Mac</title>
+<meta name="description" content="Local transcription for Mac. Record any app with your own mic or drop in a media file, and get clean, timestamped text. No upload, no account.">
 <meta name="theme-color" content="#f3f0ea">
 <link rel="canonical" href="https://transcribe.wavesweb.nl/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Wavesweb Transcribe">
 <meta property="og:locale" content="en_US">
 <meta property="og:url" content="https://transcribe.wavesweb.nl/">
-<meta property="og:title" content="Wavesweb Transcribe - Everything that was said. Turned into text.">
-<meta property="og:description" content="Local transcription for Mac. Capture audio from any app or drop in a media file, organize transcripts in folders, search inside each one, bookmark key moments, and add your own notes.">
+<meta property="og:title" content="Wavesweb Transcribe - Local transcription for Mac">
+<meta property="og:description" content="Local transcription for Mac. Record any app with your own mic or drop in a media file, and get clean, timestamped text. No upload, no account.">
 <meta property="og:image" content="https://transcribe.wavesweb.nl/share.png?v=2026-12-19">
 <meta property="og:image:type" content="image/png">
 <meta property="og:image:width" content="2400">
 <meta property="og:image:height" content="1260">
 <meta property="og:image:alt" content="Wavesweb Transcribe: Everything that was said. Turned into text. Locally on your Mac. The app shows folders, a transcript with timestamps and notes.">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Wavesweb Transcribe - Everything that was said. Turned into text.">
-<meta name="twitter:description" content="Local transcription for Mac. Capture audio from any app or drop in a media file, organize transcripts in folders, search inside each one, bookmark key moments, and add your own notes.">
+<meta name="twitter:title" content="Wavesweb Transcribe - Local transcription for Mac">
+<meta name="twitter:description" content="Local transcription for Mac. Record any app with your own mic or drop in a media file, and get clean, timestamped text. No upload, no account.">
 <meta name="twitter:image" content="https://transcribe.wavesweb.nl/share.png?v=2026-12-19">
 <meta name="twitter:image:alt" content="Wavesweb Transcribe: Everything that was said. Turned into text. Locally on your Mac. The app shows folders, a transcript with timestamps and notes.">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
@@ -41,6 +41,134 @@
       }
     } catch (e) {}
   })();
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "SoftwareApplication",
+   "@id": "https://transcribe.wavesweb.nl/#app",
+   "name": "Wavesweb Transcribe",
+   "description": "Local, privacy-first speech-to-text for macOS. Everything stays on your device.",
+   "url": "https://transcribe.wavesweb.nl/",
+   "image": "https://transcribe.wavesweb.nl/share.png",
+   "applicationCategory": "UtilitiesApplication",
+   "operatingSystem": "macOS 26 or later",
+   "processorRequirements": "Apple silicon",
+   "softwareVersion": "0.12.0",
+   "downloadUrl": "https://github.com/loneborz/wavesweb-transcribe/releases/download/v0.12.0/WaveswebTranscribe-0.12.0.dmg",
+   "releaseNotes": "https://transcribe.wavesweb.nl/journal/0.12.0/",
+   "license": "https://github.com/loneborz/wavesweb-transcribe/blob/main/LICENSE",
+   "isAccessibleForFree": true,
+   "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "EUR"
+   },
+   "publisher": {
+    "@type": "Organization",
+    "name": "Wavesweb",
+    "url": "https://wavesweb.nl/"
+   },
+   "sameAs": "https://github.com/loneborz/wavesweb-transcribe"
+  },
+  {
+   "@type": "FAQPage",
+   "@id": "https://transcribe.wavesweb.nl/#questions",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "What goes over the network?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Two kinds of downloads, and never your files. A speech model comes from Hugging Face once, when you click Download in Settings: about 1.6 GB for Whisper, 0.9 GB for Cohere Transcribe 2 Nano and 2.2 GB for the full Cohere Transcribe 2. The language files for Apple’s speech recognition come through macOS. After that, transcribing works offline."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Apple Speech, Whisper or Cohere?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Start with Apple’s: it’s the default and there is nothing to set up in the app. The others are one download away in Settings. Whisper Large V3 Turbo knows all 17 languages; the first time, your Mac needs a minute or more to prepare it. Cohere Transcribe 2 knows 14 of them, not Russian, Swedish or Turkish. It comes in a full size and as Nano, the better choice with 16 GB of memory or less. With each of them you choose the language yourself, one per file."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "What if a transcript isn’t good enough?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "If it came from your own recording, run it again: right-click it, choose Re-transcribe… and pick another engine or language for that one run. The new text takes the place of the old, which goes to the Trash. Title, audio, notes and bookmarks stay. For a file you added, add it again."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Can I read along while I speak?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes, that’s Live. Choose a language, press Start, and your words appear as you say them. Stop saves them as a transcript, with the audio beside it. Live listens to your microphone only and always uses Apple Speech. If the text stops coming, the recording goes on and waits in the Queue, so you can transcribe it afterwards."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Do I have to name every recording?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "No. A new recording in Dutch or English that you didn’t name gets a short title, made from its transcript by Apple’s model on your Mac. That needs Apple Intelligence. Without it, or when there is too little to go on, the date and time stay. The words in the transcript never change, and one switch in Settings turns it off."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Which apps can I record?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Any app that is open on your Mac, one at a time, with or without your microphone. Both go into one recording and one transcript. Do tell people that you’re recording them."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Which files, and which Macs?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "M4A, MP3, WAV, MP4 and MOV, as files on your Mac. It doesn’t take links. You need macOS 26 or later on Apple silicon."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "How does it work with my own AI tool?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Copy puts the whole transcript on your clipboard as Markdown, followed by your bookmarks and notes if you made any. Paste it into Claude, ChatGPT, Gemini or a model on your own Mac, or open the file itself. For Obsidian and similar tools, Settings can add a YAML block to new transcripts. The app itself never contacts an AI service. What you paste into a cloud tool does leave your Mac, so that choice stays with you."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "What happens to the audio?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "A recording is saved as an M4A beside its transcript and stays there until you remove it. Files you add stay where they are and aren’t copied, so playing from a line works for recordings only."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "What doesn’t it do?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "It doesn’t label who is speaking, and the transcript itself is read-only in the app. Speech recognition can miss or mishear words, so check anything important against the audio. Whisper can drop punctuation for a stretch or write a stray word in a silence. Recordings of several hours haven’t been proven yet, so test one first. Recording an app’s audio stops when you lock the screen or close the lid."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "What’s the catch?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "There isn’t one. The app as it is today is free to use, and open source under the MIT License. Should paid extras ever come along, they will be a one-time purchase, never a subscription. It is an independent project, so there is no guaranteed support and no fixed release schedule."
+     }
+    }
+   ]
+  }
+ ]
+}
 </script>
 </head>
 <body>

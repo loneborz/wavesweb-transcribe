@@ -1,0 +1,886 @@
+# Wavesweb Transcribe
+
+> Local, privacy-first speech-to-text for macOS. Everything stays on your device.
+
+Wavesweb Transcribe is local transcription for Mac: a native app that turns recordings, calls and media files into timestamped text.
+
+- Records the microphone, the audio of one app, or both together. Transcribes M4A, MP3, WAV, MP4 and MOV files. It does not take links.
+- Speech models that run on the Mac: Cohere Transcribe 2, Cohere Transcribe 2 Nano, Whisper Large V3 Turbo and Apple Speech (the default).
+- 17 languages, one chosen per file. Whisper supports all 17, Cohere 14 (not Russian, Swedish or Turkish), Apple Speech the ones macOS offers.
+- Audio and text are never uploaded, and there is no account. The app goes online only to download a speech model on request; macOS manages Apple's language files.
+- Every transcript is a Markdown file in a folder the user chooses, without a database. Bookmarks, notes and search in the open transcript are built in.
+- It does not label speakers, summarize, or edit the transcript.
+- Version 0.12.0. Needs macOS 26 or later on Apple silicon. Free and open source (MIT), as a notarized DMG.
+
+---
+
+Source: https://transcribe.wavesweb.nl/
+
+## Everything that was said. Turned into text.
+
+Put the local speech models on your Mac to work. Capture live audio from any app or drop in a media file, then organize transcripts in folders, search inside each one, bookmark key moments, and add your own notes.
+
+[See real-world use cases](https://transcribe.wavesweb.nl/use-cases/)
+
+Record: Pick any app on your Mac, add your own mic, and press Record. You see both of them move.
+
+Review: Listen back, give it a name, pick the language. Nothing is transcribed until you say so.
+
+Read: Find the line that matters and hear it again, or copy the full transcript for your own AI tool.
+
+Note: Write down what you noticed, right beside what was said. Your notes stay in a file of their own.
+
+- Free and open source
+- Version 0.12.0
+- macOS 26 or later, Apple silicon
+- Notarized by Apple
+
+### Calls, lectures, interviews.
+
+Things people say once, and you need again later.
+
+#### Any app on your Mac, and your own mic
+
+A call in Teams, a voice message in WhatsApp, a talk in Chrome. Pick the app, add your mic and record both. Two live lines show you that they’re coming in.
+
+#### The “lecture” that may not be worth 70 minutes
+
+Copy the full transcript in one click, as clean text, and paste it into any app or AI chat you like. Ask whether the lecture is worth your evening. If it’s good, watch it. If it isn’t, you just got your hour back.
+
+#### The sentence you know you heard
+
+Press ⌘B when it happens and you’ll find it again later, to the second. Click the line to hear how it was said, and keep your own notes beside it.
+
+#### 17 languages, written down on your Mac
+
+Say which one is spoken and you get the raw transcript, as the engine heard it. No cloud model rewrites it or fills in the gaps.
+
+- Arabic
+- Chinese
+- Dutch
+- English
+- French
+- German
+- Greek
+- Italian
+- Japanese
+- Korean
+- Polish
+- Portuguese
+- Russian
+- Spanish
+- Swedish
+- Turkish
+- Vietnamese
+- Apple Speech: Comes with macOS. The default.
+- Whisper Large V3 Turbo: All 17 languages. One 1.6 GB download, when you ask for it.
+- Cohere Transcribe 2: 14 of them, in two sizes: 0.9 or 2.2 GB, when you ask for it.
+
+### Click a line, hear it again.
+
+Every recording keeps its sound. Go on, this one works: click any line, open the Markdown behind it, or see the files it leaves on your Mac.
+
+- ⌘B: Bookmark this moment, while you record
+- ⌘F: Find a word in the transcript
+- ⇧⌘C: Copy it all as Markdown
+- ⇧⌘R: Show the files in Finder
+
+### Fast, local, and yours.
+
+#### Fast local transcription in 17 languages
+
+Recordings, audio and video become text right on your Mac. Apple silicon does the heavy lifting. You only say which language it is.
+
+#### One click to copy, paste anywhere
+
+The full transcript, with your bookmarks and notes, as plain text that works everywhere. Your AI tool, your notes, your editor. Wherever you were going with it.
+
+#### No cloud, no account, €0
+
+Your audio and text stay on your Mac. You only need a connection to download a speech model. Free to use, no account, no trial, nothing to cancel.
+
+### Any questions?
+
+Let me know! [info@wavesweb.nl](mailto:info@wavesweb.nl)
+
+### What goes over the network?
+
+Two kinds of downloads, and never your files. A speech model comes from Hugging Face once, when you click Download in Settings: about 1.6 GB for Whisper, 0.9 GB for Cohere Transcribe 2 Nano and 2.2 GB for the full Cohere Transcribe 2. The language files for Apple’s speech recognition come through macOS. After that, transcribing works offline.
+
+### Apple Speech, Whisper or Cohere?
+
+Start with Apple’s: it’s the default and there is nothing to set up in the app. The others are one download away in Settings. Whisper Large V3 Turbo knows all 17 languages; the first time, your Mac needs a minute or more to prepare it. Cohere Transcribe 2 knows 14 of them, not Russian, Swedish or Turkish. It comes in a full size and as Nano, the better choice with 16 GB of memory or less. With each of them you choose the language yourself, one per file.
+
+### What if a transcript isn’t good enough?
+
+If it came from your own recording, run it again: right-click it, choose Re-transcribe… and pick another engine or language for that one run. The new text takes the place of the old, which goes to the Trash. Title, audio, notes and bookmarks stay. For a file you added, add it again.
+
+### Can I read along while I speak?
+
+Yes, that’s Live. Choose a language, press Start, and your words appear as you say them. Stop saves them as a transcript, with the audio beside it. Live listens to your microphone only and always uses Apple Speech. If the text stops coming, the recording goes on and waits in the Queue, so you can transcribe it afterwards.
+
+### Do I have to name every recording?
+
+No. A new recording in Dutch or English that you didn’t name gets a short title, made from its transcript by Apple’s model on your Mac. That needs Apple Intelligence. Without it, or when there is too little to go on, the date and time stay. The words in the transcript never change, and one switch in Settings turns it off.
+
+### Which apps can I record?
+
+Any app that is open on your Mac, one at a time, with or without your microphone. Both go into one recording and one transcript. Do tell people that you’re recording them.
+
+### Which files, and which Macs?
+
+M4A, MP3, WAV, MP4 and MOV, as files on your Mac. It doesn’t take links. You need macOS 26 or later on Apple silicon.
+
+### How does it work with my own AI tool?
+
+Copy puts the whole transcript on your clipboard as Markdown, followed by your bookmarks and notes if you made any. Paste it into Claude, ChatGPT, Gemini or a model on your own Mac, or open the file itself. For Obsidian and similar tools, Settings can add a YAML block to new transcripts. The app itself never contacts an AI service. What you paste into a cloud tool does leave your Mac, so that choice stays with you.
+
+### What happens to the audio?
+
+A recording is saved as an M4A beside its transcript and stays there until you remove it. Files you add stay where they are and aren’t copied, so playing from a line works for recordings only.
+
+### What doesn’t it do?
+
+It doesn’t label who is speaking, and the transcript itself is read-only in the app. Speech recognition can miss or mishear words, so check anything important against the audio. Whisper can drop punctuation for a stretch or write a stray word in a silence. Recordings of several hours haven’t been proven yet, so test one first. Recording an app’s audio stops when you lock the screen or close the lid.
+
+### What’s the catch?
+
+There isn’t one. The app as it is today is free to use, and open source under the MIT License. Should paid extras ever come along, they will be a one-time purchase, never a subscription. It is an independent project, so there is no guaranteed support and no fixed release schedule.
+
+---
+
+Source: https://transcribe.wavesweb.nl/use-cases/
+
+## Use cases.
+
+Everyday moments worth having in writing. Recorded and transcribed on your Mac.
+
+### Getting to the point
+
+Most long podcasts and talks hide ten minutes of real insight inside two hours of speaking. Drop the audio or video file into the app, turn it into clean text locally, and feed it to ChatGPT, Claude, or Gemini to pull out what actually matters. [Transcribing YouTube or X videos locally](https://transcribe.wavesweb.nl/journal/transcribe-youtube-and-web-videos/)
+
+### Listen first, write later
+
+Typing notes during an important conversation pulls you out of the room and makes you miss the nuance. Capture your Mac audio in the background, stay fully present, and review the full transcript afterward.
+
+### 5 seconds that matter
+
+In an hour-long call or lecture, the one remark you actually need flies by in seconds. Tap ⌘B the moment you hear it, stay focused, and jump straight back to 18:00 or 52:00 weeks later, with your own notes right beside the text.
+
+### A rubber duck that remembers
+
+Talking a messy problem out loud works, right up until you forget half of what you just figured out. Hit record, pace the room, and ramble without a filter for forty minutes. Then drop the raw transcript into Claude or ChatGPT to find the thread and push back on your blind spots.
+
+**What is rubber ducking?**
+
+A classic software engineering trick: explaining a stuck problem out loud to a toy duck on your desk. In cognitive psychology, this taps into the self-explanation effect. Forcing messy thoughts into spoken words exposes gaps in your logic and helps solutions click.
+
+### Have a voice-to-text workflow we missed?
+
+Tell us about any everyday situation with speech and text, even if the app can’t handle it yet. What gets in your way helps decide what we build next.
+
+---
+
+Source: https://transcribe.wavesweb.nl/models/
+
+## Models.
+
+The local engines behind Wavesweb Transcribe, and why your Mac can run them without the cloud.
+
+### The engines
+
+#### Whisper Large V3 Turbo
+
+The proven workhorse for messy audio and broader language coverage. Download the model once in Settings for reliable results across accents, noisy rooms, and all 17 app languages.
+
+17 languages · 1.6 GB once
+
+#### Apple Speech
+
+Ready the moment you open the app, with no model to download in the app. Managed directly by macOS 26, fast and light on memory, and strongest in the nine languages on Apple's newest model.
+
+Up to 17 languages · Part of macOS
+
+#### Cohere Transcribe 2
+
+Two sizes to choose from: 2B for maximum accuracy and 450M Nano for speed. Built for sharp phrasing, mixed languages, and quiet stretches without invented words.
+
+14 languages · 2.2 or 0.9 GB once
+
+### Why models matter, and how we got here.
+
+A speech model is simply a trained neural network stored as a file on your Mac. You hand it audio, and it predicts words and timestamps without calling a server. No single model wins at everything: some trade accuracy for speed, others cover more languages. Offering a choice lets you match the engine to your Mac and your recording.
+
+For years, accurate transcription required cloud servers. That changed in September 2022 when OpenAI released Whisper as open weights, proving a regular laptop could handle real-world speech offline. Since then, models have become much leaner and sharper, from Whisper Large V3 Turbo to Apple's rebuilt engine in macOS 26 and Cohere Transcribe 2.
+
+### Why M-series Macs shine at local speech models
+
+Running neural networks locally used to mean a loud desktop tower with a dedicated graphics card. Apple Silicon changed the equation for three simple reasons.
+
+#### Unified memory
+
+The CPU, GPU, and Neural Engine all share the same fast pool of memory. A multi-gigabyte speech model stays in one place instead of being copied back and forth between separate RAM and graphics memory.
+
+#### High memory bandwidth
+
+A speech model reads its weights from memory again and again while it writes out the words, so fast access matters. Apple's M-series chips deliver high bandwidth at a fraction of a desktop tower's power draw.
+
+#### Quiet, everyday performance
+
+Because the GPU and Neural Engine handle the heavy math efficiently, you can transcribe an hour-long meeting on a fanless MacBook Air while keeping the rest of your apps responsive.
+
+---
+
+Source: https://transcribe.wavesweb.nl/models/apple-speech/
+
+## Apple Speech
+
+Apple's rebuilt on-device transcription engine in macOS 26: fast, quiet, and managed by the system.
+
+### How it works in Wavesweb Transcribe
+
+Apple Speech is the default engine, so there is nothing to set up in the app. It uses `SpeechAnalyzer`, the speech framework Apple introduced in macOS 26 and also uses for features in its own Notes and Voice Memos apps.
+
+macOS keeps the language files in system storage, so they add nothing to the size of the app. The first time you use a language, macOS may need to download its files. After that, transcribing works offline.
+
+### How it differs from older Apple dictation
+
+Apple's earlier speech API, `SFSpeechRecognizer`, worked well for short dictation and could use Apple's servers, depending on the device and language. `SpeechAnalyzer` runs entirely on your Mac. It came with a new speech model built for longer audio like lectures, meetings, and interviews.
+
+That new model does not cover every language yet. On macOS 27.2 it handles nine of the 17 languages in Wavesweb Transcribe: Chinese (Mandarin), English, French, German, Italian, Japanese, Korean, Portuguese, and Spanish. For Arabic, Dutch, Greek, Polish, Russian, Swedish, Turkish, and Vietnamese, the app uses Apple's on-device dictation model through the same framework.
+
+### Where it shines
+
+- **Fast and light:** Quick turnaround on Apple Silicon, and the model runs outside the app, so the app itself needs very little extra memory.
+- **No model to download in the app:** macOS stores the language files, shares them between apps, and keeps them up to date.
+- **Works out of the box:** A reliable first choice for clear recordings, especially in the nine languages the new model covers.
+- **Text while you speak:** Live, the page where your words appear as you say them, always uses Apple Speech. It listens to your microphone only.
+
+### Honest limits
+
+- **Apple decides the language list:** Which languages are available, and which model they get, can differ per version of macOS. On macOS 27.2 all 17 app languages work, but eight of them do not get Apple's newest model. If one of those comes back thin, try [Whisper](https://transcribe.wavesweb.nl/models/whisper/) or [Cohere Transcribe 2](https://transcribe.wavesweb.nl/models/cohere-transcribe-2/).
+- **Less is published about it:** We have not found a parameter count or official word error rates from Apple. Model updates also arrive on Apple's schedule, not ours.
+- **No speaker labels:** In Wavesweb Transcribe, it does not tell you who said what.
+- **macOS 26 or newer:** `SpeechAnalyzer` does not exist on older versions. Wavesweb Transcribe itself needs macOS 26 too.
+
+Sources: [Apple's introduction to SpeechAnalyzer](https://developer.apple.com/videos/play/wwdc2025/277/) and [Apple's developer documentation](https://developer.apple.com/documentation/speech/speechanalyzer).
+
+---
+
+Source: https://transcribe.wavesweb.nl/models/cohere-transcribe-2/
+
+## Cohere Transcribe 2
+
+Why this open-weight speech model is such a big step forward for local transcription on a Mac, and where its limits still sit.
+
+### Two sizes, both in Wavesweb Transcribe
+
+Released in December 2026 by Cohere and Cohere Labs under the Apache 2.0 open-weight license, Cohere Transcribe 2 comes in two versions. Both are in Wavesweb Transcribe since version 0.12.0. They are optional: you download one in Settings, once, and the app checks every file before it installs the model. After that, transcribing works offline. Pick the right balance for your Mac:
+
+- **Cohere Transcribe 2 (2B):** The full model for maximum accuracy on long calls, difficult acoustics, accents, and multilingual talks. A download of about 2.2 GB, and it needs the most memory of all the engines in the app.
+- **Cohere Transcribe 2 Nano (450M):** A quarter of the size, built for speed and lighter memory use on everyday laptops while staying close to the accuracy of Cohere's first-generation 2B model. A download of about 0.9 GB, and our advice for a Mac with 16 GB of memory or less.
+
+### What stands out in real-world use
+
+Benchmarks only tell part of the story, so here is what actually makes day-to-day transcription noticeably better:
+
+- **14 languages with automatic detection:** The model supports Arabic, Chinese (Mandarin), Dutch, English, French, German, Greek, Italian, Japanese, Korean, Polish, Portuguese, Spanish, and Vietnamese. Automatic language detection changes the error rate by at most 0.37 percentage points across Cohere's multilingual tests. Wavesweb Transcribe offers all 14, but does not use the detection: you choose the language for each file. For Russian, Swedish, and Turkish, use another engine.
+- **Handles language switching:** When people mix English with another language in the same sentence, Transcribe 2 is a clear step ahead of older open models. On the SwitchLingua code-switching benchmark, Cohere reports 64% fewer errors than NVIDIA Nemotron 3.5 Transcribe.
+- **Stops inventing text during silence:** Older speech models often hallucinate phantom phrases on quiet stretches or background noise. On HushBench (a non-speech audio test), Cohere's model card reports 0.00% hallucinations for the 2B model and 0.61% for Nano, down from 48.71% on their March 2026 model.
+- **Word-level timestamps and Clean or Verbatim output:** Accurate word timing makes jumping back to a moment reliable. The model can write in Clean mode (removing fillers like "um" and "uh") or Verbatim mode. Wavesweb Transcribe uses Verbatim, so the text stays as it was spoken.
+
+### Benchmarks and early reactions from other builders
+
+On the Hugging Face Open ASR Leaderboard (v1.18.0, December 4, 2026), Cohere's model card places Transcribe 2 at #1 among open-weight models and #3 overall, just behind two commercial cloud APIs. On the 7-dataset English benchmark, Transcribe 2 scores 4.39% WER (word error rate) and Nano scores 5.22% WER (ahead of commercial APIs like ElevenLabs Scribe v3 at 5.38%).
+
+Mac and dictation app makers quoted in Cohere's launch post reported similar impressions:
+
+- **TypeWhisper** noted it outperformed every other open-weight model in their benchmark across Dutch, German, French, Spanish, Italian, and Portuguese.
+- **Whisper Memos** saw roughly a third of the errors of other open models on real voice memos across 10 languages.
+- **Handy** highlighted that the 450M Nano model feels practically instant on a Mac for daily dictation.
+
+### What it does not do (yet)
+
+To keep expectations honest, a few limitations noted in the model card and independent reviews (such as CellCog's breakdown):
+
+- **No speaker labels:** It does not separate who said what (speaker diarization requires a separate step).
+- **No custom vocabulary or prompting:** You cannot feed in a list of product names or jargon ahead of time.
+- **No native live streaming:** Audio is processed in segments/files rather than word-by-word live streaming. That is why Live in Wavesweb Transcribe uses [Apple Speech](https://transcribe.wavesweb.nl/models/apple-speech/).
+- **Still fresh:** Many comparative benchmark figures currently come from Cohere's own launch report and model card. We will update this page as more independent tests come in.
+
+Sources: [Cohere Transcribe 2 launch post](https://cohere.com/blog/transcribe-2), [Cohere Transcribe documentation](https://docs.cohere.com/docs/transcribe), and [CellCog's model card breakdown](https://cellcog.ai/blog/cohere-transcribe-2/).
+
+---
+
+Source: https://transcribe.wavesweb.nl/models/whisper/
+
+## Whisper
+
+The open-source speech model from OpenAI that made accurate local transcription on a laptop possible.
+
+### What is in Wavesweb Transcribe
+
+Wavesweb Transcribe uses **Whisper Large V3 Turbo**. It is optional: you download it once in Settings, about 1.6 GB from Hugging Face, and the app checks every file before it installs the model. After that, transcribing with Whisper works offline.
+
+The model runs on your Mac through [WhisperKit](https://github.com/argmaxinc/argmax-oss-swift), an open-source Swift package that prepares Whisper for Apple Silicon and lets the Neural Engine do most of the work. The first time you use it, your Mac needs a minute or more to get the model ready. Later runs start much sooner.
+
+### Where Whisper came from and why Turbo matters
+
+OpenAI open-sourced Whisper in September 2022. That first release was trained on 680,000 hours of multilingual audio, and anyone could download it and run it on their own computer.
+
+In late September 2024, OpenAI released `large-v3-turbo`, with about 809 million parameters. It keeps the full audio encoder of `large-v3`, the part that listens, and cuts the decoder, the part that writes, from 32 layers down to 4. Transcription gets much faster, with very little loss in accuracy for most languages.
+
+### Where it shines
+
+- **Broad language coverage:** The model knows about a hundred languages. Wavesweb Transcribe offers 17 of them: Arabic, Chinese (Mandarin), Dutch, English, French, German, Greek, Italian, Japanese, Korean, Polish, Portuguese, Russian, Spanish, Swedish, Turkish, and Vietnamese. You choose the language for each file. That makes Whisper a good choice for languages that Cohere Transcribe 2 does not cover, such as Russian, Swedish, and Turkish.
+- **Battle-tested on real audio:** Years of use on noisy rooms, accents, and mixed recordings have shown what it handles well and where it slips.
+- **A well-understood, open ecosystem:** Code and model weights are available under the MIT license, with years of public research and tools around them.
+
+### Honest limits
+
+- **It takes room:** You need the one-time download, and Whisper uses noticeable memory while it runs, more so on long recordings. The app frees most of it when a transcript is done.
+- **It can invent words in silence:** On long silent stretches or noise without speech, Whisper can write a stray word or phrase. Some tools cut the silence out first. Wavesweb Transcribe does not: it gives Whisper the whole recording, relies on Whisper's own check for parts without speech, and never rewrites the result afterward.
+- **Punctuation can drop out:** Now and then a stretch comes back without capitals or punctuation.
+- **No speaker labels:** It does not tell you who said what.
+
+Sources: [OpenAI's Whisper announcement](https://openai.com/index/whisper/), [the Whisper repository](https://github.com/openai/whisper), and [OpenAI's notes on the Turbo model](https://github.com/openai/whisper/discussions/2363).
+
+---
+
+Source: https://transcribe.wavesweb.nl/journal/
+
+## Journal.
+
+Release notes, local workflows, and lessons from building Wavesweb Transcribe.
+
+### [Transcribing YouTube, X, and web videos locally](https://transcribe.wavesweb.nl/journal/transcribe-youtube-and-web-videos/)
+
+Why you cannot paste video links into Wavesweb Transcribe, and the simple local workflow we use instead.
+
+- **0.12.0** Dec 19, 2026
+
+### [Reading along](https://transcribe.wavesweb.nl/journal/0.12.0/)
+
+0.11.0 made recordings safer. 0.12.0 adds Live, where the words appear while you speak, two Cohere models and seven more languages, a way to transcribe a recording again, and short titles for recordings without a name.
+
+- **0.11.0** Dec 16, 2026
+
+### [Keep what was recorded](https://transcribe.wavesweb.nl/journal/0.11.0/)
+
+0.10.0 added a lot to look at. 0.11.0 is about the recording underneath: short hiccups no longer end it, what was captured is kept when something goes wrong, quiet audio plays louder, and the recording and Queue pages are calmer.
+
+- **0.10.0** Dec 7, 2026
+
+### [A new name and a second engine](https://transcribe.wavesweb.nl/journal/0.10.0/)
+
+0.9.0 asked which language is spoken. 0.10.0 adds Whisper beside Apple's speech recognition, search, bookmarks and notes in the transcript, and a Queue where every waiting file has its own waveform. It no longer takes YouTube links, and it has a new name: Wavesweb Transcribe.
+
+- **0.9.0** Oct 25, 2026
+
+### [Transcription, in your language](https://transcribe.wavesweb.nl/journal/0.9.0/)
+
+0.8.0 kept recordings safe on the way out. 0.9.0 asks which language is spoken in every file, link and recording, keeps a recording until it has one, opens the transcript when it is done, and tidies the place where it all starts.
+
+- **0.8.0** Oct 17–25, 2026
+
+### [Nothing lost on the way out](https://transcribe.wavesweb.nl/journal/0.8.0/)
+
+0.7.0 gave transcripts a place to live. 0.8.0 makes sure a recording survives closing the window, lets you drag transcripts into folders, adds an optional YAML header for Obsidian and stops the idle window from keeping a CPU core busy.
+
+- **0.7.0** Oct 15–17, 2026
+
+### [Where transcripts live](https://transcribe.wavesweb.nl/journal/0.7.0/)
+
+0.6.0 could read and play a transcript but not keep transcripts in order. 0.7.0 gives each one its own folder in a library you can organize, and starts a transcription as soon as you add something. The recognition is the same.
+
+- **0.6.0** Oct 12–15, 2026
+
+### [Listening back](https://transcribe.wavesweb.nl/journal/0.6.0/)
+
+A Dutch transcript that came back almost empty turned into a different question: how do you check any transcript against the recording? 0.6.0 adds a library, a viewer and playback from the timestamps. The recognition is the same.
+
+- **0.5.0** Oct 7–8, 2026
+
+### [The same tool, finished](https://transcribe.wavesweb.nl/journal/0.5.0/)
+
+0.5.0 keeps everything Local Transcriber could already do and refines how it looks, reads and is operated: the look and voice of the site it comes from, with the Mac's own controls.
+
+- **0.4.0** Oct 6–7, 2026
+
+### [Making its own media](https://transcribe.wavesweb.nl/journal/0.4.0/)
+
+Local Transcriber used to transcribe media that already existed. 0.4.0 lets it record its own and hands the recording to the same queue as everything else.
+
+- **0.3.0** Oct 2–6, 2026
+
+### [Leaving the development machine](https://transcribe.wavesweb.nl/journal/0.3.0/)
+
+Signing, notarization, a DMG and a test as a new user: the work that took Local Transcriber from the Mac it was built on to a download other people can run.
+
+- **0.2.0** Sep 30 – Oct 1, 2026
+
+### [One file was no longer enough](https://transcribe.wavesweb.nl/journal/0.2.0/)
+
+Several recordings meant choosing the language, saving and starting over every time. 0.2 turned that routine into a queue that runs without me.
+
+- **0.1.0** Sep 27–28, 2026
+
+### [It started with one file](https://transcribe.wavesweb.nl/journal/0.1.0/)
+
+The smallest version that worked: drop in a recording, pick a language and get timestamped Markdown back, all on the Mac.
+
+---
+
+Source: https://transcribe.wavesweb.nl/journal/transcribe-youtube-and-web-videos/
+
+## Transcribing YouTube, X, and web videos locally
+
+Why you cannot paste video links into Wavesweb Transcribe, and the simple local workflow we use instead.
+
+### Why link pasting is not built into the app
+
+Earlier builds of Wavesweb Transcribe let you paste a YouTube link straight into the app. Under the hood, it downloaded the audio with `yt-dlp` and transcribed it locally.
+
+As we moved toward Apple TestFlight and the Mac App Store, that feature had to come out. App Store rules restrict downloading media from third-party platforms, and bundling video scrapers inside a transcription app is fragile anyway because streaming sites change constantly. Keeping the app focused on local audio and video files keeps it reliable.
+
+### A note on `yt-dlp`
+
+Wavesweb Transcribe is not affiliated with `yt-dlp` or its maintainers in any way. We just appreciate well-maintained, community-driven open-source tools, and `yt-dlp` happens to be what we use ourselves in Terminal. Only download content you have the rights or permission to keep locally.
+
+### Grab just the audio to save disk space
+
+A two-hour 4K video can easily take several gigabytes on your Mac, even though you only need the spoken track to get a transcript. With `yt-dlp`, you can pull down just the audio as an `.m4a` or `.mp3` file from YouTube, X, and hundreds of other video sources in seconds.
+
+#### 1 Install `yt-dlp` with Homebrew
+
+If you use Homebrew on your Mac, install `yt-dlp` together with `ffmpeg`, which it needs to extract and convert the audio:
+
+```
+brew install yt-dlp ffmpeg
+```
+
+#### 2 Download audio only
+
+Save as `.m4a` (compact, fast, and native to macOS):
+
+```
+yt-dlp -x --audio-format m4a "https://example.com/your-video-url"
+```
+
+Prefer `.mp3`? Swap `m4a` for `mp3`:
+
+```
+yt-dlp -x --audio-format mp3 "https://example.com/your-video-url"
+```
+
+By default, the file lands in whichever folder your Terminal is currently open in (for example `~/Downloads` if you run `cd ~/Downloads` first).
+
+#### 3 Drop it into Wavesweb Transcribe
+
+Drag the saved `.m4a` or `.mp3` file straight into Wavesweb Transcribe, choose its language, and let your Mac turn the whole talk into clean, searchable text. The engine is the one you chose in Settings: Apple Speech, Whisper, or [Cohere Transcribe 2](https://transcribe.wavesweb.nl/models/cohere-transcribe-2/). Once it is done, you can delete the audio file if you only wanted the notes.
+
+---
+
+The release notes below describe each version at its own time. Later versions changed or removed some of it.
+
+---
+
+Source: https://transcribe.wavesweb.nl/journal/0.12.0/
+
+**0.12.0** Dec 19, 2026 [GitHub Release](https://github.com/loneborz/wavesweb-transcribe/releases/tag/v0.12.0)
+
+## Reading along
+
+Until now the text always came afterward: record, choose a language, wait, read. In 0.12.0 it can also come while I am still talking. And when a transcript isn't good enough, I can run the same recording again with another engine.
+
+### Live
+
+Live is a page of its own, right under Transcribe. I choose a language, press Start and speak. The newest words are lighter and can still change; once they settle, they stay where they are. Stop saves the text as the transcript, with its audio, timestamps and bookmarks, so there is no second run to wait for.
+
+It listens to the microphone only and always uses Apple Speech, whatever engine I chose in Settings. The recording comes first: if the text stops coming, the audio goes on, the page says so, and after Stop the recording waits in the Queue like any other. Half a text is never saved as if it were finished. I have used it to speak and read along. A conversation between two people I haven't tested yet.
+
+### Cohere, and 17 languages
+
+Cohere Transcribe 2 joins Apple Speech and Whisper, in two sizes. The full model is a download of about 2.2 GB and needs a lot of memory. Nano is 0.9 GB, and the better choice on a Mac with 16 GB or less. As with Whisper, nothing is downloaded until I ask for it. [This page](https://transcribe.wavesweb.nl/models/cohere-transcribe-2/) has the details.
+
+The app goes from ten languages to 17. Arabic, Chinese (Mandarin), Greek, Japanese, Korean, Polish and Vietnamese are new. Whisper does all of them, Cohere all except Russian, Swedish and Turkish, and Apple Speech the ones macOS offers. That makes a long menu, so in Settings I can choose which languages it shows.
+
+### The same recording, once more
+
+Sometimes the language was wrong, or another engine would do better. Re-transcribe, with a right-click on a transcript, asks for an engine and a language for that one run. The new text takes the place of the old. Title, audio, notes and bookmarks stay.
+
+This is the only time the app replaces a transcript, and only when I ask. The old version goes to the Trash first, and a run that fails or is cancelled changes nothing. It works for recordings, because their audio is kept beside the transcript. A file I added has to be added again.
+
+### A list of dates gets names
+
+A library full of "Recording 2026-12-18" doesn't help anyone. A new recording in Dutch or English that I didn't name now gets a short title, made from its transcript by Apple's model on the Mac. Nothing goes to the cloud, and only the name changes, never the words. It needs Apple Intelligence, and when there is too little to go on, the date stays. My own titles are left alone, and one switch in Settings turns it off.
+
+### Less in the way
+
+Copy now takes my bookmarks and notes along, after the transcript. Search moved next to the title, so the text starts higher. In the sidebar, folders are easier to tell apart, a right-click shows which row it belongs to, and the arrow keys move through all of it.
+
+---
+
+Source: https://transcribe.wavesweb.nl/journal/0.11.0/
+
+**0.11.0** Dec 16, 2026 [GitHub Release](https://github.com/loneborz/wavesweb-transcribe/releases/tag/v0.11.0)
+
+## Keep what was recorded
+
+A transcript can be made again. A conversation can't. This version goes through the things that can go wrong while recording, and makes sure more is left afterward. The speech recognition is the same as in 0.10.
+
+### When the sound stutters
+
+A recording can have small holes: a Mac that is busy for a moment, a microphone that skips. Such a hiccup could end a recording, or push everything after it a little forward. Now a gap is written as silence of the same length. The microphone and the app stay in step, and a bookmark still points at the moment I set it.
+
+### When something really stops
+
+If the microphone is unplugged, or the app I am recording quits, the recording ends. The part until then is saved with "(incomplete)" in its name, an alert sound plays and the app says why. Before, losing one of two sources could go unnoticed as long as the other still had sound.
+
+A full disk is the awkward one, because there is no room to save anything. The capture then stays where it is, and the app tries again at the next launch.
+
+### Quiet voices, louder
+
+Someone at the far end of a table is hard to hear when listening back. Quiet recordings now play louder by themselves, and a sudden loud moment is held back. Only the playback changes. The audio file stays exactly as it was recorded.
+
+### Bookmarks between the lines, and calmer pages
+
+Bookmarks used to stand together above the transcript. They are now between the lines, at the time where they belong, so I see what was said around them.
+
+While recording, Bookmark sits next to the live waveform and there is one red Stop button. The Queue page lost its bottom bar, and Notes is a button in the toolbar.
+
+Recordings of several hours are still not proven. I would test one before relying on it.
+
+---
+
+Source: https://transcribe.wavesweb.nl/journal/0.10.0/
+
+**0.10.0** Dec 7, 2026 [GitHub Release](https://github.com/loneborz/wavesweb-transcribe/releases/tag/v0.10.0)
+
+## A new name and a second engine
+
+Local Transcriber is now called Wavesweb Transcribe. The name is the smallest change in this version. There is a second speech model to choose from, more to do inside a transcript, and a Queue that shows what is waiting. One feature is gone: the app no longer takes YouTube links.
+
+### Whisper beside Apple Speech
+
+Several of these stories ended with the same sentence: Dutch transcripts can still come back thin. There is now something else to try. Whisper Large V3 Turbo, OpenAI's open model, runs on the Mac next to Apple's speech recognition. I choose the engine in Settings, and it applies to everything I start after that. If a run fails, the app says so. It never switches engines behind my back.
+
+The model is a download of about 1.6 GB. It starts only when I click Download, and every file is checked before the model is installed. After that it works offline. The first run takes a minute or more extra, because the Mac has to prepare the model. Whisper has weak spots of its own: it can drop punctuation for a stretch, or write a stray word in a silence.
+
+### Finding the moment again
+
+A transcript of an hour is a lot of text. ⌘F now searches in the open transcript, counts the matches and steps through them. While recording, ⌘B sets a numbered bookmark, and in the transcript a click on it plays from that moment.
+
+Next to the transcript there is room for my own notes, in bold, italic or underlined if I want. They are saved in a file of their own, so they never mix with what was said. The size of the text can change, and the timestamps can be hidden.
+
+### A Queue I can see
+
+Files used to wait behind a counter. Now each one has a row in the sidebar under Queue, and its own page: the title, a large waveform I can play and scrub, the folder it goes to, and the language menu. I can listen first and decide later, in any order. A transcription that is running can be cancelled.
+
+Recording shows a moving line for the microphone and one for the app, so I can see that both come in. And where a crash or a force quit used to lose a recording, the app now saves what it had at the next launch. At most about the last ten seconds are missing.
+
+### Goodbye to YouTube links
+
+Pasting a YouTube link has worked since 0.2, but it meant carrying a complete Python and a downloader inside the app, for sites that change all the time and under App Store rules that don't allow it. It is gone, and the download shrank from almost 16 MB to under 3 MB. Transcripts made from a link before still open and play.
+
+The app now does one thing: it turns a file or a recording on my Mac into text on my Mac. For web videos there is [a guide with a separate tool](https://transcribe.wavesweb.nl/journal/transcribe-youtube-and-web-videos/).
+
+---
+
+Source: https://transcribe.wavesweb.nl/journal/0.9.0/
+
+**0.9.0** Oct 25, 2026 [GitHub Release](https://github.com/loneborz/wavesweb-transcribe/releases/tag/v0.9.0)
+
+## Transcription, in your language
+
+Until now the language was a menu in the footer. Whatever it said when a file arrived was the language that file got, so files in different languages one after another meant changing the menu in between, and forgetting it meant a transcript in the wrong language. 0.9.0 asks for every file, link and recording instead. The speech recognition is the same as in 0.8; what changed is how a file gets to it.
+
+### One question per file
+
+When I drop a file, paste one or a YouTube link with ⌘V, or choose files from the window, the New Transcription area asks which language is spoken in it. It shows the name and one Choose Language menu, and nothing is preselected: the app doesn't guess. Choosing a language starts the transcription. The three languages I used most recently sit at the top of the menu, so switching between them is one click, and every other supported language is right below.
+
+Several files at once are offered one at a time. I can give the next one its language while the first is still transcribing; they run one after another, in order. Remove skips a file without touching the original.
+
+### Record first, decide later
+
+A recording is now saved to its own folder before the app asks for its language. If I quit before answering, nothing is lost: the next time the app opens, it offers the recording again and writes the transcript next to the audio. Closing the window while recording still asks first, and the saved recording waits for its language in another window. A crash or a force quit during a recording still loses it.
+
+### The transcript comes to me
+
+In 0.7 and 0.8 a finished transcript only appeared in the library with a New badge. Now, when everything I started in a window is done, that window opens the last transcript it saved. If I have opened something else in the meantime, it leaves me there, and a run that only failed opens nothing.
+
+### A calmer place to start
+
+The New Transcription screen is one compact surface: the drop area, and below it a single row to record an app's audio, the microphone or both, under the waveform mark. Transcribe at the top of the sidebar brings me back to it and stays selected while it is shown. New Folder is the plus button next to Folders. The footer keeps only the output folder and Settings.
+
+### The sixth language
+
+While testing all of this, a transcription in a sixth different language failed with "Too many allocated locales". Apple lets an app keep only a few languages reserved at a time, five on my Mac, and the app never gave one back. Now, when a new language needs room, it releases the one it used least recently. macOS may then remove that language's files, so using it again can mean another download, and until then it may not work offline.
+
+The app still doesn't detect the language by itself, and the recognition is Apple's. Dutch transcripts can still come back thin.
+
+---
+
+Source: https://transcribe.wavesweb.nl/journal/0.8.0/
+
+**0.8.0** Oct 17–25, 2026 [GitHub Release](https://github.com/loneborz/wavesweb-transcribe/releases/tag/v0.8.0)
+
+## Nothing lost on the way out
+
+0.7.0 gave every transcript a place to live. 0.8.0 is a set of smaller changes that came from using it: a recording survives closing the window, transcripts move by dragging them onto a folder, the output folder sits where it is used, and a transcript can start with a YAML header for Obsidian. The speech recognition is the same as in 0.7, and so is the Markdown unless I turn that header on.
+
+### A recording could disappear
+
+Until now, closing the window while it was recording ended the recording without asking, and so did quitting the app. What had been captured never reached the output folder. For a tool whose whole job is to keep what was said, that was the worst kind of failure: silent.
+
+Now both ask first. Keep Recording is the default, and Escape picks it too. Stop and Save stops, saves the audio and waits until the file is really in the output folder before it lets go. Closing the window then transcribes the recording in the background, as if I had pressed Stop. Quitting saves only the audio and says so: the app is about to go away, so it doesn't start a transcription it can't finish, and I can add the audio again later like any other file. If the save fails, for example because the output folder is gone, the window stays open until I choose another folder.
+
+A crash or a force quit still loses a recording. That is a different problem, and this version doesn't solve it.
+
+### Things where they are used
+
+The output folder used to be a row in Settings, far from where it matters. It now sits in the footer of the window as "Saves to" and the folder's name, next to the language menu that decides how the next transcript is made. A click chooses another folder, a right-click shows it in Finder, and while something is transcribing or recording it can't change.
+
+Folders in the library came with 0.7.0, but moving a transcript into one meant a context menu. Now I drag it onto the folder, from Recent, from Pinned or from another folder. The files and their metadata go along unchanged, a name that already exists in the folder is refused with a message, and a transcript that is open stays open. If it is playing, it keeps playing from the same point.
+
+Settings also got an Appearance choice. System follows macOS; Light and Dark stay put whatever macOS does.
+
+### A header for Obsidian
+
+Obsidian reads a YAML block at the top of a note as its properties, so in Settings there is now Add YAML Frontmatter to New Transcripts. It is off by default. When it's on, a new transcript starts with the source, the language, the transcriber, the duration in seconds and, when the app knows it, when a recording was made or when a YouTube video was published. There is no title, because the folder's name already is one, and a value the app doesn't know is left out rather than guessed.
+
+Below the block is exactly the Markdown the app would have written without it. Turning the setting on or off never touches transcripts that already exist. Copy leaves the block out, so pasting a transcript somewhere else gives the text and not the metadata.
+
+### A window that was busy doing nothing
+
+While working on this release I saw the app use close to a full CPU core whenever its window was in front, even with nothing happening. The menu commands were being rebuilt on every pass of SwiftUI, and each rebuild caused another pass. With that fixed, the idle window uses practically nothing. The fix briefly broke something else, ⌘V right after a language change used the old language, and that is fixed too. Neither problem reached a public version before this one.
+
+Dutch transcripts can still come back thin.
+
+---
+
+Source: https://transcribe.wavesweb.nl/journal/0.7.0/
+
+**0.7.0** Oct 15–17, 2026 [GitHub Release](https://github.com/loneborz/wavesweb-transcribe/releases/tag/v0.7.0)
+
+## Where transcripts live
+
+0.6.0 let me read a transcript while I listened to it. 0.7.0 is about everything around that: every transcript now gets its own folder in a library I can organize, and a transcription starts the moment I hand the app something. The speech recognition and the Markdown are the same as in 0.6.
+
+### A library that could only look
+
+0.6.0 could already open a transcript, show its timestamps and play the recording from any line. What it couldn't do was keep transcripts in order. The sidebar was a view of the output folder, and every transcript in it was a loose Markdown file with its timing file beside it. A recording was an M4A with a date in its name, sitting next to them. Only a YouTube source package got a folder of its own.
+
+The list showed the Markdown's modification date as the day it was saved, so a file I had touched looked newer than it was. And the app couldn't do anything with a transcript except open it. Renaming one, sorting them or clearing out old ones meant going to Finder. There, renaming the Markdown on its own meant it opened without its timestamps, because the app finds the timing file by the Markdown's name.
+
+### One folder per transcript
+
+Now every new transcription gets its own folder, named after the media. It holds the Markdown and its timing file, and for a recording the audio too. Next to them sits a small `entry.json`: when the transcript was created, and whether it is pinned, archived or not opened yet. It's a few hundred bytes and it lives inside the folder, so a rename or a move in Finder takes it along. The title is simply the folder's name.
+
+With that in place, the rest was straightforward. Rename changes the folder, the Markdown file and the timing file to the same new name, never the text, and the creation date stays. Pin keeps a transcript at the top. Archive tucks it away and changes nothing on disk except `entry.json`. Move to Trash asks first and never deletes anything permanently. Folders I create in the app are ordinary folders in the output folder, so Finder shows them too; in this version I move a transcript into one from its context menu.
+
+There is still no database. The app scans the output folder and the folders directly inside it, nothing deeper, and a change made in Finder shows up after a refresh. Transcripts from 0.6 and earlier are listed and open as they are. Nothing is migrated.
+
+### Hand it something and it starts
+
+The queue dates from 0.2, when one file at a time wasn't enough. It had its own page and its own steps: add items, give each one a language, press Start, apply one language to everything waiting, clear what had finished. For 0.7.0 I decided that Local Transcriber is not a batch queue manager. The queue page is gone, and so are Start, Apply Language to All Waiting, Clear Queue and the per-item language.
+
+Instead, one transcription runs at a time for the whole app. It starts as soon as a file, a YouTube link or a finished recording is accepted, using the language chosen at the bottom of the window at that moment. While it runs, or while a failed or unsaved job is still waiting, any other input is refused with an explanation. It is never queued or dropped without saying so, and Record isn't offered. That way, a finished recording goes straight into transcription without another step.
+
+The running job sits in a Processing section above the library, so the library stays usable while it works. It shows the stage, and how far the recognizer has got through the audio against the total length. That number never goes backwards, and there is no guess at when it will finish. English moves every few seconds. Dutch comes in steps of about a minute of audio, because that is how often the recognizer reports back. When it's done, the transcript appears in the library with a New badge until I open it. The app doesn't jump to it, so I can keep reading something else.
+
+This has a cost. I can't line up a stack of files and walk away anymore: dropping several at once is refused as a whole. Quitting the app while a transcription runs ends it without asking, and the job isn't picked up again at the next launch. What goes is the transcription in progress, not anything already on disk. The original local media file is untouched. A recording's audio is already saved in its own folder, while a temporary YouTube download is cleaned up at the next launch. Adding the same input again starts over.
+
+The window got calmer in the same release, with one New control and a title bar that says where I am. And Dutch transcripts can still come back thin. The problem 0.6.0 started with is still there.
+
+---
+
+Source: https://transcribe.wavesweb.nl/journal/0.6.0/
+
+**0.6.0** Oct 12–15, 2026 [GitHub Release](https://github.com/loneborz/wavesweb-transcribe/releases/tag/v0.6.0)
+
+## Listening back
+
+This release started with a Dutch transcript that came back almost empty, and it ended with a way to listen to any transcript while you read it. The speech recognition is the same as in 0.5.
+
+### A Dutch recording that came back thin
+
+I gave the app a Dutch recording of about twelve minutes. The job finished without an error, and the Markdown it saved had fewer than two hundred words in it. Other apps got far more out of the same file, so the speech was there and could be decoded.
+
+I wanted to know where the words were disappearing. The investigation eventually pointed back to Apple's recognizer. The app was saving what it received, but large parts of the recording simply weren't coming through: three results for the whole recording, with long stretches in the middle that had no words at all. A few settings I tried didn't bring the speech back. I still don't know why it does that, and I haven't fixed it.
+
+### The other half of the problem
+
+The longer I looked at that transcript, the more the other half of the problem bothered me: I couldn't check it. The Markdown has a heading for every minute and the text underneath. To find out whether one sentence was right, I had to open the recording in another app, drag to roughly the right place and listen. I could read the result, but I couldn't easily compare it with what was actually said.
+
+What I wanted was simple to describe. Read the transcript, click a sentence, hear it. The recognizer was already providing timing information, but I wasn't keeping it. I was reducing everything to minute headings in Markdown. So the first change was small and invisible: next to each new transcript, the app now saves a `Name.timing.json` with those times. The Markdown itself is untouched.
+
+### Clicking a line
+
+With the times kept, I could build the part I actually wanted. A sidebar lists the transcripts in your output folder, newest first. It just scans the folder, so there is no database, and a file you add or move shows up. Select one and it opens in the window. If the recording sits next to it, there is a player: click a timestamp or any line and it jumps there and plays. The current line is highlighted and the view follows along, and Jump to Playing takes you back if you scroll away.
+
+That only works where the audio already sits next to the transcript, like a recording the app made or a YouTube source package. Audio imported from somewhere else has no player, and a transcript from before 0.6 has no timing file, so it opens as plain Markdown. The Markdown is still the source of truth. The app doesn't edit, search or correct anything.
+
+Dutch is still not fixed. Sometimes the recognizer just doesn't capture enough. But now I can listen back, jump to the relevant part of a recording and see where the transcript falls short. I started looking into this because of Dutch, and ended up with something useful for every language the app supports.
+
+---
+
+Source: https://transcribe.wavesweb.nl/journal/0.5.0/
+
+**0.5.0** Oct 7–8, 2026 [GitHub Release](https://github.com/loneborz/wavesweb-transcribe/releases/tag/v0.5.0)
+
+## The same tool, finished
+
+0.5.0 can do everything 0.4.0 could, and nothing more. What changed is how that work is presented and operated: how the window is arranged, how recording is set up and how the app speaks. It now belongs to the same family as this site, and it still behaves like a Mac app.
+
+### Why a small utility needs an identity
+
+Until 0.4 the window grew one release at a time: a drop target, an Add Files button, a Record button that opened a popover, a Clear button that disappeared while the queue ran. Each piece was decided when its feature arrived, and each did its job. What the window never had was a pass over the whole, and next to the site it came from, with its warm paper, wine accent and seven-bar mark, it looked like a different product.
+
+A tool I use every day deserved the same care in how it looks as in how it works. That didn't need new features. It needed the existing ones arranged, colored and worded together.
+
+### Wavesweb DNA, native Mac grammar
+
+That was the rule for the whole release. Wavesweb supplies the character: the palette, the serif accent, the spacing, the mark and the way the app talks. macOS keeps the grammar: controls, keyboard and focus, windows and accessibility. The goal was never to turn a SwiftUI app into a web page.
+
+Before any app code changed, the direction was written down as a contract and tried in throwaway SwiftUI prototypes at the 640 × 420 minimum window, in light, dark and Increase Contrast. Then it was applied. The window ground is the site's paper color in light and dark, continued under the title bar. The empty window is one surface with two zones: drop or choose media on the left, record on the right. The Record popover is gone, so the source you are about to record is always visible. Once there are jobs, Add Files, recording and Transcribe share one action bar, and Clear Queue lives in the queue header, disabled while a job runs instead of vanishing.
+
+The voice changed with it. Messages say what happened, then what to do, and keep every fact. “Local Transcriber may not use the microphone. Allow it in …” became “Local Transcriber isn’t allowed to use the microphone. Turn it on in System Settings › Privacy & Security › Microphone.”
+
+### What I left alone
+
+Wine appears in two places: the fill of the main button and the checkboxes. Focus rings, pickers and menus keep the accent color you chose for your Mac. An accent only means something when it is rare. On the main action it says where to press; spread over pickers, menus and text it would compete with the system's own signals and be harder to read in dark mode.
+
+Drag and drop, ⌘V, the file panels, the Options menu, Finder reveal and the window chrome are the system’s, unchanged. Light and dark follow macOS; there is no theme switch and no accent picker. The mark never moves, not even while recording, because a moving wave would pretend to be a level meter. The app icon is the same.
+
+Staying native has a price I accepted. The app picker is a standard menu, so a long app name is cut off at the end rather than in the middle, as the design asked. A custom control would fix that and lose the native behavior; the full name is in the menu and its tooltip.
+
+### Nothing new to do
+
+The queue, the recording sources, the permissions and the timestamped Markdown are the same as in 0.4.0; what changed is how you reach and read them. Keeping it that way took some restraint: a redesign is an easy moment to slip in a feature, and this release was meant to show that identity and voice can change without one.
+
+0.5.0 shipped signed and notarized, and the app from the final DMG transcribed a local file, a YouTube link and a recording.
+
+---
+
+Source: https://transcribe.wavesweb.nl/journal/0.4.0/
+
+**0.4.0** Oct 6–7, 2026 [GitHub Release](https://github.com/loneborz/wavesweb-transcribe/releases/tag/v0.4.0)
+
+## Making its own media
+
+Until 0.4.0 Local Transcriber only worked with media that already existed. This version lets it make that media itself, and stops there.
+
+### Why record at all
+
+Sometimes the thing to transcribe isn't a file yet: something said into the microphone, or audio playing in another app. Getting it in meant opening a different recorder, saving a file, finding it and dropping it onto the window. That is the same kind of repeated step 0.2 took out.
+
+The obvious next step looks like a meeting assistant: listen all the time, transcribe live, separate the speakers, write a summary. I didn't want that. A recording had to become the same kind of media the app already handled, and nothing more.
+
+### One more way in
+
+Record sits next to Add Files. It opens a small panel with two choices: the microphone, or one running app with the microphone as an option. Nothing is captured until you press Start Recording, and while it runs the window shows what is being recorded and for how long.
+
+Stop saves one M4A file to your output folder, named after the time and the source, and adds it to the queue as if you had dropped it there. It is transcribed on the Mac like any other job, and the timestamped Markdown lands next to the recording, which stays as the source and is never deleted automatically.
+
+### One app, not the whole Mac
+
+For app audio you choose one running app, and Local Transcriber asks macOS to capture that app only. Recording the whole system is not offered. A recording should stay tied to what you chose to record.
+
+That choice decided how it was built. My first attempt used Core Audio process taps, but an app's sound often comes from a helper process: Safari, for example, plays through a WebKit helper. Recording "Safari" would have meant finding and following those helpers myself. ScreenCaptureKit already counts a helper's audio as part of its app, so it replaced the taps.
+
+App audio uses the macOS Screen & System Audio Recording permission, and the microphone uses its own. Each is requested the first time you use that kind of recording, not at launch. Local Transcriber does not save or retain video or screen recordings.
+
+### Most of the work doesn't show
+
+Recording starts only once there is an output folder to save into. While it runs, nothing is written there: the audio stays in the app's own storage and moves to the folder only when it is complete and checked. If the folder disappears in the meantime, the app holds on to the recording and asks where to save it. If no sound arrives for ten seconds, the window says so, without guessing that a permission is missing; a denied permission is reported only when macOS reports it.
+
+0.4.0 shipped signed and notarized, and the app from the final DMG transcribed a recording, a local file and a YouTube link.
+
+---
+
+Source: https://transcribe.wavesweb.nl/journal/0.3.0/
+
+**0.3.0** Oct 2–6, 2026 [GitHub Release](https://github.com/loneborz/wavesweb-transcribe/releases/tag/v0.3.0)
+
+## Leaving the development machine
+
+Until this point Local Transcriber ran on the Mac it was built on. 0.3.0 is the version someone else can download, open and check.
+
+### What a download needs
+
+The app got an icon, built from the same seven-bar waveform mark as this site. It also got a correct version number. The build still called itself 0.1.0, so it went straight to 0.3.0. The bundled Python and yt-dlp come with their own licenses, and those notices now ship inside the app and appear in its About panel.
+
+### Two changes to the transcript
+
+Before the code was frozen for signing, two small changes went into the transcript itself. When Apple's main speech module doesn't support a language, the app falls back to its dictation module. That happens for Dutch, Russian, Turkish and Swedish, and the fallback was running without punctuation. A before-and-after comparison in those four languages found no changed words and timestamps within a fraction of a second. Dutch and Swedish gained sentence punctuation while Russian and Turkish came out the same, so punctuation is now on.
+
+Every transcript also has a new `Transcriber` line that names the module that produced it, so you can see which path a file took.
+
+### Signed, notarized, downloaded
+
+The app and its sandboxed Python helper are signed with a Developer ID and notarized by Apple. The helper was the main notarization risk, and it went through with no issues. It ships as a 15 MB DMG for Apple silicon only, built by scripts so that the same commit gives an equivalent download.
+
+The last check was a first run as a new user, from a separate macOS account on the same Mac: download with Safari, drag to Applications, open it, then transcribe a local file and a YouTube link. A second account is not a clean machine, and the release notes say so. After that, 0.3.0 went out as the first GitHub Release, with its SHA-256 published next to the DMG.
+
+---
+
+Source: https://transcribe.wavesweb.nl/journal/0.2.0/
+
+**0.2.0** Sep 30 – Oct 1, 2026 Development milestone
+
+## One file was no longer enough
+
+With several recordings, the work was in the repeats: choose the language again, save again, start the next one again.
+
+### Five rounds of the same routine
+
+In 0.1.0, five files meant five rounds of drop, pick a language, transcribe, wait, save and start over. No single step was hard. Together they meant sitting next to the app for the whole batch. The goal for v0.2, worked on over September 30 and October 1, was to remove the steps I kept repeating.
+
+### A queue that saves its own work
+
+The single-file screen became a queue. Jobs run one after another and each keeps its own language, so a Russian recording and an English one can share a batch. When a job fails, the rest keep going. You can remove a job that hasn't started yet and clear a finished batch without relaunching the app.
+
+Saving stopped being a step. You pick an output folder and a default language once, and the app remembers both across launches. Each finished job goes straight into that folder and never overwrites anything: a second `beta.md` is saved as `beta 2.md`.
+
+Using the queue also showed settings in the wrong place. The empty window asked for a language, an output folder and a YouTube option before anything was in it. Those moved into the queue, together with an Apply to all button that sets one language on every waiting job.
+
+### Links in the same line
+
+YouTube links joined the queue next to files. The app downloads a link's audio only when its job starts, passes it to the same transcription code as everything else, and deletes the download when the job ends. For research and archive use, a link can instead be kept as a source package: a folder named after the video ID with the audio, a small `source.json` that the app defines itself, and the transcript.
+
+Technical note
+
+Downloads use a pinned yt-dlp on a bundled Python 3.13 helper. The helper runs inside the app's sandbox with only the `app-sandbox` and `inherit` entitlements, and it never updates itself.
+
+A summary line and per-job Retry finished the milestone. Its acceptance test was a short scene: paste five real YouTube links, choose English once, choose the output folder once, turn on source packages and walk away. It came back with five complete packages, and no Save dialog, Terminal command or typed filename along the way.
+
+v0.2 was a development milestone. It never got a release of its own, and the app's version number still read 0.1.0.
+
+---
+
+Source: https://transcribe.wavesweb.nl/journal/0.1.0/
+
+**0.1.0** Sep 27–28, 2026 Development build
+
+## It started with one file
+
+The first version did one job: take a recording, run Apple's speech recognition on the Mac, and hand back a timestamped Markdown file.
+
+### The whole loop
+
+I built it over two days, September 27 and 28. It was a native macOS app with a drop target. You dropped in an MP4, MOV, M4A, MP3 or WAV file, picked one of ten languages and pressed Transcribe. For video, AVFoundation first copied the audio into a temporary M4A. Apple's on-device speech stack then did the recognition and returned the text in timed segments.
+
+Save Transcript… wrote the result to a Markdown file. The title came from the filename, a few lines of metadata followed, and the text was grouped by minute under a timestamp heading. The tagline was there from the start: media in, Markdown out.
+
+### Why it stays on the Mac
+
+The media was already on my Mac, and I didn't want to send it somewhere else to get text back. So there was no account, no cloud transcription service and no model picker. Apple's speech stack is part of macOS, which meant the app didn't have to ship a model of its own. The only network traffic was macOS fetching Apple's language assets the first time a language was used.
+
+Every run also showed the media duration, how long processing took and the speed relative to realtime.
+
+### Where it stopped
+
+0.1.0 was a version number in the Xcode project. By the end of the second day the code had an MIT license and a README, but there was no GitHub Release, no signed build and no installer.
+
+It also handled exactly one file at a time. Each transcript went through its own Save dialog, and the next file meant starting again from the empty window. With one recording you barely notice that. With five you notice it a lot, and that is where 0.2 begins.
