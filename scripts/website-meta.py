@@ -20,6 +20,7 @@ NAME = "Wavesweb Transcribe"
 ONE_LINER = "Local, privacy-first speech-to-text for macOS. Everything stays on your device."
 
 SECTIONS = ["", "use-cases/", "models/", "journal/"]  # the order in the sitemap and in llms-full.txt
+MODELS = ["cohere-transcribe-2", "whisper", "apple-speech"]  # the order of the cards on /models/
 
 
 def clean(text):
@@ -146,8 +147,9 @@ def read(path):
 def order(path):
     section = next(i for i in range(len(SECTIONS) - 1, -1, -1) if path.startswith(SECTIONS[i]))
     version = re.fullmatch(r"journal/(\d+)\.(\d+)\.(\d+)/", path)
+    rank = [-int(n) for n in version.groups()] if version else [MODELS.index(m) for m in MODELS if path == f"models/{m}/"]
     # In a section: its overview, then its pages, then the releases, newest first.
-    return section, path != SECTIONS[section], bool(version), [-int(n) for n in version.groups()] if version else [], path
+    return section, path != SECTIONS[section], bool(version), rank, path
 
 
 def json_ld(home, version, dmg):
@@ -213,12 +215,12 @@ def main():
 {NAME} is local transcription for Mac: a native app that turns recordings, calls and media files into timestamped text.
 
 - Records the microphone, the audio of one app, or both together. Transcribes M4A, MP3, WAV, MP4 and MOV files. It does not take links.
-- Speech models that run on the Mac: Cohere Transcribe 2, Cohere Transcribe 2 Nano, Whisper Large V3 Turbo and Apple Speech (the default).
+- Speech models that run on the Mac: Cohere Transcribe 2 in two sizes, 2B and 450M Nano (recommended for accuracy, especially in Dutch and in long conversations), Whisper Large V3 Turbo (all 17 languages) and Apple Speech (the built-in default, with no model to download).
 - 17 languages, one chosen per file. Whisper supports all 17, Cohere 14 (not Russian, Swedish or Turkish), Apple Speech the ones macOS offers.
 - Audio and text are never uploaded, and there is no account. The app goes online only to download a speech model on request; macOS manages Apple's language files.
 - Every transcript is a Markdown file in a folder the user chooses, without a database. Bookmarks, notes and search in the open transcript are built in.
 - It does not label speakers, summarize, or edit the transcript.
-- Version {version}. Needs macOS 26 or later on Apple silicon. Free and open source (MIT), as a notarized DMG.
+- Version {version}. Needs macOS 26 or later on Apple silicon. The current version is a free download, a notarized DMG. Open source (MIT).
 """
     def links_to(chosen):
         return "\n".join(f"- [{p['h1']}]({p['url']}): {p['description']}" for p in chosen)

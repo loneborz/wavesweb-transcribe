@@ -23,7 +23,7 @@
 <link rel="icon" href="/favicon.png" type="image/png" sizes="32x32">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/styles.css?v=2026-12-19">
+<link rel="stylesheet" href="/styles.css?v=2026-12-22">
 <script>
   // Light unless the visitor explicitly saved dark. The OS appearance is ignored.
   (function () {
@@ -91,12 +91,12 @@
           <ul>
             <li><strong>Fast and light:</strong> Quick turnaround on Apple Silicon, and the model runs outside the app, so the app itself needs very little extra memory.</li>
             <li><strong>No model to download in the app:</strong> macOS stores the language files, shares them between apps, and keeps them up to date.</li>
-            <li><strong>Works out of the box:</strong> A reliable first choice for clear recordings, especially in the nine languages the new model covers.</li>
+            <li><strong>Works out of the box:</strong> A good start for clear recordings, especially in the nine languages the new model covers.</li>
             <li><strong>Text while you speak:</strong> Live, the page where your words appear as you say them, always uses Apple Speech. It listens to your microphone only.</li>
           </ul>
           <h2>Honest limits</h2>
           <ul>
-            <li><strong>Apple decides the language list:</strong> Which languages are available, and which model they get, can differ per version of macOS. On macOS 27.2 all 17 app languages work, but eight of them do not get Apple's newest model. If one of those comes back thin, try <a href="/models/whisper/">Whisper</a> or <a href="/models/cohere-transcribe-2/">Cohere Transcribe 2</a>.</li>
+            <li><strong>Apple decides the language list:</strong> Which languages are available, and which model they get, can differ per version of macOS. On macOS 27.2 all 17 app languages work, but eight of them do not get Apple's newest model. In Dutch conversations it can miss words. For those we recommend <a href="/models/cohere-transcribe-2/">Cohere Transcribe 2</a>; <a href="/models/whisper/">Whisper</a> covers all 17 languages.</li>
             <li><strong>Less is published about it:</strong> We have not found a parameter count or official word error rates from Apple. Model updates also arrive on Apple's schedule, not ours.</li>
             <li><strong>No speaker labels:</strong> In Wavesweb Transcribe, it does not tell you who said what.</li>
             <li><strong>macOS 26 or newer:</strong> <code>SpeechAnalyzer</code> does not exist on older versions. Wavesweb Transcribe itself needs macOS 26 too.</li>
@@ -116,9 +116,8 @@
 <footer class="footer">
   <div class="wrap footer-inner">
     <p>
-      Free and open source under the <a href="https://github.com/loneborz/wavesweb-transcribe/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">MIT License</a>.
-      Notarized by Apple.
-      An independent <a href="https://wavesweb.nl/">Wavesweb</a> project, maintained without guaranteed support or a fixed release schedule.
+      Wavesweb Transcribe is made by <a href="https://wavesweb.nl/">Wavesweb</a>.
+      Notarized by Apple. Open source under the <a href="https://github.com/loneborz/wavesweb-transcribe/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">MIT License</a>.
     </p>
     <nav aria-label="Footer">
       <a href="/use-cases/">Use cases</a>

@@ -5,12 +5,12 @@
 Wavesweb Transcribe is local transcription for Mac: a native app that turns recordings, calls and media files into timestamped text.
 
 - Records the microphone, the audio of one app, or both together. Transcribes M4A, MP3, WAV, MP4 and MOV files. It does not take links.
-- Speech models that run on the Mac: Cohere Transcribe 2, Cohere Transcribe 2 Nano, Whisper Large V3 Turbo and Apple Speech (the default).
+- Speech models that run on the Mac: Cohere Transcribe 2 in two sizes, 2B and 450M Nano (recommended for accuracy, especially in Dutch and in long conversations), Whisper Large V3 Turbo (all 17 languages) and Apple Speech (the built-in default, with no model to download).
 - 17 languages, one chosen per file. Whisper supports all 17, Cohere 14 (not Russian, Swedish or Turkish), Apple Speech the ones macOS offers.
 - Audio and text are never uploaded, and there is no account. The app goes online only to download a speech model on request; macOS manages Apple's language files.
 - Every transcript is a Markdown file in a folder the user chooses, without a database. Bookmarks, notes and search in the open transcript are built in.
 - It does not label speakers, summarize, or edit the transcript.
-- Version 0.12.0. Needs macOS 26 or later on Apple silicon. Free and open source (MIT), as a notarized DMG.
+- Version 0.12.0. Needs macOS 26 or later on Apple silicon. The current version is a free download, a notarized DMG. Open source (MIT).
 
 ---
 
@@ -18,7 +18,7 @@ Source: https://transcribe.wavesweb.nl/
 
 ## Everything that was said. Turned into text.
 
-Put the local speech models on your Mac to work. Capture live audio from any app or drop in a media file, then organize transcripts in folders, search inside each one, bookmark key moments, and add your own notes.
+For client calls, interviews and coaching sessions that should stay private. Record any conversation on your Mac or drop in a media file, and get clean, searchable text in your own folders. Nothing is uploaded.
 
 [See real-world use cases](https://transcribe.wavesweb.nl/use-cases/)
 
@@ -30,12 +30,11 @@ Read: Find the line that matters and hear it again, or copy the full transcript 
 
 Note: Write down what you noticed, right beside what was said. Your notes stay in a file of their own.
 
-- Free and open source
 - Version 0.12.0
 - macOS 26 or later, Apple silicon
 - Notarized by Apple
 
-### Calls, lectures, interviews.
+### Calls, interviews, lectures.
 
 Things people say once, and you need again later.
 
@@ -43,9 +42,9 @@ Things people say once, and you need again later.
 
 A call in Teams, a voice message in WhatsApp, a talk in Chrome. Pick the app, add your mic and record both. Two live lines show you that they’re coming in.
 
-#### The “lecture” that may not be worth 70 minutes
+#### What exactly did the client say?
 
-Copy the full transcript in one click, as clean text, and paste it into any app or AI chat you like. Ask whether the lecture is worth your evening. If it’s good, watch it. If it isn’t, you just got your hour back.
+Out of an hour of conversation you often need one agreement or one quote. Search for a word you remember, read what was said around it, and click the line to hear it again. The recording and the text stay on your Mac.
 
 #### The sentence you know you heard
 
@@ -72,9 +71,9 @@ Say which one is spoken and you get the raw transcript, as the engine heard it. 
 - Swedish
 - Turkish
 - Vietnamese
-- Apple Speech: Comes with macOS. The default.
-- Whisper Large V3 Turbo: All 17 languages. One 1.6 GB download, when you ask for it.
-- Cohere Transcribe 2: 14 of them, in two sizes: 0.9 or 2.2 GB, when you ask for it.
+- Cohere Transcribe 2: Recommended for accuracy. 14 languages, in two sizes: 2B (2.2 GB) or 450M Nano (0.9 GB), downloaded once.
+- Whisper Large V3 Turbo: All 17 languages, and messy audio. 1.6 GB, downloaded once.
+- Apple Speech: The built-in default. Works right away, with no model to download.
 
 ### Click a line, hear it again.
 
@@ -95,9 +94,9 @@ Recordings, audio and video become text right on your Mac. Apple silicon does th
 
 The full transcript, with your bookmarks and notes, as plain text that works everywhere. Your AI tool, your notes, your editor. Wherever you were going with it.
 
-#### No cloud, no account, €0
+#### Your files, no account
 
-Your audio and text stay on your Mac. You only need a connection to download a speech model. Free to use, no account, no trial, nothing to cancel.
+Audio and text stay on your Mac, in ordinary folders you can open, back up and move. No cloud and no subscription. You only need a connection to download a speech model.
 
 ### Any questions?
 
@@ -105,11 +104,11 @@ Let me know! [info@wavesweb.nl](mailto:info@wavesweb.nl)
 
 ### What goes over the network?
 
-Two kinds of downloads, and never your files. A speech model comes from Hugging Face once, when you click Download in Settings: about 1.6 GB for Whisper, 0.9 GB for Cohere Transcribe 2 Nano and 2.2 GB for the full Cohere Transcribe 2. The language files for Apple’s speech recognition come through macOS. After that, transcribing works offline.
+Two kinds of downloads, and never your files. A speech model comes from Hugging Face once, when you click Download in Settings: about 2.2 GB for the full Cohere Transcribe 2, 0.9 GB for Nano and 1.6 GB for Whisper. The language files for Apple’s speech recognition come through macOS. After that, transcribing works offline.
 
-### Apple Speech, Whisper or Cohere?
+### Cohere, Whisper or Apple Speech?
 
-Start with Apple’s: it’s the default and there is nothing to set up in the app. The others are one download away in Settings. Whisper Large V3 Turbo knows all 17 languages; the first time, your Mac needs a minute or more to prepare it. Cohere Transcribe 2 knows 14 of them, not Russian, Swedish or Turkish. It comes in a full size and as Nano, the better choice with 16 GB of memory or less. With each of them you choose the language yourself, one per file.
+All three run on your Mac, and you switch in Settings. Apple Speech is the default because it works right away, with no model to download. For better text we recommend Cohere Transcribe 2, especially for long conversations and for Dutch, where Apple Speech can miss words in a conversation. You download it once in Settings: the full 2B model, or 450M Nano, the better choice with 16 GB of memory or less. It knows 14 languages, not Russian, Swedish or Turkish. Whisper Large V3 Turbo knows all 17; the first time, your Mac needs a minute or more to prepare it. With each of them you choose the language yourself, one per file.
 
 ### What if a transcript isn’t good enough?
 
@@ -145,7 +144,7 @@ It doesn’t label who is speaking, and the transcript itself is read-only in th
 
 ### What’s the catch?
 
-There isn’t one. The app as it is today is free to use, and open source under the MIT License. Should paid extras ever come along, they will be a one-time purchase, never a subscription. It is an independent project, so there is no guaranteed support and no fixed release schedule.
+There isn’t one. The app as it is today is free to use, and open source under the MIT License. Should paid extras ever come along, they will be a one-time purchase, never a subscription. Wavesweb builds and maintains the app independently. If something doesn’t work, email [info@wavesweb.nl](mailto:info@wavesweb.nl).
 
 ---
 
@@ -155,13 +154,9 @@ Source: https://transcribe.wavesweb.nl/use-cases/
 
 Everyday moments worth having in writing. Recorded and transcribed on your Mac.
 
-### Getting to the point
-
-Most long podcasts and talks hide ten minutes of real insight inside two hours of speaking. Drop the audio or video file into the app, turn it into clean text locally, and feed it to ChatGPT, Claude, or Gemini to pull out what actually matters. [Transcribing YouTube or X videos locally](https://transcribe.wavesweb.nl/journal/transcribe-youtube-and-web-videos/)
-
 ### Listen first, write later
 
-Typing notes during an important conversation pulls you out of the room and makes you miss the nuance. Capture your Mac audio in the background, stay fully present, and review the full transcript afterward.
+Typing along in a client call, an interview or a coaching session pulls you out of the conversation. Record the app and your own microphone, keep your attention on the other person, and read the full transcript afterward. The audio and the text stay on your Mac.
 
 ### 5 seconds that matter
 
@@ -170,6 +165,10 @@ In an hour-long call or lecture, the one remark you actually need flies by in se
 ### A rubber duck that remembers
 
 Talking a messy problem out loud works, right up until you forget half of what you just figured out. Hit record, pace the room, and ramble without a filter for forty minutes. Then drop the raw transcript into Claude or ChatGPT to find the thread and push back on your blind spots.
+
+### Getting to the point
+
+Most long podcasts and talks hide ten minutes of real insight inside two hours of speaking. Drop the audio or video file into the app, turn it into clean text locally, and feed it to ChatGPT, Claude, or Gemini to pull out what actually matters. [Transcribing YouTube or X videos locally](https://transcribe.wavesweb.nl/journal/transcribe-youtube-and-web-videos/)
 
 **What is rubber ducking?**
 
@@ -189,23 +188,23 @@ The local engines behind Wavesweb Transcribe, and why your Mac can run them with
 
 ### The engines
 
+#### Cohere Transcribe 2
+
+Our recommendation when accuracy matters, especially in Dutch and in long conversations. Choose the full 2B model, or 450M Nano on a Mac with 16 GB of memory or less. Download it once in Settings.
+
+Recommended · 14 languages · 2.2 or 0.9 GB once
+
 #### Whisper Large V3 Turbo
 
-The proven workhorse for messy audio and broader language coverage. Download the model once in Settings for reliable results across accents, noisy rooms, and all 17 app languages.
+For all 17 app languages, including Russian, Swedish and Turkish, and for messy audio with accents or a noisy room. Download it once in Settings.
 
 17 languages · 1.6 GB once
 
 #### Apple Speech
 
-Ready the moment you open the app, with no model to download in the app. Managed directly by macOS 26, fast and light on memory, and strongest in the nine languages on Apple's newest model.
+The built-in default. It works right away, with no model to download in the app, and is light on memory. Strongest in the nine languages on Apple's newest model; in Dutch conversations it can miss words.
 
-Up to 17 languages · Part of macOS
-
-#### Cohere Transcribe 2
-
-Two sizes to choose from: 2B for maximum accuracy and 450M Nano for speed. Built for sharp phrasing, mixed languages, and quiet stretches without invented words.
-
-14 languages · 2.2 or 0.9 GB once
+Default · Up to 17 languages · Part of macOS
 
 ### Why models matter, and how we got here.
 
@@ -231,42 +230,6 @@ Because the GPU and Neural Engine handle the heavy math efficiently, you can tra
 
 ---
 
-Source: https://transcribe.wavesweb.nl/models/apple-speech/
-
-## Apple Speech
-
-Apple's rebuilt on-device transcription engine in macOS 26: fast, quiet, and managed by the system.
-
-### How it works in Wavesweb Transcribe
-
-Apple Speech is the default engine, so there is nothing to set up in the app. It uses `SpeechAnalyzer`, the speech framework Apple introduced in macOS 26 and also uses for features in its own Notes and Voice Memos apps.
-
-macOS keeps the language files in system storage, so they add nothing to the size of the app. The first time you use a language, macOS may need to download its files. After that, transcribing works offline.
-
-### How it differs from older Apple dictation
-
-Apple's earlier speech API, `SFSpeechRecognizer`, worked well for short dictation and could use Apple's servers, depending on the device and language. `SpeechAnalyzer` runs entirely on your Mac. It came with a new speech model built for longer audio like lectures, meetings, and interviews.
-
-That new model does not cover every language yet. On macOS 27.2 it handles nine of the 17 languages in Wavesweb Transcribe: Chinese (Mandarin), English, French, German, Italian, Japanese, Korean, Portuguese, and Spanish. For Arabic, Dutch, Greek, Polish, Russian, Swedish, Turkish, and Vietnamese, the app uses Apple's on-device dictation model through the same framework.
-
-### Where it shines
-
-- **Fast and light:** Quick turnaround on Apple Silicon, and the model runs outside the app, so the app itself needs very little extra memory.
-- **No model to download in the app:** macOS stores the language files, shares them between apps, and keeps them up to date.
-- **Works out of the box:** A reliable first choice for clear recordings, especially in the nine languages the new model covers.
-- **Text while you speak:** Live, the page where your words appear as you say them, always uses Apple Speech. It listens to your microphone only.
-
-### Honest limits
-
-- **Apple decides the language list:** Which languages are available, and which model they get, can differ per version of macOS. On macOS 27.2 all 17 app languages work, but eight of them do not get Apple's newest model. If one of those comes back thin, try [Whisper](https://transcribe.wavesweb.nl/models/whisper/) or [Cohere Transcribe 2](https://transcribe.wavesweb.nl/models/cohere-transcribe-2/).
-- **Less is published about it:** We have not found a parameter count or official word error rates from Apple. Model updates also arrive on Apple's schedule, not ours.
-- **No speaker labels:** In Wavesweb Transcribe, it does not tell you who said what.
-- **macOS 26 or newer:** `SpeechAnalyzer` does not exist on older versions. Wavesweb Transcribe itself needs macOS 26 too.
-
-Sources: [Apple's introduction to SpeechAnalyzer](https://developer.apple.com/videos/play/wwdc2025/277/) and [Apple's developer documentation](https://developer.apple.com/documentation/speech/speechanalyzer).
-
----
-
 Source: https://transcribe.wavesweb.nl/models/cohere-transcribe-2/
 
 ## Cohere Transcribe 2
@@ -277,7 +240,7 @@ Why this open-weight speech model is such a big step forward for local transcrip
 
 Released in December 2026 by Cohere and Cohere Labs under the Apache 2.0 open-weight license, Cohere Transcribe 2 comes in two versions. Both are in Wavesweb Transcribe since version 0.12.0. They are optional: you download one in Settings, once, and the app checks every file before it installs the model. After that, transcribing works offline. Pick the right balance for your Mac:
 
-- **Cohere Transcribe 2 (2B):** The full model for maximum accuracy on long calls, difficult acoustics, accents, and multilingual talks. A download of about 2.2 GB, and it needs the most memory of all the engines in the app.
+- **Cohere Transcribe 2 (2B):** The full model, for long calls, difficult acoustics, accents, and multilingual talks. A download of about 2.2 GB, and it needs the most memory of all the engines in the app.
 - **Cohere Transcribe 2 Nano (450M):** A quarter of the size, built for speed and lighter memory use on everyday laptops while staying close to the accuracy of Cohere's first-generation 2B model. A download of about 0.9 GB, and our advice for a Mac with 16 GB of memory or less.
 
 ### What stands out in real-world use
@@ -344,6 +307,42 @@ In late September 2024, OpenAI released `large-v3-turbo`, with about 809 million
 - **No speaker labels:** It does not tell you who said what.
 
 Sources: [OpenAI's Whisper announcement](https://openai.com/index/whisper/), [the Whisper repository](https://github.com/openai/whisper), and [OpenAI's notes on the Turbo model](https://github.com/openai/whisper/discussions/2363).
+
+---
+
+Source: https://transcribe.wavesweb.nl/models/apple-speech/
+
+## Apple Speech
+
+Apple's rebuilt on-device transcription engine in macOS 26: fast, quiet, and managed by the system.
+
+### How it works in Wavesweb Transcribe
+
+Apple Speech is the default engine, so there is nothing to set up in the app. It uses `SpeechAnalyzer`, the speech framework Apple introduced in macOS 26 and also uses for features in its own Notes and Voice Memos apps.
+
+macOS keeps the language files in system storage, so they add nothing to the size of the app. The first time you use a language, macOS may need to download its files. After that, transcribing works offline.
+
+### How it differs from older Apple dictation
+
+Apple's earlier speech API, `SFSpeechRecognizer`, worked well for short dictation and could use Apple's servers, depending on the device and language. `SpeechAnalyzer` runs entirely on your Mac. It came with a new speech model built for longer audio like lectures, meetings, and interviews.
+
+That new model does not cover every language yet. On macOS 27.2 it handles nine of the 17 languages in Wavesweb Transcribe: Chinese (Mandarin), English, French, German, Italian, Japanese, Korean, Portuguese, and Spanish. For Arabic, Dutch, Greek, Polish, Russian, Swedish, Turkish, and Vietnamese, the app uses Apple's on-device dictation model through the same framework.
+
+### Where it shines
+
+- **Fast and light:** Quick turnaround on Apple Silicon, and the model runs outside the app, so the app itself needs very little extra memory.
+- **No model to download in the app:** macOS stores the language files, shares them between apps, and keeps them up to date.
+- **Works out of the box:** A good start for clear recordings, especially in the nine languages the new model covers.
+- **Text while you speak:** Live, the page where your words appear as you say them, always uses Apple Speech. It listens to your microphone only.
+
+### Honest limits
+
+- **Apple decides the language list:** Which languages are available, and which model they get, can differ per version of macOS. On macOS 27.2 all 17 app languages work, but eight of them do not get Apple's newest model. In Dutch conversations it can miss words. For those we recommend [Cohere Transcribe 2](https://transcribe.wavesweb.nl/models/cohere-transcribe-2/); [Whisper](https://transcribe.wavesweb.nl/models/whisper/) covers all 17 languages.
+- **Less is published about it:** We have not found a parameter count or official word error rates from Apple. Model updates also arrive on Apple's schedule, not ours.
+- **No speaker labels:** In Wavesweb Transcribe, it does not tell you who said what.
+- **macOS 26 or newer:** `SpeechAnalyzer` does not exist on older versions. Wavesweb Transcribe itself needs macOS 26 too.
+
+Sources: [Apple's introduction to SpeechAnalyzer](https://developer.apple.com/videos/play/wwdc2025/277/) and [Apple's developer documentation](https://developer.apple.com/documentation/speech/speechanalyzer).
 
 ---
 

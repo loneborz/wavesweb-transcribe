@@ -24,7 +24,7 @@
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preload" href="/fonts/cabinet-grotesk-800.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/styles.css?v=2026-12-19">
+<link rel="stylesheet" href="/styles.css?v=2026-12-22">
 <script>
   // Light unless the visitor explicitly saved dark. The OS appearance is ignored.
   (function () {
@@ -81,9 +81,19 @@
     <h2 class="visually-hidden">The engines</h2>
     <ul class="perk-list model-list" role="list">
       <li>
+        <a class="model-card" href="/models/cohere-transcribe-2/" aria-labelledby="cohere-transcribe-2-name" aria-describedby="cohere-transcribe-2-text cohere-transcribe-2-facts">
+          <h3 id="cohere-transcribe-2-name">Cohere Transcribe 2</h3>
+          <p id="cohere-transcribe-2-text">Our recommendation when accuracy matters, especially in Dutch and in long conversations. Choose the full 2B model, or 450M Nano on a Mac with 16&nbsp;GB of memory or less. Download it once in Settings.</p>
+          <div class="model-foot">
+            <p class="model-facts" id="cohere-transcribe-2-facts">Recommended · 14 languages · 2.2 or 0.9&nbsp;GB once</p>
+            <span class="wave-link" aria-hidden="true">About Cohere Transcribe 2</span>
+          </div>
+        </a>
+      </li>
+      <li>
         <a class="model-card" href="/models/whisper/" aria-labelledby="whisper-name" aria-describedby="whisper-text whisper-facts">
           <h3 id="whisper-name">Whisper Large V3 Turbo</h3>
-          <p id="whisper-text">The proven workhorse for messy audio and broader language coverage. Download the model once in Settings for reliable results across accents, noisy rooms, and all 17 app languages.</p>
+          <p id="whisper-text">For all 17 app languages, including Russian, Swedish and Turkish, and for messy audio with accents or a noisy room. Download it once in Settings.</p>
           <div class="model-foot">
             <p class="model-facts" id="whisper-facts">17 languages · 1.6&nbsp;GB once</p>
             <span class="wave-link" aria-hidden="true">About Whisper</span>
@@ -93,20 +103,10 @@
       <li>
         <a class="model-card" href="/models/apple-speech/" aria-labelledby="apple-speech-name" aria-describedby="apple-speech-text apple-speech-facts">
           <h3 id="apple-speech-name">Apple Speech</h3>
-          <p id="apple-speech-text">Ready the moment you open the app, with no model to download in the app. Managed directly by macOS 26, fast and light on memory, and strongest in the nine languages on Apple's newest model.</p>
+          <p id="apple-speech-text">The built-in default. It works right away, with no model to download in the app, and is light on memory. Strongest in the nine languages on Apple's newest model; in Dutch conversations it can miss words.</p>
           <div class="model-foot">
-            <p class="model-facts" id="apple-speech-facts">Up to 17 languages · Part of macOS</p>
+            <p class="model-facts" id="apple-speech-facts">Default · Up to 17 languages · Part of macOS</p>
             <span class="wave-link" aria-hidden="true">About Apple Speech</span>
-          </div>
-        </a>
-      </li>
-      <li>
-        <a class="model-card" href="/models/cohere-transcribe-2/" aria-labelledby="cohere-transcribe-2-name" aria-describedby="cohere-transcribe-2-text cohere-transcribe-2-facts">
-          <h3 id="cohere-transcribe-2-name">Cohere Transcribe 2</h3>
-          <p id="cohere-transcribe-2-text">Two sizes to choose from: 2B for maximum accuracy and 450M Nano for speed. Built for sharp phrasing, mixed languages, and quiet stretches without invented words.</p>
-          <div class="model-foot">
-            <p class="model-facts" id="cohere-transcribe-2-facts">14 languages · 2.2 or 0.9&nbsp;GB once</p>
-            <span class="wave-link" aria-hidden="true">About Cohere Transcribe 2</span>
           </div>
         </a>
       </li>
@@ -211,9 +211,8 @@
 <footer class="footer">
   <div class="wrap footer-inner">
     <p>
-      Free and open source under the <a href="https://github.com/loneborz/wavesweb-transcribe/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">MIT License</a>.
-      Notarized by Apple.
-      An independent <a href="https://wavesweb.nl/">Wavesweb</a> project, maintained without guaranteed support or a fixed release schedule.
+      Wavesweb Transcribe is made by <a href="https://wavesweb.nl/">Wavesweb</a>.
+      Notarized by Apple. Open source under the <a href="https://github.com/loneborz/wavesweb-transcribe/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">MIT License</a>.
     </p>
     <nav aria-label="Footer">
       <a href="/use-cases/">Use cases</a>

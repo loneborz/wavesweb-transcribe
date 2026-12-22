@@ -512,7 +512,7 @@ body:has(.hero) h2 { font-size: clamp(2.15rem, 3.1vw, 2.9rem); line-height: 0.98
 @media (min-width: 1000px) {
   .bento { grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 1.25rem; }
   .tile-call, .tile-langs { grid-column: span 5; }
-  .tile-lecture, .tile-interview { grid-column: span 7; }
+  .tile-client, .tile-interview { grid-column: span 7; }
 }
 
 /* The pane: the picture inside a tile. It takes the room that is left, so the
@@ -581,23 +581,20 @@ body:has(.hero) h2 { font-size: clamp(2.15rem, 3.1vw, 2.9rem); line-height: 0.98
 .rec[data-on] .rec-stop i { border-radius: 2px; background: var(--ink); }
 @media (hover: hover) { .rec-stop:hover { border-color: var(--wine); } }
 
-/* A chat as anyone knows it, in our colours. */
-.chat-bar { padding-block: 0.7rem; border-bottom: 1px solid color-mix(in srgb, var(--ink) 8%, transparent); color: var(--muted); font-size: 0.75rem; font-weight: 500; line-height: 1.4; }
-.chat-bar i { color: var(--wine); font-style: normal; }
-.chat-log { flex: 1; display: flex; flex-direction: column; justify-content: center; gap: 0.9rem; padding: 0.75rem 1rem 1rem; font-size: 0.95rem; line-height: 1.5; }
+/* A word found in a transcript, after the app's own search. */
+.find-bar { padding-block: 0.7rem; border-bottom: 1px solid var(--card-line); line-height: 1.4; }
+.find-bar svg { flex: none; width: 16px; height: 16px; fill: none; stroke: var(--muted); stroke-width: 1.5; stroke-linecap: round; }
+.find-bar span { margin-left: auto; color: var(--muted); font-size: 0.8rem; text-align: right; }
+.quotes.found { margin: 0; padding: 0.9rem 1rem; }
+.quotes mark { padding: 0 0.12em; border-radius: 3px; background: color-mix(in srgb, var(--wine) 24%, transparent); color: inherit; }
+.take-bar { border-top: 1px solid var(--card-line); color: var(--muted); }
+
+/* A chat as anyone knows it, in our colours: the pictures on Use cases. */
 .chat-you { align-self: flex-end; max-width: min(29rem, 92%); padding: 0.7rem 0.8rem 0.75rem; border-radius: 14px 14px 4px 14px; background: var(--cta); color: #fff; }
 .chat-file { display: flex; align-items: center; gap: 0.5rem; width: fit-content; margin-bottom: 0.5rem; padding: 0.25rem 0.65rem; border-radius: 8px; background: rgba(255, 255, 255, 0.16); font-size: 0.8rem; }
 .chat-file svg { flex: none; }
 .chat-file i { font-style: normal; white-space: nowrap; }
-.chat-file svg, .chat-ask svg { width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
-/* The question on the right, the answer on the left, each with its own corner. */
-.chat-log .chat-you { max-width: min(27rem, 88%); padding: 0.75rem 0.9rem 0.8rem; border-radius: 18px 18px 5px 18px; }
-.chat-ai { align-self: flex-start; max-width: min(35rem, 94%); padding: 0.75rem 0.95rem 0.85rem; text-wrap: pretty; border: 1px solid var(--card-line); border-radius: 18px 18px 18px 5px; background: var(--card); }
-.chat-ai ul { margin: 0.4rem 0 0; padding-left: 1.1rem; }
-.chat-ai li { margin-top: 0.2rem; }
-.chat-ai li::marker { color: var(--wine); }
-.chat-ask { display: flex; align-items: center; justify-content: space-between; margin: 0 0.75rem 0.75rem; padding: 0.3rem 0.3rem 0.3rem 0.9rem; border: 1px solid var(--card-line); border-radius: 12px; background: var(--card); color: var(--muted); font-size: 0.9rem; }
-.chat-ask i { display: grid; place-items: center; width: 30px; height: 30px; border-radius: 8px; background: var(--cta); color: #fff; }
+.chat-file svg { width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
 
 .talk { min-height: 15rem; }
 .talk-main { flex: 1; display: flex; flex-direction: column; min-width: 0; padding: 1rem 1.1rem 1.1rem; }
@@ -698,7 +695,6 @@ kbd {
 .p-ink { stroke: var(--line-art); }
 .p-soft { stroke: var(--muted); stroke-width: 2; }
 .perk-pic kbd { padding: 0.5rem 0.8rem; border-bottom-width: 3px; border-radius: 9px; font-size: 1.15rem; }
-.perk-pic strong { color: var(--wine); font: 800 3.9rem/1 var(--display); letter-spacing: -0.04em; }
 .perk-list h3 { font: 700 clamp(1.25rem, 0.5vw + 0.95rem, 1.45rem)/1.15 var(--display); letter-spacing: -0.01em; text-wrap: balance; }
 .perk-list li > p { margin-top: 0.6rem; max-width: 34rem; color: var(--muted); line-height: 1.6; text-wrap: pretty; }
 @media (min-width: 768px) { .perk-list { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
@@ -783,9 +779,9 @@ body:has(.hero, .cases) .close h2 { font-size: clamp(1.65rem, 2.35vw, 2.15rem); 
   .flow { min-height: 7.5rem; }
   .flow svg { height: 7.5rem; }
   .rec-bar { padding-bottom: 0; }
-  .chat-bar { padding-top: 0; }
-  .chat-log { padding: 0.75rem 0 0; }
-  .chat-ai li:nth-child(3), .chat-ask { display: none; }
+  .find-bar { padding-top: 0; }
+  .quotes.found { padding-inline: 0; }
+  .take-bar { padding-bottom: 0; }
   .talk-main { padding: 0 0 0.75rem; }
   .talk-notes { padding: 0.85rem 0 0; background: none; }
 
@@ -805,7 +801,6 @@ body:has(.hero, .cases) .close h2 { font-size: clamp(1.65rem, 2.35vw, 2.15rem); 
   .perk-pic { height: 5rem; margin-bottom: 1rem; }
   .perk-pic svg { height: 48px; }
   .perk-pic kbd { padding: 0.35rem 0.65rem; font-size: 1.05rem; }
-  .perk-pic strong { font-size: 3rem; }
 }
 /* The picker stays on one line: the fourth app goes first. */
 @media (max-width: 449px) { .picker label:has(#rec-zoom) { display: none; } }

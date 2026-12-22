@@ -28,7 +28,7 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preload" href="/fonts/cabinet-grotesk-800.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="styles.css?v=2026-12-19">
+<link rel="stylesheet" href="styles.css?v=2026-12-22">
 <script>
   // Light unless the visitor explicitly saved dark. The OS appearance is ignored.
   (function () {
@@ -82,15 +82,15 @@
      "name": "What goes over the network?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "Two kinds of downloads, and never your files. A speech model comes from Hugging Face once, when you click Download in Settings: about 1.6 GB for Whisper, 0.9 GB for Cohere Transcribe 2 Nano and 2.2 GB for the full Cohere Transcribe 2. The language files for Apple’s speech recognition come through macOS. After that, transcribing works offline."
+      "text": "Two kinds of downloads, and never your files. A speech model comes from Hugging Face once, when you click Download in Settings: about 2.2 GB for the full Cohere Transcribe 2, 0.9 GB for Nano and 1.6 GB for Whisper. The language files for Apple’s speech recognition come through macOS. After that, transcribing works offline."
      }
     },
     {
      "@type": "Question",
-     "name": "Apple Speech, Whisper or Cohere?",
+     "name": "Cohere, Whisper or Apple Speech?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "Start with Apple’s: it’s the default and there is nothing to set up in the app. The others are one download away in Settings. Whisper Large V3 Turbo knows all 17 languages; the first time, your Mac needs a minute or more to prepare it. Cohere Transcribe 2 knows 14 of them, not Russian, Swedish or Turkish. It comes in a full size and as Nano, the better choice with 16 GB of memory or less. With each of them you choose the language yourself, one per file."
+      "text": "All three run on your Mac, and you switch in Settings. Apple Speech is the default because it works right away, with no model to download. For better text we recommend Cohere Transcribe 2, especially for long conversations and for Dutch, where Apple Speech can miss words in a conversation. You download it once in Settings: the full 2B model, or 450M Nano, the better choice with 16 GB of memory or less. It knows 14 languages, not Russian, Swedish or Turkish. Whisper Large V3 Turbo knows all 17; the first time, your Mac needs a minute or more to prepare it. With each of them you choose the language yourself, one per file."
      }
     },
     {
@@ -162,7 +162,7 @@
      "name": "What’s the catch?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "There isn’t one. The app as it is today is free to use, and open source under the MIT License. Should paid extras ever come along, they will be a one-time purchase, never a subscription. It is an independent project, so there is no guaranteed support and no fixed release schedule."
+      "text": "There isn’t one. The app as it is today is free to use, and open source under the MIT License. Should paid extras ever come along, they will be a one-time purchase, never a subscription. Wavesweb builds and maintains the app independently. If something doesn’t work, email info@wavesweb.nl."
      }
     }
    ]
@@ -210,7 +210,7 @@
 <section class="hero" id="top">
   <div class="wrap hero-copy">
     <h1><span class="block">Everything&nbsp;that was said.</span> <span class="block">Turned into text.</span></h1>
-    <p class="lead">Put the local speech models on your Mac to work. Capture live audio from any app or drop in a media file, then organize transcripts in folders, search inside each one, bookmark key moments, and add your own&nbsp;notes.</p>
+    <p class="lead">For client calls, interviews and coaching sessions that should stay private. Record any conversation on your Mac or drop in a media file, and get clean, searchable text in your own folders. Nothing is&nbsp;uploaded.</p>
     <div class="actions">
       <a class="btn" href="https://github.com/loneborz/wavesweb-transcribe/releases/download/v0.12.0/WaveswebTranscribe-0.12.0.dmg">
         <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 19.5h14"/></svg>
@@ -263,7 +263,6 @@
       </div>
     </div>
     <ul class="reqs" aria-label="Download details">
-      <li>Free and open source</li>
       <li>Version 0.12.0</li>
       <li>macOS 26 or later, Apple silicon</li>
       <li>Notarized by Apple</li>
@@ -277,7 +276,7 @@
 <section class="uses" id="situations" aria-labelledby="situations-title">
   <div class="wrap">
     <div class="uses-head">
-      <h2 id="situations-title">Calls, lectures, interviews.</h2>
+      <h2 id="situations-title">Calls, interviews, lectures.</h2>
       <p>Things people say once, and you need again later.</p>
     </div>
     <div class="bento">
@@ -304,29 +303,22 @@
         </div>
       </article>
 
-      <article class="tile tile-lecture">
-        <!-- Any chat tool, not a feature of the app: the copied transcript goes in, the gist comes out. -->
-        <div class="pane chat">
-          <p class="pane-row chat-bar"><span>1-click copy <i aria-hidden="true">→</i> paste into any app</span></p>
-          <div class="chat-log">
-            <div class="chat-you">
-              <p class="chat-file"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M9.3 1.8H4.6a1.2 1.2 0 0 0-1.2 1.2v10a1.2 1.2 0 0 0 1.2 1.2h6.8a1.2 1.2 0 0 0 1.2-1.2V5.1zm0 0v3.3h3.3"/></svg><span><b>Copied Markdown</b> <i>· x-lecture.md</i> <i>· 1:10:24</i></span></p>
-              <p>I just transcribed this lecture from X. Is it worth watching, and what are the lessons learned?</p>
-            </div>
-            <div class="chat-ai">
-              <p><b>Good thing you checked. About 70% is X.com content-mill hype and 30% is actually useful.</b> Skip the intro and pitch; here are the real takeaways:</p>
-              <ul>
-                <li>Minutes 18–26: real benchmark numbers, worth watching at 1.5×.</li>
-                <li>The “secret framework” at 42:00 is just basic prompt chaining.</li>
-                <li>Actual lesson: simple evals beat chasing new models every week.</li>
-              </ul>
-            </div>
+      <article class="tile tile-client">
+        <!-- Search in the open transcript, and an ordinary copy of selected text: both are in the app. -->
+        <div class="pane">
+          <p class="pane-row find-bar"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><circle cx="7" cy="7" r="4.5"/><path d="m10.5 10.5 3.5 3.5"/></svg><b>deadline</b> <span>1 match in Client interview · 52:10</span></p>
+          <div class="quotes found">
+            <ol>
+              <li><span class="q-time">18:02</span><span>The proposal itself is fine. What worries us is the timing.</span></li>
+              <li class="is-marked"><span class="q-time">18:09</span><span>If the <mark>deadline</mark> moves to the first of March, we can sign this week.</span></li>
+              <li><span class="q-time">18:17</span><span>Then I’ll send you the new planning tomorrow.</span></li>
+            </ol>
           </div>
-          <div class="chat-ask" aria-hidden="true"><span>Ask a follow-up</span><i><svg viewBox="0 0 16 16" focusable="false"><path d="M8 13V3.4M3.8 7.4 8 3.2l4.2 4.2"/></svg></i></div>
+          <p class="pane-row take-bar"><kbd>⌘C</kbd> <span>into your proposal, article or report</span></p>
         </div>
         <div class="tile-text">
-          <h3>The “lecture” that may not be worth 70 minutes</h3>
-          <p>Copy the full transcript in one click, as clean text, and paste it into any app or AI chat you like. Ask whether the lecture is worth your evening. If it’s good, watch it. If it isn’t, you just got your hour back.</p>
+          <h3>What exactly did the client say?</h3>
+          <p>Out of an hour of conversation you often need one agreement or one quote. Search for a word you remember, read what was said around it, and click the line to hear it again. The recording and the text stay on your Mac.</p>
         </div>
       </article>
 
@@ -364,9 +356,9 @@
           <li>Arabic</li><li>Chinese</li><li>Dutch</li><li>English</li><li>French</li><li>German</li><li>Greek</li><li>Italian</li><li>Japanese</li><li>Korean</li><li>Polish</li><li>Portuguese</li><li>Russian</li><li>Spanish</li><li>Swedish</li><li>Turkish</li><li>Vietnamese</li>
         </ul>
         <dl class="engines">
-          <div><dt>Apple Speech</dt><dd>Comes with macOS. The default.</dd></div>
-          <div><dt>Whisper Large V3 Turbo</dt><dd>All 17 languages. One 1.6&nbsp;GB download, when you ask for it.</dd></div>
-          <div><dt>Cohere Transcribe 2</dt><dd>14 of them, in two sizes: 0.9 or 2.2&nbsp;GB, when you ask for it.</dd></div>
+          <div><dt>Cohere Transcribe 2</dt><dd>Recommended for accuracy. 14 languages, in two sizes: 2B (2.2&nbsp;GB) or 450M Nano (0.9&nbsp;GB), downloaded once.</dd></div>
+          <div><dt>Whisper Large V3 Turbo</dt><dd>All 17 languages, and messy audio. 1.6&nbsp;GB, downloaded once.</dd></div>
+          <div><dt>Apple Speech</dt><dd>The built-in default. Works right away, with no model to download.</dd></div>
         </dl>
       </article>
 
@@ -502,9 +494,9 @@ Okay, let's start the weekly product review. The goal this week was to get the l
         <p>The full transcript, with your bookmarks and notes, as plain text that works everywhere. Your AI tool, your notes, your editor. Wherever you were going with it.</p>
       </li>
       <li>
-        <div class="perk-pic" aria-hidden="true"><strong>€0</strong></div>
-        <h3>No cloud, no&nbsp;account,&nbsp;€0</h3>
-        <p>Your audio and text stay on your Mac. You only need a connection to download a speech model. Free to use, no account, no trial, nothing to cancel.</p>
+        <div class="perk-pic" aria-hidden="true"><svg viewBox="0 0 200 64" focusable="false"><path class="p-wine" d="M64 54V10a4 4 0 0 1 4-4h16l7 8h41a4 4 0 0 1 4 4v36a4 4 0 0 1-4 4H68a4 4 0 0 1-4-4z"/><path class="p-ink" d="M80 30h40M80 43h26"/></svg></div>
+        <h3>Your files, no&nbsp;account</h3>
+        <p>Audio and text stay on your Mac, in ordinary folders you can open, back up and move. No cloud and no subscription. You only need a connection to download a speech model.</p>
       </li>
     </ul>
   </div>
@@ -520,11 +512,11 @@ Okay, let's start the weekly product review. The goal this week was to get the l
     <div class="faq-list">
       <details>
         <summary>What goes over the network?</summary>
-        <p>Two kinds of downloads, and never your files. A speech model comes from Hugging Face once, when you click Download in Settings: about 1.6&nbsp;GB for Whisper, 0.9&nbsp;GB for Cohere Transcribe 2 Nano and 2.2&nbsp;GB for the full Cohere Transcribe 2. The language files for Apple’s speech recognition come through macOS. After that, transcribing works offline.</p>
+        <p>Two kinds of downloads, and never your files. A speech model comes from Hugging Face once, when you click Download in Settings: about 2.2&nbsp;GB for the full Cohere Transcribe 2, 0.9&nbsp;GB for Nano and 1.6&nbsp;GB for Whisper. The language files for Apple’s speech recognition come through macOS. After that, transcribing works offline.</p>
       </details>
       <details>
-        <summary>Apple Speech, Whisper or Cohere?</summary>
-        <p>Start with Apple’s: it’s the default and there is nothing to set up in the app. The others are one download away in Settings. Whisper Large V3 Turbo knows all 17 languages; the first time, your Mac needs a minute or more to prepare it. Cohere Transcribe 2 knows 14 of them, not Russian, Swedish or Turkish. It comes in a full size and as Nano, the better choice with 16&nbsp;GB of memory or less. With each of them you choose the language yourself, one per file.</p>
+        <summary>Cohere, Whisper or Apple Speech?</summary>
+        <p>All three run on your Mac, and you switch in Settings. Apple Speech is the default because it works right away, with no model to download. For better text we recommend Cohere Transcribe 2, especially for long conversations and for Dutch, where Apple Speech can miss words in a conversation. You download it once in Settings: the full 2B model, or 450M Nano, the better choice with 16&nbsp;GB of memory or less. It knows 14 languages, not Russian, Swedish or Turkish. Whisper Large V3 Turbo knows all 17; the first time, your Mac needs a minute or more to prepare it. With each of them you choose the language yourself, one per file.</p>
       </details>
       <details>
         <summary>What if a transcript isn’t good enough?</summary>
@@ -560,7 +552,7 @@ Okay, let's start the weekly product review. The goal this week was to get the l
       </details>
       <details>
         <summary>What’s the catch?</summary>
-        <p>There isn’t one. The app as it is today is free to use, and open source under the MIT License. Should paid extras ever come along, they will be a one-time purchase, never a subscription. It is an independent project, so there is no guaranteed support and no fixed release schedule.</p>
+        <p>There isn’t one. The app as it is today is free to use, and open source under the MIT License. Should paid extras ever come along, they will be a one-time purchase, never a subscription. Wavesweb builds and maintains the app independently. If something doesn’t work, email <a href="mailto:info@wavesweb.nl">info@wavesweb.nl</a>.</p>
       </details>
     </div>
   </div>
@@ -587,9 +579,8 @@ Okay, let's start the weekly product review. The goal this week was to get the l
 <footer class="footer">
   <div class="wrap footer-inner">
     <p>
-      Free and open source under the <a href="https://github.com/loneborz/wavesweb-transcribe/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">MIT License</a>.
-      Notarized by Apple.
-      An independent <a href="https://wavesweb.nl/">Wavesweb</a> project, maintained without guaranteed support or a fixed release schedule.
+      Wavesweb Transcribe is made by <a href="https://wavesweb.nl/">Wavesweb</a>.
+      Notarized by Apple. Open source under the <a href="https://github.com/loneborz/wavesweb-transcribe/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">MIT License</a>.
     </p>
     <nav aria-label="Footer">
       <a href="/use-cases/">Use cases</a>
