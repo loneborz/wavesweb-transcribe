@@ -26,7 +26,7 @@ HOMES = {
     "nl/": {"lang": "nl", "description": ONE_LINER_NL, "system": "macOS 26 of nieuwer"},
 }
 
-SECTIONS = ["", "nl/", "use-cases/", "models/", "journal/"]  # the order in the sitemap and in llms-full.txt
+SECTIONS = ["", "nl/", "use-cases/", "models/", "journal/", "privacy/"]  # the order in the sitemap and in llms-full.txt
 MODELS = ["cohere-transcribe-2", "whisper", "apple-speech"]  # the order of the cards on /models/
 
 

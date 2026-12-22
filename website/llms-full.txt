@@ -630,6 +630,88 @@ Drag the saved `.m4a` or `.mp3` file straight into Wavesweb Transcribe, choose i
 
 ---
 
+Source: https://transcribe.wavesweb.nl/privacy/
+
+Last updated 22 December 2026
+
+## Privacy policy
+
+Wavesweb Transcribe records and transcribes on your Mac. It never uploads your audio or your text.
+
+This policy is about the Mac app Wavesweb Transcribe, made by [Wavesweb](https://wavesweb.nl/), and this website. In short:
+
+- There is no Wavesweb account.
+- There is no tracking, no advertising and no analytics in the app.
+- We do not receive your recordings, transcripts, notes or file names.
+
+### What stays on your Mac
+
+Speech recognition runs on your Mac, with each of the engines. Recordings, transcripts, bookmarks and notes are ordinary files in the output folder you choose. If you add a media file, the app reads it where it is and does not copy it into that folder.
+
+A new recording can get a short title. Apple’s on-device model makes that title on your Mac, and you can turn this off in Settings.
+
+Your settings and the speech models you download are stored on your Mac too. The app writes short technical messages to the system log of your Mac. It does not send that log to us.
+
+### Microphone and app audio
+
+The app records only after you press Record, or Start in Live. macOS asks for your permission first:
+
+- **Microphone:** used for Record when Mic is turned on, and for Live.
+- **Screen & System Audio Recording:** used to record the sound of the one app you choose. macOS uses one permission for screen and sound. Wavesweb Transcribe saves only the sound, never an image of your screen.
+
+You can withdraw both permissions at any time in System Settings, under Privacy & Security.
+
+### Your responsibility
+
+- **Recording other people:** you are responsible for following the recording laws that apply to you and to the people you record. Tell them before you start, and get their consent where the law requires it.
+- **Checking the text:** automatic transcription can miss or mishear words. Always check a transcript against the audio before you use it for anything important, such as a quote, a report, or a legal or medical matter.
+
+### What uses the network
+
+Your audio and text are not part of any of these connections.
+
+- **Speech models from Hugging Face:** Whisper and Cohere Transcribe 2 are optional. The app downloads one only when you click Download in Settings, always in a fixed version, and checks every file. Hugging Face receives the request, with your IP address, the file you ask for and basic technical details about the app and your system. The [Hugging Face privacy policy](https://huggingface.co/privacy) applies to that.
+- **Language files from Apple:** Apple Speech needs a file for each language. macOS manages these files and may download one from Apple when you first use a language.
+- **Purchases through Apple:** if your version comes from the Mac App Store and offers a one-time purchase, Apple’s StoreKit handles the price, the payment, the check of your purchase and Restore Purchases. The app learns from Apple whether you bought it. We do not receive your payment details.
+
+The [Apple privacy policy](https://www.apple.com/legal/privacy/) applies to what Apple processes. If you chose in macOS to share analytics with app developers, Apple may also give us crash reports and usage figures for apps from the App Store. You control that in System Settings.
+
+### How you can verify this yourself
+
+You do not have to take our word for it. These checks work on your own Mac:
+
+- **Turn off Wi-Fi:** once the speech model or language file is on your Mac, disconnect it from the internet and transcribe a file. It works the same way.
+- **Watch the network:** open Activity Monitor and look at the Network tab while the app transcribes, or use a tool such as Little Snitch to see each connection. You can compare what you see with the list above.
+- **Look at the sandbox:** the app runs in the macOS App Sandbox. macOS gives it access to its own storage, the output folder you choose and the files you open or drop in, not to the rest of your files. In Activity Monitor, you can turn on the Sandbox column under View, Columns. It shows Yes for the app.
+- **Open the files:** your recordings and transcripts are ordinary files in the Finder. Transcripts are plain text that you can open in any text editor.
+
+These checks show what the app does. They do not protect files from other people or other software with access to your Mac. For that, use a password and FileVault.
+
+### What you choose to share
+
+Two choices of your own can take files or text off your Mac:
+
+- **A synced output folder:** if you choose a folder in iCloud Drive, Dropbox or another sync service, that service uploads the files in it. Choose a folder that is not synced to keep them on your Mac only.
+- **Your own AI tool or another app:** if you copy a transcript and paste it somewhere else, the terms of that tool apply to the text.
+
+### Keeping and deleting
+
+Your files stay until you delete them. You can move a transcript or recording to the Trash in the app or in the Finder. You can remove a downloaded speech model in Settings, under Models. We have no copy, so we cannot restore or delete these files for you.
+
+### This website and email
+
+This website has no analytics, no advertising and no tracking cookies. If you switch between light and dark, your browser remembers that choice on your own device. As with any website, our hosting provider receives your IP address and the page you ask for. The download link goes to GitHub, which has its own [privacy statement](https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement).
+
+If you email us, we receive your address and what you write, and use them to answer you. You can ask us to show, correct or delete that correspondence.
+
+### Contact and changes
+
+Wavesweb (Netherlands, KvK 92122140) [info@wavesweb.nl](mailto:info@wavesweb.nl)
+
+Email us with any question about privacy. If the app or this policy changes, we update this page and the date on it.
+
+---
+
 The release notes below describe each version at its own time. Later versions changed or removed some of it.
 
 ---

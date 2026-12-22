@@ -23,6 +23,7 @@ Wavesweb Transcribe is local transcription for Mac: a native app that turns reco
 - [Apple Speech](https://transcribe.wavesweb.nl/models/apple-speech/): Apple Speech for local transcription on a Mac: the on-device engine in macOS 26, managed by the system, with no model to download in the app.
 - [Journal](https://transcribe.wavesweb.nl/journal/): Release notes and practical guides from Wavesweb Transcribe, local transcription for Mac: what changed in each version, and why.
 - [Transcribing YouTube, X, and web videos locally](https://transcribe.wavesweb.nl/journal/transcribe-youtube-and-web-videos/): Local transcription for Mac works with files, not links. A simple way to save the audio of a YouTube, X or other web video and turn it into text.
+- [Privacy policy](https://transcribe.wavesweb.nl/privacy/): Privacy policy of Wavesweb Transcribe, local transcription for Mac: audio and text stay on your Mac, with no account, no tracking and no analytics.
 
 ## Download and source
 
