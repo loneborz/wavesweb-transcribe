@@ -1,4 +1,5 @@
-// Shared by the homepage and the Journal: the theme toggle and the floating nav.
+// Shared by every page: the theme toggle, the menu and the floating nav.
+// /nl/ is the homepage in Dutch; the labels set here follow the page's language.
 (function () {
   var root = document.documentElement;
   var button = document.querySelector("[data-theme-toggle]");
@@ -21,16 +22,42 @@
   });
   sync();
 
+  // Phones: the links open inside the pill, as on wavesweb.nl. Escape, a click or
+  // focus elsewhere, a chosen link and a wider screen close it.
+  var nav = document.querySelector(".nav");
+  var menuButton = nav.querySelector("[data-nav-toggle]");
+  var menuLabels = root.lang === "nl" ? ["Menu openen", "Menu sluiten"] : ["Open menu", "Close menu"];
+  var menuOpen = false;
+  function setMenu(open) {
+    menuOpen = open;
+    nav.classList.toggle("nav-open", open);
+    menuButton.setAttribute("aria-expanded", open ? "true" : "false");
+    menuButton.setAttribute("aria-label", menuLabels[open ? 1 : 0]);
+  }
+  menuButton.addEventListener("click", function () { setMenu(!menuOpen); });
+  document.getElementById("nav-menu").addEventListener("click", function (e) {
+    if (e.target.closest("a")) setMenu(false);
+  });
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape" && menuOpen) { setMenu(false); menuButton.focus(); }
+  });
+  document.addEventListener("pointerdown", function (e) {
+    if (menuOpen && !nav.contains(e.target)) setMenu(false);
+  });
+  nav.addEventListener("focusout", function (e) {
+    if (menuOpen && e.relatedTarget && !nav.contains(e.relatedTarget)) setMenu(false);
+  });
+  matchMedia("(max-width: 767px)").addEventListener("change", function (e) { if (!e.matches) setMenu(false); });
+
   // The pill moves out of the way while reading down and comes back on the way
   // up, as on wavesweb.nl. Keyboard focus always brings it back. Reduced motion
   // keeps it in place.
   if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-  var nav = document.querySelector(".nav");
   var last = window.scrollY;
   window.addEventListener("scroll", function () {
     var y = window.scrollY;
     if (Math.abs(y - last) < 6) return;
-    root.classList.toggle("nav-away", y > last && y > 160);
+    root.classList.toggle("nav-away", !menuOpen && y > last && y > 160);
     last = y;
   }, { passive: true });
   nav.addEventListener("focusin", function () { root.classList.remove("nav-away"); });
@@ -84,11 +111,14 @@ window.addEventListener("load", function () {
   var button = root.querySelector("[data-rec-toggle]");
   var time = root.querySelector("[data-rec-time]");
   var seconds = 724, timer = null, seen = false;
+  var labels = document.documentElement.lang === "nl"
+    ? ["Zet de bewegende lijnen stil", "Laat de lijnen bewegen"]
+    : ["Stop the moving lines", "Let the lines move"];
   var wanted = !matchMedia("(prefers-reduced-motion: reduce)").matches;
   function update() {
     var on = wanted && seen;
     root.toggleAttribute("data-on", on);
-    button.setAttribute("aria-label", wanted ? "Stop the moving lines" : "Let the lines move");
+    button.setAttribute("aria-label", labels[wanted ? 0 : 1]);
     clearInterval(timer);
     if (on) timer = setInterval(function () {
       seconds += 1;

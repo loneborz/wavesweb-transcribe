@@ -3,10 +3,11 @@
 
   scripts/website-meta.py      run it after every change to a page in website/, and at a release
 
-Writes website/sitemap.xml, robots.txt, llms.txt and llms-full.txt, and the JSON-LD block in
-website/index.html (SoftwareApplication and FAQPage). The version and the download link come from
-the homepage, the questions from its FAQ, and titles and descriptions from each page, so none of
-them is kept twice. Stops when a page misses its title, description, h1 or right canonical.
+Writes website/sitemap.xml, robots.txt, llms.txt and llms-full.txt, and the JSON-LD block in the
+English and the Dutch homepage (SoftwareApplication and FAQPage, each in its own language). The
+version and the download link come from the homepage, the questions from each page's FAQ, and
+titles and descriptions from each page, so none of them is kept twice. Stops when a page misses
+its title, description, h1 or right canonical, or when / and /nl/ differ in version or download.
 """
 import html, json, re, sys
 from html.parser import HTMLParser
@@ -16,10 +17,16 @@ SITE = Path(__file__).resolve().parent.parent / "website"
 BASE = "https://transcribe.wavesweb.nl/"
 REPO = "https://github.com/loneborz/wavesweb-transcribe"
 NAME = "Wavesweb Transcribe"
-# The one-liner of BRAND.md. Change it there first.
+# The one-liners of BRAND.md. Change them there first.
 ONE_LINER = "Local, privacy-first speech-to-text for macOS. Everything stays on your device."
+ONE_LINER_NL = "Lokale, privacy-first spraak-naar-tekst voor macOS. Alles blijft op je eigen apparaat."
+# The homepages: the words of their JSON-LD that are not on the page itself.
+HOMES = {
+    "": {"lang": "en", "description": ONE_LINER, "system": "macOS 26 or later"},
+    "nl/": {"lang": "nl", "description": ONE_LINER_NL, "system": "macOS 26 of nieuwer"},
+}
 
-SECTIONS = ["", "use-cases/", "models/", "journal/"]  # the order in the sitemap and in llms-full.txt
+SECTIONS = ["", "nl/", "use-cases/", "models/", "journal/"]  # the order in the sitemap and in llms-full.txt
 MODELS = ["cohere-transcribe-2", "whisper", "apple-speech"]  # the order of the cards on /models/
 
 
@@ -153,18 +160,19 @@ def order(path):
 
 
 def json_ld(home, version, dmg):
+    words = HOMES[home["path"]]
     questions = re.findall(r"<details>\s*<summary>(.*?)</summary>\s*<p>(.*?)</p>\s*</details>", home["source"], re.S)
     if len(questions) != home["source"].count("<details"):
-        sys.exit("website/index.html: a question in the FAQ has another form than <summary> and one <p>")
+        sys.exit(f"website/{home['path']}index.html: a question in the FAQ has another form than <summary> and one <p>")
     app = {
         "@type": "SoftwareApplication",
-        "@id": BASE + "#app",
+        "@id": home["url"] + "#app",
         "name": NAME,
-        "description": ONE_LINER,
-        "url": BASE,
+        "description": words["description"],
+        "url": home["url"],
         "image": BASE + "share.png",
         "applicationCategory": "UtilitiesApplication",
-        "operatingSystem": "macOS 26 or later",
+        "operatingSystem": words["system"],
         "processorRequirements": "Apple silicon",
         "softwareVersion": version,
         "downloadUrl": dmg,
@@ -177,7 +185,8 @@ def json_ld(home, version, dmg):
     }
     faq = {
         "@type": "FAQPage",
-        "@id": BASE + "#questions",
+        "@id": home["url"] + "#questions",
+        "inLanguage": words["lang"],
         "mainEntity": [
             {"@type": "Question", "name": clean(q), "acceptedAnswer": {"@type": "Answer", "text": clean(re.sub(r"<[^>]+>", "", a))}}
             for q, a in questions
@@ -190,17 +199,22 @@ def json_ld(home, version, dmg):
 def main():
     pages = sorted((read(str(f.parent.relative_to(SITE)).strip(".") + ("/" if f.parent != SITE else ""))
                     for f in SITE.rglob("index.html")), key=lambda p: order(p["path"]))
-    home = pages[0]
+    homes = [p for p in pages if p["path"] in HOMES]
+    home = homes[0]
     version = one(r"<li>Version ([\d.]+)</li>", home["source"], "version", "")
-    links = set(re.findall(r'href="([^"]+\.dmg)"', home["source"]))
-    if len(links) != 1 or f"v{version}/" not in (dmg := links.pop()):
-        sys.exit(f"website/index.html: the download links do not all point to {version}")
+    for p in homes:
+        if one(r"<li>Versi(?:on|e) ([\d.]+)</li>", p["source"], "version", p["path"]) != version:
+            sys.exit(f"website/{p['path']}index.html: the version is not {version}, as on the homepage")
+        links = set(re.findall(r'href="([^"]+\.dmg)"', p["source"]))
+        if len(links) != 1 or f"v{version}/" not in (dmg := links.pop()):
+            sys.exit(f"website/{p['path']}index.html: the download links do not all point to {version}")
     if not (SITE / "journal" / version / "index.html").exists():
         sys.exit(f"website/journal/{version}/ does not exist")
 
-    block = json_ld(home, version, dmg)
-    source = re.sub(r'<script type="application/ld\+json">.*?</script>\n', "", home["source"], flags=re.S)
-    (SITE / "index.html").write_text(source.replace("</head>", block + "\n</head>", 1))
+    for p in homes:
+        block = json_ld(p, version, dmg)
+        source = re.sub(r'<script type="application/ld\+json">.*?</script>\n', "", p["source"], flags=re.S)
+        (SITE / p["path"] / "index.html").write_text(source.replace("</head>", block + "\n</head>", 1))
 
     urls = "\n".join(f"  <url><loc>{p['url']}</loc></url>" for p in pages)
     (SITE / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n'
@@ -229,7 +243,8 @@ def main():
     rest = [p for p in pages if p not in releases]
     for p in releases:
         p["h1"] = f"{p['path'].split('/')[1]}: {p['h1']}"
-    home["h1"] = NAME
+    for p in homes:   # their h1 is the hero line, not a name
+        p["h1"] = NAME if p is home else f"{NAME} in Dutch (Nederlands)"
     (SITE / "llms.txt").write_text(f"""{intro}
 ## Pages
 
@@ -249,7 +264,8 @@ def main():
     for p in rest + releases:
         if p is releases[0]:
             parts.append("---\n\nThe release notes below describe each version at its own time. Later versions changed or removed some of it.\n")
-        parts.append(f"---\n\nSource: {p['url']}\n\n{p['text']}\n")
+        language = "\nLanguage: Dutch, the same product as on the homepage" if p["path"] == "nl/" else ""
+        parts.append(f"---\n\nSource: {p['url']}{language}\n\n{p['text']}\n")
     (SITE / "llms-full.txt").write_text("\n".join(parts))
     print(f"{len(pages)} pages, version {version}")
 

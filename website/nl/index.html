@@ -1,0 +1,640 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wavesweb Transcribe - Lokaal transcriberen op je Mac</title>
+<meta name="description" content="Lokaal transcriberen op je Mac. Neem gesprekken op of voeg een audio- of videobestand toe en lees alles terug als tekst met tijden. Zonder upload of account.">
+<meta name="theme-color" content="#f3f0ea">
+<link rel="canonical" href="https://transcribe.wavesweb.nl/nl/">
+<link rel="alternate" hreflang="en" href="https://transcribe.wavesweb.nl/">
+<link rel="alternate" hreflang="nl" href="https://transcribe.wavesweb.nl/nl/">
+<link rel="alternate" hreflang="x-default" href="https://transcribe.wavesweb.nl/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Wavesweb Transcribe">
+<meta property="og:locale" content="nl_NL">
+<meta property="og:url" content="https://transcribe.wavesweb.nl/nl/">
+<meta property="og:title" content="Wavesweb Transcribe - Lokaal transcriberen op je Mac">
+<meta property="og:description" content="Lokaal transcriberen op je Mac. Neem gesprekken op of voeg een audio- of videobestand toe en lees alles terug als tekst met tijden. Zonder upload of account.">
+<meta property="og:image" content="https://transcribe.wavesweb.nl/share.png?v=2026-12-19">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="2400">
+<meta property="og:image:height" content="1260">
+<meta property="og:image:alt" content="Wavesweb Transcribe, met de Engelse tekst: Everything that was said. Turned into text. Locally on your Mac. De app toont mappen, een transcript met tijden en notities.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Wavesweb Transcribe - Lokaal transcriberen op je Mac">
+<meta name="twitter:description" content="Lokaal transcriberen op je Mac. Neem gesprekken op of voeg een audio- of videobestand toe en lees alles terug als tekst met tijden. Zonder upload of account.">
+<meta name="twitter:image" content="https://transcribe.wavesweb.nl/share.png?v=2026-12-19">
+<meta name="twitter:image:alt" content="Wavesweb Transcribe, met de Engelse tekst: Everything that was said. Turned into text. Locally on your Mac. De app toont mappen, een transcript met tijden en notities.">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="/fonts/cabinet-grotesk-800.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/styles.css?v=2026-12-22-menu">
+<script>
+  // Light unless the visitor explicitly saved dark. The OS appearance is ignored.
+  (function () {
+    var root = document.documentElement;
+    root.classList.add("js");
+    try {
+      if (localStorage.getItem("lt-theme") === "dark") {
+        root.setAttribute("data-theme", "dark");
+        document.querySelector('meta[name="theme-color"]').content = "#171214";
+      }
+    } catch (e) {}
+  })();
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "SoftwareApplication",
+   "@id": "https://transcribe.wavesweb.nl/nl/#app",
+   "name": "Wavesweb Transcribe",
+   "description": "Lokale, privacy-first spraak-naar-tekst voor macOS. Alles blijft op je eigen apparaat.",
+   "url": "https://transcribe.wavesweb.nl/nl/",
+   "image": "https://transcribe.wavesweb.nl/share.png",
+   "applicationCategory": "UtilitiesApplication",
+   "operatingSystem": "macOS 26 of nieuwer",
+   "processorRequirements": "Apple silicon",
+   "softwareVersion": "0.12.0",
+   "downloadUrl": "https://github.com/loneborz/wavesweb-transcribe/releases/download/v0.12.0/WaveswebTranscribe-0.12.0.dmg",
+   "releaseNotes": "https://transcribe.wavesweb.nl/journal/0.12.0/",
+   "license": "https://github.com/loneborz/wavesweb-transcribe/blob/main/LICENSE",
+   "isAccessibleForFree": true,
+   "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "EUR"
+   },
+   "publisher": {
+    "@type": "Organization",
+    "name": "Wavesweb",
+    "url": "https://wavesweb.nl/"
+   },
+   "sameAs": "https://github.com/loneborz/wavesweb-transcribe"
+  },
+  {
+   "@type": "FAQPage",
+   "@id": "https://transcribe.wavesweb.nl/nl/#questions",
+   "inLanguage": "nl",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "Wat gaat er over het internet?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Alleen downloads, nooit je eigen bestanden. Een spraakmodel haal je eenmalig op bij Hugging Face, met de knop Download in Settings: ongeveer 2,2 GB voor de volledige Cohere Transcribe 2, 0,9 GB voor Nano en 1,6 GB voor Whisper. De taalbestanden voor Apple Speech regelt macOS. Daarna kun je ook offline transcriberen."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Hoe zit het met de AVG en geheimhouding?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Juridisch advies geven we niet, maar dit is wat er met je gegevens gebeurt. Opnemen en transcriberen doe je op je eigen Mac. De app uploadt geen audio of tekst en je hebt geen account nodig, dus er komt geen transcriptiedienst aan te pas. Of je een gesprek mag opnemen en hoe lang je het bewaart, beoordeel je zelf. Let op: sla je alles op in een map die met een clouddienst synchroniseert, dan komen je bestanden daar ook terecht."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Cohere, Whisper of Apple Speech?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Alle drie draaien op je Mac, en in Settings wissel je ertussen. Voor betere tekst raden we Cohere Transcribe 2 aan, zeker voor Nederlands en voor lange gesprekken. Je downloadt het eenmalig: het volledige 2B-model, of het kleinere 450M Nano als je Mac 16 GB geheugen of minder heeft. Cohere kent 14 talen; Russisch, Turks en Zweeds zitten er niet bij. Whisper Large V3 Turbo kent alle 17 talen. De eerste keer heeft je Mac een minuut of langer nodig om Whisper klaar te zetten. Apple Speech staat standaard aan, omdat je daarvoor geen model hoeft te downloaden. In Nederlandse gesprekken kan het wel woorden missen. Welk model je ook gebruikt, je kiest per bestand zelf één taal."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Wat als het transcript tegenvalt?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Een eigen opname kun je opnieuw laten transcriberen: klik er met de rechtermuisknop op, kies Re-transcribe… en probeer een ander model of een andere taal. De nieuwe tekst vervangt de oude, die naar de prullenmand gaat. Titel, audio, notities en bladwijzers blijven bewaard. Een bestand dat je zelf hebt toegevoegd, voeg je gewoon nog een keer toe."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Kan ik meelezen terwijl ik praat?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Ja, met Live. Kies een taal, druk op Start en je ziet je woorden verschijnen terwijl je praat. Met Stop sla je ze op als transcript. Live luistert alleen naar je microfoon en werkt altijd met Apple Speech, waardoor het woorden kan missen, vooral in het Nederlands. Omdat ook de audio bewaard blijft, kun je de opname achteraf opnieuw laten transcriberen met Cohere Transcribe 2, in de 14 talen die dat model kent: klik er met de rechtermuisknop op en kies Re-transcribe… Valt de tekst onderweg stil, dan loopt de opname gewoon door. Je vindt die daarna in de wachtrij (Queue) en kunt hem later alsnog laten transcriberen."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Moet ik elke opname een naam geven?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Nee. Geef je een nieuwe opname in het Nederlands of Engels geen naam, dan krijgt die vanzelf een korte titel op basis van het transcript. Dat doet het taalmodel van Apple, op je eigen Mac. Je hebt er Apple Intelligence voor nodig. Zonder Apple Intelligence, of als er te weinig gezegd is, blijven de datum en tijd staan. Het transcript zelf verandert niet, en in Settings kun je de automatische titels uitzetten."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Welke apps kan ik opnemen?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Elke app die op je Mac openstaat, één tegelijk, met of zonder je microfoon. Alles komt samen in één opname en één transcript. Vertel je gesprekspartners wel dat je opneemt."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Welke bestanden en welke Macs?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "M4A, MP3, WAV, MP4 en MOV, vanaf je eigen Mac. Een link plakken kan niet. Je hebt een Mac met Apple silicon nodig en macOS 26 of nieuwer."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Is de app in het Nederlands?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Nee, de app zelf is Engelstalig. Nederlandse gesprekken transcriberen kan wel, met alle drie de spraakmodellen. Ook de pagina’s Toepassingen, Modellen en Journal op deze site zijn in het Engels."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Kan ik het transcript in mijn eigen AI-tool gebruiken?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Ja. Met Copy staat het hele transcript op je klembord, met je bladwijzers en notities eronder als je die hebt. Het is Markdown: gewone tekst met eenvoudige opmaak. Plak het in Claude, ChatGPT, Gemini of een model op je eigen Mac, of open het bestand zelf. Werk je met Obsidian of iets vergelijkbaars, dan kun je in Settings aanzetten dat nieuwe transcripten een YAML-blok krijgen. De app zelf maakt nooit verbinding met een AI-dienst. Plak je tekst in een clouddienst, dan verlaat die wel je Mac. Die keuze maak je zelf."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Wat gebeurt er met de audio?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Een opname staat als M4A naast het transcript, totdat je hem zelf verwijdert. Bestanden die je toevoegt, blijven op hun eigen plek en worden niet gekopieerd. Daarom kun je alleen bij opnames vanaf een regel terugluisteren."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Wat doet de app niet?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "De app geeft niet aan wie er aan het woord is, en je kunt het transcript in de app zelf niet bewerken. Spraakherkenning kan woorden missen of verkeerd verstaan, dus luister belangrijke passages altijd na. Whisper laat soms een tijdje de leestekens weg of zet een los woord neer waar het stil was. Opnames van meerdere uren hebben we nog niet genoeg getest, dus probeer dat eerst uit. Neem je het geluid van een app op, dan stopt de opname als je het scherm vergrendelt of je MacBook dichtklapt."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Wat kost het?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "De huidige versie is gratis en open source (MIT-licentie). Komen er ooit betaalde extra’s, dan betaal je daar eenmalig voor en nooit via een abonnement. Wavesweb ontwikkelt en onderhoudt de app zelfstandig. Loop je ergens tegenaan? Mail naar info@wavesweb.nl."
+     }
+    }
+   ]
+  }
+ ]
+}
+</script>
+</head>
+<body>
+
+<a class="skip" href="#main">Naar de inhoud</a>
+
+<header class="nav">
+  <div class="nav-inner">
+    <a class="brand" href="#top" aria-current="page" aria-label="Wavesweb Transcribe">
+      <svg class="mark" viewBox="0 0 66 52" width="24" height="19" aria-hidden="true" focusable="false">
+        <rect x="0" y="19" width="6" height="14" rx="3"/>
+        <rect x="10" y="13" width="6" height="26" rx="3"/>
+        <rect x="20" y="7" width="6" height="38" rx="3"/>
+        <rect x="30" y="0" width="6" height="52" rx="3"/>
+        <rect x="40" y="7" width="6" height="38" rx="3"/>
+        <rect x="50" y="13" width="6" height="26" rx="3"/>
+        <rect x="60" y="19" width="6" height="14" rx="3"/>
+      </svg>
+      <span>Wavesweb Transcribe</span>
+    </a>
+    <button class="nav-toggle" type="button" data-nav-toggle aria-expanded="false" aria-controls="nav-menu" aria-label="Menu openen">
+      <svg class="icon-menu" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 8h12M6 12h12M6 16h12"/></svg>
+      <svg class="icon-close" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 7l10 10M17 7 7 17"/></svg>
+    </button>
+    <div class="nav-menu" id="nav-menu"><div class="nav-menu-body">
+        <nav class="nav-links" aria-label="Site">
+          <a class="nav-wide" href="/use-cases/" hreflang="en" title="In het Engels">Toepassingen<span class="nav-note">(Engels)</span></a>
+          <a class="nav-wide" href="/models/" hreflang="en" title="In het Engels">Modellen<span class="nav-note">(Engels)</span></a>
+          <a class="nav-wide" href="/journal/" hreflang="en" title="In het Engels">Journal<span class="nav-note">(Engels)</span></a>
+          <a class="nav-wide" href="https://github.com/loneborz/wavesweb-transcribe" target="_blank" rel="noopener noreferrer">GitHub</a>
+          <a class="nav-dl wave-link" href="https://github.com/loneborz/wavesweb-transcribe/releases/download/v0.12.0/WaveswebTranscribe-0.12.0.dmg">Download</a>
+        </nav>
+        <nav class="lang" aria-label="Taal">
+          <a href="/" hreflang="en" lang="en" aria-label="EN, English">EN</a><span aria-hidden="true">/</span><a href="/nl/" hreflang="nl" lang="nl" aria-label="NL, Nederlands" aria-current="page">NL</a>
+        </nav>
+    </div></div>
+    <button class="theme-toggle" type="button" data-theme-toggle aria-pressed="false" aria-label="Donker thema">
+      <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 3.2v1.9M12 18.9v1.9M3.2 12h1.9M18.9 12h1.9M5.8 5.8l1.3 1.3M16.9 16.9l1.3 1.3M5.8 18.2l1.3-1.3M16.9 7.1l1.3-1.3"/></svg>
+      <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M18.6 14.8A7.4 7.4 0 1 1 9.2 5.4a6 6 0 0 0 9.4 9.4z"/></svg>
+    </button>
+  </div>
+</header>
+
+<main id="main">
+
+<!-- The Dutch homepage: the same blocks, classes and captures as /, with its own
+     copy and hero line (doc-4, section 2.3; BRAND.md). -->
+
+<!-- 1. Hero: the promise and the action, then the app in four steps. The rail is
+     the page's centre: each step says what you do, and its capture shows it. -->
+<section class="hero" id="top">
+  <div class="wrap hero-copy">
+    <h1><span class="block">Alles wat gezegd&nbsp;is.</span> <span class="block">Zwart op wit.</span></h1>
+    <p class="lead">Voor klantgesprekken, interviews en coachsessies die vertrouwelijk moeten blijven. Neem een gesprek op je Mac op of voeg een audio- of videobestand toe. Je krijgt er doorzoekbare tekst van, gewoon in je eigen mappen. Er wordt niets&nbsp;geüpload.</p>
+    <div class="actions">
+      <a class="btn" href="https://github.com/loneborz/wavesweb-transcribe/releases/download/v0.12.0/WaveswebTranscribe-0.12.0.dmg">
+        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 19.5h14"/></svg>
+        Download voor Mac
+      </a>
+      <a class="wave-link" href="https://github.com/loneborz/wavesweb-transcribe" target="_blank" rel="noopener noreferrer">Bekijk op GitHub</a>
+    </div>
+    <a class="quiet-link" href="/use-cases/" hreflang="en">Voorbeelden uit de praktijk (Engels) <span aria-hidden="true">→</span></a>
+  </div>
+
+  <!-- One recording in four real captures of the app (demo library), each
+       832 x 520 points at 2x, lossless WebP in sRGB, shot by
+       scripts/capture-hero.py. Shown at up to its point size. All four share one grid cell, so switching never moves the page.
+       Without JavaScript the steps read as a list and only Record shows. -->
+  <div class="wrap walk" data-steps>
+    <div class="walk-rail" role="tablist" aria-orientation="vertical" aria-label="Van opname tot notities">
+      <button type="button" role="tab" id="step-tab-record" aria-controls="step-record" aria-selected="true">
+        <span class="walk-title"><span class="num" aria-hidden="true">1</span><span class="walk-name">Opnemen</span></span>
+        <span class="walk-copy">Kies een app op je Mac, zet je microfoon aan en druk op Record. Je ziet direct dat beide kanalen binnenkomen.</span>
+      </button>
+      <button type="button" role="tab" id="step-tab-review" aria-controls="step-review" aria-selected="false" tabindex="-1">
+        <span class="walk-title"><span class="num" aria-hidden="true">2</span><span class="walk-name">Nakijken</span></span>
+        <span class="walk-copy">Luister terug, geef de opname een naam en kies de taal. Er wordt pas getranscribeerd als jij daarvoor kiest.</span>
+      </button>
+      <button type="button" role="tab" id="step-tab-read" aria-controls="step-read" aria-selected="false" tabindex="-1">
+        <span class="walk-title"><span class="num" aria-hidden="true">3</span><span class="walk-name">Lezen</span></span>
+        <span class="walk-copy">Zoek een belangrijke passage op en luister die terug, of kopieer het hele transcript voor in je eigen AI-tool.</span>
+      </button>
+      <button type="button" role="tab" id="step-tab-note" aria-controls="step-note" aria-selected="false" tabindex="-1">
+        <span class="walk-title"><span class="num" aria-hidden="true">4</span><span class="walk-name">Noteren</span></span>
+        <span class="walk-copy">Zet je eigen observaties naast wat er gezegd is. Je notities blijven los van het transcript, in een apart bestand.</span>
+      </button>
+    </div>
+    <div class="steps shot">
+      <div role="tabpanel" id="step-record" aria-labelledby="step-tab-record">
+        <img class="shot-light" src="/assets/app/hero-record-light.webp?v=2026-12-19" width="1664" height="1040" fetchpriority="high" decoding="async" alt="Wavesweb Transcribe neemt Safari en de microfoon tegelijk op: een bewegende lijn per bron, bladwijzer 1 in de hoek, de teller op 0:27 en een rode stopknop. De opname heet Project Kickoff en gaat naar de map Meetings.">
+        <img class="shot-dark" src="/assets/app/hero-record-dark.webp?v=2026-12-19" width="1664" height="1040" fetchpriority="low" decoding="async" alt="Wavesweb Transcribe neemt Safari en de microfoon tegelijk op: een bewegende lijn per bron, bladwijzer 1 in de hoek, de teller op 0:27 en een rode stopknop. De opname heet Project Kickoff en gaat naar de map Meetings.">
+      </div>
+      <div role="tabpanel" id="step-review" aria-labelledby="step-tab-review" hidden>
+        <img class="shot-light" src="/assets/app/hero-review-light.webp?v=2026-12-19" width="1664" height="1040" loading="lazy" decoding="sync" alt="De gestopte opname Project Kickoff in de wachtrij, 2:20 lang: de golfvorm met de bladwijzer, een afspeelknop, en de knoppen om de audio te bewaren, de taal te kiezen en op te slaan in Meetings.">
+        <img class="shot-dark" src="/assets/app/hero-review-dark.webp?v=2026-12-19" width="1664" height="1040" loading="lazy" decoding="sync" alt="De gestopte opname Project Kickoff in de wachtrij, 2:20 lang: de golfvorm met de bladwijzer, een afspeelknop, en de knoppen om de audio te bewaren, de taal te kiezen en op te slaan in Meetings.">
+      </div>
+      <div role="tabpanel" id="step-read" aria-labelledby="step-tab-read" hidden>
+        <img class="shot-light" src="/assets/app/hero-transcript-light.webp?v=2026-12-19" width="1664" height="1040" loading="lazy" decoding="sync" alt="Het transcript van Project Kickoff in de map Meetings: een speler, een zoekopdracht naar timeline met 3 gemarkeerde resultaten, regels met tijden waarvan die op 0:22 speelt, en bladwijzer 1 op 0:25 tussen de regels.">
+        <img class="shot-dark" src="/assets/app/hero-transcript-dark.webp?v=2026-12-19" width="1664" height="1040" loading="lazy" decoding="sync" alt="Het transcript van Project Kickoff in de map Meetings: een speler, een zoekopdracht naar timeline met 3 gemarkeerde resultaten, regels met tijden waarvan die op 0:22 speelt, en bladwijzer 1 op 0:25 tussen de regels.">
+      </div>
+      <div role="tabpanel" id="step-note" aria-labelledby="step-tab-note" hidden>
+        <img class="shot-light" src="/assets/app/hero-note-light.webp?v=2026-12-19" width="1664" height="1040" loading="lazy" decoding="sync" alt="Het transcript van Project Kickoff met de notities ernaast. Besluiten: vijf pagina’s in fase één, de webshop in fase twee, live vóór 2 maart. Acties: het voorstel uiterlijk donderdag, teksten en foto’s uiterlijk 8 januari.">
+        <img class="shot-dark" src="/assets/app/hero-note-dark.webp?v=2026-12-19" width="1664" height="1040" loading="lazy" decoding="sync" alt="Het transcript van Project Kickoff met de notities ernaast. Besluiten: vijf pagina’s in fase één, de webshop in fase twee, live vóór 2 maart. Acties: het voorstel uiterlijk donderdag, teksten en foto’s uiterlijk 8 januari.">
+      </div>
+    </div>
+    <ul class="reqs" aria-label="Over de download">
+      <li>Versie 0.12.0</li>
+      <li>macOS 26 of nieuwer, Apple silicon</li>
+      <li>Door Apple gecontroleerd op malware</li>
+      <li>Engelstalige app</li>
+    </ul>
+  </div>
+</section>
+
+<!-- 2. Three situations, one per audience (BRAND.md), and the languages the
+     app lists (TranscriptionLanguage). The small pictures are drawn after the
+     app, with demo content; they are not captures. -->
+<section class="uses" id="situations" aria-labelledby="situations-title">
+  <div class="wrap">
+    <div class="uses-head">
+      <h2 id="situations-title">Gesprekken, interviews, lezingen.</h2>
+      <p>Voor alles wat je later nog eens wilt terugvinden.</p>
+    </div>
+    <div class="bento">
+
+      <article class="tile tile-call">
+        <div class="pane rec" data-rec>
+          <fieldset class="pane-row picker">
+            <legend class="visually-hidden">Kies wat je opneemt, zoals in de app</legend>
+            <label><input type="radio" name="rec-app" id="rec-safari" checked><span>Safari</span></label><label><input type="radio" name="rec-app" id="rec-chrome"><span>Chrome</span></label><label><input type="radio" name="rec-app" id="rec-whatsapp"><span>WhatsApp</span></label><label><input type="radio" name="rec-app" id="rec-zoom"><span>Zoom</span></label>
+            <label class="mic"><input type="checkbox" id="rec-mic" checked><span><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="m3.2 8.4 3.1 3.1 6.5-7"/></svg>Mic</span></label>
+          </fieldset>
+          <div class="flow" aria-hidden="true">
+            <svg viewBox="0 0 480 90" preserveAspectRatio="none" focusable="false"><g><path class="flow-app" d="M0 49.9L6 51.0L12 50.7L18 48.6L24 44.8L30 40.3L36 36.4L42 34.3L48 34.6L54 36.6L60 39.3L66 41.6L72 42.8L78 43.2L84 44.0L90 46.5L96 51.1L102 57.0L108 62.5L114 65.2L120 63.5L126 57.3L132 48.2L138 38.9L144 32.1L150 29.3L156 30.2L162 33.4L168 36.5L174 38.1L180 38.0L186 37.2L192 37.7L198 40.8L204 46.6L210 53.5L216 59.4L222 62.1L228 60.8L234 56.0L240 49.7L246 44.1L252 40.8L258 40.3L264 41.6L270 43.2L276 43.8L282 42.9L288 41.1L294 39.3L300 38.7L306 39.7L312 42.1L318 45.0L324 47.3L330 48.4L336 48.3L342 47.4L348 46.3L354 45.6L360 45.4L366 45.7L372 46.0L378 46.1L384 45.9L390 45.3L396 44.5L402 43.8L408 43.3L414 43.1L420 43.3L426 43.9L432 44.6L438 45.2L444 45.6L450 45.7L456 45.7L462 46.0L468 46.8L474 48.3L480 49.9L486 51.0L492 50.7L498 48.6L504 44.8L510 40.3L516 36.4L522 34.3L528 34.6L534 36.6L540 39.3L546 41.6L552 42.8L558 43.2L564 44.0L570 46.5L576 51.1L582 57.0L588 62.5L594 65.2L600 63.5L606 57.3L612 48.2L618 38.9L624 32.1L630 29.3L636 30.2L642 33.4L648 36.5L654 38.1L660 38.0L666 37.2L672 37.7L678 40.8L684 46.6L690 53.5L696 59.4L702 62.1L708 60.8L714 56.0L720 49.7L726 44.1L732 40.8L738 40.3L744 41.6L750 43.2L756 43.8L762 42.9L768 41.1L774 39.3L780 38.7L786 39.7L792 42.1L798 45.0L804 47.3L810 48.4L816 48.3L822 47.4L828 46.3L834 45.6L840 45.4L846 45.7L852 46.0L858 46.1L864 45.9L870 45.3L876 44.5L882 43.8L888 43.3L894 43.1L900 43.3L906 43.9L912 44.6L918 45.2L924 45.6L930 45.7L936 45.7L942 46.0L948 46.8L954 48.3L960 49.9L966 51.0L972 50.7L978 48.6L984 44.8L990 40.3L996 36.4L1002 34.3L1008 34.6L1014 36.6L1020 39.3L1026 41.6L1032 42.8L1038 43.2L1044 44.0L1050 46.5L1056 51.1L1062 57.0L1068 62.5L1074 65.2L1080 63.5L1086 57.3L1092 48.2L1098 38.9L1104 32.1L1110 29.3L1116 30.2L1122 33.4L1128 36.5L1134 38.1L1140 38.0L1146 37.2L1152 37.7L1158 40.8L1164 46.6L1170 53.5L1176 59.4L1182 62.1L1188 60.8L1194 56.0L1200 49.7L1206 44.1L1212 40.8L1218 40.3L1224 41.6L1230 43.2L1236 43.8L1242 42.9L1248 41.1L1254 39.3L1260 38.7L1266 39.7L1272 42.1L1278 45.0L1284 47.3L1290 48.4L1296 48.3L1302 47.4L1308 46.3L1314 45.6L1320 45.4L1326 45.7L1332 46.0L1338 46.1L1344 45.9L1350 45.3L1356 44.5L1362 43.8L1368 43.3L1374 43.1L1380 43.3L1386 43.9L1392 44.6L1398 45.2L1404 45.6L1410 45.7L1416 45.7L1422 46.0L1428 46.8L1434 48.3L1440 49.9"/><path class="flow-mic" d="M0 47.8L6 50.6L12 51.9L18 51.4L24 49.8L30 48.5L36 48.8L42 50.7L48 53.5L54 55.7L60 56.2L66 55.0L72 52.6L78 49.8L84 46.6L90 42.0L96 35.7L102 28.1L108 21.4L114 18.2L120 20.3L126 27.2L132 35.9L138 42.9L144 45.7L150 44.5L156 41.8L162 40.4L168 42.4L174 47.4L180 53.5L186 58.7L192 62.1L198 64.2L204 65.8L210 67.0L216 66.5L222 62.9L228 55.7L234 46.3L240 37.3L246 31.7L252 30.7L258 33.4L264 37.3L270 40.0L276 40.4L282 38.8L288 36.9L294 36.0L300 36.7L306 38.5L312 40.7L318 42.6L324 44.3L330 46.1L336 48.1L342 49.9L348 51.0L354 50.9L360 49.8L366 48.0L372 46.4L378 45.3L384 44.9L390 45.1L396 45.3L402 45.5L408 45.3L414 44.7L420 44.1L426 43.4L432 42.8L438 42.2L444 41.6L450 40.9L456 40.4L462 40.6L468 42.0L474 44.6L480 47.8L486 50.6L492 51.9L498 51.4L504 49.8L510 48.5L516 48.8L522 50.7L528 53.5L534 55.7L540 56.2L546 55.0L552 52.6L558 49.8L564 46.6L570 42.0L576 35.7L582 28.1L588 21.4L594 18.2L600 20.3L606 27.2L612 35.9L618 42.9L624 45.7L630 44.5L636 41.8L642 40.4L648 42.4L654 47.4L660 53.5L666 58.7L672 62.1L678 64.2L684 65.8L690 67.0L696 66.5L702 62.9L708 55.7L714 46.3L720 37.3L726 31.7L732 30.7L738 33.4L744 37.3L750 40.0L756 40.4L762 38.8L768 36.9L774 36.0L780 36.7L786 38.5L792 40.7L798 42.6L804 44.3L810 46.1L816 48.1L822 49.9L828 51.0L834 50.9L840 49.8L846 48.0L852 46.4L858 45.3L864 44.9L870 45.1L876 45.3L882 45.5L888 45.3L894 44.7L900 44.1L906 43.4L912 42.8L918 42.2L924 41.6L930 40.9L936 40.4L942 40.6L948 42.0L954 44.6L960 47.8"/></g></svg>
+          </div>
+          <div class="pane-row rec-bar">
+            <span class="key-mic">Je mic</span><span class="key-app"><b data-for="safari">Safari</b><b data-for="chrome">Chrome</b><b data-for="whatsapp">WhatsApp</b><b data-for="zoom">Zoom</b></span>
+            <span class="rec-time" data-rec-time aria-hidden="true">12:04</span>
+            <button type="button" class="rec-stop" data-rec-toggle aria-label="Zet de bewegende lijnen stil"><i aria-hidden="true"></i></button>
+          </div>
+        </div>
+        <div class="tile-text">
+          <h3>Neem elke app én je microfoon tegelijk op</h3>
+          <p>Een overleg in Teams, een spraakbericht in WhatsApp of een lezing in Chrome: kies de app, zet je microfoon aan en neem op. Aan de twee lijnen zie je dat het geluid binnenkomt.</p>
+        </div>
+      </article>
+
+      <article class="tile tile-client">
+        <!-- Search in the open transcript, and an ordinary copy of selected text: both are in the app. -->
+        <div class="pane">
+          <p class="pane-row find-bar"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><circle cx="7" cy="7" r="4.5"/><path d="m10.5 10.5 3.5 3.5"/></svg><b>deadline</b> <span>1 resultaat in Klantgesprek · 52:10</span></p>
+          <div class="quotes found">
+            <ol>
+              <li><span class="q-time">18:02</span><span>Het voorstel zelf is prima. Het gaat ons vooral om de timing.</span></li>
+              <li class="is-marked"><span class="q-time">18:09</span><span>Als de <mark>deadline</mark> naar 1 maart kan, tekenen we deze week nog.</span></li>
+              <li><span class="q-time">18:17</span><span>Dan stuur ik je morgen een nieuwe planning.</span></li>
+            </ol>
+          </div>
+          <p class="pane-row take-bar"><kbd>⌘C</kbd> <span>voor in je voorstel, artikel of verslag</span></p>
+        </div>
+        <div class="tile-text">
+          <h3>Wat zei de klant ook alweer precies?</h3>
+          <p>Van een uur praten heb je vaak maar één afspraak of citaat nodig. Zoek op een woord dat je je herinnert, lees de zinnen eromheen en klik op een regel om die terug te luisteren. De opname en de tekst blijven op je Mac.</p>
+        </div>
+      </article>
+
+      <article class="tile tile-interview">
+        <div class="pane talk" data-steps>
+          <div class="talk-main">
+            <div class="marks" role="tablist" aria-label="Bladwijzers in de opname">
+              <button type="button" role="tab" id="bm-tab-1" aria-controls="bm-1 bm-notes-1" aria-selected="true" style="left:24%" aria-label="Bladwijzer 1, 00:12:48"><span aria-hidden="true">1</span></button>
+              <button type="button" role="tab" id="bm-tab-2" aria-controls="bm-2 bm-notes-2" aria-selected="false" tabindex="-1" style="left:48%" aria-label="Bladwijzer 2, 00:24:15"><span aria-hidden="true">2</span></button>
+              <button type="button" role="tab" id="bm-tab-3" aria-controls="bm-3 bm-notes-3" aria-selected="false" tabindex="-1" style="left:76%" aria-label="Bladwijzer 3, 00:38:09"><span aria-hidden="true">3</span></button>
+            </div>
+            <div class="quotes">
+              <ol role="tabpanel" id="bm-1" aria-labelledby="bm-tab-1"><li><span class="q-time">12:41</span><span>De meeste mensen denken dat elke planeet sneller om zijn as draait dan om de zon.</span></li><li class="is-marked"><span class="q-time">12:48</span><span>Op Venus duurt een dag langer dan een jaar: 243 aardse dagen voor een draai om de as, 225 voor een rondje om de zon.</span></li><li><span class="q-time">12:56</span><span>Venus draait ook nog de andere kant op, dus de zon komt er op in het westen.</span></li></ol>
+              <ol role="tabpanel" id="bm-2" aria-labelledby="bm-tab-2" hidden><li><span class="q-time">24:09</span><span>Een octopus stuurt zijn armen niet vanuit één punt aan.</span></li><li class="is-marked"><span class="q-time">24:15</span><span>Twee derde van zijn zenuwcellen zit in de armen. Elke arm kan dus zelf proeven en reageren.</span></li><li><span class="q-time">24:24</span><span>Eigenlijk heb je het over acht halfzelfstandige breinen in één lichaam.</span></li></ol>
+              <ol role="tabpanel" id="bm-3" aria-labelledby="bm-tab-3" hidden><li><span class="q-time">38:02</span><span>Iedereen weet dat zonlicht in acht minuten op aarde is.</span></li><li class="is-marked"><span class="q-time">38:09</span><span>Wat je er zelden bij hoort: een foton doet er eerst tienduizenden jaren over om uit de kern van de zon te komen.</span></li><li><span class="q-time">38:19</span><span>Onderweg botst het steeds weer op atomen, tot het eindelijk aan het oppervlak is.</span></li></ol>
+            </div>
+          </div>
+          <div class="talk-notes">
+            <p>Notities</p>
+            <div class="stack">
+              <ul id="bm-notes-1"><li>Venus: dag (243 d) &gt; jaar (225 d)</li><li>Zon komt op in het westen</li><li>Mooie opening voor vrijdag</li></ul>
+              <ul id="bm-notes-2" hidden><li>2/3 van de zenuwcellen in de armen</li><li>Armen proeven en reageren zelf</li><li>Mooi beeld voor zelfsturende teams</li></ul>
+              <ul id="bm-notes-3" hidden><li>Kern → oppervlak: tienduizenden jaren</li><li>Oppervlak → aarde: 8 minuten</li><li>Citaat bewaren</li></ul>
+            </div>
+          </div>
+        </div>
+        <h3>Dat ene moment direct terugvinden</h3>
+        <p>Druk tijdens de opname op <kbd>⌘B</kbd> en je zet een bladwijzer, op de seconde nauwkeurig. Klik later op de regel om te horen hoe het gezegd werd, met je eigen notities ernaast.</p>
+      </article>
+
+      <article class="tile tile-langs" id="languages">
+        <h3>Transcriberen in 17 talen, op je eigen Mac</h3>
+        <p>Kies de gesproken taal en je leest precies wat het spraakmodel heeft verstaan. Er komt geen cloudmodel aan te pas dat zinnen herschrijft of gaten invult.</p>
+        <ul class="pills" aria-label="Talen">
+          <li>Arabisch</li><li>Chinees</li><li>Duits</li><li>Engels</li><li>Frans</li><li>Grieks</li><li>Italiaans</li><li>Japans</li><li>Koreaans</li><li>Nederlands</li><li>Pools</li><li>Portugees</li><li>Russisch</li><li>Spaans</li><li>Turks</li><li>Vietnamees</li><li>Zweeds</li>
+        </ul>
+        <dl class="engines">
+          <div><dt>Cohere Transcribe 2</dt><dd>Aanbevolen, zeker voor Nederlands en lange gesprekken. 14 talen, in twee varianten: 2B (2,2&nbsp;GB) en 450M Nano (0,9&nbsp;GB). Eenmalig downloaden.</dd></div>
+          <div><dt>Whisper Large V3 Turbo</dt><dd>Voor alle 17 talen en voor rumoerige opnames. Eenmalige download van 1,6&nbsp;GB.</dd></div>
+          <div><dt>Apple Speech</dt><dd>Standaard ingebouwd: je kunt meteen aan de slag, zonder een model te downloaden. Kan in Nederlandse gesprekken wel woorden missen.</dd></div>
+        </dl>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<!-- 3. The reader, to try. -->
+<section class="experience" id="experience" aria-labelledby="experience-title">
+  <div class="wrap experience-grid">
+    <div class="experience-copy">
+      <h2 id="experience-title">Klik op een regel en luister terug.</h2>
+      <p class="experience-lead">De app bewaart bij elke opname ook het geluid. Probeer het maar: klik op een regel, bekijk het Markdown-bestand of kijk welke bestanden er op je Mac staan. De app en dit voorbeeld zijn in het Engels.</p>
+      <dl class="keys" aria-label="Sneltoetsen in de app">
+        <div><dt><kbd>⌘B</kbd></dt><dd>Bladwijzer zetten tijdens het opnemen</dd></div>
+        <div><dt><kbd>⌘F</kbd></dt><dd>Zoeken in het transcript</dd></div>
+        <div><dt><kbd>⇧⌘C</kbd></dt><dd>Alles kopiëren als Markdown</dd></div>
+        <div><dt><kbd>⇧⌘R</kbd></dt><dd>Bestanden tonen in Finder</dd></div>
+      </dl>
+    </div>
+
+    <!-- The Live Reader: a working web version of the app's reader. Synthetic
+         voice: Kokoro-82M (Apache-2.0), voice af_heart. Every start and end is
+         measured from assets/weekly-product-review.m4a. -->
+    <div class="lr-stage">
+        <figure class="lr" data-reader>
+        <div class="tabs" role="tablist" aria-label="Het transcript bekijken">
+            <button type="button" role="tab" id="lr-tab-reader" aria-controls="lr-reader" aria-selected="true">In de app</button>
+            <button type="button" role="tab" id="lr-tab-file" aria-controls="lr-file" aria-selected="false" tabindex="-1">Als Markdown</button>
+            <button type="button" role="tab" id="lr-tab-folder" aria-controls="lr-folder" aria-selected="false" tabindex="-1">Op je Mac</button>
+          </div>
+
+          <div class="lr-panels">
+            <div class="lr-window" id="lr-reader" role="tabpanel" aria-labelledby="lr-tab-reader">
+              <div class="lr-titlebar" lang="en" aria-hidden="true">
+                <span class="lr-lights"><i></i><i></i><i></i></span>
+                <span class="lr-crumb">Library / Meetings</span>
+              </div>
+              <div class="lr-head" lang="en">
+                <p class="lr-title">Weekly Product Review</p>
+                <p class="lr-meta"><span class="lr-created">Created 8 Nov 2026 at 16:01 · </span>0:34 · English (United States) · Whisper Large V3 Turbo</p>
+              </div>
+
+              <div class="lr-player">
+                <button type="button" class="lr-play" data-play aria-label="Afspelen">
+                  <svg class="i-play" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4.5 2.8v10.4c0 .5.5.8.9.5l8-5.2a.6.6 0 0 0 0-1L5.4 2.3c-.4-.3-.9 0-.9.5z"/></svg>
+                  <svg class="i-pause" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><rect x="3.5" y="2.5" width="3" height="11" rx=".8"/><rect x="9.5" y="2.5" width="3" height="11" rx=".8"/></svg>
+                  <svg class="i-replay" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M8 2.5a5.5 5.5 0 1 1-5.2 3.7" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><path d="M1.6 2.4l1.3 4 3.9-1.5z"/></svg>
+                </button>
+                <span class="lr-time" data-now aria-hidden="true">0:11</span>
+                <input class="lr-seek" data-seek type="range" min="0" max="34.3" step="0.1" value="11" aria-label="Afspeelpositie" aria-valuetext="0:11 van 0:34">
+                <span class="lr-time lr-dur" aria-hidden="true">0:34</span>
+                <audio data-audio preload="none" src="/assets/weekly-product-review.m4a"></audio>
+              </div>
+
+              <div class="lr-body">
+                <ol class="lr-lines" data-lines aria-label="Transcript. Kies een tijd om vanaf daar af te spelen.">
+                  <li data-start="0.40" data-end="2.66"><button type="button" class="lr-ts" disabled aria-label="Afspelen vanaf 0:00">0:00</button><span lang="en">Okay, let's start the weekly product review.</span></li>
+                  <li data-start="3.26" data-end="6.76"><button type="button" class="lr-ts" disabled aria-label="Afspelen vanaf 0:03">0:03</button><span lang="en">The goal this week was to get the language choice ready for the beta.</span></li>
+                  <li data-start="7.36" data-end="8.42"><button type="button" class="lr-ts" disabled aria-label="Afspelen vanaf 0:07">0:07</button><span lang="en">First the good news.</span></li>
+                  <li data-start="9.02" data-end="16.60"><button type="button" class="lr-ts" disabled aria-label="Afspelen vanaf 0:09">0:09</button><span lang="en">Every file now asks which language is spoken before it starts, and the early feedback from the design team has been very positive.</span></li>
+                  <li data-start="17.20" data-end="18.32"><button type="button" class="lr-ts" disabled aria-label="Afspelen vanaf 0:17">0:17</button><span lang="en">Second, the library.</span></li>
+                  <li data-start="18.92" data-end="23.86"><button type="button" class="lr-ts" disabled aria-label="Afspelen vanaf 0:18">0:18</button><span lang="en">Transcripts can now be moved into folders, and the sidebar shows what it's still processing.</span></li>
+                  <li data-start="24.46" data-end="26.55"><button type="button" class="lr-ts" disabled aria-label="Afspelen vanaf 0:24">0:24</button><span lang="en">One open question is the empty state.</span></li>
+                  <li data-start="27.15" data-end="30.45"><button type="button" class="lr-ts" disabled aria-label="Afspelen vanaf 0:27">0:27</button><span lang="en">We agreed to keep it simple for now and look at it again next week.</span></li>
+                  <li data-start="31.05" data-end="32.41"><button type="button" class="lr-ts" disabled aria-label="Afspelen vanaf 0:31">0:31</button><span lang="en">That's everything for the day.</span></li>
+                  <li data-start="33.01" data-end="33.84"><button type="button" class="lr-ts" disabled aria-label="Afspelen vanaf 0:33">0:33</button><span lang="en">Thanks, everyone.</span></li>
+                </ol>
+                <button type="button" class="lr-more" data-more aria-expanded="false">Toon alle 10 regels</button>
+                <button type="button" class="lr-jump" data-jump hidden>Naar de huidige regel</button>
+              </div>
+
+            </div>
+
+            <div class="lr-file" id="lr-file" role="tabpanel" aria-labelledby="lr-tab-file" hidden>
+              <p class="lr-filebar"><span>Weekly Product Review.md</span><span>in je map met transcripten</span></p>
+<pre class="lr-md" tabindex="0" lang="en"><code><span class="md-h"># Weekly Product Review</span>
+
+<span class="md-k">**Source:**</span> `Weekly Product Review.m4a`
+<span class="md-k">**Duration:**</span> 00:00:34
+<span class="md-k">**Language:**</span> en-US
+<span class="md-k">**Engine:**</span> WhisperKit
+<span class="md-k">**Transcriber:**</span> openai_whisper-large-v3-v20240930_turbo
+
+<span class="md-h">## Transcript</span>
+
+<span class="md-h">### 00:00:00</span>
+
+Okay, let's start the weekly product review. The goal this week was to get the language choice ready for the beta. First the good news. Every file now asks which language is spoken before it starts, and the early feedback from the design team has been very positive. Second, the library. Transcripts can now be moved into folders, and the sidebar shows what it's still processing. One open question is the empty state. We agreed to keep it simple for now and look at it again next week. That's everything for the day. Thanks, everyone.</code></pre>
+              <p class="lr-filebar lr-filebar-end"><span>+ Weekly Product Review.timing.json</span><span>de tijden van de regels</span></p>
+            </div>
+
+            <!-- The same transcript as its folder sits in Finder: what the app writes. -->
+            <div class="lr-file lr-folder" id="lr-folder" role="tabpanel" aria-labelledby="lr-tab-folder" hidden>
+              <p class="lr-filebar"><span>Transcriptions</span><span>de map die je zelf kiest</span></p>
+              <div class="tree">
+                <p class="tree-path"><svg class="f-icon" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M1.8 12.8V3.5h4l1.5 1.7h6.9v7.6z"/></svg><span>Meetings</span></p>
+                <p class="tree-path tree-sub"><svg class="f-icon" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M1.8 12.8V3.5h4l1.5 1.7h6.9v7.6z"/></svg><span>Weekly Product Review</span></p>
+                <ul>
+            <li><svg class="f-icon" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4 1.8h5.2L12.5 5v9.2H4z"/><path d="M9 1.8V5h3.5"/></svg><span>Weekly Product Review.md</span><span>het transcript</span></li>
+            <li><svg class="f-icon" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4 1.8h5.2L12.5 5v9.2H4z"/><path d="M9 1.8V5h3.5"/></svg><span>Weekly Product Review.timing.json</span><span>de tijd van elke regel</span></li>
+            <li><svg class="f-icon" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4 1.8h5.2L12.5 5v9.2H4z"/><path d="M9 1.8V5h3.5"/></svg><span>entry.json</span><span>datum, vastgezet, gearchiveerd</span></li>
+            <li><svg class="f-icon" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M2 8h0M5 5v6M8 2.5v11M11 5v6M14 8h0"/></svg><span>Weekly Product Review.m4a</span><span>alleen bij opnames</span></li>
+            <li><svg class="f-icon" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4 1.8h5.2L12.5 5v9.2H4z"/><path d="M9 1.8V5h3.5"/></svg><span>bookmarks.json</span><span>als je bladwijzers zet</span></li>
+            <li><svg class="f-icon" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4 1.8h5.2L12.5 5v9.2H4z"/><path d="M9 1.8V5h3.5"/></svg><span>notes.rtf</span><span>als je notities maakt</span></li>
+                </ul>
+              </div>
+              <p class="lr-filebar lr-filebar-end"><span>Gewone bestanden, geen database</span><span>openen, verplaatsen en back-uppen zoals je gewend bent</span></p>
+            </div>
+          </div>
+
+        </figure>
+
+    </div>
+  </div>
+</section>
+
+<!-- 4. Three reasons, each with a small picture of itself. -->
+<section class="perks" id="why" aria-labelledby="why-title">
+  <div class="wrap">
+    <h2 id="why-title">Snel, lokaal en in eigen beheer.</h2>
+    <ul class="perk-list">
+      <li>
+        <div class="perk-pic" aria-hidden="true">
+          <svg viewBox="0 0 200 64" focusable="false"><path class="p-wine" d="M8 27v10M18 20v24M28 11v42M38 23v18M48 5v54M58 17v30M68 25v14"/><path class="p-soft" d="M84 32h20m-6-6 6 6-6 6"/><path class="p-ink" d="M122 14h66M122 26h52M122 38h66M122 50h34"/></svg>
+        </div>
+        <h3>Snel lokaal transcriberen in 17&nbsp;talen</h3>
+        <p>Van opname, audio of video naar tekst, zonder omweg langs een server. De Apple-chip doet het zware werk, jij kiest alleen de taal.</p>
+      </li>
+      <li>
+        <div class="perk-pic" aria-hidden="true"><kbd>⇧⌘C</kbd><svg class="perk-arrow" viewBox="0 0 24 16" focusable="false"><path class="p-soft" d="M2 8h20m-6-6 6 6-6 6"/></svg><kbd>⌘V</kbd></div>
+        <h3>Kopieer alles met één&nbsp;klik</h3>
+        <p>Het hele transcript staat op je klembord, met je bladwijzers en notities erbij. Het is platte tekst, dus je plakt het zo in je verslag, je notities of je eigen AI-tool.</p>
+      </li>
+      <li>
+        <div class="perk-pic" aria-hidden="true"><svg viewBox="0 0 200 64" focusable="false"><path class="p-wine" d="M64 54V10a4 4 0 0 1 4-4h16l7 8h41a4 4 0 0 1 4 4v36a4 4 0 0 1-4 4H68a4 4 0 0 1-4-4z"/><path class="p-ink" d="M80 30h40M80 43h26"/></svg></div>
+        <h3>Je eigen bestanden, zonder&nbsp;account</h3>
+        <p>Audio en tekst staan in gewone mappen op je Mac, die je zelf opent, verplaatst en back-upt. Geen cloud, geen abonnement. Je hebt alleen internet nodig om een spraakmodel te downloaden.</p>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<!-- 5. Questions, limits included. -->
+<section class="faq" id="questions" aria-labelledby="questions-title">
+  <div class="wrap faq-grid">
+    <div>
+      <h2 id="questions-title">Nog vragen?</h2>
+      <p class="faq-more">Mail gerust: <a class="wave-link" href="mailto:info@wavesweb.nl">info@wavesweb.nl</a></p>
+    </div>
+    <div class="faq-list">
+      <details>
+        <summary>Wat gaat er over het internet?</summary>
+        <p>Alleen downloads, nooit je eigen bestanden. Een spraakmodel haal je eenmalig op bij Hugging Face, met de knop Download in Settings: ongeveer 2,2&nbsp;GB voor de volledige Cohere Transcribe 2, 0,9&nbsp;GB voor Nano en 1,6&nbsp;GB voor Whisper. De taalbestanden voor Apple Speech regelt macOS. Daarna kun je ook offline transcriberen.</p>
+      </details>
+      <details>
+        <summary>Hoe zit het met de AVG en geheimhouding?</summary>
+        <p>Juridisch advies geven we niet, maar dit is wat er met je gegevens gebeurt. Opnemen en transcriberen doe je op je eigen Mac. De app uploadt geen audio of tekst en je hebt geen account nodig, dus er komt geen transcriptiedienst aan te pas. Of je een gesprek mag opnemen en hoe lang je het bewaart, beoordeel je zelf. Let op: sla je alles op in een map die met een clouddienst synchroniseert, dan komen je bestanden daar ook terecht.</p>
+      </details>
+      <details>
+        <summary>Cohere, Whisper of Apple Speech?</summary>
+        <p>Alle drie draaien op je Mac, en in Settings wissel je ertussen. Voor betere tekst raden we Cohere Transcribe 2 aan, zeker voor Nederlands en voor lange gesprekken. Je downloadt het eenmalig: het volledige 2B-model, of het kleinere 450M Nano als je Mac 16&nbsp;GB geheugen of minder heeft. Cohere kent 14 talen; Russisch, Turks en Zweeds zitten er niet bij. Whisper Large V3 Turbo kent alle 17 talen. De eerste keer heeft je Mac een minuut of langer nodig om Whisper klaar te zetten. Apple Speech staat standaard aan, omdat je daarvoor geen model hoeft te downloaden. In Nederlandse gesprekken kan het wel woorden missen. Welk model je ook gebruikt, je kiest per bestand zelf één taal.</p>
+      </details>
+      <details>
+        <summary>Wat als het transcript tegenvalt?</summary>
+        <p>Een eigen opname kun je opnieuw laten transcriberen: klik er met de rechtermuisknop op, kies Re-transcribe… en probeer een ander model of een andere taal. De nieuwe tekst vervangt de oude, die naar de prullenmand gaat. Titel, audio, notities en bladwijzers blijven bewaard. Een bestand dat je zelf hebt toegevoegd, voeg je gewoon nog een keer toe.</p>
+      </details>
+      <details>
+        <summary>Kan ik meelezen terwijl ik praat?</summary>
+        <p>Ja, met Live. Kies een taal, druk op Start en je ziet je woorden verschijnen terwijl je praat. Met Stop sla je ze op als transcript. Live luistert alleen naar je microfoon en werkt altijd met Apple Speech, waardoor het woorden kan missen, vooral in het Nederlands. Omdat ook de audio bewaard blijft, kun je de opname achteraf opnieuw laten transcriberen met Cohere Transcribe 2, in de 14 talen die dat model kent: klik er met de rechtermuisknop op en kies Re-transcribe… Valt de tekst onderweg stil, dan loopt de opname gewoon door. Je vindt die daarna in de wachtrij (Queue) en kunt hem later alsnog laten transcriberen.</p>
+      </details>
+      <details>
+        <summary>Moet ik elke opname een naam geven?</summary>
+        <p>Nee. Geef je een nieuwe opname in het Nederlands of Engels geen naam, dan krijgt die vanzelf een korte titel op basis van het transcript. Dat doet het taalmodel van Apple, op je eigen Mac. Je hebt er Apple Intelligence voor nodig. Zonder Apple Intelligence, of als er te weinig gezegd is, blijven de datum en tijd staan. Het transcript zelf verandert niet, en in Settings kun je de automatische titels uitzetten.</p>
+      </details>
+      <details>
+        <summary>Welke apps kan ik opnemen?</summary>
+        <p>Elke app die op je Mac openstaat, één tegelijk, met of zonder je microfoon. Alles komt samen in één opname en één transcript. Vertel je gesprekspartners wel dat je opneemt.</p>
+      </details>
+      <details>
+        <summary>Welke bestanden en welke Macs?</summary>
+        <p>M4A, MP3, WAV, MP4 en MOV, vanaf je eigen Mac. Een link plakken kan niet. Je hebt een Mac met Apple silicon nodig en macOS&nbsp;26 of nieuwer.</p>
+      </details>
+      <details>
+        <summary>Is de app in het Nederlands?</summary>
+        <p>Nee, de app zelf is Engelstalig. Nederlandse gesprekken transcriberen kan wel, met alle drie de spraakmodellen. Ook de pagina’s Toepassingen, Modellen en Journal op deze site zijn in het Engels.</p>
+      </details>
+      <details>
+        <summary>Kan ik het transcript in mijn eigen AI-tool gebruiken?</summary>
+        <p>Ja. Met Copy staat het hele transcript op je klembord, met je bladwijzers en notities eronder als je die hebt. Het is Markdown: gewone tekst met eenvoudige opmaak. Plak het in Claude, ChatGPT, Gemini of een model op je eigen Mac, of open het bestand zelf. Werk je met Obsidian of iets vergelijkbaars, dan kun je in Settings aanzetten dat nieuwe transcripten een YAML-blok krijgen. De app zelf maakt nooit verbinding met een AI-dienst. Plak je tekst in een clouddienst, dan verlaat die wel je Mac. Die keuze maak je zelf.</p>
+      </details>
+      <details>
+        <summary>Wat gebeurt er met de audio?</summary>
+        <p>Een opname staat als M4A naast het transcript, totdat je hem zelf verwijdert. Bestanden die je toevoegt, blijven op hun eigen plek en worden niet gekopieerd. Daarom kun je alleen bij opnames vanaf een regel terugluisteren.</p>
+      </details>
+      <details>
+        <summary>Wat doet de app niet?</summary>
+        <p>De app geeft niet aan wie er aan het woord is, en je kunt het transcript in de app zelf niet bewerken. Spraakherkenning kan woorden missen of verkeerd verstaan, dus luister belangrijke passages altijd na. Whisper laat soms een tijdje de leestekens weg of zet een los woord neer waar het stil was. Opnames van meerdere uren hebben we nog niet genoeg getest, dus probeer dat eerst uit. Neem je het geluid van een app op, dan stopt de opname als je het scherm vergrendelt of je MacBook dichtklapt.</p>
+      </details>
+      <details>
+        <summary>Wat kost het?</summary>
+        <p>De huidige versie is gratis en open source (MIT-licentie). Komen er ooit betaalde extra’s, dan betaal je daar eenmalig voor en nooit via een abonnement. Wavesweb ontwikkelt en onderhoudt de app zelfstandig. Loop je ergens tegenaan? Mail naar <a href="mailto:info@wavesweb.nl">info@wavesweb.nl</a>.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- 6. One line and the second download. -->
+<section class="close" aria-labelledby="close-title">
+  <div class="wrap">
+    <div class="close-bar">
+      <h2 id="close-title">Probeer het bij je volgende gesprek.</h2>
+      <div class="actions">
+        <a class="btn btn-light" href="https://github.com/loneborz/wavesweb-transcribe/releases/download/v0.12.0/WaveswebTranscribe-0.12.0.dmg">
+          <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 19.5h14"/></svg>
+          Download voor Mac
+        </a>
+        <a class="wave-link" href="https://github.com/loneborz/wavesweb-transcribe/releases/tag/v0.12.0" hreflang="en" target="_blank" rel="noopener noreferrer">Wat is er nieuw (Engels)</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="footer">
+  <div class="wrap footer-inner">
+    <p>
+      Wavesweb Transcribe is gemaakt door <a href="https://wavesweb.nl/">Wavesweb</a>.
+      Door Apple gecontroleerd op malware. Open source onder de <a href="https://github.com/loneborz/wavesweb-transcribe/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">MIT-licentie</a>.
+    </p>
+    <nav aria-label="Voettekst">
+      <a href="/use-cases/" hreflang="en">Toepassingen (Engels)</a>
+      <a href="/models/" hreflang="en">Modellen (Engels)</a>
+      <a href="/journal/" hreflang="en">Journal (Engels)</a>
+      <a href="https://github.com/loneborz/wavesweb-transcribe" target="_blank" rel="noopener noreferrer">GitHub</a>
+      <a href="mailto:info@wavesweb.nl">Contact</a>
+    </nav>
+  </div>
+</footer>
+
+<script src="/site.js?v=2026-12-22-menu" defer></script>
+<script src="/reader.js?v=2026-12-22-nl" defer></script>
+
+</body>
+</html>

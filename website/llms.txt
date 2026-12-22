@@ -15,6 +15,7 @@ Wavesweb Transcribe is local transcription for Mac: a native app that turns reco
 ## Pages
 
 - [Wavesweb Transcribe](https://transcribe.wavesweb.nl/): Local transcription for Mac. Record any app with your own mic or drop in a media file, and get clean, timestamped text. No upload, no account.
+- [Wavesweb Transcribe in Dutch (Nederlands)](https://transcribe.wavesweb.nl/nl/): Lokaal transcriberen op je Mac. Neem gesprekken op of voeg een audio- of videobestand toe en lees alles terug als tekst met tijden. Zonder upload of account.
 - [Use cases](https://transcribe.wavesweb.nl/use-cases/): Local transcription for Mac in daily use: stay present in a client call or interview, find the moment that matters again, or get through a long podcast.
 - [Models](https://transcribe.wavesweb.nl/models/): The speech models behind local transcription for Mac: Cohere Transcribe 2, Whisper and Apple Speech, and why your Mac can run them without the cloud.
 - [Cohere Transcribe 2](https://transcribe.wavesweb.nl/models/cohere-transcribe-2/): Cohere Transcribe 2 for local transcription on a Mac: the 2B and Nano sizes, 14 languages, what stands out, and where the limits still sit.

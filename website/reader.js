@@ -9,6 +9,9 @@
   if (!root) return;
 
   var HOLD = 1.0;
+  var words = document.documentElement.lang === "nl"
+    ? { play: "Afspelen", pause: "Pauzeren", replay: "Opnieuw afspelen", of: " van " }
+    : { play: "Play", pause: "Pause", replay: "Play from start", of: " of " };
   var audio = root.querySelector("[data-audio]");
   var playBtn = root.querySelector("[data-play]");
   var seek = root.querySelector("[data-seek]");
@@ -72,7 +75,7 @@
     now.textContent = clock(t);
     seek.value = t;
     seek.style.setProperty("--p", (t / duration) * 100 + "%");
-    seek.setAttribute("aria-valuetext", clock(t) + " of " + clock(duration));
+    seek.setAttribute("aria-valuetext", clock(t) + words.of + clock(duration));
     var line = lineAt(t);
     if (line !== active) {
       if (active >= 0) { rows[active].classList.remove("is-active"); rows[active].removeAttribute("aria-current"); }
@@ -90,7 +93,7 @@
   function setState() {
     var state = !audio.paused ? "playing" : (audio.ended || pos >= duration - 0.05 ? "ended" : "paused");
     root.dataset.state = state;
-    playBtn.setAttribute("aria-label", state === "playing" ? "Pause" : state === "ended" ? "Play from start" : "Play");
+    playBtn.setAttribute("aria-label", state === "playing" ? words.pause : state === "ended" ? words.replay : words.play);
   }
 
   function tick() {

@@ -155,10 +155,9 @@ code { font-size: 0.88em; }
 .skip:focus { top: 1rem; color: var(--paper); }
 
 /* Navigation ------------------------------------------------------------
-   The one glass surface, as on wavesweb.nl: a small floating pill with the
-   mark, Use cases, Models, Journal, GitHub, Download and the theme. Reading down
-   moves it out of the way (site.js); reading up brings it back. Phones keep the mark and the
-   theme; the rest is in the footer. */
+   The one glass surface, as on wavesweb.nl: a small floating pill with the mark, Use
+   cases, Models, Journal, GitHub, Download, EN / NL and the theme. Reading down moves it
+   out of the way (site.js); reading up brings it back. Phones get a menu. */
 
 .nav {
   position: sticky;
@@ -253,10 +252,71 @@ code { font-size: 0.88em; }
 :root[data-theme="dark"] .icon-sun { display: none; }
 :root[data-theme="dark"] .icon-moon { display: block; }
 
-@media (max-width: 767px) { .nav-links .nav-dl { display: none; } }
-@media (max-width: 660px) {
-  .nav-links { display: none; }
+/* EN / NL, on / and /nl/ only: two plain links. */
+.lang { display: flex; align-items: center; flex: none; font: 400 0.78rem/1 var(--mono); color: var(--muted); }
+.lang a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 0.3rem; text-decoration: none; }
+.lang a:hover { color: var(--wine); }
+.lang [aria-current] { color: var(--ink); font-weight: 500; }
+@media (min-width: 768px) and (max-width: 859px) {   /* room for them; GitHub is also in the footer */
+  .nav-inner:has(.lang) .nav-wide[href*="github.com"] { display: none; }
+}
+
+/* The menu, as on wavesweb.nl. On wide screens its two wrappers are not there and the
+   links are part of the bar. Below 768px the pill keeps the mark, the theme and a menu
+   button, and the same links open inside it. Without script they are always open. */
+.nav-menu, .nav-menu-body { display: contents; }
+.nav-toggle, .nav-note { display: none; }
+@media (max-width: 767px) {
+  .nav { align-items: flex-start; }
+  .nav-inner { display: grid; grid-template-columns: repeat(3, auto); grid-template-rows: 52px; gap: 0 0.25rem; height: auto; border-radius: 27px; }
   .brand { margin-right: 0.25rem; }
+  .theme-toggle { order: 1; }
+  .nav-toggle { order: 2; }
+  .js .nav-toggle {
+    display: inline-grid;
+    place-items: center;
+    width: 44px; height: 44px;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: transparent;
+    color: var(--ink);
+    cursor: pointer;
+  }
+  .nav-toggle:hover { background: color-mix(in srgb, var(--ink) 8%, transparent); }
+  .nav-toggle svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; }
+  .icon-close, .nav-open .icon-menu { display: none; }
+  .nav-open .icon-close { display: block; }
+
+  .nav-menu {
+    order: 3;
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-rows: 0fr;
+    visibility: hidden;   /* closed: out of reach for the keyboard and screen readers too */
+    transition: grid-template-rows 180ms cubic-bezier(0.22, 1, 0.36, 1), visibility 180ms;
+  }
+  .nav-menu-body { display: block; min-height: 0; overflow: hidden; }
+  .nav-open .nav-menu, :root:not(.js) .nav-menu { grid-template-rows: 1fr; visibility: visible; }
+  /* Denser than the closed pill, so the links stay legible over headings. */
+  .nav-open .nav-inner { padding-bottom: 0.4rem; background: color-mix(in srgb, var(--paper) 90%, transparent); }
+
+  .nav-links { flex-direction: column; align-items: stretch; }
+  .nav-links a { padding: 0 0.5rem; }
+  .nav-links .nav-dl { align-self: flex-start; }
+  .nav-links .nav-dl::before, .nav-links .nav-dl::after { left: 0.5rem; right: 0.5rem; }
+  .nav-note { display: inline; margin-left: 0.35em; font-weight: 400; }
+  .lang { padding-left: 0.2rem; }
+  /* Inset, because the collapsing menu clips anything outside the link. */
+  .nav-menu a:focus-visible { outline-offset: -2px; }
+
+  :root:not(.js) .nav { position: relative; height: auto; }
+}
+/* The narrowest phones, down to 320px. */
+@media (max-width: 374px) {
+  .nav { padding-inline: 8px; }
+  .nav-inner { padding-left: 0.85rem; }
+  .brand { gap: 0.45rem; margin-right: 0; font-size: 0.95rem; }
 }
 /* Short landscape screens: the pill scrolls away with the page. */
 @media (orientation: landscape) and (max-height: 520px) {
