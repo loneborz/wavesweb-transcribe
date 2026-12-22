@@ -1,15 +1,17 @@
 # Wavesweb Transcribe
 
-*Voice in. Text out.* Native macOS speech-to-text, completely on-device.
+*Voice in. Text out.* Local transcription for Mac.
+
+For client calls, interviews and coaching sessions that should stay private. Record any conversation on your Mac or drop in a media file, and get clean, searchable text in your own folders. Nothing is uploaded.
 
 [Website](https://transcribe.wavesweb.nl) · [Use cases](https://transcribe.wavesweb.nl/use-cases/) · [Journal](https://transcribe.wavesweb.nl/journal/) · [Download](https://github.com/loneborz/wavesweb-transcribe/releases/latest)
 
 <img src="docs/images/hero-transcript.png" alt="The transcript of Project Kickoff in Wavesweb Transcribe: a player, a search for timeline with 3 matches highlighted, timestamped lines with the one at 0:22 playing, bookmark 1 at 0:25 between the lines, and the library's pinned transcripts and folders in the sidebar." width="972">
 
-- **Your choice of engine, all on-device.** Apple Speech is the default. Whisper Large V3 Turbo, Cohere Transcribe 2 and the smaller Cohere Transcribe 2 Nano run on your Mac after a one-time model download in Settings.
-- **17 languages.** You choose one per file. Whisper supports all 17, Cohere 14 (not Russian, Swedish or Turkish), and Apple Speech the ones your macOS offers.
+- **Your choice of engine, all on your Mac.** We recommend Cohere Transcribe 2 for accuracy, especially in Dutch and in long conversations: the full 2B model, or 450M Nano. Whisper Large V3 Turbo covers all 17 languages and messy audio. Both are a one-time download in Settings. Apple Speech is the built-in default and works right away, with no model to download.
+- **17 languages.** You choose one per file. Cohere supports 14 (not Russian, Swedish or Turkish), Whisper all 17, and Apple Speech the ones your macOS offers.
 - **Mic and app audio together.** Record your microphone, one app's audio, or both, with a live line per source and bookmarks while you record.
-- **Live.** Speak into your microphone and read along. Stop saves the text as the transcript, with its audio. Live always uses Apple Speech.
+- **Live.** Speak into your microphone and read along. Stop saves the text as the transcript, with its audio. Live always uses Apple Speech, which can miss words, especially in Dutch; Re-transcribe runs the recording again with another engine.
 - **Queue with a waveform.** Drop in audio or video; each file waits with a large waveform you can play and scrub before you choose its language.
 - **Your own folders.** Pin, archive and file transcripts into folders that are real folders in Finder, all from the sidebar. No database, no import.
 - **Names that say something.** A new Dutch or English recording you didn't name gets a short title from Apple's on-device model, if Apple Intelligence is on. One switch in Settings turns it off.
@@ -45,14 +47,15 @@ Meetings/
 
 ## Network
 
-Recording, transcription, audio extraction from video and playback all happen on your Mac. The app goes online for one thing: a speech model, downloaded once from Hugging Face when you click Download in Settings, with every file checked against a pinned SHA-256. Whisper is about 1.6 GB, Cohere Transcribe 2 Nano 0.9 GB and Cohere Transcribe 2 2.2 GB. For Apple Speech, macOS manages the language files.
+Recording, transcription, audio extraction from video and playback all happen on your Mac. The app goes online for one thing: a speech model, downloaded once from Hugging Face when you click Download in Settings, with every file checked against a pinned SHA-256. Cohere Transcribe 2 is about 2.2 GB, Nano 0.9 GB and Whisper 1.6 GB. For Apple Speech, macOS manages the language files.
 
 ## Known limits
 
 - Timing follows the recognizer and is not guaranteed to be exact. Whisper can now and then drop casing or punctuation for a stretch.
 - Cohere Transcribe 2 needs a lot of memory. On a Mac with 16 GB or less, choose Nano.
 - Live listens to the microphone only, not to an app.
-- Long files work, but multi-hour transcription has not been validated in the app yet.
+- Recordings of several hours have not been proven yet, so test one first.
+- Apple Speech can miss words in Dutch conversations. Cohere Transcribe 2 is the better choice there.
 - Closing or quitting asks before it ends a recording. After a crash or force quit, the recording is recovered at the next launch; up to its last ten seconds can be lost.
 
 Found another one, or have an idea? Email [info@wavesweb.nl](mailto:info@wavesweb.nl) or [open an issue](https://github.com/loneborz/wavesweb-transcribe/issues).
@@ -67,4 +70,4 @@ swift test
 
 This runs the tests and needs no signing. To build the app, open `LocalTranscriber.xcodeproj` in Xcode and replace the Wavesweb team with your own under Signing & Capabilities (you need an Apple Development certificate). Then `scripts/dev.sh run` builds and opens Wavesweb Transcribe Dev.
 
-Released under the [MIT License](LICENSE). Wavesweb Transcribe is a free, independent Wavesweb Labs project, maintained without guaranteed support or a fixed release schedule. Issues and ideas are welcome; new features are considered when they fit the product's scope.
+Released under the [MIT License](LICENSE). Wavesweb builds and maintains the app independently. If something doesn't work, email [info@wavesweb.nl](mailto:info@wavesweb.nl). Issues and ideas are welcome; new features are considered when they fit the product's scope.

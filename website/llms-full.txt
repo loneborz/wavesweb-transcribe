@@ -116,7 +116,7 @@ If it came from your own recording, run it again: right-click it, choose Re-tran
 
 ### Can I read along while I speak?
 
-Yes, that’s Live. Choose a language, press Start, and your words appear as you say them. Stop saves them as a transcript, with the audio beside it. Live listens to your microphone only and always uses Apple Speech. If the text stops coming, the recording goes on and waits in the Queue, so you can transcribe it afterwards.
+Yes, that’s Live. Choose a language, press Start, and your words appear as you say them. Stop saves them as a transcript. Live listens to your microphone only and always uses Apple Speech, so it can miss words, especially in Dutch. The recording is saved with its audio, so you can run it again afterwards with Cohere Transcribe 2, in the 14 languages it knows: right-click it and choose Re-transcribe… If the text stops coming, the recording goes on and waits in the Queue, so you can transcribe it later.
 
 ### Do I have to name every recording?
 
@@ -227,6 +227,12 @@ A speech model reads its weights from memory again and again while it writes out
 #### Quiet, everyday performance
 
 Because the GPU and Neural Engine handle the heavy math efficiently, you can transcribe an hour-long meeting on a fanless MacBook Air while keeping the rest of your apps responsive.
+
+### How the engines stay current.
+
+Speech models that run on your own Mac are developing quickly. Apple Speech is updated by Apple, through macOS and on Apple's own schedule. Open-weight models such as Whisper and Cohere Transcribe 2, and the alternatives that keep appearing, take another path: their makers publish a new version, and it reaches you when we add it to the app.
+
+We follow this field closely and test models on real recordings. A new or updated model goes into the app once it does noticeably better there. We don't promise a fixed schedule and we don't add every release, only a model that really improves something. That keeps the choice short, and every engine in it has a reason to be there.
 
 ---
 
