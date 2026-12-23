@@ -402,7 +402,7 @@ code { font-size: 0.88em; }
 
 /* Hero ------------------------------------------------------------------
    The line, the sentence and the action, centred, with room around them; then
-   the four steps with the details under the window. On a 13-inch laptop the
+   the four steps beside the window. On a 13-inch laptop the
    first two steps and the top half of the window show, which invites the
    scroll. The canvas is Wavesweb's deep paper. */
 
@@ -432,20 +432,6 @@ body:has(.hero) h2 { font-size: clamp(2.15rem, 3.1vw, 2.9rem); line-height: 0.98
 .quiet-link span { transition: transform 0.18s ease; }
 .quiet-link:hover span { transform: translateX(3px); }
 .hero-copy .btn { padding: 0.75rem 1.25rem; font-size: 0.96rem; }
-
-.reqs {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 0.2rem 0;
-  margin-top: 1.1rem;
-  padding: 0;
-  list-style: none;
-  font-size: 0.86rem;
-  line-height: 1.6;
-  color: var(--muted);
-}
-.reqs li:not(:last-child)::after { content: "\00b7"; margin: 0 0.65em; }
 
 /* The app's window: 832 x 520 points, captured at 2x and never shown larger, so
    on a Retina display each of its pixels is one of the screen's. The frame holds
@@ -534,8 +520,6 @@ body:has(.hero) h2 { font-size: clamp(2.15rem, 3.1vw, 2.9rem); line-height: 0.98
   .walk { grid-template-columns: clamp(17rem, 100% - 832px - 1.25rem, 24rem) minmax(0, 832px); justify-content: center; gap: 0.9rem 1.25rem; margin-top: clamp(1.75rem, 4svh, 3.25rem); }
   .walk-rail { gap: 0.25rem; }   /* four rows share the window's height */
   .walk-rail button { padding-block: 0.5rem; }
-  .walk .reqs { grid-column: 2; margin-top: 0; font-size: 0.8rem; }
-  .walk .reqs li:not(:last-child)::after { margin: 0 0.55em; }
 }
 /* Only the chosen step is written out, beside the window and on phones. */
 @media (max-width: 699px), (min-width: 1100px) {
@@ -796,7 +780,6 @@ kbd {
 .faq { padding: clamp(4rem, 8vw, 6rem) 0; }
 .faq-grid { display: grid; gap: 1.5rem; }
 .faq-more { margin-top: 0.8rem; color: var(--muted); }
-.faq-more span { display: inline-block; }
 .faq-more a { color: var(--ink); }
 .faq-list { max-width: 40rem; }
 .faq details + details { border-top: 1px solid var(--rule); }
@@ -866,7 +849,7 @@ body:has(.hero, .cases) .close h2 { font-size: clamp(1.65rem, 2.35vw, 2.15rem); 
    frame of its own, and the wine runs from edge to edge. */
 
 @media (max-width: 767px) {
-  .reqs, .keys { display: none; }
+  .keys { display: none; }
 
   .hero, .uses, .experience, .perks, .faq { padding-bottom: 0; }
   .uses, .experience, .perks, .faq, .close { padding-top: 4.5rem; }
@@ -1042,7 +1025,7 @@ body:has(.hero, .cases) .close h2 { font-size: clamp(1.65rem, 2.35vw, 2.15rem); 
   .case-thirds > .case > h3, .model-card h3 { font-size: clamp(1.35rem, 2.03vw, 1.85rem); }
 }
 
-/* On /nl/modellen/: which model for which recording. Rules only between the rows. */
+/* On Models: how the models differ. Rules only between the rows. */
 .choose { max-width: 44rem; }
 .choose div { padding: 1.1rem 0; }
 .choose div:first-child { padding-top: 0; }

@@ -27,7 +27,7 @@
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preload" href="/fonts/cabinet-grotesk-800.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/styles.css?v=2026-12-23-faqnav">
+<link rel="stylesheet" href="/styles.css?v=2026-12-23-nlmodels">
 <script>
   // Light unless the visitor explicitly saved dark. The OS appearance is ignored.
   (function () {
@@ -85,8 +85,8 @@
 
 <main id="main">
 
-<!-- The Dutch counterpart of /models/: the same cards and drawings, with its own copy
-     and one part more, the differences side by side. The pages per model are in English. -->
+<!-- The Dutch counterpart of /models/: the same parts in the same order, with its own copy.
+     Change both together. -->
 <section class="cases" id="top" aria-labelledby="models-title">
   <div class="wrap">
     <h1 id="models-title">Modellen.</h1>
@@ -94,32 +94,32 @@
     <h2 class="visually-hidden">De drie spraakmodellen</h2>
     <ul class="perk-list model-list" role="list">
       <li>
-        <a class="model-card" href="/models/cohere-transcribe-2/" hreflang="en" aria-labelledby="cohere-transcribe-2-name" aria-describedby="cohere-transcribe-2-text cohere-transcribe-2-facts">
+        <a class="model-card" href="/nl/modellen/cohere-transcribe-2/" aria-labelledby="cohere-transcribe-2-name" aria-describedby="cohere-transcribe-2-text cohere-transcribe-2-facts">
           <h3 id="cohere-transcribe-2-name">Cohere Transcribe 2</h3>
           <p id="cohere-transcribe-2-text">Een open model van Cohere voor 14 talen, waaronder Nederlands, in twee varianten. Het volledige 2B-model vraagt van alle modellen in de app het meeste geheugen. 450M Nano is ongeveer een kwart zo groot en vraagt minder. Je downloadt het eenmalig in Settings.</p>
           <div class="model-foot">
             <p class="model-facts" id="cohere-transcribe-2-facts">14 talen · eenmalig 2,2 of 0,9&nbsp;GB</p>
-            <span class="wave-link" aria-hidden="true">Lees meer (Engels)</span>
+            <span class="wave-link" aria-hidden="true">Over Cohere Transcribe 2</span>
           </div>
         </a>
       </li>
       <li>
-        <a class="model-card" href="/models/whisper/" hreflang="en" aria-labelledby="whisper-name" aria-describedby="whisper-text whisper-facts">
+        <a class="model-card" href="/nl/modellen/whisper/" aria-labelledby="whisper-name" aria-describedby="whisper-text whisper-facts">
           <h3 id="whisper-name">Whisper Large V3 Turbo</h3>
           <p id="whisper-text">Een open model van OpenAI voor alle 17 talen in de app, dus ook Russisch, Turks en Zweeds. De eerste keer heeft je Mac een minuut of langer nodig om het klaar te zetten. Je downloadt het eenmalig in Settings.</p>
           <div class="model-foot">
             <p class="model-facts" id="whisper-facts">17 talen · eenmalig 1,6&nbsp;GB</p>
-            <span class="wave-link" aria-hidden="true">Lees meer (Engels)</span>
+            <span class="wave-link" aria-hidden="true">Over Whisper</span>
           </div>
         </a>
       </li>
       <li>
-        <a class="model-card" href="/models/apple-speech/" hreflang="en" aria-labelledby="apple-speech-name" aria-describedby="apple-speech-text apple-speech-facts">
+        <a class="model-card" href="/nl/modellen/apple-speech/" aria-labelledby="apple-speech-name" aria-describedby="apple-speech-text apple-speech-facts">
           <h3 id="apple-speech-name">Apple Speech</h3>
-          <p id="apple-speech-text">Staat standaard aan, zonder dat je in de app een model downloadt, en vraagt weinig extra geheugen. Negen talen draaien op Apples nieuwste model, de andere op het dicteermodel. Nederlands hoort bij die laatste groep: in Nederlandse gesprekken kan het woorden missen.</p>
+          <p id="apple-speech-text">Staat standaard aan, zonder dat je in de app een model downloadt, en vraagt weinig extra geheugen. Negen talen draaien op Apples nieuwste model, de andere op het dicteermodel.</p>
           <div class="model-foot">
             <p class="model-facts" id="apple-speech-facts">Standaard · tot 17 talen · onderdeel van macOS</p>
-            <span class="wave-link" aria-hidden="true">Lees meer (Engels)</span>
+            <span class="wave-link" aria-hidden="true">Over Apple Speech</span>
           </div>
         </a>
       </li>
@@ -131,8 +131,7 @@
   <div class="wrap story-split">
     <h2 id="choose-title">Waarin de modellen verschillen.</h2>
     <dl class="choose">
-      <div><dt>Nederlands</dt><dd>Alle modellen kennen Nederlands. Apple Speech gebruikt er het dicteermodel van Apple voor en kan in gesprekken woorden missen.</dd></div>
-      <div><dt>Russisch, Turks en Zweeds</dt><dd><b>Whisper Large V3 Turbo</b> en <b>Apple Speech</b> kennen deze drie talen. Cohere Transcribe 2 niet.</dd></div>
+      <div><dt>Talen</dt><dd><b>Whisper Large V3 Turbo</b> kent alle 17 talen in de app. <b>Apple Speech</b> kent de talen die macOS aanbiedt, op macOS&nbsp;27.2 ook alle 17. <b>Cohere Transcribe 2</b> kent er 14. Russisch, Turks en Zweeds zitten daar niet bij. Nederlands zit in alle modellen.</dd></div>
       <div><dt>Grootte en geheugen</dt><dd><b>Cohere Transcribe 2 (2B)</b> is een download van 2,2&nbsp;GB en vraagt het meeste geheugen. <b>Nano (450M)</b> is 0,9&nbsp;GB, met dezelfde 14 talen. <b>Whisper</b> is 1,6&nbsp;GB. <b>Apple Speech</b> hoort bij macOS en vraagt weinig extra geheugen.</dd></div>
       <div><dt>Meelezen terwijl je praat</dt><dd>Live werkt altijd met <b>Apple Speech</b>. De opname kun je achteraf opnieuw laten transcriberen met een ander model.</dd></div>
     </dl>
@@ -149,9 +148,19 @@
   </div>
 </section>
 
+<section class="story" aria-labelledby="check-title">
+  <div class="wrap story-split">
+    <h2 id="check-title">Elk model maakt weleens fouten.</h2>
+    <div>
+      <p>Geen enkel spraakmodel verstaat alles goed. Namen, vaktaal, accenten, achtergrondgeluid en mensen die door elkaar praten maken het lastiger. Elk model kan dan een woord missen, iets verkeerd verstaan of een leesteken overslaan. Lees belangrijke passages daarom zelf mee met de audio voordat je ze gebruikt, zoals een citaat, een afspraak of een datum.</p>
+      <p>Spraakmodellen worden online ook uitgebreid getest en vergeleken. Onafhankelijke benchmarks, zoals het <a href="https://huggingface.co/spaces/hf-audio/open_asr_leaderboard" hreflang="en" target="_blank" rel="noopener noreferrer">Open ASR Leaderboard (Engels)</a>, laten modellen dezelfde opnames uitschrijven en publiceren hoeveel woorden er misgaan. Niet elk model en niet elke taal staat in elke benchmark, en met jouw microfoon, sprekers en onderwerp kan het anders uitpakken. Leg die cijfers dus gerust naast je eigen opnames.</p>
+    </div>
+  </div>
+</section>
+
 <section class="story" aria-labelledby="silicon-title">
   <div class="wrap">
-    <h2 id="silicon-title">Waarom een Mac met M-chip dit zo goed kan</h2>
+    <h2 id="silicon-title">Waarom een Mac met M-chip dit zo goed kan.</h2>
     <p class="lead">Wie een neuraal netwerk op zijn eigen computer wilde draaien, had vroeger een luidruchtige desktop met een losse videokaart nodig. Met de chips van Apple hoeft dat niet meer. Dat heeft drie redenen.</p>
     <ul class="case-list case-thirds" role="list">
       <li class="case">

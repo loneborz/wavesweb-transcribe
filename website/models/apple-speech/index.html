@@ -7,6 +7,9 @@
 <meta name="description" content="Apple Speech for local transcription on a Mac: the on-device engine in macOS 26, managed by the system, with no model to download in the app.">
 <meta name="theme-color" content="#f3f0ea">
 <link rel="canonical" href="https://transcribe.wavesweb.nl/models/apple-speech/">
+<link rel="alternate" hreflang="en" href="https://transcribe.wavesweb.nl/models/apple-speech/">
+<link rel="alternate" hreflang="nl" href="https://transcribe.wavesweb.nl/nl/modellen/apple-speech/">
+<link rel="alternate" hreflang="x-default" href="https://transcribe.wavesweb.nl/models/apple-speech/">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Wavesweb Transcribe">
 <meta property="og:locale" content="en_US">
@@ -23,7 +26,7 @@
 <link rel="icon" href="/favicon.png" type="image/png" sizes="32x32">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/styles.css?v=2026-12-23-faqnav">
+<link rel="stylesheet" href="/styles.css?v=2026-12-23-nlmodels">
 <script>
   // Light unless the visitor explicitly saved dark. The OS appearance is ignored.
   (function () {
@@ -69,7 +72,7 @@
           <a class="nav-dl" href="https://github.com/loneborz/wavesweb-transcribe/releases/download/v0.12.0/WaveswebTranscribe-0.12.0.dmg"><svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true" focusable="false"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 19.5h14"/></svg>Download</a>
         </nav>
         <nav class="lang" aria-label="Language">
-          <a href="/models/apple-speech/" hreflang="en" lang="en" aria-label="EN, English" aria-current="page">EN</a><span aria-hidden="true">/</span><a href="/nl/modellen/" hreflang="nl" lang="nl" aria-label="NL, Nederlands, naar de Nederlandse modellenpagina" title="Naar de Nederlandse modellenpagina">NL</a>
+          <a href="/models/apple-speech/" hreflang="en" lang="en" aria-label="EN, English" aria-current="page">EN</a><span aria-hidden="true">/</span><a href="/nl/modellen/apple-speech/" hreflang="nl" lang="nl" aria-label="NL, Nederlands">NL</a>
         </nav>
     </div></div>
     <button class="theme-toggle" type="button" data-theme-toggle aria-pressed="false" aria-label="Dark theme">
@@ -88,26 +91,26 @@
       </div>
       <div>
         <h1>Apple Speech</h1>
-        <p class="lead">Apple's rebuilt on-device transcription engine in macOS 26: fast, quiet, and managed by the system.</p>
+        <p class="lead">Apple's on-device transcription engine, rebuilt in macOS 26 and managed by the system.</p>
         <div class="prose">
           <h2>How it works in Wavesweb Transcribe</h2>
           <p>Apple Speech is the default engine, so there is nothing to set up in the app. It uses <code>SpeechAnalyzer</code>, the speech framework Apple introduced in macOS 26 and also uses for features in its own Notes and Voice Memos apps.</p>
           <p>macOS keeps the language files in system storage, so they add nothing to the size of the app. The first time you use a language, macOS may need to download its files. After that, transcribing works offline.</p>
           <h2>How it differs from older Apple dictation</h2>
-          <p>Apple's earlier speech API, <code>SFSpeechRecognizer</code>, worked well for short dictation and could use Apple's servers, depending on the device and language. <code>SpeechAnalyzer</code> runs entirely on your Mac. It came with a new speech model built for longer audio like lectures, meetings, and interviews.</p>
-          <p>That new model does not cover every language yet. On macOS 27.2 it handles nine of the 17 languages in Wavesweb Transcribe: Chinese (Mandarin), English, French, German, Italian, Japanese, Korean, Portuguese, and Spanish. For Arabic, Dutch, Greek, Polish, Russian, Swedish, Turkish, and Vietnamese, the app uses Apple's on-device dictation model through the same framework.</p>
-          <h2>Where it shines</h2>
+          <p>Apple's earlier speech API, <code>SFSpeechRecognizer</code>, was made for short dictation and could use Apple's servers, depending on the device and language. <code>SpeechAnalyzer</code> runs entirely on your Mac. It came with a new speech model built for longer audio like lectures, meetings, and interviews.</p>
+          <p>On macOS 27.2, that new model handles nine of the 17 languages in Wavesweb Transcribe: Chinese (Mandarin), English, French, German, Italian, Japanese, Korean, Portuguese, and Spanish. For Arabic, Dutch, Greek, Polish, Russian, Swedish, Turkish, and Vietnamese, the app uses Apple's on-device dictation model through the same framework.</p>
+          <h2>What the engine offers</h2>
           <ul>
-            <li><strong>Fast and light:</strong> Quick turnaround on Apple Silicon, and the model runs outside the app, so the app itself needs very little extra memory.</li>
-            <li><strong>No model to download in the app:</strong> macOS stores the language files, shares them between apps, and keeps them up to date.</li>
-            <li><strong>Works out of the box:</strong> You can transcribe right after installing the app, once macOS has the files for your language.</li>
+            <li><strong>Little extra memory:</strong> The model runs outside the app, so the app itself needs very little extra memory.</li>
+            <li><strong>No model to download in the app:</strong> macOS stores the language files, shares them between apps, and keeps them up to date. You can transcribe once macOS has the files for your language.</li>
             <li><strong>Text while you speak:</strong> Live, the page where your words appear as you say them, always uses Apple Speech. It listens to your microphone only.</li>
           </ul>
-          <h2>Honest limits</h2>
+          <h2>Checking your transcript</h2>
+          <p>Every speech model can make mistakes or miss words, whichever one you choose. Read important passages along with the audio before you use them. Speech models are also tested and compared in independent benchmarks. A well-known one, the <a href="https://huggingface.co/spaces/hf-audio/open_asr_leaderboard" target="_blank" rel="noopener noreferrer">Open ASR Leaderboard</a>, lists Whisper and Cohere Transcribe 2, among others, but not Apple Speech itself. Separate tests of Apple Speech can be found online. You can consult such figures alongside your own recordings.</p>
+          <h2>Good to know</h2>
           <ul>
-            <li><strong>Apple decides the language list:</strong> Which languages are available, and which model they get, can differ per version of macOS. On macOS 27.2 all 17 app languages work, but eight of them do not get Apple's newest model. In Dutch conversations it can miss words. <a href="/models/cohere-transcribe-2/">Cohere Transcribe 2</a> covers 14 of the 17 languages, Dutch included; <a href="/models/whisper/">Whisper</a> covers all 17.</li>
-            <li><strong>Less is published about it:</strong> We have not found a parameter count or official word error rates from Apple. Model updates also arrive on Apple's schedule, not ours.</li>
-            <li><strong>No speaker labels:</strong> In Wavesweb Transcribe, it does not tell you who said what.</li>
+            <li><strong>Apple decides the language list:</strong> Which languages are available, and which model they use, can differ per version of macOS. On macOS 27.2 all 17 app languages work.</li>
+            <li><strong>Updates come with macOS:</strong> Apple decides when the model changes. We have not found a parameter count or official word error rates from Apple.</li>
             <li><strong>macOS 26 or newer:</strong> <code>SpeechAnalyzer</code> does not exist on older versions. Wavesweb Transcribe itself needs macOS 26 too.</li>
           </ul>
           <p><em>Sources: <a href="https://developer.apple.com/videos/play/wwdc2025/277/" target="_blank" rel="noopener noreferrer">Apple's introduction to SpeechAnalyzer</a> and <a href="https://developer.apple.com/documentation/speech/speechanalyzer" target="_blank" rel="noopener noreferrer">Apple's developer documentation</a>.</em></p>

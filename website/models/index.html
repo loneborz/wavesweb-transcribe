@@ -27,7 +27,7 @@
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preload" href="/fonts/cabinet-grotesk-800.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/styles.css?v=2026-12-23-faqnav">
+<link rel="stylesheet" href="/styles.css?v=2026-12-23-nlmodels">
 <script>
   // Light unless the visitor explicitly saved dark. The OS appearance is ignored.
   (function () {
@@ -115,7 +115,7 @@
       <li>
         <a class="model-card" href="/models/apple-speech/" aria-labelledby="apple-speech-name" aria-describedby="apple-speech-text apple-speech-facts">
           <h3 id="apple-speech-name">Apple Speech</h3>
-          <p id="apple-speech-text">The built-in default, with no model to download in the app and little extra memory use. Nine languages run on Apple's newest model, the others on its dictation model. In Dutch conversations it can miss words.</p>
+          <p id="apple-speech-text">The built-in default, with no model to download in the app and little extra memory use. Nine languages run on Apple's newest model, the others on its dictation model.</p>
           <div class="model-foot">
             <p class="model-facts" id="apple-speech-facts">Default · Up to 17 languages · Part of macOS</p>
             <span class="wave-link" aria-hidden="true">About Apple Speech</span>
@@ -123,6 +123,17 @@
         </a>
       </li>
     </ul>
+  </div>
+</section>
+
+<section class="story" aria-labelledby="choose-title">
+  <div class="wrap story-split">
+    <h2 id="choose-title">How the models differ.</h2>
+    <dl class="choose">
+      <div><dt>Languages</dt><dd><b>Whisper Large V3 Turbo</b> knows all 17 languages in the app. <b>Apple Speech</b> knows the ones macOS offers, on macOS&nbsp;27.2 also all 17. <b>Cohere Transcribe 2</b> knows 14, not Russian, Swedish or Turkish.</dd></div>
+      <div><dt>Size and memory</dt><dd><b>Cohere Transcribe 2 (2B)</b> is a 2.2&nbsp;GB download and uses the most memory. <b>Nano (450M)</b> is 0.9&nbsp;GB, with the same 14 languages. <b>Whisper</b> is 1.6&nbsp;GB. <b>Apple Speech</b> is part of macOS and uses little extra memory.</dd></div>
+      <div><dt>Reading along while you speak</dt><dd>Live always uses <b>Apple Speech</b>. You can run the recording again afterwards with another model.</dd></div>
+    </dl>
   </div>
 </section>
 
@@ -136,10 +147,20 @@
   </div>
 </section>
 
+<section class="story" aria-labelledby="check-title">
+  <div class="wrap story-split">
+    <h2 id="check-title">Every model makes mistakes.</h2>
+    <div>
+      <p>No speech model gets every word right. Names, jargon, accents, background noise and people talking at once make it harder, and any model can then miss a word, mishear one or skip punctuation. So read important passages along with the audio before you use them, such as a quote, an agreement or a date.</p>
+      <p>Speech models are also tested and compared extensively online. Independent benchmarks, such as the <a href="https://huggingface.co/spaces/hf-audio/open_asr_leaderboard" target="_blank" rel="noopener noreferrer">Open ASR Leaderboard</a>, give models the same recordings and publish how many words go wrong. Not every model and language is in every benchmark, and your microphone, speakers and subject can lead to another result. Feel free to consult those figures alongside your own recordings.</p>
+    </div>
+  </div>
+</section>
+
 <!-- The cards of Use cases: a drawn picture, a title, one paragraph. -->
 <section class="story" aria-labelledby="silicon-title">
   <div class="wrap">
-    <h2 id="silicon-title">Why M-series Macs shine at local speech models</h2>
+    <h2 id="silicon-title">Why M-series Macs shine at local speech models.</h2>
     <p class="lead">Running neural networks locally used to mean a loud desktop tower with a dedicated graphics card. Apple Silicon changed the equation for three simple reasons.</p>
     <ul class="case-list case-thirds" role="list">
       <li class="case">

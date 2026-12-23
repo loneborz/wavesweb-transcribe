@@ -4,15 +4,18 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Whisper: local transcription for Mac - Wavesweb Transcribe</title>
-<meta name="description" content="Whisper Large V3 Turbo for local transcription on a Mac: the open speech model from OpenAI that made accurate transcription on a laptop possible.">
+<meta name="description" content="Whisper Large V3 Turbo for local transcription on a Mac: OpenAI's open speech model, its 17 languages in the app, its download size and how it runs.">
 <meta name="theme-color" content="#f3f0ea">
 <link rel="canonical" href="https://transcribe.wavesweb.nl/models/whisper/">
+<link rel="alternate" hreflang="en" href="https://transcribe.wavesweb.nl/models/whisper/">
+<link rel="alternate" hreflang="nl" href="https://transcribe.wavesweb.nl/nl/modellen/whisper/">
+<link rel="alternate" hreflang="x-default" href="https://transcribe.wavesweb.nl/models/whisper/">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Wavesweb Transcribe">
 <meta property="og:locale" content="en_US">
 <meta property="og:url" content="https://transcribe.wavesweb.nl/models/whisper/">
 <meta property="og:title" content="Whisper: local transcription for Mac - Wavesweb Transcribe">
-<meta property="og:description" content="Whisper Large V3 Turbo for local transcription on a Mac: the open speech model from OpenAI that made accurate transcription on a laptop possible.">
+<meta property="og:description" content="Whisper Large V3 Turbo for local transcription on a Mac: OpenAI's open speech model, its 17 languages in the app, its download size and how it runs.">
 <meta property="og:image" content="https://transcribe.wavesweb.nl/share.png?v=2026-12-19">
 <meta property="og:image:type" content="image/png">
 <meta property="og:image:width" content="2400">
@@ -23,7 +26,7 @@
 <link rel="icon" href="/favicon.png" type="image/png" sizes="32x32">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/styles.css?v=2026-12-23-faqnav">
+<link rel="stylesheet" href="/styles.css?v=2026-12-23-nlmodels">
 <script>
   // Light unless the visitor explicitly saved dark. The OS appearance is ignored.
   (function () {
@@ -69,7 +72,7 @@
           <a class="nav-dl" href="https://github.com/loneborz/wavesweb-transcribe/releases/download/v0.12.0/WaveswebTranscribe-0.12.0.dmg"><svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true" focusable="false"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 19.5h14"/></svg>Download</a>
         </nav>
         <nav class="lang" aria-label="Language">
-          <a href="/models/whisper/" hreflang="en" lang="en" aria-label="EN, English" aria-current="page">EN</a><span aria-hidden="true">/</span><a href="/nl/modellen/" hreflang="nl" lang="nl" aria-label="NL, Nederlands, naar de Nederlandse modellenpagina" title="Naar de Nederlandse modellenpagina">NL</a>
+          <a href="/models/whisper/" hreflang="en" lang="en" aria-label="EN, English" aria-current="page">EN</a><span aria-hidden="true">/</span><a href="/nl/modellen/whisper/" hreflang="nl" lang="nl" aria-label="NL, Nederlands">NL</a>
         </nav>
     </div></div>
     <button class="theme-toggle" type="button" data-theme-toggle aria-pressed="false" aria-label="Dark theme">
@@ -88,26 +91,25 @@
       </div>
       <div>
         <h1>Whisper</h1>
-        <p class="lead">The open-source speech model from OpenAI that made accurate local transcription on a laptop possible.</p>
+        <p class="lead">OpenAI's open-source speech model, in the app as Whisper Large V3 Turbo: where it comes from and how it runs on your Mac.</p>
         <div class="prose">
           <h2>What is in Wavesweb Transcribe</h2>
           <p>Wavesweb Transcribe uses <strong>Whisper Large V3 Turbo</strong>. It is optional: you download it once in Settings, about 1.6&nbsp;GB from Hugging Face, and the app checks every file before it installs the model. After that, transcribing with Whisper works offline.</p>
           <p>The model runs on your Mac through <a href="https://github.com/argmaxinc/argmax-oss-swift" target="_blank" rel="noopener noreferrer">WhisperKit</a>, an open-source Swift package that prepares Whisper for Apple Silicon and lets the Neural Engine do most of the work. The first time you use it, your Mac needs a minute or more to get the model ready. Later runs start much sooner.</p>
-          <h2>Where Whisper came from and why Turbo matters</h2>
+          <h2>Where Whisper came from, and what Turbo is</h2>
           <p>OpenAI open-sourced Whisper in September 2022. That first release was trained on 680,000 hours of multilingual audio, and anyone could download it and run it on their own computer.</p>
-          <p>In late September 2024, OpenAI released <code>large-v3-turbo</code>, with about 809 million parameters. It keeps the full audio encoder of <code>large-v3</code>, the part that listens, and cuts the decoder, the part that writes, from 32 layers down to 4. Transcription gets much faster, with very little loss in accuracy for most languages.</p>
-          <h2>Where it shines</h2>
+          <p>In late September 2024, OpenAI released <code>large-v3-turbo</code>, with about 809 million parameters. It keeps the full audio encoder of <code>large-v3</code>, the part that listens, and cuts the decoder, the part that writes, from 32 layers down to 4. According to OpenAI, that makes transcription faster, with a minimal loss in accuracy compared with <code>large-v3</code>.</p>
+          <h2>What the model offers</h2>
           <ul>
-            <li><strong>Broad language coverage:</strong> The model knows about a hundred languages. Wavesweb Transcribe offers 17 of them: Arabic, Chinese (Mandarin), Dutch, English, French, German, Greek, Italian, Japanese, Korean, Polish, Portuguese, Russian, Spanish, Swedish, Turkish, and Vietnamese. You choose the language for each file. Three of them, Russian, Swedish, and Turkish, are not covered by Cohere Transcribe 2.</li>
-            <li><strong>Battle-tested on real audio:</strong> Years of use on noisy rooms, accents, and mixed recordings have shown what it handles well and where it slips.</li>
-            <li><strong>A well-understood, open ecosystem:</strong> Code and model weights are available under the MIT license, with years of public research and tools around them.</li>
+            <li><strong>17 languages in the app:</strong> Arabic, Chinese (Mandarin), Dutch, English, French, German, Greek, Italian, Japanese, Korean, Polish, Portuguese, Russian, Spanish, Swedish, Turkish, and Vietnamese. The model itself knows about a hundred. You choose the language for each file.</li>
+            <li><strong>Open code and weights:</strong> Both are available under the MIT license, with years of public research and tools around them.</li>
           </ul>
-          <h2>Honest limits</h2>
+          <h2>Checking your transcript</h2>
+          <p>Every speech model can make mistakes or miss words, whichever one you choose. Read important passages along with the audio before you use them. Speech models are also tested and compared in independent benchmarks, such as the <a href="https://huggingface.co/spaces/hf-audio/open_asr_leaderboard" target="_blank" rel="noopener noreferrer">Open ASR Leaderboard</a>. You can consult those figures alongside your own recordings.</p>
+          <h2>Good to know</h2>
           <ul>
-            <li><strong>It takes room:</strong> You need the one-time download, and Whisper uses noticeable memory while it runs, more so on long recordings. The app frees most of it when a transcript is done.</li>
-            <li><strong>It can invent words in silence:</strong> On long silent stretches or noise without speech, Whisper can write a stray word or phrase. Some tools cut the silence out first. Wavesweb Transcribe does not: it gives Whisper the whole recording, relies on Whisper's own check for parts without speech, and never rewrites the result afterward.</li>
-            <li><strong>Punctuation can drop out:</strong> Now and then a stretch comes back without capitals or punctuation.</li>
-            <li><strong>No speaker labels:</strong> It does not tell you who said what.</li>
+            <li><strong>Space and memory:</strong> You need the one-time download, and Whisper uses noticeable memory while it runs, more so on long recordings. The app frees most of it when a transcript is done.</li>
+            <li><strong>The whole recording:</strong> Wavesweb Transcribe gives Whisper the full recording, pauses included, and never rewrites the result afterward.</li>
           </ul>
           <p><em>Sources: <a href="https://openai.com/index/whisper/" target="_blank" rel="noopener noreferrer">OpenAI's Whisper announcement</a>, <a href="https://github.com/openai/whisper" target="_blank" rel="noopener noreferrer">the Whisper repository</a>, and <a href="https://github.com/openai/whisper/discussions/2363" target="_blank" rel="noopener noreferrer">OpenAI's notes on the Turbo model</a>.</em></p>
         </div>

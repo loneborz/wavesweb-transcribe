@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Whisper: lokaal transcriberen op je Mac - Wavesweb Transcribe</title>
+<meta name="description" content="Whisper Large V3 Turbo voor lokaal transcriberen op je Mac: het open spraakmodel van OpenAI, de 17 talen in de app, de downloadgrootte en hoe het werkt.">
+<meta name="theme-color" content="#f3f0ea">
+<link rel="canonical" href="https://transcribe.wavesweb.nl/nl/modellen/whisper/">
+<link rel="alternate" hreflang="en" href="https://transcribe.wavesweb.nl/models/whisper/">
+<link rel="alternate" hreflang="nl" href="https://transcribe.wavesweb.nl/nl/modellen/whisper/">
+<link rel="alternate" hreflang="x-default" href="https://transcribe.wavesweb.nl/models/whisper/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Wavesweb Transcribe">
+<meta property="og:locale" content="nl_NL">
+<meta property="og:url" content="https://transcribe.wavesweb.nl/nl/modellen/whisper/">
+<meta property="og:title" content="Whisper: lokaal transcriberen op je Mac - Wavesweb Transcribe">
+<meta property="og:description" content="Whisper Large V3 Turbo voor lokaal transcriberen op je Mac: het open spraakmodel van OpenAI, de 17 talen in de app, de downloadgrootte en hoe het werkt.">
+<meta property="og:image" content="https://transcribe.wavesweb.nl/share.png?v=2026-12-19">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="2400">
+<meta property="og:image:height" content="1260">
+<meta property="og:image:alt" content="Wavesweb Transcribe, met de Engelse tekst: Everything that was said. Turned into text. Locally on your Mac. De app toont mappen, een transcript met tijden en notities.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/styles.css?v=2026-12-23-nlmodels">
+<script>
+  // Light unless the visitor explicitly saved dark. The OS appearance is ignored.
+  (function () {
+    var root = document.documentElement;
+    root.classList.add("js");
+    try {
+      if (localStorage.getItem("lt-theme") === "dark") {
+        root.setAttribute("data-theme", "dark");
+        document.querySelector('meta[name="theme-color"]').content = "#171214";
+      }
+    } catch (e) {}
+  })();
+</script>
+</head>
+<body>
+
+<a class="skip" href="#main">Naar de inhoud</a>
+
+<header class="nav">
+  <div class="nav-inner">
+    <a class="brand" href="/nl/" aria-label="Wavesweb Transcribe, naar de homepage">
+      <svg class="mark" viewBox="0 0 66 52" width="24" height="19" aria-hidden="true" focusable="false">
+        <rect x="0" y="19" width="6" height="14" rx="3"/>
+        <rect x="10" y="13" width="6" height="26" rx="3"/>
+        <rect x="20" y="7" width="6" height="38" rx="3"/>
+        <rect x="30" y="0" width="6" height="52" rx="3"/>
+        <rect x="40" y="7" width="6" height="38" rx="3"/>
+        <rect x="50" y="13" width="6" height="26" rx="3"/>
+        <rect x="60" y="19" width="6" height="14" rx="3"/>
+      </svg>
+      <span>Wavesweb Transcribe</span>
+    </a>
+    <button class="nav-toggle" type="button" data-nav-toggle aria-expanded="false" aria-controls="nav-menu" aria-label="Menu openen">
+      <svg class="icon-menu" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 8h12M6 12h12M6 16h12"/></svg>
+      <svg class="icon-close" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 7l10 10M17 7 7 17"/></svg>
+    </button>
+    <div class="nav-menu" id="nav-menu"><div class="nav-menu-body">
+        <nav class="nav-links" aria-label="Site">
+          <a class="nav-wide" data-label="Toepassingen" href="/nl/toepassingen/">Toepassingen</a>
+          <a class="nav-wide" data-label="Modellen" href="/nl/modellen/" aria-current="page">Modellen</a>
+          <a class="nav-wide" data-label="Journal" href="/nl/journal/">Journal</a>
+          <a class="nav-wide" data-label="FAQ" href="/nl/faq/">FAQ</a>
+          <a class="nav-dl" href="https://github.com/loneborz/wavesweb-transcribe/releases/download/v0.12.0/WaveswebTranscribe-0.12.0.dmg"><svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true" focusable="false"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 19.5h14"/></svg>Download</a>
+        </nav>
+        <nav class="lang" aria-label="Taal">
+          <a href="/models/whisper/" hreflang="en" lang="en" aria-label="EN, English">EN</a><span aria-hidden="true">/</span><a href="/nl/modellen/whisper/" hreflang="nl" lang="nl" aria-label="NL, Nederlands" aria-current="page">NL</a>
+        </nav>
+    </div></div>
+    <button class="theme-toggle" type="button" data-theme-toggle aria-pressed="false" aria-label="Donker thema">
+      <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 3.2v1.9M12 18.9v1.9M3.2 12h1.9M18.9 12h1.9M5.8 5.8l1.3 1.3M16.9 16.9l1.3 1.3M5.8 18.2l1.3-1.3M16.9 7.1l1.3-1.3"/></svg>
+      <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M18.6 14.8A7.4 7.4 0 1 1 9.2 5.4a6 6 0 0 0 9.4 9.4z"/></svg>
+    </button>
+  </div>
+</header>
+
+<main id="main" class="section journal">
+<!-- The Dutch counterpart of /models/whisper/, with its own copy. Change both together. -->
+  <div class="wrap">
+    <article class="journal-grid" id="top">
+      <div>
+        <a class="back" href="/nl/modellen/">&larr; Modellen</a>
+        <p class="journal-meta"><span class="kind">Model</span></p>
+      </div>
+      <div>
+        <h1>Whisper</h1>
+        <p class="lead">Het open spraakmodel van OpenAI, in de app als Whisper Large V3 Turbo: waar het vandaan komt en hoe het op je Mac draait.</p>
+        <div class="prose">
+          <h2>Welke versie in de app zit</h2>
+          <p>Wavesweb Transcribe gebruikt <strong>Whisper Large V3 Turbo</strong>. Je bepaalt zelf of je het downloadt. Dat doe je eenmalig in Settings: ongeveer 1,6&nbsp;GB, van Hugging Face. De app controleert elk bestand voordat het model wordt geïnstalleerd. Daarna transcribeer je met Whisper ook zonder internet.</p>
+          <p>Het model draait op je Mac via <a href="https://github.com/argmaxinc/argmax-oss-swift" hreflang="en" target="_blank" rel="noopener noreferrer">WhisperKit (Engels)</a>, een opensourcepakket dat Whisper geschikt maakt voor de chips van Apple en het meeste werk door de Neural Engine laat doen. De eerste keer heeft je Mac een minuut of langer nodig om het model klaar te zetten. Daarna begint het een stuk sneller.</p>
+          <h2>Waar Whisper vandaan komt, en wat Turbo is</h2>
+          <p>OpenAI gaf Whisper in september 2022 vrij. Die eerste versie was getraind met 680.000 uur audio in veel verschillende talen, en iedereen kon het model downloaden en op een eigen computer gebruiken.</p>
+          <p>Eind september 2024 volgde <code>large-v3-turbo</code>, met ongeveer 809 miljoen parameters. Het deel dat luistert, de encoder, is hetzelfde als bij <code>large-v3</code>. Het deel dat schrijft, de decoder, ging van 32 naar 4 lagen. Volgens OpenAI werkt het daardoor sneller, met een minimaal verlies aan nauwkeurigheid ten opzichte van <code>large-v3</code>.</p>
+          <h2>Wat het model kan</h2>
+          <ul>
+            <li><strong>17 talen in de app:</strong> Arabisch, Chinees (Mandarijn), Duits, Engels, Frans, Grieks, Italiaans, Japans, Koreaans, Nederlands, Pools, Portugees, Russisch, Spaans, Turks, Vietnamees en Zweeds. Het model zelf kent er ongeveer honderd. Je kiest per bestand welke taal er gesproken wordt.</li>
+            <li><strong>Open code en open model:</strong> Allebei zijn ze beschikbaar onder de MIT-licentie. Er is in de loop der jaren veel openbaar onderzoek naar gedaan en veel software omheen gebouwd.</li>
+          </ul>
+          <h2>Je transcript controleren</h2>
+          <p>Elk spraakmodel kan fouten maken of woorden missen, welk model je ook kiest. Lees belangrijke passages daarom mee met de audio voordat je ze gebruikt. Spraakmodellen worden ook getest en vergeleken in onafhankelijke benchmarks, zoals het <a href="https://huggingface.co/spaces/hf-audio/open_asr_leaderboard" hreflang="en" target="_blank" rel="noopener noreferrer">Open ASR Leaderboard (Engels)</a>. Die cijfers kun je gerust naast je eigen opnames leggen.</p>
+          <h2>Goed om te weten</h2>
+          <ul>
+            <li><strong>Ruimte en geheugen:</strong> Je hebt schijfruimte nodig voor de download. Tijdens het transcriberen gebruikt Whisper merkbaar geheugen, bij lange opnames meer. Is het transcript klaar, dan geeft de app het grootste deel weer vrij.</li>
+            <li><strong>De hele opname:</strong> Wavesweb Transcribe geeft Whisper de volledige opname, met de pauzes erbij, en herschrijft het resultaat nooit.</li>
+          </ul>
+          <p><em>Bronnen (Engels): <a href="https://openai.com/index/whisper/" hreflang="en" target="_blank" rel="noopener noreferrer">de aankondiging van Whisper door OpenAI</a>, <a href="https://github.com/openai/whisper" hreflang="en" target="_blank" rel="noopener noreferrer">de broncode van Whisper</a> en <a href="https://github.com/openai/whisper/discussions/2363" hreflang="en" target="_blank" rel="noopener noreferrer">de toelichting van OpenAI op het Turbo-model</a>.</em></p>
+        </div>
+        <nav aria-label="Modellen">
+          <a class="back" href="/nl/modellen/">&larr; Alle modellen</a>
+          <a class="back" href="/nl/modellen/apple-speech/">Apple Speech</a>
+          <a class="back" href="/nl/modellen/cohere-transcribe-2/">Cohere Transcribe 2</a>
+        </nav>
+      </div>
+    </article>
+  </div>
+</main>
+
+<footer class="footer">
+  <div class="wrap footer-inner">
+    <p>
+      Wavesweb Transcribe is gemaakt door <a href="https://wavesweb.nl/">Wavesweb</a>.
+      Door Apple gecontroleerd op malware.
+    </p>
+    <nav aria-label="Voettekst">
+      <a href="/nl/toepassingen/">Toepassingen</a>
+      <a href="/nl/modellen/">Modellen</a>
+      <a href="/nl/journal/">Journal</a>
+      <a href="/nl/faq/">FAQ</a>
+      <a href="https://github.com/loneborz/wavesweb-transcribe" target="_blank" rel="noopener noreferrer">GitHub</a>
+      <a href="/privacy/" hreflang="en">Privacy (Engels)</a>
+      <a href="mailto:info@wavesweb.nl">Contact</a>
+    </nav>
+  </div>
+</footer>
+
+<script src="/site.js?v=2026-12-23-faqnav" defer></script>
+
+</body>
+</html>

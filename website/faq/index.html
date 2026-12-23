@@ -27,7 +27,7 @@
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preload" href="/fonts/cabinet-grotesk-800.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/styles.css?v=2026-12-23-faqnav">
+<link rel="stylesheet" href="/styles.css?v=2026-12-23-nlmodels">
 <script>
   // Light unless the visitor explicitly saved dark. The OS appearance is ignored.
   (function () {
@@ -87,7 +87,7 @@
      "name": "Can I read along while I speak?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "Yes, that’s Live. Choose a language, press Start, and your words appear as you say them. Stop saves them as a transcript, with the audio. Live listens to your microphone only and always uses Apple Speech, so it can miss words, especially in Dutch. You can run the recording again afterwards with another model: right-click it and choose Re-transcribe… If the text stops coming, the recording goes on and waits in the Queue, so you can transcribe it later."
+      "text": "Yes, that’s Live. Choose a language, press Start, and your words appear as you say them. Stop saves them as a transcript, with the audio. Live listens to your microphone only and always uses Apple Speech. You can run the recording again afterwards with another model: right-click it and choose Re-transcribe… If the text stops coming, the recording goes on and waits in the Queue, so you can transcribe it later."
      }
     },
     {
@@ -103,7 +103,7 @@
      "name": "How do the models differ?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "In languages, size and memory use. Apple Speech is the default, because it needs no model to download; in Dutch conversations it can miss words. Cohere Transcribe 2 knows 14 languages, not Russian, Swedish or Turkish. It comes in two sizes: the full 2B model is a 2.2 GB download and uses the most memory, 450M Nano is 0.9 GB and uses less. Whisper Large V3 Turbo knows all 17 languages and is a 1.6 GB download; the first time, your Mac needs a minute or more to prepare it. All of them run on your Mac, and you choose the language yourself, one per file. On Models you can compare them."
+      "text": "In languages, size and memory use. Apple Speech is the default, because it needs no model to download. Cohere Transcribe 2 knows 14 languages, not Russian, Swedish or Turkish. It comes in two sizes: the full 2B model is a 2.2 GB download and uses the most memory, 450M Nano is 0.9 GB and uses less. Whisper Large V3 Turbo knows all 17 languages and is a 1.6 GB download; the first time, your Mac needs a minute or more to prepare it. All of them run on your Mac, and you choose the language yourself, one per file. Every model can make mistakes or miss words, so read important passages along with the audio. Independent benchmarks, such as the Open ASR Leaderboard, test and compare speech models online, and you can consult them alongside your own recordings. On Models you can compare the models in the app."
      }
     },
     {
@@ -127,7 +127,7 @@
      "name": "What doesn’t it do?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "It doesn’t let you edit the transcript: the text is read-only in the app, and your own remarks go in the notes beside it. Speech recognition can miss or mishear words, so check important quotes against the audio. Whisper can drop punctuation for a stretch or write a stray word in a silence. Recording an app’s audio stops when you lock the screen or close the lid."
+      "text": "It doesn’t let you edit the transcript: the text is read-only in the app, and your own remarks go in the notes beside it. Speech recognition can miss or mishear words, whichever model you choose, so check important quotes against the audio. Recording an app’s audio stops when you lock the screen or close the lid."
      }
     },
     {
@@ -226,7 +226,7 @@
       </details>
       <details>
         <summary>Can I read along while I speak?</summary>
-        <p>Yes, that’s Live. Choose a language, press Start, and your words appear as you say them. Stop saves them as a transcript, with the audio. Live listens to your microphone only and always uses Apple Speech, so it can miss words, especially in Dutch. You can run the recording again afterwards with another model: right-click it and choose Re-transcribe… If the text stops coming, the recording goes on and waits in the Queue, so you can transcribe it later.</p>
+        <p>Yes, that’s Live. Choose a language, press Start, and your words appear as you say them. Stop saves them as a transcript, with the audio. Live listens to your microphone only and always uses Apple Speech. You can run the recording again afterwards with another model: right-click it and choose Re-transcribe… If the text stops coming, the recording goes on and waits in the Queue, so you can transcribe it later.</p>
       </details>
       <details>
         <summary>Do I have to name every recording?</summary>
@@ -242,7 +242,7 @@
     <div class="faq-list">
       <details>
         <summary>How do the models differ?</summary>
-        <p>In languages, size and memory use. Apple Speech is the default, because it needs no model to download; in Dutch conversations it can miss words. Cohere Transcribe 2 knows 14 languages, not Russian, Swedish or Turkish. It comes in two sizes: the full 2B model is a 2.2&nbsp;GB download and uses the most memory, 450M Nano is 0.9&nbsp;GB and uses less. Whisper Large V3 Turbo knows all 17 languages and is a 1.6&nbsp;GB download; the first time, your Mac needs a minute or more to prepare it. All of them run on your Mac, and you choose the language yourself, one per file. On <a href="/models/">Models</a> you can compare them.</p>
+        <p>In languages, size and memory use. Apple Speech is the default, because it needs no model to download. Cohere Transcribe 2 knows 14 languages, not Russian, Swedish or Turkish. It comes in two sizes: the full 2B model is a 2.2&nbsp;GB download and uses the most memory, 450M Nano is 0.9&nbsp;GB and uses less. Whisper Large V3 Turbo knows all 17 languages and is a 1.6&nbsp;GB download; the first time, your Mac needs a minute or more to prepare it. All of them run on your Mac, and you choose the language yourself, one per file. Every model can make mistakes or miss words, so read important passages along with the audio. Independent benchmarks, such as the <a href="https://huggingface.co/spaces/hf-audio/open_asr_leaderboard" target="_blank" rel="noopener noreferrer">Open ASR Leaderboard</a>, test and compare speech models online, and you can consult them alongside your own recordings. On <a href="/models/">Models</a> you can compare the models in the app.</p>
       </details>
       <details>
         <summary>What if a transcript isn’t good enough?</summary>
@@ -254,7 +254,7 @@
       </details>
       <details>
         <summary>What doesn’t it do?</summary>
-        <p>It doesn’t let you edit the transcript: the text is read-only in the app, and your own remarks go in the notes beside it. Speech recognition can miss or mishear words, so check important quotes against the audio. Whisper can drop punctuation for a stretch or write a stray word in a silence. Recording an app’s audio stops when you lock the screen or close the lid.</p>
+        <p>It doesn’t let you edit the transcript: the text is read-only in the app, and your own remarks go in the notes beside it. Speech recognition can miss or mishear words, whichever model you choose, so check important quotes against the audio. Recording an app’s audio stops when you lock the screen or close the lid.</p>
       </details>
     </div>
   </div>

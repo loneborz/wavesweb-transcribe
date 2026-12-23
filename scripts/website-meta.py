@@ -5,7 +5,7 @@
 
 Writes website/sitemap.xml, robots.txt, llms.txt and llms-full.txt, and the JSON-LD block in the
 English and the Dutch homepage (SoftwareApplication and FAQPage) and in /faq/ and /nl/faq/ (FAQPage
-only), each in its own language. The version and the download link come from the homepage, the
+only), each in its own language. The version comes from the homepage's download link, the
 questions from each page's FAQ, and titles and descriptions from each page, so none of them is kept
 twice. Stops when a page misses its title, description, h1 or right canonical, or when / and /nl/
 differ in version or download.
@@ -30,7 +30,7 @@ HOMES = {
 FAQS = {"faq/": "en", "nl/faq/": "nl"}  # the pages with every question, and their language
 
 SECTIONS = ["", "nl/", "nl/toepassingen/", "nl/modellen/", "nl/journal/", "nl/faq/", "use-cases/", "models/", "faq/", "journal/", "privacy/"]  # the order in the sitemap and in llms-full.txt
-MODELS = ["cohere-transcribe-2", "whisper", "apple-speech"]  # the order of the cards on /models/
+MODELS = ["cohere-transcribe-2", "whisper", "apple-speech"]  # the order of the cards on /models/ and /nl/modellen/
 
 
 def clean(text):
@@ -157,7 +157,7 @@ def read(path):
 def order(path):
     section = next(i for i in range(len(SECTIONS) - 1, -1, -1) if path.startswith(SECTIONS[i]))
     version = re.fullmatch(r"journal/(\d+)\.(\d+)\.(\d+)/", path)
-    rank = [-int(n) for n in version.groups()] if version else [MODELS.index(m) for m in MODELS if path == f"models/{m}/"]
+    rank = [-int(n) for n in version.groups()] if version else [MODELS.index(m) for m in MODELS if path in (f"models/{m}/", f"nl/modellen/{m}/")]
     # In a section: its overview, then its pages, then the releases, newest first.
     return section, path != SECTIONS[section], bool(version), rank, path
 
@@ -211,13 +211,11 @@ def main():
                     for f in SITE.rglob("index.html")), key=lambda p: order(p["path"]))
     homes = [p for p in pages if p["path"] in HOMES]
     home = homes[0]
-    version = one(r"<li>Version ([\d.]+)</li>", home["source"], "version", "")
-    for p in homes:
-        if one(r"<li>Versi(?:on|e) ([\d.]+)</li>", p["source"], "version", p["path"]) != version:
-            sys.exit(f"website/{p['path']}index.html: the version is not {version}, as on the homepage")
-        links = set(re.findall(r'href="([^"]+\.dmg)"', p["source"]))
-        if len(links) != 1 or f"v{version}/" not in (dmg := links.pop()):
-            sys.exit(f"website/{p['path']}index.html: the download links do not all point to {version}")
+    links = {link for p in homes for link in re.findall(r'href="([^"]+\.dmg)"', p["source"])}
+    if len(links) != 1 or not all(re.search(r'href="[^"]+\.dmg"', p["source"]) for p in homes):
+        sys.exit(f"website/: / and /nl/ do not all have the same download link: {sorted(links)}")
+    dmg = links.pop()
+    version = one(r"/releases/download/v([\d.]+)/", dmg, "version in the download link", "")
     if not (SITE / "journal" / version / "index.html").exists():
         sys.exit(f"website/journal/{version}/ does not exist")
 
