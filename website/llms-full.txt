@@ -26,7 +26,7 @@ Record: Pick any app on your Mac, add your own mic, and press Record. You see bo
 
 Review: Listen back, give it a name, pick the language. Nothing is transcribed until you say so.
 
-Read: Find the line that matters and hear it again, or copy the full transcript for your own AI tool.
+Read: Find the line that matters and hear it again, or copy the full transcript into your report.
 
 Note: Write down what you noticed, right beside what was said. Your notes stay in a file of their own.
 
@@ -92,7 +92,7 @@ Recordings, audio and video become text right on your Mac. Apple silicon does th
 
 #### One click to copy, paste anywhere
 
-The full transcript, with your bookmarks and notes, as plain text that works everywhere. Your AI tool, your notes, your editor. Wherever you were going with it.
+The full transcript, with your bookmarks and notes, as plain text that works everywhere. Your report, your notes, your editor. Wherever you were going with it.
 
 #### Your files, no account
 
@@ -102,49 +102,23 @@ Audio and text stay on your Mac, in ordinary folders you can open, back up and m
 
 Let me know! [info@wavesweb.nl](mailto:info@wavesweb.nl)
 
-### What goes over the network?
+#### Does anything ever leave my Mac?
 
-Two kinds of downloads, and never your files. A speech model comes from Hugging Face once, when you click Download in Settings: about 2.2 GB for the full Cohere Transcribe 2, 0.9 GB for Nano and 1.6 GB for Whisper. The language files for Apple’s speech recognition come through macOS. After that, transcribing works offline.
+Not through the app: it never uploads your recordings or your text. There is no account and no cloud server, and once a model is on your Mac, transcribing works offline. Only two kinds of downloads use the network: the optional speech models, from Hugging Face, and the language files that macOS fetches for Apple Speech. The [privacy policy](https://transcribe.wavesweb.nl/privacy/) lists every connection.
 
-### Cohere, Whisper or Apple Speech?
+#### Which apps work, and does a bot join my call?
 
-All three run on your Mac, and you switch in Settings. Apple Speech is the default because it works right away, with no model to download. For better text we recommend Cohere Transcribe 2, especially for long conversations and for Dutch, where Apple Speech can miss words in a conversation. You download it once in Settings: the full 2B model, or 450M Nano, the better choice with 16 GB of memory or less. It knows 14 languages, not Russian, Swedish or Turkish. Whisper Large V3 Turbo knows all 17; the first time, your Mac needs a minute or more to prepare it. With each of them you choose the language yourself, one per file.
+Any app that is open on your Mac, one at a time: Teams, Zoom, WhatsApp, your browser. Turn on your own microphone as well, and both go into one transcript. Your Mac does the recording, so no bot joins as an extra participant. Do tell people yourself that you’re recording.
 
-### What if a transcript isn’t good enough?
+#### How accurate is it, and which model should I pick?
 
-If it came from your own recording, run it again: right-click it, choose Re-transcribe… and pick another engine or language for that one run. The new text takes the place of the old, which goes to the Trash. Title, audio, notes and bookmarks stay. For a file you added, add it again.
+That depends on the recording. Every model can miss or mishear words, so check anything important against the audio. Apple Speech works right away. For long conversations and for Dutch we recommend Cohere Transcribe 2, in 2B or the lighter Nano. Whisper covers all 17 languages. You can always run your own recordings again with another model, and the audio, notes and bookmarks stay. On [Models](https://transcribe.wavesweb.nl/models/) you can compare them.
 
-### Can I read along while I speak?
+#### What’s the catch, and which Macs work?
 
-Yes, that’s Live. Choose a language, press Start, and your words appear as you say them. Stop saves them as a transcript. Live listens to your microphone only and always uses Apple Speech, so it can miss words, especially in Dutch. The recording is saved with its audio, so you can run it again afterwards with Cohere Transcribe 2, in the 14 languages it knows: right-click it and choose Re-transcribe… If the text stops coming, the recording goes on and waits in the Queue, so you can transcribe it later.
+There isn’t one. The app as it is today is free to use and open source. Should paid extras ever come along, they will always be a one-time purchase, never a subscription. Wavesweb builds and maintains the app independently. You need a Mac with Apple silicon and macOS 26 or later.
 
-### Do I have to name every recording?
-
-No. A new recording in Dutch or English that you didn’t name gets a short title, made from its transcript by Apple’s model on your Mac. That needs Apple Intelligence. Without it, or when there is too little to go on, the date and time stay. The words in the transcript never change, and one switch in Settings turns it off.
-
-### Which apps can I record?
-
-Any app that is open on your Mac, one at a time, with or without your microphone. Both go into one recording and one transcript. Do tell people that you’re recording them.
-
-### Which files, and which Macs?
-
-M4A, MP3, WAV, MP4 and MOV, as files on your Mac. It doesn’t take links. You need macOS 26 or later on Apple silicon.
-
-### How does it work with my own AI tool?
-
-Copy puts the whole transcript on your clipboard as Markdown, followed by your bookmarks and notes if you made any. Paste it into Claude, ChatGPT, Gemini or a model on your own Mac, or open the file itself. For Obsidian and similar tools, Settings can add a YAML block to new transcripts. The app itself never contacts an AI service. What you paste into a cloud tool does leave your Mac, so that choice stays with you.
-
-### What happens to the audio?
-
-A recording is saved as an M4A beside its transcript and stays there until you remove it. Files you add stay where they are and aren’t copied, so playing from a line works for recordings only.
-
-### What doesn’t it do?
-
-It doesn’t label who is speaking, and the transcript itself is read-only in the app. Speech recognition can miss or mishear words, so check anything important against the audio. Whisper can drop punctuation for a stretch or write a stray word in a silence. Recordings of several hours haven’t been proven yet, so test one first. Recording an app’s audio stops when you lock the screen or close the lid.
-
-### What’s the catch?
-
-There isn’t one. The app as it is today is free to use, and open source under the MIT License. Should paid extras ever come along, they will be a one-time purchase, never a subscription. Wavesweb builds and maintains the app independently. If something doesn’t work, email [info@wavesweb.nl](mailto:info@wavesweb.nl).
+[Read all frequently asked questions](https://transcribe.wavesweb.nl/faq/)
 
 ---
 
@@ -161,7 +135,7 @@ Opnemen: Kies een app op je Mac, zet je microfoon aan en druk op Record. Je ziet
 
 Nakijken: Luister terug, geef de opname een naam en kies de taal. Er wordt pas getranscribeerd als jij daarvoor kiest.
 
-Lezen: Zoek een belangrijke passage op en luister die terug, of kopieer het hele transcript voor in je eigen AI-tool.
+Lezen: Zoek een belangrijke passage op en luister die terug, of kopieer het hele transcript voor in je verslag.
 
 Noteren: Zet je eigen observaties naast wat er gezegd is. Je notities blijven los van het transcript, in een apart bestand.
 
@@ -228,7 +202,7 @@ Van opname, audio of video naar tekst, zonder omweg langs een server. De Apple-c
 
 #### Kopieer alles met één klik
 
-Het hele transcript staat op je klembord, met je bladwijzers en notities erbij. Het is platte tekst, dus je plakt het zo in je verslag, je notities of je eigen AI-tool.
+Het hele transcript staat op je klembord, met je bladwijzers en notities erbij. Het is platte tekst, dus je plakt het zo in je verslag, je dossier of je notitie-app.
 
 #### Je eigen bestanden, zonder account
 
@@ -238,57 +212,23 @@ Audio en tekst staan in gewone mappen op je Mac, die je zelf opent, verplaatst e
 
 Mail gerust: [info@wavesweb.nl](mailto:info@wavesweb.nl)
 
-### Wat gaat er over het internet?
+#### Blijft alles echt op mijn Mac?
 
-Alleen downloads, nooit je eigen bestanden. Een spraakmodel haal je eenmalig op bij Hugging Face, met de knop Download in Settings: ongeveer 2,2 GB voor de volledige Cohere Transcribe 2, 0,9 GB voor Nano en 1,6 GB voor Whisper. De taalbestanden voor Apple Speech regelt macOS. Daarna kun je ook offline transcriberen.
+Ja, de app uploadt je opnames en teksten nooit. Er is geen account en geen cloudserver, en zodra een model op je Mac staat, transcribeer je ook offline. Alleen twee soorten downloads gaan over het internet: de spraakmodellen van Hugging Face, als je die wilt gebruiken, en de taalbestanden die macOS ophaalt voor Apple Speech. In het [privacybeleid (Engels)](https://transcribe.wavesweb.nl/privacy/) staat elke verbinding op een rij.
 
-### Hoe zit het met de AVG en geheimhouding?
+#### Welke apps kan ik opnemen, en schuift er een bot aan?
 
-Juridisch advies geven we niet, maar dit is wat er met je gegevens gebeurt. Opnemen en transcriberen doe je op je eigen Mac. De app uploadt geen audio of tekst en je hebt geen account nodig, dus er komt geen transcriptiedienst aan te pas. Of je een gesprek mag opnemen en hoe lang je het bewaart, beoordeel je zelf. Let op: sla je alles op in een map die met een clouddienst synchroniseert, dan komen je bestanden daar ook terecht.
+Elke app die op je Mac openstaat, één tegelijk: Teams, Zoom, WhatsApp of je browser. Zet je eigen microfoon erbij aan en alles komt samen in één transcript. Je Mac neemt zelf op, dus er schuift geen bot aan als extra deelnemer. Vertel je gesprekspartners wel even dat je opneemt.
 
-### Cohere, Whisper of Apple Speech?
+#### Hoe goed zijn de transcripties, en welk model kies ik?
 
-Alle drie draaien op je Mac, en in Settings wissel je ertussen. Voor betere tekst raden we Cohere Transcribe 2 aan, zeker voor Nederlands en voor lange gesprekken. Je downloadt het eenmalig: het volledige 2B-model, of het kleinere 450M Nano als je Mac 16 GB geheugen of minder heeft. Cohere kent 14 talen; Russisch, Turks en Zweeds zitten er niet bij. Whisper Large V3 Turbo kent alle 17 talen. De eerste keer heeft je Mac een minuut of langer nodig om Whisper klaar te zetten. Apple Speech staat standaard aan, omdat je daarvoor geen model hoeft te downloaden. In Nederlandse gesprekken kan het wel woorden missen. Welk model je ook gebruikt, je kiest per bestand zelf één taal.
+Dat hangt af van je opname. Elk model kan woorden missen of verkeerd verstaan, dus luister belangrijke passages altijd na. Apple Speech werkt meteen. Voor lange gesprekken en voor Nederlands raden we Cohere Transcribe 2 aan, in 2B of het lichtere Nano. Whisper kent alle 17 talen. Je eigen opnames kun je altijd opnieuw laten transcriberen met een ander model. De audio, je notities en je bladwijzers blijven dan bewaard. Op [Modellen](https://transcribe.wavesweb.nl/nl/modellen/) zie je de verschillen.
 
-### Wat als het transcript tegenvalt?
+#### Wat is het addertje, en werkt het op mijn Mac?
 
-Een eigen opname kun je opnieuw laten transcriberen: klik er met de rechtermuisknop op, kies Re-transcribe… en probeer een ander model of een andere taal. De nieuwe tekst vervangt de oude, die naar de prullenmand gaat. Titel, audio, notities en bladwijzers blijven bewaard. Een bestand dat je zelf hebt toegevoegd, voeg je gewoon nog een keer toe.
+Er is geen addertje. De huidige versie is gratis en open source. Komen er ooit betaalde extra’s, dan is dat altijd een eenmalige aankoop en nooit een abonnement. Wavesweb ontwikkelt en onderhoudt de app onafhankelijk. Je hebt een Mac met Apple silicon nodig en macOS 26 of nieuwer.
 
-### Kan ik meelezen terwijl ik praat?
-
-Ja, met Live. Kies een taal, druk op Start en je ziet je woorden verschijnen terwijl je praat. Met Stop sla je ze op als transcript. Live luistert alleen naar je microfoon en werkt altijd met Apple Speech, waardoor het woorden kan missen, vooral in het Nederlands. Omdat ook de audio bewaard blijft, kun je de opname achteraf opnieuw laten transcriberen met Cohere Transcribe 2, in de 14 talen die dat model kent: klik er met de rechtermuisknop op en kies Re-transcribe… Valt de tekst onderweg stil, dan loopt de opname gewoon door. Je vindt die daarna in de wachtrij (Queue) en kunt hem later alsnog laten transcriberen.
-
-### Moet ik elke opname een naam geven?
-
-Nee. Geef je een nieuwe opname in het Nederlands of Engels geen naam, dan krijgt die vanzelf een korte titel op basis van het transcript. Dat doet het taalmodel van Apple, op je eigen Mac. Je hebt er Apple Intelligence voor nodig. Zonder Apple Intelligence, of als er te weinig gezegd is, blijven de datum en tijd staan. Het transcript zelf verandert niet, en in Settings kun je de automatische titels uitzetten.
-
-### Welke apps kan ik opnemen?
-
-Elke app die op je Mac openstaat, één tegelijk, met of zonder je microfoon. Alles komt samen in één opname en één transcript. Vertel je gesprekspartners wel dat je opneemt.
-
-### Welke bestanden en welke Macs?
-
-M4A, MP3, WAV, MP4 en MOV, vanaf je eigen Mac. Een link plakken kan niet. Je hebt een Mac met Apple silicon nodig en macOS 26 of nieuwer.
-
-### Is de app in het Nederlands?
-
-Nee, de app zelf is Engelstalig. Nederlandse gesprekken transcriberen kan wel, met alle drie de spraakmodellen. Op deze site zijn nog drie onderdelen alleen in het Engels: de Journal, de uitgebreide pagina per spraakmodel en het privacybeleid.
-
-### Kan ik het transcript in mijn eigen AI-tool gebruiken?
-
-Ja. Met Copy staat het hele transcript op je klembord, met je bladwijzers en notities eronder als je die hebt. Het is Markdown: gewone tekst met eenvoudige opmaak. Plak het in Claude, ChatGPT, Gemini of een model op je eigen Mac, of open het bestand zelf. Werk je met Obsidian of iets vergelijkbaars, dan kun je in Settings aanzetten dat nieuwe transcripten een YAML-blok krijgen. De app zelf maakt nooit verbinding met een AI-dienst. Plak je tekst in een clouddienst, dan verlaat die wel je Mac. Die keuze maak je zelf.
-
-### Wat gebeurt er met de audio?
-
-Een opname staat als M4A naast het transcript, totdat je hem zelf verwijdert. Bestanden die je toevoegt, blijven op hun eigen plek en worden niet gekopieerd. Daarom kun je alleen bij opnames vanaf een regel terugluisteren.
-
-### Wat doet de app niet?
-
-De app geeft niet aan wie er aan het woord is, en je kunt het transcript in de app zelf niet bewerken. Spraakherkenning kan woorden missen of verkeerd verstaan, dus luister belangrijke passages altijd na. Whisper laat soms een tijdje de leestekens weg of zet een los woord neer waar het stil was. Opnames van meerdere uren hebben we nog niet genoeg getest, dus probeer dat eerst uit. Neem je het geluid van een app op, dan stopt de opname als je het scherm vergrendelt of je MacBook dichtklapt.
-
-### Wat kost het?
-
-De huidige versie is gratis en open source (MIT-licentie). Komen er ooit betaalde extra’s, dan betaal je daar eenmalig voor en nooit via een abonnement. Wavesweb ontwikkelt en onderhoudt de app zelfstandig. Loop je ergens tegenaan? Mail naar [info@wavesweb.nl](mailto:info@wavesweb.nl).
+[Bekijk alle veelgestelde vragen](https://transcribe.wavesweb.nl/nl/faq/)
 
 ---
 
@@ -386,6 +326,71 @@ De GPU en de Neural Engine doen het rekenwerk zuinig. Een overleg van een uur tr
 Spraakmodellen voor je eigen Mac ontwikkelen zich snel. Apple Speech wordt door Apple zelf bijgewerkt, via macOS en in Apples eigen tempo. Bij open modellen als Whisper en Cohere Transcribe 2, en de alternatieven die er steeds bij komen, gaat het anders. De makers brengen een nieuwe versie uit, en jij krijgt die zodra wij hem in de app zetten.
 
 We volgen dit op de voet en testen modellen met echte opnames. Een nieuw model komt in de app als het daar merkbaar beter uit komt. We beloven geen vast schema en nemen niet elke versie over. Zo blijft de keuze klein en heeft elk model een reden om erin te zitten.
+
+---
+
+Source: https://transcribe.wavesweb.nl/nl/faq/
+Language: Dutch, the counterpart of the English page
+
+## Veelgestelde vragen.
+
+Wat er met je gesprekken gebeurt, hoe de app werkt en waar de grenzen liggen.
+
+### Privacy en bestanden
+
+#### Wat gaat er over het internet?
+
+Alleen downloads, nooit je opnames of teksten. Een spraakmodel haal je eenmalig op bij Hugging Face, met de knop Download in Settings: ongeveer 2,2 GB voor de volledige Cohere Transcribe 2, 0,9 GB voor Nano en 1,6 GB voor Whisper. De taalbestanden voor Apple Speech regelt macOS. Daarna kun je ook offline transcriberen. Er is geen account en geen cloudserver. In het [privacybeleid (Engels)](https://transcribe.wavesweb.nl/privacy/) staat elke verbinding op een rij, en ook hoe je dat zelf controleert.
+
+#### Waar staan mijn bestanden, en kan ik er verder mee in Word of Obsidian?
+
+In gewone mappen op je Mac, op een plek die je zelf kiest. Elk transcript is een leesbaar Markdown-bestand: platte tekst met eenvoudige opmaak, die je in elke teksteditor opent. Voor Word klik je op Copy. Dan staat het hele transcript op je klembord, met je bladwijzers en notities eronder als je die hebt. Voor Obsidian kun je in Settings aanzetten dat nieuwe transcripten bovenaan een YAML-blok krijgen. Kies je een map die synchroniseert met iCloud Drive, Dropbox of iets vergelijkbaars, dan komen je bestanden daar ook terecht.
+
+#### Wat gebeurt er met mijn opnames, en met bestanden die ik toevoeg?
+
+Een opname staat als M4A naast het transcript, totdat je hem zelf verwijdert. Bestanden die je toevoegt, blijven op hun eigen plek en worden niet gekopieerd. Daarom kun je alleen bij je eigen opnames vanaf een regel terugluisteren. Hoe lang je een gesprek bewaart, bepaal je zelf. Wavesweb heeft geen kopie en kan een verwijderde opname dus ook niet terughalen.
+
+### Opnemen en werken met de app
+
+#### Welke apps kan ik opnemen, en schuift er een bot aan?
+
+Elke app die op je Mac openstaat, één tegelijk, met of zonder je microfoon. Denk aan een overleg in Teams of Zoom, een spraakbericht in WhatsApp of een lezing in je browser. Alles komt samen in één opname en één transcript. Je Mac neemt zelf op, dus er schuift geen bot aan als extra deelnemer. Vertel je gesprekspartners wel zelf dat je opneemt, en vraag om toestemming als dat wettelijk nodig is.
+
+#### Kan ik meelezen terwijl ik praat?
+
+Ja, met Live. Kies een taal, druk op Start en je ziet je woorden verschijnen terwijl je praat. Met Stop sla je ze op als transcript, samen met de audio. Live luistert alleen naar je microfoon en werkt altijd met Apple Speech, waardoor het woorden kan missen, vooral in het Nederlands. Wil je een betere tekst, laat de opname dan achteraf opnieuw transcriberen met Cohere Transcribe 2, in de 14 talen die dat model kent: klik er met de rechtermuisknop op en kies Re-transcribe… Valt de tekst onderweg stil, dan loopt de opname gewoon door. Je vindt die daarna in de wachtrij (Queue) en kunt hem later alsnog laten transcriberen.
+
+#### Moet ik elke opname een naam geven?
+
+Nee. Geef je een nieuwe opname in het Nederlands of Engels geen naam, dan krijgt die vanzelf een korte titel op basis van het transcript. Dat doet het taalmodel van Apple, op je eigen Mac. Je hebt er Apple Intelligence voor nodig. Zonder Apple Intelligence, of als er te weinig gezegd is, blijven de datum en tijd staan. Het transcript zelf verandert niet, en in Settings kun je de automatische titels uitzetten.
+
+### Modellen, kwaliteit en grenzen
+
+#### Welk model kies ik?
+
+Apple Speech staat standaard aan, omdat je daarvoor geen model hoeft te downloaden. In Nederlandse gesprekken kan het wel woorden missen. Voor betere tekst raden we Cohere Transcribe 2 aan, zeker voor Nederlands en voor lange gesprekken. Kies het volledige 2B-model, of 450M Nano als je Mac 16 GB geheugen of minder heeft. Cohere kent 14 talen; Russisch, Turks en Zweeds zitten er niet bij. Whisper Large V3 Turbo kent alle 17 talen. De eerste keer heeft je Mac een minuut of langer nodig om Whisper klaar te zetten. Alle modellen draaien op je Mac, en je kiest per bestand zelf één taal. Op [Modellen](https://transcribe.wavesweb.nl/nl/modellen/) zie je de verschillen.
+
+#### Wat als het transcript tegenvalt?
+
+Een eigen opname kun je opnieuw laten transcriberen: klik er met de rechtermuisknop op, kies Re-transcribe… en probeer een ander model of een andere taal. De nieuwe tekst vervangt de oude, die naar de prullenmand gaat. Titel, audio, notities en bladwijzers blijven bewaard. Een bestand dat je zelf hebt toegevoegd, voeg je gewoon nog een keer toe.
+
+#### Welke bestanden en welke Macs?
+
+M4A, MP3, WAV, MP4 en MOV, vanaf je eigen Mac. Een link plakken kan niet. Je hebt een Mac met Apple silicon nodig en macOS 26 of nieuwer. De app zelf is Engelstalig, maar Nederlandse gesprekken transcriberen kan met alle modellen.
+
+#### Wat doet de app niet?
+
+De app geeft niet aan wie er aan het woord is, en je kunt het transcript in de app zelf niet bewerken. Eigen opmerkingen zet je in de notities ernaast. Spraakherkenning kan woorden missen of verkeerd verstaan, dus luister belangrijke citaten altijd na. Whisper laat soms een tijdje de leestekens weg of zet een los woord neer waar het stil was. Opnames van meerdere uren hebben we nog niet genoeg getest, dus probeer dat eerst uit. Neem je het geluid van een app op, dan stopt de opname als je het scherm vergrendelt of je MacBook dichtklapt.
+
+### Prijs en ondersteuning
+
+#### Wat is het addertje?
+
+Er is geen addertje. De huidige versie is gratis en open source (MIT-licentie). Komen er ooit betaalde extra’s, dan is dat altijd een eenmalige aankoop en nooit een abonnement. Wavesweb ontwikkelt en onderhoudt de app onafhankelijk.
+
+#### Waar kan ik terecht met een vraag?
+
+Mail naar [info@wavesweb.nl](mailto:info@wavesweb.nl), ook met een idee of een vraag die hier niet bij staat. Werkt er iets niet? Schrijf dan wat je deed, wat er gebeurde en welke versie van de app en van macOS je gebruikt. Stuur geen vertrouwelijke opnames of transcripten mee. Een beschrijving is genoeg.
 
 ---
 
@@ -590,6 +595,70 @@ That new model does not cover every language yet. On macOS 27.2 it handles nine 
 - **macOS 26 or newer:** `SpeechAnalyzer` does not exist on older versions. Wavesweb Transcribe itself needs macOS 26 too.
 
 Sources: [Apple's introduction to SpeechAnalyzer](https://developer.apple.com/videos/play/wwdc2025/277/) and [Apple's developer documentation](https://developer.apple.com/documentation/speech/speechanalyzer).
+
+---
+
+Source: https://transcribe.wavesweb.nl/faq/
+
+## Frequently asked questions.
+
+What happens to your conversations, how the app works, and where its limits are.
+
+### Privacy & files
+
+#### What goes over the network?
+
+Two kinds of downloads, and never your recordings or your text. A speech model comes from Hugging Face once, when you click Download in Settings: about 2.2 GB for the full Cohere Transcribe 2, 0.9 GB for Nano and 1.6 GB for Whisper. The language files for Apple Speech come through macOS. After that, transcribing works offline. There is no account and no cloud server. The [privacy policy](https://transcribe.wavesweb.nl/privacy/) lists every connection, and shows how you can check it yourself.
+
+#### Where are my files, and can I use them in Word or Obsidian?
+
+In ordinary folders on your Mac, in a place you choose. Every transcript is a readable Markdown file: plain text with simple formatting, which opens in any text editor. For Word, one click on Copy puts the whole transcript on your clipboard, followed by your bookmarks and notes if you made any. For Obsidian, Settings can add a YAML block to the top of new transcripts. If you choose a folder that syncs with iCloud Drive, Dropbox or a similar service, your files go there too.
+
+#### What happens to my recordings, and to files I add?
+
+A recording is saved as an M4A beside its transcript and stays there until you remove it. Files you add stay where they are and aren’t copied, so playing from a line works for your own recordings only. How long you keep a conversation is up to you. Wavesweb has no copy, so what you delete can’t be restored by us.
+
+### Recording & workflow
+
+#### Which apps can I record, and does a bot join my call?
+
+Any app that is open on your Mac, one at a time, with or without your microphone. That can be a call in Teams or Zoom, a voice message in WhatsApp or a talk in your browser. Both sources go into one recording and one transcript. Your Mac does the recording, so no bot joins as an extra participant. Do tell people yourself that you’re recording, and ask for their consent where the law requires it.
+
+#### Can I read along while I speak?
+
+Yes, that’s Live. Choose a language, press Start, and your words appear as you say them. Stop saves them as a transcript, with the audio. Live listens to your microphone only and always uses Apple Speech, so it can miss words, especially in Dutch. For better text, run the recording again afterwards with Cohere Transcribe 2, in the 14 languages it knows: right-click it and choose Re-transcribe… If the text stops coming, the recording goes on and waits in the Queue, so you can transcribe it later.
+
+#### Do I have to name every recording?
+
+No. A new recording in Dutch or English that you didn’t name gets a short title, made from its transcript by Apple’s model on your Mac. That needs Apple Intelligence. Without it, or when there is too little to go on, the date and time stay. The words in the transcript never change, and one switch in Settings turns it off.
+
+### Models, quality & limits
+
+#### Which model should I pick?
+
+Apple Speech is the default, because it works right away with no model to download. For better text we recommend Cohere Transcribe 2, especially for long conversations and for Dutch, where Apple Speech can miss words. Choose the full 2B model, or 450M Nano if your Mac has 16 GB of memory or less. Cohere knows 14 languages, not Russian, Swedish or Turkish. Whisper Large V3 Turbo knows all 17; the first time, your Mac needs a minute or more to prepare it. All of them run on your Mac, and you choose the language yourself, one per file. On [Models](https://transcribe.wavesweb.nl/models/) you can compare them.
+
+#### What if a transcript isn’t good enough?
+
+If it came from your own recording, run it again: right-click it, choose Re-transcribe… and pick another model or language for that one run. The new text takes the place of the old, which goes to the Trash. Title, audio, notes and bookmarks stay. For a file you added, add it again.
+
+#### Which files, and which Macs?
+
+M4A, MP3, WAV, MP4 and MOV, as files on your Mac. It doesn’t take links. You need a Mac with Apple silicon and macOS 26 or later.
+
+#### What doesn’t it do?
+
+It doesn’t label who is speaking, and the transcript itself is read-only in the app. Your own remarks go in the notes beside it. Speech recognition can miss or mishear words, so check important quotes against the audio. Whisper can drop punctuation for a stretch or write a stray word in a silence. Recordings of several hours haven’t been proven yet, so test one first. Recording an app’s audio stops when you lock the screen or close the lid.
+
+### Pricing & support
+
+#### What’s the catch?
+
+There isn’t one. The app as it is today is free to use, and open source under the MIT License. Should paid extras ever come along, they will always be a one-time purchase, never a subscription. Wavesweb builds and maintains the app independently.
+
+#### Where can I get help?
+
+Email [info@wavesweb.nl](mailto:info@wavesweb.nl), also with an idea or a question that isn’t here. If something doesn’t work, tell us what you did, what happened, and which versions of the app and macOS you use. Please don’t send confidential recordings or transcripts. A description is enough.
 
 ---
 

@@ -789,6 +789,17 @@ kbd {
   .faq-grid { grid-template-columns: minmax(0, 0.72fr) minmax(0, 1.28fr); gap: clamp(3rem, 5vw, 5rem); }
 }
 
+/* The way to the full FAQ, under the homepage's four. */
+.faq-all { margin-top: 0.75rem; }
+
+/* /faq/ and /nl/faq/: the same list in four groups, each with its title on the left. */
+.cases.faq-intro { padding-bottom: 0; }
+.faq-group { padding-bottom: 0; }
+.faq-group h2 { font-size: clamp(1.65rem, 2.35vw, 2.15rem); line-height: 1.05; }
+@media (min-width: 768px) { .faq-intro + .faq-group { padding-top: clamp(2.5rem, 5vw, 4rem); } }
+@media (min-width: 960px) { .faq-group h2 { padding-top: 0.75rem; } }
+.faq-group + .close { padding-top: clamp(4.5rem, 8vw, 6rem); }
+
 /* Closing: one line, one action, on the wine. */
 
 .close { padding-bottom: clamp(2rem, 4vw, 3rem); }

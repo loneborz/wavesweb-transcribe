@@ -4,10 +4,11 @@
   scripts/website-meta.py      run it after every change to a page in website/, and at a release
 
 Writes website/sitemap.xml, robots.txt, llms.txt and llms-full.txt, and the JSON-LD block in the
-English and the Dutch homepage (SoftwareApplication and FAQPage, each in its own language). The
-version and the download link come from the homepage, the questions from each page's FAQ, and
-titles and descriptions from each page, so none of them is kept twice. Stops when a page misses
-its title, description, h1 or right canonical, or when / and /nl/ differ in version or download.
+English and the Dutch homepage (SoftwareApplication and FAQPage) and in /faq/ and /nl/faq/ (FAQPage
+only), each in its own language. The version and the download link come from the homepage, the
+questions from each page's FAQ, and titles and descriptions from each page, so none of them is kept
+twice. Stops when a page misses its title, description, h1 or right canonical, or when / and /nl/
+differ in version or download.
 """
 import html, json, re, sys
 from html.parser import HTMLParser
@@ -26,7 +27,9 @@ HOMES = {
     "nl/": {"lang": "nl", "description": ONE_LINER_NL, "system": "macOS 26 of nieuwer"},
 }
 
-SECTIONS = ["", "nl/", "nl/toepassingen/", "nl/modellen/", "use-cases/", "models/", "journal/", "privacy/"]  # the order in the sitemap and in llms-full.txt
+FAQS = {"faq/": "en", "nl/faq/": "nl"}  # the pages with every question, and their language
+
+SECTIONS = ["", "nl/", "nl/toepassingen/", "nl/modellen/", "nl/faq/", "use-cases/", "models/", "faq/", "journal/", "privacy/"]  # the order in the sitemap and in llms-full.txt
 MODELS = ["cohere-transcribe-2", "whisper", "apple-speech"]  # the order of the cards on /models/
 
 
@@ -47,7 +50,7 @@ class Markdown(HTMLParser):
     SKIP_TAGS = {"svg", "script", "style", "figure", "fieldset", "nav", "audio"}
     SKIP_CLASSES = {"pane", "actions", "back", "close", "kind"}
     VOID = {"img", "br", "input", "hr", "meta", "link"}
-    HEADINGS = {"h1": "## ", "h2": "### ", "summary": "### ", "h3": "#### "}
+    HEADINGS = {"h1": "## ", "h2": "### ", "summary": "#### ", "h3": "#### "}
     BLOCKS = {"p", "div", "li", "ul", "ol", "dl", "section", "article", "button", "details", "pre", *HEADINGS}
 
     def __init__(self, url):
@@ -159,12 +162,24 @@ def order(path):
     return section, path != SECTIONS[section], bool(version), rank, path
 
 
-def json_ld(home, version, dmg):
+def faq_ld(page, lang):
+    questions = re.findall(r"<details>\s*<summary>(.*?)</summary>\s*<p>(.*?)</p>\s*</details>", page["source"], re.S)
+    if not questions or len(questions) != page["source"].count("<details"):
+        sys.exit(f"website/{page['path']}index.html: a question in the FAQ has another form than <summary> and one <p>")
+    return {
+        "@type": "FAQPage",
+        "@id": page["url"] + "#questions",
+        "inLanguage": lang,
+        "mainEntity": [
+            {"@type": "Question", "name": clean(q), "acceptedAnswer": {"@type": "Answer", "text": clean(re.sub(r"<[^>]+>", "", a))}}
+            for q, a in questions
+        ],
+    }
+
+
+def app_ld(home, version, dmg):
     words = HOMES[home["path"]]
-    questions = re.findall(r"<details>\s*<summary>(.*?)</summary>\s*<p>(.*?)</p>\s*</details>", home["source"], re.S)
-    if len(questions) != home["source"].count("<details"):
-        sys.exit(f"website/{home['path']}index.html: a question in the FAQ has another form than <summary> and one <p>")
-    app = {
+    return {
         "@type": "SoftwareApplication",
         "@id": home["url"] + "#app",
         "name": NAME,
@@ -183,17 +198,13 @@ def json_ld(home, version, dmg):
         "publisher": {"@type": "Organization", "name": "Wavesweb", "url": "https://wavesweb.nl/"},
         "sameAs": REPO,
     }
-    faq = {
-        "@type": "FAQPage",
-        "@id": home["url"] + "#questions",
-        "inLanguage": words["lang"],
-        "mainEntity": [
-            {"@type": "Question", "name": clean(q), "acceptedAnswer": {"@type": "Answer", "text": clean(re.sub(r"<[^>]+>", "", a))}}
-            for q, a in questions
-        ],
-    }
-    data = json.dumps({"@context": "https://schema.org", "@graph": [app, faq]}, ensure_ascii=False, indent=1)
-    return '<script type="application/ld+json">\n' + data.replace("</", "<\\/") + "\n</script>"
+
+
+def write_ld(page, graph):
+    data = json.dumps({"@context": "https://schema.org", "@graph": graph}, ensure_ascii=False, indent=1)
+    block = '<script type="application/ld+json">\n' + data.replace("</", "<\\/") + "\n</script>"
+    source = re.sub(r'<script type="application/ld\+json">.*?</script>\n', "", page["source"], flags=re.S)
+    (SITE / page["path"] / "index.html").write_text(source.replace("</head>", block + "\n</head>", 1))
 
 
 def main():
@@ -212,9 +223,10 @@ def main():
         sys.exit(f"website/journal/{version}/ does not exist")
 
     for p in homes:
-        block = json_ld(p, version, dmg)
-        source = re.sub(r'<script type="application/ld\+json">.*?</script>\n', "", p["source"], flags=re.S)
-        (SITE / p["path"] / "index.html").write_text(source.replace("</head>", block + "\n</head>", 1))
+        write_ld(p, [app_ld(p, version, dmg), faq_ld(p, HOMES[p["path"]]["lang"])])
+    for p in pages:
+        if p["path"] in FAQS:
+            write_ld(p, [faq_ld(p, FAQS[p["path"]])])
 
     urls = "\n".join(f"  <url><loc>{p['url']}</loc></url>" for p in pages)
     (SITE / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n'

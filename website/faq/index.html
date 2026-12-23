@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FAQ: local transcription for Mac - Wavesweb Transcribe</title>
+<meta name="description" content="Questions about local transcription for Mac: what stays on your Mac, which apps you can record, which speech model to pick, and what the app doesn’t do.">
+<meta name="theme-color" content="#f3f0ea">
+<link rel="canonical" href="https://transcribe.wavesweb.nl/faq/">
+<link rel="alternate" hreflang="en" href="https://transcribe.wavesweb.nl/faq/">
+<link rel="alternate" hreflang="nl" href="https://transcribe.wavesweb.nl/nl/faq/">
+<link rel="alternate" hreflang="x-default" href="https://transcribe.wavesweb.nl/faq/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Wavesweb Transcribe">
+<meta property="og:locale" content="en_US">
+<meta property="og:url" content="https://transcribe.wavesweb.nl/faq/">
+<meta property="og:title" content="FAQ: local transcription for Mac - Wavesweb Transcribe">
+<meta property="og:description" content="Questions about local transcription for Mac: what stays on your Mac, which apps you can record, which speech model to pick, and what the app doesn’t do.">
+<meta property="og:image" content="https://transcribe.wavesweb.nl/share.png?v=2026-12-19">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="2400">
+<meta property="og:image:height" content="1260">
+<meta property="og:image:alt" content="Wavesweb Transcribe: Everything that was said. Turned into text. Locally on your Mac. The app shows folders, a transcript with timestamps and notes.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="/fonts/cabinet-grotesk-800.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/styles.css?v=2026-12-23-faq">
+<script>
+  // Light unless the visitor explicitly saved dark. The OS appearance is ignored.
+  (function () {
+    var root = document.documentElement;
+    root.classList.add("js");
+    try {
+      if (localStorage.getItem("lt-theme") === "dark") {
+        root.setAttribute("data-theme", "dark");
+        document.querySelector('meta[name="theme-color"]').content = "#171214";
+      }
+    } catch (e) {}
+  })();
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "FAQPage",
+   "@id": "https://transcribe.wavesweb.nl/faq/#questions",
+   "inLanguage": "en",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "What goes over the network?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Two kinds of downloads, and never your recordings or your text. A speech model comes from Hugging Face once, when you click Download in Settings: about 2.2 GB for the full Cohere Transcribe 2, 0.9 GB for Nano and 1.6 GB for Whisper. The language files for Apple Speech come through macOS. After that, transcribing works offline. There is no account and no cloud server. The privacy policy lists every connection, and shows how you can check it yourself."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Where are my files, and can I use them in Word or Obsidian?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "In ordinary folders on your Mac, in a place you choose. Every transcript is a readable Markdown file: plain text with simple formatting, which opens in any text editor. For Word, one click on Copy puts the whole transcript on your clipboard, followed by your bookmarks and notes if you made any. For Obsidian, Settings can add a YAML block to the top of new transcripts. If you choose a folder that syncs with iCloud Drive, Dropbox or a similar service, your files go there too."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "What happens to my recordings, and to files I add?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "A recording is saved as an M4A beside its transcript and stays there until you remove it. Files you add stay where they are and aren’t copied, so playing from a line works for your own recordings only. How long you keep a conversation is up to you. Wavesweb has no copy, so what you delete can’t be restored by us."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Which apps can I record, and does a bot join my call?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Any app that is open on your Mac, one at a time, with or without your microphone. That can be a call in Teams or Zoom, a voice message in WhatsApp or a talk in your browser. Both sources go into one recording and one transcript. Your Mac does the recording, so no bot joins as an extra participant. Do tell people yourself that you’re recording, and ask for their consent where the law requires it."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Can I read along while I speak?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes, that’s Live. Choose a language, press Start, and your words appear as you say them. Stop saves them as a transcript, with the audio. Live listens to your microphone only and always uses Apple Speech, so it can miss words, especially in Dutch. For better text, run the recording again afterwards with Cohere Transcribe 2, in the 14 languages it knows: right-click it and choose Re-transcribe… If the text stops coming, the recording goes on and waits in the Queue, so you can transcribe it later."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Do I have to name every recording?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "No. A new recording in Dutch or English that you didn’t name gets a short title, made from its transcript by Apple’s model on your Mac. That needs Apple Intelligence. Without it, or when there is too little to go on, the date and time stay. The words in the transcript never change, and one switch in Settings turns it off."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Which model should I pick?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Apple Speech is the default, because it works right away with no model to download. For better text we recommend Cohere Transcribe 2, especially for long conversations and for Dutch, where Apple Speech can miss words. Choose the full 2B model, or 450M Nano if your Mac has 16 GB of memory or less. Cohere knows 14 languages, not Russian, Swedish or Turkish. Whisper Large V3 Turbo knows all 17; the first time, your Mac needs a minute or more to prepare it. All of them run on your Mac, and you choose the language yourself, one per file. On Models you can compare them."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "What if a transcript isn’t good enough?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "If it came from your own recording, run it again: right-click it, choose Re-transcribe… and pick another model or language for that one run. The new text takes the place of the old, which goes to the Trash. Title, audio, notes and bookmarks stay. For a file you added, add it again."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Which files, and which Macs?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "M4A, MP3, WAV, MP4 and MOV, as files on your Mac. It doesn’t take links. You need a Mac with Apple silicon and macOS 26 or later."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "What doesn’t it do?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "It doesn’t label who is speaking, and the transcript itself is read-only in the app. Your own remarks go in the notes beside it. Speech recognition can miss or mishear words, so check important quotes against the audio. Whisper can drop punctuation for a stretch or write a stray word in a silence. Recordings of several hours haven’t been proven yet, so test one first. Recording an app’s audio stops when you lock the screen or close the lid."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "What’s the catch?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "There isn’t one. The app as it is today is free to use, and open source under the MIT License. Should paid extras ever come along, they will always be a one-time purchase, never a subscription. Wavesweb builds and maintains the app independently."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Where can I get help?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Email info@wavesweb.nl, also with an idea or a question that isn’t here. If something doesn’t work, tell us what you did, what happened, and which versions of the app and macOS you use. Please don’t send confidential recordings or transcripts. A description is enough."
+     }
+    }
+   ]
+  }
+ ]
+}
+</script>
+</head>
+<body>
+
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="nav">
+  <div class="nav-inner">
+    <a class="brand" href="/" aria-label="Wavesweb Transcribe home">
+      <svg class="mark" viewBox="0 0 66 52" width="24" height="19" aria-hidden="true" focusable="false">
+        <rect x="0" y="19" width="6" height="14" rx="3"/>
+        <rect x="10" y="13" width="6" height="26" rx="3"/>
+        <rect x="20" y="7" width="6" height="38" rx="3"/>
+        <rect x="30" y="0" width="6" height="52" rx="3"/>
+        <rect x="40" y="7" width="6" height="38" rx="3"/>
+        <rect x="50" y="13" width="6" height="26" rx="3"/>
+        <rect x="60" y="19" width="6" height="14" rx="3"/>
+      </svg>
+      <span>Wavesweb Transcribe</span>
+    </a>
+    <button class="nav-toggle" type="button" data-nav-toggle aria-expanded="false" aria-controls="nav-menu" aria-label="Open menu">
+      <svg class="icon-menu" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 8h12M6 12h12M6 16h12"/></svg>
+      <svg class="icon-close" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 7l10 10M17 7 7 17"/></svg>
+    </button>
+    <div class="nav-menu" id="nav-menu"><div class="nav-menu-body">
+        <nav class="nav-links" aria-label="Site">
+          <a class="nav-wide" href="/use-cases/">Use cases</a>
+          <a class="nav-wide" href="/models/">Models</a>
+          <a class="nav-wide" href="/journal/">Journal</a>
+          <a class="nav-wide" href="https://github.com/loneborz/wavesweb-transcribe" target="_blank" rel="noopener noreferrer">GitHub</a>
+          <a class="nav-dl wave-link" href="https://github.com/loneborz/wavesweb-transcribe/releases/download/v0.12.0/WaveswebTranscribe-0.12.0.dmg">Download</a>
+        </nav>
+        <nav class="lang" aria-label="Language">
+          <a href="/faq/" hreflang="en" lang="en" aria-label="EN, English" aria-current="page">EN</a><span aria-hidden="true">/</span><a href="/nl/faq/" hreflang="nl" lang="nl" aria-label="NL, Nederlands">NL</a>
+        </nav>
+    </div></div>
+    <button class="theme-toggle" type="button" data-theme-toggle aria-pressed="false" aria-label="Dark theme">
+      <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 3.2v1.9M12 18.9v1.9M3.2 12h1.9M18.9 12h1.9M5.8 5.8l1.3 1.3M16.9 16.9l1.3 1.3M5.8 18.2l1.3-1.3M16.9 7.1l1.3-1.3"/></svg>
+      <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M18.6 14.8A7.4 7.4 0 1 1 9.2 5.4a6 6 0 0 0 9.4 9.4z"/></svg>
+    </button>
+  </div>
+</header>
+
+<main id="main">
+
+<!-- Every question in four groups, on the homepage's list. The four on the homepage are
+     the short version. The Dutch counterpart is /nl/faq/: change both together. -->
+<section class="cases faq-intro" id="top" aria-labelledby="faq-title">
+  <div class="wrap">
+    <h1 id="faq-title">Frequently asked questions.</h1>
+    <p class="lead">What happens to your conversations, how the app works, and where its limits are.</p>
+  </div>
+</section>
+
+<section class="faq faq-group" id="privacy" aria-labelledby="privacy-title">
+  <div class="wrap faq-grid">
+    <h2 id="privacy-title">Privacy &amp; files</h2>
+    <div class="faq-list">
+      <details>
+        <summary>What goes over the network?</summary>
+        <p>Two kinds of downloads, and never your recordings or your text. A speech model comes from Hugging Face once, when you click Download in Settings: about 2.2&nbsp;GB for the full Cohere Transcribe 2, 0.9&nbsp;GB for Nano and 1.6&nbsp;GB for Whisper. The language files for Apple Speech come through macOS. After that, transcribing works offline. There is no account and no cloud server. The <a href="/privacy/">privacy policy</a> lists every connection, and shows how you can check it yourself.</p>
+      </details>
+      <details>
+        <summary>Where are my files, and can I use them in Word or Obsidian?</summary>
+        <p>In ordinary folders on your Mac, in a place you choose. Every transcript is a readable Markdown file: plain text with simple formatting, which opens in any text editor. For Word, one click on Copy puts the whole transcript on your clipboard, followed by your bookmarks and notes if you made any. For Obsidian, Settings can add a YAML block to the top of new transcripts. If you choose a folder that syncs with iCloud Drive, Dropbox or a similar service, your files go there too.</p>
+      </details>
+      <details>
+        <summary>What happens to my recordings, and to files I add?</summary>
+        <p>A recording is saved as an M4A beside its transcript and stays there until you remove it. Files you add stay where they are and aren’t copied, so playing from a line works for your own recordings only. How long you keep a conversation is up to you. Wavesweb has no copy, so what you delete can’t be restored by us.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<section class="faq faq-group" id="recording" aria-labelledby="recording-title">
+  <div class="wrap faq-grid">
+    <h2 id="recording-title">Recording &amp; workflow</h2>
+    <div class="faq-list">
+      <details>
+        <summary>Which apps can I record, and does a bot join my call?</summary>
+        <p>Any app that is open on your Mac, one at a time, with or without your microphone. That can be a call in Teams or Zoom, a voice message in WhatsApp or a talk in your browser. Both sources go into one recording and one transcript. Your Mac does the recording, so no bot joins as an extra participant. Do tell people yourself that you’re recording, and ask for their consent where the law requires it.</p>
+      </details>
+      <details>
+        <summary>Can I read along while I speak?</summary>
+        <p>Yes, that’s Live. Choose a language, press Start, and your words appear as you say them. Stop saves them as a transcript, with the audio. Live listens to your microphone only and always uses Apple Speech, so it can miss words, especially in Dutch. For better text, run the recording again afterwards with Cohere Transcribe 2, in the 14 languages it knows: right-click it and choose Re-transcribe… If the text stops coming, the recording goes on and waits in the Queue, so you can transcribe it later.</p>
+      </details>
+      <details>
+        <summary>Do I have to name every recording?</summary>
+        <p>No. A new recording in Dutch or English that you didn’t name gets a short title, made from its transcript by Apple’s model on your Mac. That needs Apple Intelligence. Without it, or when there is too little to go on, the date and time stay. The words in the transcript never change, and one switch in Settings turns it off.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<section class="faq faq-group" id="models" aria-labelledby="models-title">
+  <div class="wrap faq-grid">
+    <h2 id="models-title">Models, quality &amp; limits</h2>
+    <div class="faq-list">
+      <details>
+        <summary>Which model should I pick?</summary>
+        <p>Apple Speech is the default, because it works right away with no model to download. For better text we recommend Cohere Transcribe 2, especially for long conversations and for Dutch, where Apple Speech can miss words. Choose the full 2B model, or 450M Nano if your Mac has 16&nbsp;GB of memory or less. Cohere knows 14 languages, not Russian, Swedish or Turkish. Whisper Large V3 Turbo knows all 17; the first time, your Mac needs a minute or more to prepare it. All of them run on your Mac, and you choose the language yourself, one per file. On <a href="/models/">Models</a> you can compare them.</p>
+      </details>
+      <details>
+        <summary>What if a transcript isn’t good enough?</summary>
+        <p>If it came from your own recording, run it again: right-click it, choose Re-transcribe… and pick another model or language for that one run. The new text takes the place of the old, which goes to the Trash. Title, audio, notes and bookmarks stay. For a file you added, add it again.</p>
+      </details>
+      <details>
+        <summary>Which files, and which Macs?</summary>
+        <p>M4A, MP3, WAV, MP4 and MOV, as files on your Mac. It doesn’t take links. You need a Mac with Apple silicon and macOS&nbsp;26 or later.</p>
+      </details>
+      <details>
+        <summary>What doesn’t it do?</summary>
+        <p>It doesn’t label who is speaking, and the transcript itself is read-only in the app. Your own remarks go in the notes beside it. Speech recognition can miss or mishear words, so check important quotes against the audio. Whisper can drop punctuation for a stretch or write a stray word in a silence. Recordings of several hours haven’t been proven yet, so test one first. Recording an app’s audio stops when you lock the screen or close the lid.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<section class="faq faq-group" id="support" aria-labelledby="support-title">
+  <div class="wrap faq-grid">
+    <h2 id="support-title">Pricing &amp; support</h2>
+    <div class="faq-list">
+      <details>
+        <summary>What’s the catch?</summary>
+        <p>There isn’t one. The app as it is today is free to use, and open source under the MIT License. Should paid extras ever come along, they will always be a one-time purchase, never a subscription. Wavesweb builds and maintains the app independently.</p>
+      </details>
+      <details>
+        <summary>Where can I get help?</summary>
+        <p>Email <a href="mailto:info@wavesweb.nl">info@wavesweb.nl</a>, also with an idea or a question that isn’t here. If something doesn’t work, tell us what you did, what happened, and which versions of the app and macOS you use. Please don’t send confidential recordings or transcripts. A description is enough.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<section class="close" aria-labelledby="close-title">
+  <div class="wrap">
+    <div class="close-bar">
+      <h2 id="close-title">Try it on your next recording.</h2>
+      <div class="actions">
+        <a class="btn btn-light" href="https://github.com/loneborz/wavesweb-transcribe/releases/download/v0.12.0/WaveswebTranscribe-0.12.0.dmg">
+          <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 19.5h14"/></svg>
+          Download for Mac
+        </a>
+        <a class="wave-link" href="https://github.com/loneborz/wavesweb-transcribe/releases/tag/v0.12.0" target="_blank" rel="noopener noreferrer">Release notes</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+</main>
+
+<footer class="footer">
+  <div class="wrap footer-inner">
+    <p>
+      Wavesweb Transcribe is made by <a href="https://wavesweb.nl/">Wavesweb</a>.
+      Notarized by Apple. Open source under the <a href="https://github.com/loneborz/wavesweb-transcribe/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">MIT License</a>.
+    </p>
+    <nav aria-label="Footer">
+      <a href="/use-cases/">Use cases</a>
+      <a href="/models/">Models</a>
+      <a href="/journal/">Journal</a>
+      <a href="/faq/">FAQ</a>
+      <a href="https://github.com/loneborz/wavesweb-transcribe" target="_blank" rel="noopener noreferrer">GitHub</a>
+      <a href="/privacy/">Privacy</a>
+      <a href="mailto:info@wavesweb.nl">Contact</a>
+    </nav>
+  </div>
+</footer>
+
+<script src="/site.js?v=2026-12-23-cases" defer></script>
+
+</body>
+</html>
