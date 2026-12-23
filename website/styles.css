@@ -156,8 +156,8 @@ code { font-size: 0.88em; }
 
 /* Navigation ------------------------------------------------------------
    The one glass surface, as on wavesweb.nl: a small floating pill with the mark, Use
-   cases, Models, Journal, FAQ, Download, EN / NL and the theme. Reading down moves it
-   out of the way (site.js); reading up brings it back. Phones get a menu. */
+   cases, Models, Journal, FAQ, EN / NL and the theme. Reading down moves it out of the
+   way (site.js); reading up brings it back. Phones get a menu. */
 
 .nav {
   position: sticky;
@@ -218,21 +218,6 @@ code { font-size: 0.88em; }
   white-space: nowrap;
 }
 .nav-links a:hover { color: var(--ink); }
-
-/* Download: wine, with an arrow on a light tint. Clear, but not a button. */
-.nav-links .nav-dl { position: relative; isolation: isolate; gap: 0.35rem; margin-left: 0.35rem; padding: 0 0.8rem; color: var(--wine); font-weight: 600; }
-.nav-links .nav-dl:hover { color: var(--wine); }
-.nav-dl::before {
-  content: "";
-  position: absolute;
-  inset: 6px 0;
-  z-index: -1;
-  border-radius: 999px;
-  background: color-mix(in srgb, var(--wine) 8%, transparent);
-  transition: background-color 0.15s ease;
-}
-.nav-dl:hover::before { background: color-mix(in srgb, var(--wine) 15%, transparent); }
-.nav-dl svg { flex: none; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
 
 /* Every item keeps the width of its bold form, so the pill and what is in it stay put
    from page to page: the name at every width, the links where they stand in the bar. */
@@ -321,7 +306,6 @@ code { font-size: 0.88em; }
 
   .nav-links { flex-direction: column; align-items: stretch; }
   .nav-links a { padding: 0 0.5rem; }
-  .nav-links .nav-dl { align-self: flex-start; margin: 0.15rem 0 0; }
   .lang { padding-left: 0.2rem; }
   /* Inset, because the collapsing menu clips anything outside the link. */
   .nav-menu a:focus-visible { outline-offset: -2px; }
