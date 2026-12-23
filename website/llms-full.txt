@@ -258,6 +258,8 @@ Een inval die je onderweg op je telefoon insprak, een gastcollege, een webinar d
 
 Vertel ons waar jij spraak en tekst voor gebruikt, ook als de app het nog niet kan. Waar jij tegenaan loopt, helpt ons kiezen wat we hierna bouwen.
 
+Wavesweb, de maker van deze app, onderzoekt ook vergelijkbare bedrijfsprocessen en automatiseert ze op maat. Meer daarover lees je op [wavesweb.nl](https://wavesweb.nl/).
+
 ---
 
 Source: https://transcribe.wavesweb.nl/nl/modellen/
