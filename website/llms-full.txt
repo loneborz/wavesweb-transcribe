@@ -114,9 +114,9 @@ Any app that is open on your Mac, one at a time: Teams, Zoom, WhatsApp, your bro
 
 That depends on the recording. Every model can miss or mishear words, so check anything important against the audio. Apple Speech works right away. For long conversations and for Dutch we recommend Cohere Transcribe 2, in 2B or the lighter Nano. Whisper covers all 17 languages. You can always run your own recordings again with another model, and the audio, notes and bookmarks stay. On [Models](https://transcribe.wavesweb.nl/models/) you can compare them.
 
-#### What’s the catch, and which Macs work?
+#### Which Macs and files work?
 
-There isn’t one. The app as it is today is free to use and open source. Should paid extras ever come along, they will always be a one-time purchase, never a subscription. Wavesweb builds and maintains the app independently. You need a Mac with Apple silicon and macOS 26 or later.
+Any Mac with Apple silicon and macOS 26 or later. Add an M4A, MP3, WAV, MP4 or MOV file that is on your Mac, and it is transcribed right there. The app doesn’t take web links.
 
 [Read all frequently asked questions](https://transcribe.wavesweb.nl/faq/)
 
@@ -224,9 +224,9 @@ Elke app die op je Mac openstaat, één tegelijk: Teams, Zoom, WhatsApp of je br
 
 Dat hangt af van je opname. Elk model kan woorden missen of verkeerd verstaan, dus luister belangrijke passages altijd na. Apple Speech werkt meteen. Voor lange gesprekken en voor Nederlands raden we Cohere Transcribe 2 aan, in 2B of het lichtere Nano. Whisper kent alle 17 talen. Je eigen opnames kun je altijd opnieuw laten transcriberen met een ander model. De audio, je notities en je bladwijzers blijven dan bewaard. Op [Modellen](https://transcribe.wavesweb.nl/nl/modellen/) zie je de verschillen.
 
-#### Wat is het addertje, en werkt het op mijn Mac?
+#### Welke Macs en bestanden werken?
 
-Er is geen addertje. De huidige versie is gratis en open source. Komen er ooit betaalde extra’s, dan is dat altijd een eenmalige aankoop en nooit een abonnement. Wavesweb ontwikkelt en onderhoudt de app onafhankelijk. Je hebt een Mac met Apple silicon nodig en macOS 26 of nieuwer.
+Elke Mac met Apple silicon en macOS 26 of nieuwer. Je voegt een M4A-, MP3-, WAV-, MP4- of MOV-bestand toe dat op je Mac staat, en het transcriberen gebeurt ook daar. Een weblink plakken kan niet.
 
 [Bekijk alle veelgestelde vragen](https://transcribe.wavesweb.nl/nl/faq/)
 
@@ -380,17 +380,13 @@ M4A, MP3, WAV, MP4 en MOV, vanaf je eigen Mac. Een link plakken kan niet. Je heb
 
 #### Wat doet de app niet?
 
-De app geeft niet aan wie er aan het woord is, en je kunt het transcript in de app zelf niet bewerken. Eigen opmerkingen zet je in de notities ernaast. Spraakherkenning kan woorden missen of verkeerd verstaan, dus luister belangrijke citaten altijd na. Whisper laat soms een tijdje de leestekens weg of zet een los woord neer waar het stil was. Opnames van meerdere uren hebben we nog niet genoeg getest, dus probeer dat eerst uit. Neem je het geluid van een app op, dan stopt de opname als je het scherm vergrendelt of je MacBook dichtklapt.
+Je kunt het transcript in de app zelf niet bewerken. Eigen opmerkingen zet je in de notities ernaast. Spraakherkenning kan woorden missen of verkeerd verstaan, dus luister belangrijke citaten altijd na. Whisper laat soms een tijdje de leestekens weg of zet een los woord neer waar het stil was. Neem je het geluid van een app op, dan stopt de opname als je het scherm vergrendelt of je MacBook dichtklapt.
 
-### Prijs en ondersteuning
-
-#### Wat is het addertje?
-
-Er is geen addertje. De huidige versie is gratis en open source (MIT-licentie). Komen er ooit betaalde extra’s, dan is dat altijd een eenmalige aankoop en nooit een abonnement. Wavesweb ontwikkelt en onderhoudt de app onafhankelijk.
+### Ondersteuning
 
 #### Waar kan ik terecht met een vraag?
 
-Mail naar [info@wavesweb.nl](mailto:info@wavesweb.nl), ook met een idee of een vraag die hier niet bij staat. Werkt er iets niet? Schrijf dan wat je deed, wat er gebeurde en welke versie van de app en van macOS je gebruikt. Stuur geen vertrouwelijke opnames of transcripten mee. Een beschrijving is genoeg.
+Wavesweb ontwikkelt en onderhoudt de app onafhankelijk. Mail naar [info@wavesweb.nl](mailto:info@wavesweb.nl), ook met een idee of een vraag die hier niet bij staat. Werkt er iets niet? Schrijf dan wat je deed, wat er gebeurde en welke versie van de app en van macOS je gebruikt. Stuur geen vertrouwelijke opnames of transcripten mee. Een beschrijving is genoeg.
 
 ---
 
@@ -648,17 +644,13 @@ M4A, MP3, WAV, MP4 and MOV, as files on your Mac. It doesn’t take links. You n
 
 #### What doesn’t it do?
 
-It doesn’t label who is speaking, and the transcript itself is read-only in the app. Your own remarks go in the notes beside it. Speech recognition can miss or mishear words, so check important quotes against the audio. Whisper can drop punctuation for a stretch or write a stray word in a silence. Recordings of several hours haven’t been proven yet, so test one first. Recording an app’s audio stops when you lock the screen or close the lid.
+It doesn’t let you edit the transcript: the text is read-only in the app, and your own remarks go in the notes beside it. Speech recognition can miss or mishear words, so check important quotes against the audio. Whisper can drop punctuation for a stretch or write a stray word in a silence. Recording an app’s audio stops when you lock the screen or close the lid.
 
-### Pricing & support
-
-#### What’s the catch?
-
-There isn’t one. The app as it is today is free to use, and open source under the MIT License. Should paid extras ever come along, they will always be a one-time purchase, never a subscription. Wavesweb builds and maintains the app independently.
+### Support
 
 #### Where can I get help?
 
-Email [info@wavesweb.nl](mailto:info@wavesweb.nl), also with an idea or a question that isn’t here. If something doesn’t work, tell us what you did, what happened, and which versions of the app and macOS you use. Please don’t send confidential recordings or transcripts. A description is enough.
+Wavesweb builds and maintains the app independently. Email [info@wavesweb.nl](mailto:info@wavesweb.nl), also with an idea or a question that isn’t here. If something doesn’t work, tell us what you did, what happened, and which versions of the app and macOS you use. Please don’t send confidential recordings or transcripts. A description is enough.
 
 ---
 
