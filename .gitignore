@@ -4,3 +4,11 @@ DerivedData/
 *.xcuserstate
 xcuserdata/
 build/
+
+# Agent and backlog files belong in the private repository
+/backlog/
+/backlog.config.yml
+/AGENTS.md
+/CLAUDE.md
+/HANDOFF.md
+/BRAND.md
