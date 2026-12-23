@@ -27,7 +27,7 @@
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preload" href="/fonts/cabinet-grotesk-800.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/styles.css?v=2026-12-23-nlmodels">
+<link rel="stylesheet" href="/styles.css?v=2026-12-23-differ">
 <script>
   // Light unless the visitor explicitly saved dark. The OS appearance is ignored.
   (function () {
@@ -126,17 +126,6 @@
   </div>
 </section>
 
-<section class="story" aria-labelledby="choose-title">
-  <div class="wrap story-split">
-    <h2 id="choose-title">How the models differ.</h2>
-    <dl class="choose">
-      <div><dt>Languages</dt><dd><b>Whisper Large V3 Turbo</b> knows all 17 languages in the app. <b>Apple Speech</b> knows the ones macOS offers, on macOS&nbsp;27.2 also all 17. <b>Cohere Transcribe 2</b> knows 14, not Russian, Swedish or Turkish.</dd></div>
-      <div><dt>Size and memory</dt><dd><b>Cohere Transcribe 2 (2B)</b> is a 2.2&nbsp;GB download and uses the most memory. <b>Nano (450M)</b> is 0.9&nbsp;GB, with the same 14 languages. <b>Whisper</b> is 1.6&nbsp;GB. <b>Apple Speech</b> is part of macOS and uses little extra memory.</dd></div>
-      <div><dt>Reading along while you speak</dt><dd>Live always uses <b>Apple Speech</b>. You can run the recording again afterwards with another model.</dd></div>
-    </dl>
-  </div>
-</section>
-
 <section class="story" aria-labelledby="story-title">
   <div class="wrap story-split">
     <h2 id="story-title">Why models matter, and how we got here.</h2>
@@ -144,6 +133,17 @@
       <p>A speech model is simply a trained neural network stored as a file on your Mac. You hand it audio, and it predicts words and timestamps without calling a server. No single model wins at everything: some trade accuracy for speed, others cover more languages. Offering a choice lets you match the engine to your Mac and your recording.</p>
       <p>For years, accurate transcription required cloud servers. That changed in September 2022 when OpenAI released Whisper as open weights, proving a regular laptop could handle real-world speech offline. Since then, models have become much leaner and sharper, from Whisper Large V3 Turbo to Apple's rebuilt engine in macOS 26 and Cohere Transcribe 2.</p>
     </div>
+  </div>
+</section>
+
+<section class="story" aria-labelledby="choose-title">
+  <div class="wrap story-split">
+    <h2 id="choose-title">How the models differ.</h2>
+    <dl class="choose">
+      <div><dt>Languages</dt><dd>Whisper Large V3 Turbo knows all 17 languages in the app. Apple Speech knows the ones macOS offers, on macOS&nbsp;27.2 also all 17. Cohere Transcribe 2 knows 14, not Russian, Swedish or Turkish.</dd></div>
+      <div><dt>Size and memory</dt><dd>Cohere Transcribe 2 (2B) is a 2.2&nbsp;GB download and uses the most memory. Nano (450M) is 0.9&nbsp;GB, with the same 14 languages. Whisper is 1.6&nbsp;GB. Apple Speech is part of macOS and uses little extra memory.</dd></div>
+      <div><dt>Reading along while you speak</dt><dd>Live always uses Apple Speech. You can run the recording again afterwards with another model.</dd></div>
+    </dl>
   </div>
 </section>
 

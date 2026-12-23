@@ -287,17 +287,17 @@ Staat standaard aan, zonder dat je in de app een model downloadt, en vraagt wein
 
 Standaard · tot 17 talen · onderdeel van macOS
 
-### Waarin de modellen verschillen.
-
-- Talen: **Whisper Large V3 Turbo** kent alle 17 talen in de app. **Apple Speech** kent de talen die macOS aanbiedt, op macOS 27.2 ook alle 17. **Cohere Transcribe 2** kent er 14. Russisch, Turks en Zweeds zitten daar niet bij. Nederlands zit in alle modellen.
-- Grootte en geheugen: **Cohere Transcribe 2 (2B)** is een download van 2,2 GB en vraagt het meeste geheugen. **Nano (450M)** is 0,9 GB, met dezelfde 14 talen. **Whisper** is 1,6 GB. **Apple Speech** hoort bij macOS en vraagt weinig extra geheugen.
-- Meelezen terwijl je praat: Live werkt altijd met **Apple Speech**. De opname kun je achteraf opnieuw laten transcriberen met een ander model.
-
 ### Waarom het model ertoe doet.
 
 Een spraakmodel is een getraind neuraal netwerk dat als bestand op je Mac staat. Je geeft het geluid, en het voorspelt welke woorden er gezegd zijn en wanneer. Daar komt geen server aan te pas. Geen enkel model is overal het beste in: het ene is sneller, het andere kent meer talen. Daarom kun je kiezen wat bij je Mac en je opname past.
 
 Jarenlang had je voor een goed transcript een server nodig. Dat veranderde in september 2022, toen OpenAI Whisper vrijgaf en een gewone laptop ook zonder internet alledaagse spraak bleek aan te kunnen. Sindsdien zijn de modellen compacter en beter geworden, van Whisper Large V3 Turbo tot de vernieuwde spraakherkenning van Apple in macOS 26 en Cohere Transcribe 2.
+
+### Waarin de modellen verschillen.
+
+- Talen: Whisper Large V3 Turbo kent alle 17 talen in de app. Apple Speech kent de talen die macOS aanbiedt, op macOS 27.2 ook alle 17. Cohere Transcribe 2 kent er 14. Russisch, Turks en Zweeds zitten daar niet bij. Nederlands zit in alle modellen.
+- Grootte en geheugen: Cohere Transcribe 2 (2B) is een download van 2,2 GB en vraagt het meeste geheugen. Nano (450M) is 0,9 GB, met dezelfde 14 talen. Whisper is 1,6 GB. Apple Speech hoort bij macOS en vraagt weinig extra geheugen.
+- Meelezen terwijl je praat: Live werkt altijd met Apple Speech. De opname kun je achteraf opnieuw laten transcriberen met een ander model.
 
 ### Elk model maakt weleens fouten.
 
@@ -642,17 +642,17 @@ The built-in default, with no model to download in the app and little extra memo
 
 Default · Up to 17 languages · Part of macOS
 
-### How the models differ.
-
-- Languages: **Whisper Large V3 Turbo** knows all 17 languages in the app. **Apple Speech** knows the ones macOS offers, on macOS 27.2 also all 17. **Cohere Transcribe 2** knows 14, not Russian, Swedish or Turkish.
-- Size and memory: **Cohere Transcribe 2 (2B)** is a 2.2 GB download and uses the most memory. **Nano (450M)** is 0.9 GB, with the same 14 languages. **Whisper** is 1.6 GB. **Apple Speech** is part of macOS and uses little extra memory.
-- Reading along while you speak: Live always uses **Apple Speech**. You can run the recording again afterwards with another model.
-
 ### Why models matter, and how we got here.
 
 A speech model is simply a trained neural network stored as a file on your Mac. You hand it audio, and it predicts words and timestamps without calling a server. No single model wins at everything: some trade accuracy for speed, others cover more languages. Offering a choice lets you match the engine to your Mac and your recording.
 
 For years, accurate transcription required cloud servers. That changed in September 2022 when OpenAI released Whisper as open weights, proving a regular laptop could handle real-world speech offline. Since then, models have become much leaner and sharper, from Whisper Large V3 Turbo to Apple's rebuilt engine in macOS 26 and Cohere Transcribe 2.
+
+### How the models differ.
+
+- Languages: Whisper Large V3 Turbo knows all 17 languages in the app. Apple Speech knows the ones macOS offers, on macOS 27.2 also all 17. Cohere Transcribe 2 knows 14, not Russian, Swedish or Turkish.
+- Size and memory: Cohere Transcribe 2 (2B) is a 2.2 GB download and uses the most memory. Nano (450M) is 0.9 GB, with the same 14 languages. Whisper is 1.6 GB. Apple Speech is part of macOS and uses little extra memory.
+- Reading along while you speak: Live always uses Apple Speech. You can run the recording again afterwards with another model.
 
 ### Every model makes mistakes.
 

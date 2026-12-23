@@ -1027,12 +1027,12 @@ body:has(.hero, .cases) .close h2 { font-size: clamp(1.65rem, 2.35vw, 2.15rem); 
 
 /* On Models: how the models differ. Rules only between the rows. */
 .choose { max-width: 44rem; }
-.choose div { padding: 1.1rem 0; }
+.choose div { padding: 1.6rem 0; }
 .choose div:first-child { padding-top: 0; }
+.choose div:last-child { padding-bottom: 0; }
 .choose div + div { border-top: 1px solid var(--rule); }
-.choose dt { font: 700 1.25rem/1.25 var(--display); letter-spacing: -0.01em; }
-.choose dd { margin-top: 0.35rem; color: var(--muted); text-wrap: pretty; }
-.choose b { color: var(--ink); }
+.choose dt { font: 700 clamp(1.5rem, 2.03vw, 1.85rem)/1.1 var(--display); letter-spacing: -0.01em; text-wrap: balance; }   /* the size of the card titles */
+.choose dd { margin-top: 0.7rem; color: var(--muted); text-wrap: pretty; }
 
 /* The text between the cards: the title on the left, the story on the right. */
 .story { padding-bottom: clamp(4rem, 8vw, 6rem); }
