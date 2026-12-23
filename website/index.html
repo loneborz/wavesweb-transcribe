@@ -31,7 +31,7 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preload" href="/fonts/cabinet-grotesk-800.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="styles.css?v=2026-12-23-faq">
+<link rel="stylesheet" href="styles.css?v=2026-12-23-faqnav">
 <script>
   // Light unless the visitor explicitly saved dark. The OS appearance is ignored.
   (function () {
@@ -62,7 +62,6 @@
    "softwareVersion": "0.12.0",
    "downloadUrl": "https://github.com/loneborz/wavesweb-transcribe/releases/download/v0.12.0/WaveswebTranscribe-0.12.0.dmg",
    "releaseNotes": "https://transcribe.wavesweb.nl/journal/0.12.0/",
-   "license": "https://github.com/loneborz/wavesweb-transcribe/blob/main/LICENSE",
    "isAccessibleForFree": true,
    "offers": {
     "@type": "Offer",
@@ -99,10 +98,10 @@
     },
     {
      "@type": "Question",
-     "name": "How accurate is it, and which model should I pick?",
+     "name": "How accurate is it, and how do the models differ?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "That depends on the recording. Every model can miss or mishear words, so check anything important against the audio. Apple Speech works right away. For long conversations and for Dutch we recommend Cohere Transcribe 2, in 2B or the lighter Nano. Whisper covers all 17 languages. You can always run your own recordings again with another model, and the audio, notes and bookmarks stay. On Models you can compare them."
+      "text": "That depends on the recording. Every model can miss or mishear words, so read important passages along with the audio. Apple Speech needs no download, but can miss words in Dutch conversations. Cohere Transcribe 2 knows 14 languages and comes in two sizes: 2B uses the most memory, Nano is about a quarter of its size. Whisper covers all 17 languages. You can always run your own recordings again with another model, and the audio, notes and bookmarks stay. On Models you can compare them."
      }
     },
     {
@@ -143,11 +142,11 @@
     </button>
     <div class="nav-menu" id="nav-menu"><div class="nav-menu-body">
         <nav class="nav-links" aria-label="Site">
-          <a class="nav-wide" href="/use-cases/">Use cases</a>
-          <a class="nav-wide" href="/models/">Models</a>
-          <a class="nav-wide" href="/journal/">Journal</a>
-          <a class="nav-wide" href="https://github.com/loneborz/wavesweb-transcribe" target="_blank" rel="noopener noreferrer">GitHub</a>
-          <a class="nav-dl wave-link" href="https://github.com/loneborz/wavesweb-transcribe/releases/download/v0.12.0/WaveswebTranscribe-0.12.0.dmg">Download</a>
+          <a class="nav-wide" data-label="Use cases" href="/use-cases/">Use cases</a>
+          <a class="nav-wide" data-label="Models" href="/models/">Models</a>
+          <a class="nav-wide" data-label="Journal" href="/journal/">Journal</a>
+          <a class="nav-wide" data-label="FAQ" href="/faq/">FAQ</a>
+          <a class="nav-dl" href="https://github.com/loneborz/wavesweb-transcribe/releases/download/v0.12.0/WaveswebTranscribe-0.12.0.dmg"><svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true" focusable="false"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 19.5h14"/></svg>Download</a>
         </nav>
         <nav class="lang" aria-label="Language">
           <a href="/" hreflang="en" lang="en" aria-label="EN, English" aria-current="page">EN</a><span aria-hidden="true">/</span><a href="/nl/" hreflang="nl" lang="nl" aria-label="NL, Nederlands">NL</a>
@@ -173,9 +172,8 @@
         <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 19.5h14"/></svg>
         Download for Mac
       </a>
-      <a class="wave-link" href="https://github.com/loneborz/wavesweb-transcribe" target="_blank" rel="noopener noreferrer">View on GitHub</a>
+      <a class="wave-link" href="/use-cases/">Real-world use cases</a>
     </div>
-    <a class="quiet-link" href="/use-cases/">See real-world use cases <span aria-hidden="true">→</span></a>
   </div>
 
   <!-- One recording in four real captures of the app (demo library), each
@@ -234,7 +232,7 @@
   <div class="wrap">
     <div class="uses-head">
       <h2 id="situations-title">Calls, interviews, lectures.</h2>
-      <p>Things people say once, and you need again later.</p>
+      <p>Stay in the conversation. Keep every word.</p>
     </div>
     <div class="bento">
 
@@ -274,37 +272,51 @@
           <p class="pane-row take-bar"><kbd>⌘C</kbd> <span>into your proposal, article or report</span></p>
         </div>
         <div class="tile-text">
-          <h3>What exactly did the client say?</h3>
+          <h3>Find the exact word in seconds</h3>
           <p>Out of an hour of conversation you often need one agreement or one quote. Search for a word you remember, read what was said around it, and click the line to hear it again. The recording and the text stay on your Mac.</p>
         </div>
       </article>
 
-      <article class="tile tile-interview">
-        <div class="pane talk" data-steps>
-          <div class="talk-main">
-            <div class="marks" role="tablist" aria-label="Bookmarks in the recording">
-              <button type="button" role="tab" id="bm-tab-1" aria-controls="bm-1 bm-notes-1" aria-selected="true" style="left:24%" aria-label="Bookmark 1, 00:12:48"><span aria-hidden="true">1</span></button>
-              <button type="button" role="tab" id="bm-tab-2" aria-controls="bm-2 bm-notes-2" aria-selected="false" tabindex="-1" style="left:48%" aria-label="Bookmark 2, 00:24:15"><span aria-hidden="true">2</span></button>
-              <button type="button" role="tab" id="bm-tab-3" aria-controls="bm-3 bm-notes-3" aria-selected="false" tabindex="-1" style="left:76%" aria-label="Bookmark 3, 00:38:09"><span aria-hidden="true">3</span></button>
+      <!-- Two compact tiles, together as tall as the wine one beside them. -->
+      <div class="tile-stack">
+        <article class="tile tile-interview">
+          <div class="pane talk" data-steps>
+            <div class="talk-main">
+              <div class="marks" role="tablist" aria-label="Bookmarks in the recording">
+                <button type="button" role="tab" id="bm-tab-1" aria-controls="bm-1 bm-notes-1" aria-selected="true" style="left:24%" aria-label="Bookmark 1, 00:12:48"><span aria-hidden="true">1</span></button>
+                <button type="button" role="tab" id="bm-tab-2" aria-controls="bm-2 bm-notes-2" aria-selected="false" tabindex="-1" style="left:48%" aria-label="Bookmark 2, 00:24:15"><span aria-hidden="true">2</span></button>
+                <button type="button" role="tab" id="bm-tab-3" aria-controls="bm-3 bm-notes-3" aria-selected="false" tabindex="-1" style="left:76%" aria-label="Bookmark 3, 00:38:09"><span aria-hidden="true">3</span></button>
+              </div>
+              <div class="quotes">
+                <ol role="tabpanel" id="bm-1" aria-labelledby="bm-tab-1"><li class="is-marked"><span class="q-time">12:48</span><span>A day on Venus lasts longer than its whole year: 243 Earth days against 225.</span></li><li><span class="q-time">12:56</span><span>And it spins backward, so the Sun rises in the west.</span></li></ol>
+                <ol role="tabpanel" id="bm-2" aria-labelledby="bm-tab-2" hidden><li class="is-marked"><span class="q-time">24:15</span><span>Two-thirds of an octopus’s neurons live in its arms, so each arm can react on its own.</span></li><li><span class="q-time">24:24</span><span>It’s closer to eight minds sharing one body.</span></li></ol>
+                <ol role="tabpanel" id="bm-3" aria-labelledby="bm-tab-3" hidden><li class="is-marked"><span class="q-time">38:09</span><span>A photon takes tens of thousands of years to escape the Sun’s core.</span></li><li><span class="q-time">38:19</span><span>After that, it reaches Earth in eight minutes.</span></li></ol>
+              </div>
             </div>
-            <div class="quotes">
-              <ol role="tabpanel" id="bm-1" aria-labelledby="bm-tab-1"><li><span class="q-time">12:41</span><span>Most people assume every planet spins faster than it orbits.</span></li><li class="is-marked"><span class="q-time">12:48</span><span>A single day on Venus is longer than its entire year: 243 Earth days to spin once, 225 to circle the Sun.</span></li><li><span class="q-time">12:56</span><span>And it spins backward, so the Sun actually rises in the west.</span></li></ol>
-              <ol role="tabpanel" id="bm-2" aria-labelledby="bm-tab-2" hidden><li><span class="q-time">24:09</span><span>Octopuses don’t run their arms from one central command.</span></li><li class="is-marked"><span class="q-time">24:15</span><span>Two-thirds of an octopus’s neurons live in its arms, so each arm can taste and react on its own.</span></li><li><span class="q-time">24:24</span><span>It’s closer to eight semi-independent minds sharing one body.</span></li></ol>
-              <ol role="tabpanel" id="bm-3" aria-labelledby="bm-tab-3" hidden><li><span class="q-time">38:02</span><span>Everyone knows sunlight takes eight minutes to reach Earth.</span></li><li class="is-marked"><span class="q-time">38:09</span><span>What they skip is that a photon takes tens of thousands of years to escape the Sun’s core before that eight-minute trip.</span></li><li><span class="q-time">38:19</span><span>It bounces off atoms over and over until it finally hits the surface.</span></li></ol>
+            <div class="talk-notes">
+              <p>Notes</p>
+              <div class="stack">
+                <ul id="bm-notes-1"><li>Venus: 1 day (243d) &gt; 1 year (225d)</li><li>Sun rises in the west</li><li>Great opener for Friday’s talk</li></ul>
+                <ul id="bm-notes-2" hidden><li>2/3 of neurons sit in the arms</li><li>Arms taste &amp; decide independently</li><li>Good analogy for distributed systems</li></ul>
+                <ul id="bm-notes-3" hidden><li>Core → surface: tens of thousands of years</li><li>Surface → Earth: 8 minutes</li><li>Save this quote</li></ul>
+              </div>
             </div>
           </div>
-          <div class="talk-notes">
-            <p>Notes</p>
-            <div class="stack">
-              <ul id="bm-notes-1"><li>Venus: 1 day (243d) &gt; 1 year (225d)</li><li>Sun rises in the west</li><li>Great opener for Friday’s talk</li></ul>
-              <ul id="bm-notes-2" hidden><li>2/3 of neurons sit in the arms</li><li>Arms taste &amp; decide independently</li><li>Good analogy for distributed systems</li></ul>
-              <ul id="bm-notes-3" hidden><li>Core → surface: tens of thousands of years</li><li>Surface → Earth: 8 minutes</li><li>Save this quote</li></ul>
-            </div>
+          <h3>The sentence you know you heard</h3>
+          <p>Press <kbd>⌘B</kbd> when it happens and you’ll find it again later, to the second. Click the line to hear how it was said, and keep your own notes beside it.</p>
+        </article>
+
+        <article class="tile tile-live">
+          <!-- Live, after the app: the red dot, the timer and Stop, settled words in ink and the
+               newest ones lighter. The first sentence is always there; site.js lets the rest come in once. -->
+          <div class="pane" data-live>
+            <p class="pane-row live-bar" aria-hidden="true"><i></i><span class="rec-time">0:42</span> <span>Listening…</span><span class="live-stop">Stop</span></p>
+            <p class="live-text"><span>Quick note after the site visit.</span> <span data-words>The client wants to start in March,</span> <span class="live-new" data-words>and the budget still has to be approved.</span></p>
           </div>
-        </div>
-        <h3>The sentence you know you heard</h3>
-        <p>Press <kbd>⌘B</kbd> when it happens and you’ll find it again later, to the second. Click the line to hear how it was said, and keep your own notes beside it.</p>
-      </article>
+          <h3>Read along as you speak</h3>
+          <p>Live puts your words on screen as you say them into your microphone. Stop keeps the text with its audio, so you can listen back later or transcribe the recording again with another model.</p>
+        </article>
+      </div>
 
       <article class="tile tile-langs" id="languages">
         <h3>17 languages, written down on your Mac</h3>
@@ -313,9 +325,9 @@
           <li>Arabic</li><li>Chinese</li><li>Dutch</li><li>English</li><li>French</li><li>German</li><li>Greek</li><li>Italian</li><li>Japanese</li><li>Korean</li><li>Polish</li><li>Portuguese</li><li>Russian</li><li>Spanish</li><li>Swedish</li><li>Turkish</li><li>Vietnamese</li>
         </ul>
         <dl class="engines">
-          <div><dt>Cohere Transcribe 2</dt><dd>Recommended for accuracy. 14 languages, in two sizes: 2B (2.2&nbsp;GB) or 450M Nano (0.9&nbsp;GB), downloaded once.</dd></div>
-          <div><dt>Whisper Large V3 Turbo</dt><dd>All 17 languages, and messy audio. 1.6&nbsp;GB, downloaded once.</dd></div>
-          <div><dt>Apple Speech</dt><dd>The built-in default. Works right away, with no model to download.</dd></div>
+          <div><dt>Cohere Transcribe 2</dt><dd>14 languages. Downloaded once, in two sizes: 2B (2.2&nbsp;GB) or 450M Nano (0.9&nbsp;GB), which uses less memory.</dd></div>
+          <div><dt>Whisper Large V3 Turbo</dt><dd>All 17 languages. 1.6&nbsp;GB, downloaded once. The first run takes a minute or more to prepare.</dd></div>
+          <div><dt>Apple Speech</dt><dd>The built-in default, with no model to download. In Dutch conversations it can miss words.</dd></div>
         </dl>
       </article>
 
@@ -328,11 +340,11 @@
   <div class="wrap experience-grid">
     <div class="experience-copy">
       <h2 id="experience-title">Click a line, hear it again.</h2>
-      <p class="experience-lead">Every recording keeps its sound. Go on, this one works: click any line, open the Markdown behind it, or see the files it leaves on your Mac.</p>
+      <p class="experience-lead">Every recording keeps its sound. Go on, this one works: click any line, read it as plain text, or see the files it leaves on your Mac.</p>
       <dl class="keys" aria-label="Shortcuts in the app">
         <div><dt><kbd>⌘B</kbd></dt><dd>Bookmark this moment, while you record</dd></div>
         <div><dt><kbd>⌘F</kbd></dt><dd>Find a word in the transcript</dd></div>
-        <div><dt><kbd>⇧⌘C</kbd></dt><dd>Copy it all as Markdown</dd></div>
+        <div><dt><kbd>⇧⌘C</kbd></dt><dd>Copy it all as plain text</dd></div>
         <div><dt><kbd>⇧⌘R</kbd></dt><dd>Show the files in Finder</dd></div>
       </dl>
     </div>
@@ -344,7 +356,7 @@
         <figure class="lr" data-reader>
         <div class="tabs" role="tablist" aria-label="Show the transcript">
             <button type="button" role="tab" id="lr-tab-reader" aria-controls="lr-reader" aria-selected="true">In the app</button>
-            <button type="button" role="tab" id="lr-tab-file" aria-controls="lr-file" aria-selected="false" tabindex="-1">As Markdown</button>
+            <button type="button" role="tab" id="lr-tab-file" aria-controls="lr-file" aria-selected="false" tabindex="-1">As text</button>
             <button type="button" role="tab" id="lr-tab-folder" aria-controls="lr-folder" aria-selected="false" tabindex="-1">On your Mac</button>
           </div>
 
@@ -464,8 +476,8 @@ Okay, let's start the weekly product review. The goal this week was to get the l
 <section class="faq" id="questions" aria-labelledby="questions-title">
   <div class="wrap faq-grid">
     <div>
-      <h2 id="questions-title">Any questions?</h2>
-      <p class="faq-more">Let me know! <a class="wave-link" href="mailto:info@wavesweb.nl">info@wavesweb.nl</a></p>
+      <h2 id="questions-title">Questions?</h2>
+      <p class="faq-more">Questions about the app? <span>Write to <a class="wave-link" href="mailto:info@wavesweb.nl">info@wavesweb.nl</a>.</span></p>
     </div>
     <div class="faq-list">
       <details>
@@ -477,8 +489,8 @@ Okay, let's start the weekly product review. The goal this week was to get the l
         <p>Any app that is open on your Mac, one at a time: Teams, Zoom, WhatsApp, your browser. Turn on your own microphone as well, and both go into one transcript. Your Mac does the recording, so no bot joins as an extra participant. Do tell people yourself that you’re recording.</p>
       </details>
       <details>
-        <summary>How accurate is it, and which model should I pick?</summary>
-        <p>That depends on the recording. Every model can miss or mishear words, so check anything important against the audio. Apple Speech works right away. For long conversations and for Dutch we recommend Cohere Transcribe 2, in 2B or the lighter Nano. Whisper covers all 17 languages. You can always run your own recordings again with another model, and the audio, notes and bookmarks stay. On <a href="/models/">Models</a> you can compare them.</p>
+        <summary>How accurate is it, and how do the models differ?</summary>
+        <p>That depends on the recording. Every model can miss or mishear words, so read important passages along with the audio. Apple Speech needs no download, but can miss words in Dutch conversations. Cohere Transcribe 2 knows 14 languages and comes in two sizes: 2B uses the most memory, Nano is about a quarter of its size. Whisper covers all 17 languages. You can always run your own recordings again with another model, and the audio, notes and bookmarks stay. On <a href="/models/">Models</a> you can compare them.</p>
       </details>
       <details>
         <summary>Which Macs and files work?</summary>
@@ -511,7 +523,7 @@ Okay, let's start the weekly product review. The goal this week was to get the l
   <div class="wrap footer-inner">
     <p>
       Wavesweb Transcribe is made by <a href="https://wavesweb.nl/">Wavesweb</a>.
-      Notarized by Apple. Open source under the <a href="https://github.com/loneborz/wavesweb-transcribe/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">MIT License</a>.
+      Notarized by Apple.
     </p>
     <nav aria-label="Footer">
       <a href="/use-cases/">Use cases</a>
@@ -525,7 +537,7 @@ Okay, let's start the weekly product review. The goal this week was to get the l
   </div>
 </footer>
 
-<script src="site.js?v=2026-12-23-cases" defer></script>
+<script src="site.js?v=2026-12-23-faqnav" defer></script>
 <script src="reader.js?v=2026-12-22-nl" defer></script>
 
 </body>

@@ -29,7 +29,7 @@ HOMES = {
 
 FAQS = {"faq/": "en", "nl/faq/": "nl"}  # the pages with every question, and their language
 
-SECTIONS = ["", "nl/", "nl/toepassingen/", "nl/modellen/", "nl/faq/", "use-cases/", "models/", "faq/", "journal/", "privacy/"]  # the order in the sitemap and in llms-full.txt
+SECTIONS = ["", "nl/", "nl/toepassingen/", "nl/modellen/", "nl/journal/", "nl/faq/", "use-cases/", "models/", "faq/", "journal/", "privacy/"]  # the order in the sitemap and in llms-full.txt
 MODELS = ["cohere-transcribe-2", "whisper", "apple-speech"]  # the order of the cards on /models/
 
 
@@ -192,7 +192,6 @@ def app_ld(home, version, dmg):
         "softwareVersion": version,
         "downloadUrl": dmg,
         "releaseNotes": f"{BASE}journal/{version}/",
-        "license": REPO + "/blob/main/LICENSE",
         "isAccessibleForFree": True,
         "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"},
         "publisher": {"@type": "Organization", "name": "Wavesweb", "url": "https://wavesweb.nl/"},
@@ -241,12 +240,12 @@ def main():
 {NAME} is local transcription for Mac: a native app that turns recordings, calls and media files into timestamped text.
 
 - Records the microphone, the audio of one app, or both together. Transcribes M4A, MP3, WAV, MP4 and MOV files. It does not take links.
-- Speech models that run on the Mac: Cohere Transcribe 2 in two sizes, 2B and 450M Nano (recommended for accuracy, especially in Dutch and in long conversations), Whisper Large V3 Turbo (all 17 languages) and Apple Speech (the built-in default, with no model to download).
+- Speech models that run on the Mac: Cohere Transcribe 2 in two sizes, 2B (2.2 GB) and 450M Nano (0.9 GB), Whisper Large V3 Turbo (1.6 GB) and Apple Speech (the built-in default, with no model to download).
 - 17 languages, one chosen per file. Whisper supports all 17, Cohere 14 (not Russian, Swedish or Turkish), Apple Speech the ones macOS offers.
 - Audio and text are never uploaded, and there is no account. The app goes online only to download a speech model on request; macOS manages Apple's language files.
 - Every transcript is a Markdown file in a folder the user chooses, without a database. Bookmarks, notes and search in the open transcript are built in.
 - It does not label speakers, summarize, or edit the transcript.
-- Version {version}. Needs macOS 26 or later on Apple silicon. The current version is a free download, a notarized DMG. Open source (MIT).
+- Version {version}. Needs macOS 26 or later on Apple silicon. The current version is a free download, a notarized DMG.
 """
     def links_to(chosen):
         return "\n".join(f"- [{p['h1']}]({p['url']}): {p['description']}" for p in chosen)
@@ -268,7 +267,7 @@ def main():
 ## Download and source
 
 - [Download for Mac]({dmg}): version {version}, notarized DMG
-- [Source code]({REPO}): GitHub, MIT License
+- [GitHub]({REPO}): the releases and this website
 - [Full text of this website]({BASE}llms-full.txt): every page in one file
 
 ## Optional

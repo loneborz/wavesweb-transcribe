@@ -23,7 +23,7 @@
 <link rel="icon" href="/favicon.png" type="image/png" sizes="32x32">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/styles.css?v=2026-12-23-faq">
+<link rel="stylesheet" href="/styles.css?v=2026-12-23-faqnav">
 <script>
   // Light unless the visitor explicitly saved dark. The OS appearance is ignored.
   (function () {
@@ -62,11 +62,14 @@
     </button>
     <div class="nav-menu" id="nav-menu"><div class="nav-menu-body">
         <nav class="nav-links" aria-label="Site">
-          <a class="nav-wide" href="/use-cases/">Use cases</a>
-          <a class="nav-wide" href="/models/" aria-current="page">Models</a>
-          <a class="nav-wide" href="/journal/">Journal</a>
-          <a class="nav-wide" href="https://github.com/loneborz/wavesweb-transcribe" target="_blank" rel="noopener noreferrer">GitHub</a>
-          <a class="nav-dl wave-link" href="https://github.com/loneborz/wavesweb-transcribe/releases/download/v0.12.0/WaveswebTranscribe-0.12.0.dmg">Download</a>
+          <a class="nav-wide" data-label="Use cases" href="/use-cases/">Use cases</a>
+          <a class="nav-wide" data-label="Models" href="/models/" aria-current="page">Models</a>
+          <a class="nav-wide" data-label="Journal" href="/journal/">Journal</a>
+          <a class="nav-wide" data-label="FAQ" href="/faq/">FAQ</a>
+          <a class="nav-dl" href="https://github.com/loneborz/wavesweb-transcribe/releases/download/v0.12.0/WaveswebTranscribe-0.12.0.dmg"><svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true" focusable="false"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 19.5h14"/></svg>Download</a>
+        </nav>
+        <nav class="lang" aria-label="Language">
+          <a href="/models/apple-speech/" hreflang="en" lang="en" aria-label="EN, English" aria-current="page">EN</a><span aria-hidden="true">/</span><a href="/nl/modellen/" hreflang="nl" lang="nl" aria-label="NL, Nederlands, naar de Nederlandse modellenpagina" title="Naar de Nederlandse modellenpagina">NL</a>
         </nav>
     </div></div>
     <button class="theme-toggle" type="button" data-theme-toggle aria-pressed="false" aria-label="Dark theme">
@@ -97,12 +100,12 @@
           <ul>
             <li><strong>Fast and light:</strong> Quick turnaround on Apple Silicon, and the model runs outside the app, so the app itself needs very little extra memory.</li>
             <li><strong>No model to download in the app:</strong> macOS stores the language files, shares them between apps, and keeps them up to date.</li>
-            <li><strong>Works out of the box:</strong> A good start for clear recordings, especially in the nine languages the new model covers.</li>
+            <li><strong>Works out of the box:</strong> You can transcribe right after installing the app, once macOS has the files for your language.</li>
             <li><strong>Text while you speak:</strong> Live, the page where your words appear as you say them, always uses Apple Speech. It listens to your microphone only.</li>
           </ul>
           <h2>Honest limits</h2>
           <ul>
-            <li><strong>Apple decides the language list:</strong> Which languages are available, and which model they get, can differ per version of macOS. On macOS 27.2 all 17 app languages work, but eight of them do not get Apple's newest model. In Dutch conversations it can miss words. For those we recommend <a href="/models/cohere-transcribe-2/">Cohere Transcribe 2</a>; <a href="/models/whisper/">Whisper</a> covers all 17 languages.</li>
+            <li><strong>Apple decides the language list:</strong> Which languages are available, and which model they get, can differ per version of macOS. On macOS 27.2 all 17 app languages work, but eight of them do not get Apple's newest model. In Dutch conversations it can miss words. <a href="/models/cohere-transcribe-2/">Cohere Transcribe 2</a> covers 14 of the 17 languages, Dutch included; <a href="/models/whisper/">Whisper</a> covers all 17.</li>
             <li><strong>Less is published about it:</strong> We have not found a parameter count or official word error rates from Apple. Model updates also arrive on Apple's schedule, not ours.</li>
             <li><strong>No speaker labels:</strong> In Wavesweb Transcribe, it does not tell you who said what.</li>
             <li><strong>macOS 26 or newer:</strong> <code>SpeechAnalyzer</code> does not exist on older versions. Wavesweb Transcribe itself needs macOS 26 too.</li>
@@ -123,7 +126,7 @@
   <div class="wrap footer-inner">
     <p>
       Wavesweb Transcribe is made by <a href="https://wavesweb.nl/">Wavesweb</a>.
-      Notarized by Apple. Open source under the <a href="https://github.com/loneborz/wavesweb-transcribe/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">MIT License</a>.
+      Notarized by Apple.
     </p>
     <nav aria-label="Footer">
       <a href="/use-cases/">Use cases</a>
@@ -137,7 +140,7 @@
   </div>
 </footer>
 
-<script src="/site.js?v=2026-12-23-cases" defer></script>
+<script src="/site.js?v=2026-12-23-faqnav" defer></script>
 
 </body>
 </html>

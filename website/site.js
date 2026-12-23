@@ -47,7 +47,7 @@
   nav.addEventListener("focusout", function (e) {
     if (menuOpen && e.relatedTarget && !nav.contains(e.relatedTarget)) setMenu(false);
   });
-  matchMedia("(max-width: 767px)").addEventListener("change", function (e) { if (!e.matches) setMenu(false); });
+  matchMedia("(max-width: 859px)").addEventListener("change", function (e) { if (!e.matches) setMenu(false); });
 
   // The pill moves out of the way while reading down and comes back on the way
   // up, as on wavesweb.nl. Keyboard focus always brings it back. Reduced motion
@@ -131,4 +131,32 @@ window.addEventListener("load", function () {
     update();
   }).observe(root);
   update();
+})();
+
+// Homepage: the Live card. Its first sentence always stands there; the words after it come
+// in one by one, once, when the card comes into view. That takes under five seconds, and then
+// it stands still. Reduced motion shows everything at once.
+(function () {
+  var root = document.querySelector("[data-live]");
+  if (!root || !("IntersectionObserver" in window)) return;
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  var count = 0;
+  root.querySelectorAll("[data-words]").forEach(function (part) {
+    var words = part.textContent.split(" ");
+    part.textContent = "";
+    words.forEach(function (text, i) {
+      var word = document.createElement("span");
+      word.className = "word";
+      word.style.setProperty("--i", count++);
+      word.textContent = text;
+      part.append(i ? " " : "", word);
+    });
+  });
+  root.setAttribute("data-live", "wait");
+  var observer = new IntersectionObserver(function (entries) {
+    if (!entries[entries.length - 1].isIntersecting) return;
+    root.setAttribute("data-live", "on");
+    observer.disconnect();
+  }, { threshold: 0.4 });
+  observer.observe(root);
 })();

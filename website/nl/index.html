@@ -31,7 +31,7 @@
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preload" href="/fonts/cabinet-grotesk-800.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/styles.css?v=2026-12-23-faq">
+<link rel="stylesheet" href="/styles.css?v=2026-12-23-faqnav">
 <script>
   // Light unless the visitor explicitly saved dark. The OS appearance is ignored.
   (function () {
@@ -62,7 +62,6 @@
    "softwareVersion": "0.12.0",
    "downloadUrl": "https://github.com/loneborz/wavesweb-transcribe/releases/download/v0.12.0/WaveswebTranscribe-0.12.0.dmg",
    "releaseNotes": "https://transcribe.wavesweb.nl/journal/0.12.0/",
-   "license": "https://github.com/loneborz/wavesweb-transcribe/blob/main/LICENSE",
    "isAccessibleForFree": true,
    "offers": {
     "@type": "Offer",
@@ -99,10 +98,10 @@
     },
     {
      "@type": "Question",
-     "name": "Hoe goed zijn de transcripties, en welk model kies ik?",
+     "name": "Hoe goed zijn de transcripties, en waarin verschillen de modellen?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "Dat hangt af van je opname. Elk model kan woorden missen of verkeerd verstaan, dus luister belangrijke passages altijd na. Apple Speech werkt meteen. Voor lange gesprekken en voor Nederlands raden we Cohere Transcribe 2 aan, in 2B of het lichtere Nano. Whisper kent alle 17 talen. Je eigen opnames kun je altijd opnieuw laten transcriberen met een ander model. De audio, je notities en je bladwijzers blijven dan bewaard. Op Modellen zie je de verschillen."
+      "text": "Dat hangt af van je opname. Elk model kan woorden missen of verkeerd verstaan, dus luister en lees belangrijke passages altijd mee. Voor Apple Speech hoef je niets te downloaden, maar in Nederlandse gesprekken kan het woorden missen. Cohere Transcribe 2 kent 14 talen, waaronder Nederlands, en is er in twee varianten: 2B vraagt het meeste geheugen, Nano is ongeveer een kwart zo groot. Whisper kent alle 17 talen. Je eigen opnames kun je altijd opnieuw laten transcriberen met een ander model. De audio, je notities en je bladwijzers blijven dan bewaard. Op Modellen zie je de verschillen."
      }
     },
     {
@@ -143,11 +142,11 @@
     </button>
     <div class="nav-menu" id="nav-menu"><div class="nav-menu-body">
         <nav class="nav-links" aria-label="Site">
-          <a class="nav-wide" href="/nl/toepassingen/">Toepassingen</a>
-          <a class="nav-wide" href="/nl/modellen/">Modellen</a>
-          <a class="nav-wide" href="/journal/" hreflang="en" title="In het Engels">Journal<span class="nav-note">(Engels)</span></a>
-          <a class="nav-wide" href="https://github.com/loneborz/wavesweb-transcribe" target="_blank" rel="noopener noreferrer">GitHub</a>
-          <a class="nav-dl wave-link" href="https://github.com/loneborz/wavesweb-transcribe/releases/download/v0.12.0/WaveswebTranscribe-0.12.0.dmg">Download</a>
+          <a class="nav-wide" data-label="Toepassingen" href="/nl/toepassingen/">Toepassingen</a>
+          <a class="nav-wide" data-label="Modellen" href="/nl/modellen/">Modellen</a>
+          <a class="nav-wide" data-label="Journal" href="/nl/journal/">Journal</a>
+          <a class="nav-wide" data-label="FAQ" href="/nl/faq/">FAQ</a>
+          <a class="nav-dl" href="https://github.com/loneborz/wavesweb-transcribe/releases/download/v0.12.0/WaveswebTranscribe-0.12.0.dmg"><svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true" focusable="false"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 19.5h14"/></svg>Download</a>
         </nav>
         <nav class="lang" aria-label="Taal">
           <a href="/" hreflang="en" lang="en" aria-label="EN, English">EN</a><span aria-hidden="true">/</span><a href="/nl/" hreflang="nl" lang="nl" aria-label="NL, Nederlands" aria-current="page">NL</a>
@@ -176,9 +175,8 @@
         <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 19.5h14"/></svg>
         Download voor Mac
       </a>
-      <a class="wave-link" href="https://github.com/loneborz/wavesweb-transcribe" target="_blank" rel="noopener noreferrer">Bekijk op GitHub</a>
+      <a class="wave-link" href="/nl/toepassingen/">Bekijk toepassingen</a>
     </div>
-    <a class="quiet-link" href="/nl/toepassingen/">Voorbeelden uit de praktijk <span aria-hidden="true">→</span></a>
   </div>
 
   <!-- One recording in four real captures of the app (demo library), each
@@ -238,7 +236,7 @@
   <div class="wrap">
     <div class="uses-head">
       <h2 id="situations-title">Gesprekken, interviews, lezingen.</h2>
-      <p>Voor alles wat je later nog eens wilt terugvinden.</p>
+      <p>Blijf in het gesprek. Bewaar elk woord.</p>
     </div>
     <div class="bento">
 
@@ -278,37 +276,51 @@
           <p class="pane-row take-bar"><kbd>⌘C</kbd> <span>voor in je voorstel, artikel of verslag</span></p>
         </div>
         <div class="tile-text">
-          <h3>Wat zei de klant ook alweer precies?</h3>
+          <h3>Vind elk woord in seconden terug</h3>
           <p>Van een uur praten heb je vaak maar één afspraak of citaat nodig. Zoek op een woord dat je je herinnert, lees de zinnen eromheen en klik op een regel om die terug te luisteren. De opname en de tekst blijven op je Mac.</p>
         </div>
       </article>
 
-      <article class="tile tile-interview">
-        <div class="pane talk" data-steps>
-          <div class="talk-main">
-            <div class="marks" role="tablist" aria-label="Bladwijzers in de opname">
-              <button type="button" role="tab" id="bm-tab-1" aria-controls="bm-1 bm-notes-1" aria-selected="true" style="left:24%" aria-label="Bladwijzer 1, 00:12:48"><span aria-hidden="true">1</span></button>
-              <button type="button" role="tab" id="bm-tab-2" aria-controls="bm-2 bm-notes-2" aria-selected="false" tabindex="-1" style="left:48%" aria-label="Bladwijzer 2, 00:24:15"><span aria-hidden="true">2</span></button>
-              <button type="button" role="tab" id="bm-tab-3" aria-controls="bm-3 bm-notes-3" aria-selected="false" tabindex="-1" style="left:76%" aria-label="Bladwijzer 3, 00:38:09"><span aria-hidden="true">3</span></button>
+      <!-- Two compact tiles, together as tall as the wine one beside them. -->
+      <div class="tile-stack">
+        <article class="tile tile-interview">
+          <div class="pane talk" data-steps>
+            <div class="talk-main">
+              <div class="marks" role="tablist" aria-label="Bladwijzers in de opname">
+                <button type="button" role="tab" id="bm-tab-1" aria-controls="bm-1 bm-notes-1" aria-selected="true" style="left:24%" aria-label="Bladwijzer 1, 00:12:48"><span aria-hidden="true">1</span></button>
+                <button type="button" role="tab" id="bm-tab-2" aria-controls="bm-2 bm-notes-2" aria-selected="false" tabindex="-1" style="left:48%" aria-label="Bladwijzer 2, 00:24:15"><span aria-hidden="true">2</span></button>
+                <button type="button" role="tab" id="bm-tab-3" aria-controls="bm-3 bm-notes-3" aria-selected="false" tabindex="-1" style="left:76%" aria-label="Bladwijzer 3, 00:38:09"><span aria-hidden="true">3</span></button>
+              </div>
+              <div class="quotes">
+                <ol role="tabpanel" id="bm-1" aria-labelledby="bm-tab-1"><li class="is-marked"><span class="q-time">12:48</span><span>Op Venus duurt een dag langer dan een jaar: 243 aardse dagen tegen 225.</span></li><li><span class="q-time">12:56</span><span>En de zon komt er op in het westen.</span></li></ol>
+                <ol role="tabpanel" id="bm-2" aria-labelledby="bm-tab-2" hidden><li class="is-marked"><span class="q-time">24:15</span><span>Twee derde van de zenuwcellen van een octopus zit in de armen. Elke arm kan zelf reageren.</span></li><li><span class="q-time">24:24</span><span>Eigenlijk zijn het acht breinen in één lichaam.</span></li></ol>
+                <ol role="tabpanel" id="bm-3" aria-labelledby="bm-tab-3" hidden><li class="is-marked"><span class="q-time">38:09</span><span>Een foton doet er tienduizenden jaren over om uit de kern van de zon te komen.</span></li><li><span class="q-time">38:19</span><span>Daarna is hij in acht minuten op aarde.</span></li></ol>
+              </div>
             </div>
-            <div class="quotes">
-              <ol role="tabpanel" id="bm-1" aria-labelledby="bm-tab-1"><li><span class="q-time">12:41</span><span>De meeste mensen denken dat elke planeet sneller om zijn as draait dan om de zon.</span></li><li class="is-marked"><span class="q-time">12:48</span><span>Op Venus duurt een dag langer dan een jaar: 243 aardse dagen voor een draai om de as, 225 voor een rondje om de zon.</span></li><li><span class="q-time">12:56</span><span>Venus draait ook nog de andere kant op, dus de zon komt er op in het westen.</span></li></ol>
-              <ol role="tabpanel" id="bm-2" aria-labelledby="bm-tab-2" hidden><li><span class="q-time">24:09</span><span>Een octopus stuurt zijn armen niet vanuit één punt aan.</span></li><li class="is-marked"><span class="q-time">24:15</span><span>Twee derde van zijn zenuwcellen zit in de armen. Elke arm kan dus zelf proeven en reageren.</span></li><li><span class="q-time">24:24</span><span>Eigenlijk heb je het over acht halfzelfstandige breinen in één lichaam.</span></li></ol>
-              <ol role="tabpanel" id="bm-3" aria-labelledby="bm-tab-3" hidden><li><span class="q-time">38:02</span><span>Iedereen weet dat zonlicht in acht minuten op aarde is.</span></li><li class="is-marked"><span class="q-time">38:09</span><span>Wat je er zelden bij hoort: een foton doet er eerst tienduizenden jaren over om uit de kern van de zon te komen.</span></li><li><span class="q-time">38:19</span><span>Onderweg botst het steeds weer op atomen, tot het eindelijk aan het oppervlak is.</span></li></ol>
+            <div class="talk-notes">
+              <p>Notities</p>
+              <div class="stack">
+                <ul id="bm-notes-1"><li>Venus: dag (243 d) &gt; jaar (225 d)</li><li>Zon komt op in het westen</li><li>Mooie opening voor vrijdag</li></ul>
+                <ul id="bm-notes-2" hidden><li>2/3 van de zenuwcellen in de armen</li><li>Armen proeven en reageren zelf</li><li>Mooi beeld voor zelfsturende teams</li></ul>
+                <ul id="bm-notes-3" hidden><li>Kern → oppervlak: tienduizenden jaren</li><li>Oppervlak → aarde: 8 minuten</li><li>Citaat bewaren</li></ul>
+              </div>
             </div>
           </div>
-          <div class="talk-notes">
-            <p>Notities</p>
-            <div class="stack">
-              <ul id="bm-notes-1"><li>Venus: dag (243 d) &gt; jaar (225 d)</li><li>Zon komt op in het westen</li><li>Mooie opening voor vrijdag</li></ul>
-              <ul id="bm-notes-2" hidden><li>2/3 van de zenuwcellen in de armen</li><li>Armen proeven en reageren zelf</li><li>Mooi beeld voor zelfsturende teams</li></ul>
-              <ul id="bm-notes-3" hidden><li>Kern → oppervlak: tienduizenden jaren</li><li>Oppervlak → aarde: 8 minuten</li><li>Citaat bewaren</li></ul>
-            </div>
+          <h3>Dat ene moment direct terugvinden</h3>
+          <p>Druk tijdens de opname op <kbd>⌘B</kbd> en je zet een bladwijzer, op de seconde nauwkeurig. Klik later op de regel om te horen hoe het gezegd werd, met je eigen notities ernaast.</p>
+        </article>
+
+        <article class="tile tile-live">
+          <!-- Live, after the app: the red dot, the timer and Stop, settled words in ink and the
+               newest ones lighter. The first sentence is always there; site.js lets the rest come in once. -->
+          <div class="pane" data-live>
+            <p class="pane-row live-bar" aria-hidden="true"><i></i><span class="rec-time">0:42</span> <span>Luistert…</span><span class="live-stop">Stop</span></p>
+            <p class="live-text"><span>Even een notitie na het gesprek.</span> <span data-words>De klant wil in maart beginnen,</span> <span class="live-new" data-words>en het budget moet nog worden goedgekeurd.</span></p>
           </div>
-        </div>
-        <h3>Dat ene moment direct terugvinden</h3>
-        <p>Druk tijdens de opname op <kbd>⌘B</kbd> en je zet een bladwijzer, op de seconde nauwkeurig. Klik later op de regel om te horen hoe het gezegd werd, met je eigen notities ernaast.</p>
-      </article>
+          <h3>Meelezen terwijl je spreekt</h3>
+          <p>Live zet je woorden op het scherm terwijl je in je microfoon praat. Met Stop bewaar je de tekst samen met de audio. Zo kun je later terugluisteren, of de opname opnieuw laten transcriberen met een ander model.</p>
+        </article>
+      </div>
 
       <article class="tile tile-langs" id="languages">
         <h3>Transcriberen in 17 talen, op je eigen Mac</h3>
@@ -317,9 +329,9 @@
           <li>Arabisch</li><li>Chinees</li><li>Duits</li><li>Engels</li><li>Frans</li><li>Grieks</li><li>Italiaans</li><li>Japans</li><li>Koreaans</li><li>Nederlands</li><li>Pools</li><li>Portugees</li><li>Russisch</li><li>Spaans</li><li>Turks</li><li>Vietnamees</li><li>Zweeds</li>
         </ul>
         <dl class="engines">
-          <div><dt>Cohere Transcribe 2</dt><dd>Aanbevolen, zeker voor Nederlands en lange gesprekken. 14 talen, in twee varianten: 2B (2,2&nbsp;GB) en 450M Nano (0,9&nbsp;GB). Eenmalig downloaden.</dd></div>
-          <div><dt>Whisper Large V3 Turbo</dt><dd>Voor alle 17 talen en voor rumoerige opnames. Eenmalige download van 1,6&nbsp;GB.</dd></div>
-          <div><dt>Apple Speech</dt><dd>Standaard ingebouwd: je kunt meteen aan de slag, zonder een model te downloaden. Kan in Nederlandse gesprekken wel woorden missen.</dd></div>
+          <div><dt>Cohere Transcribe 2</dt><dd>14 talen, waaronder Nederlands. Eenmalig downloaden, in twee varianten: 2B (2,2&nbsp;GB) of 450M Nano (0,9&nbsp;GB), die minder geheugen vraagt.</dd></div>
+          <div><dt>Whisper Large V3 Turbo</dt><dd>Alle 17 talen. Eenmalige download van 1,6&nbsp;GB. De eerste keer duurt het klaarzetten een minuut of langer.</dd></div>
+          <div><dt>Apple Speech</dt><dd>Standaard ingebouwd, zonder een model te downloaden. Kan in Nederlandse gesprekken woorden missen.</dd></div>
         </dl>
       </article>
 
@@ -332,11 +344,11 @@
   <div class="wrap experience-grid">
     <div class="experience-copy">
       <h2 id="experience-title">Klik op een regel en luister terug.</h2>
-      <p class="experience-lead">De app bewaart bij elke opname ook het geluid. Probeer het maar: klik op een regel, bekijk het Markdown-bestand of kijk welke bestanden er op je Mac staan. De app en dit voorbeeld zijn in het Engels.</p>
+      <p class="experience-lead">De app bewaart bij elke opname ook het geluid. Probeer het maar: klik op een regel, lees alles als platte tekst of kijk welke bestanden er op je Mac staan. De app en dit voorbeeld zijn in het Engels.</p>
       <dl class="keys" aria-label="Sneltoetsen in de app">
         <div><dt><kbd>⌘B</kbd></dt><dd>Bladwijzer zetten tijdens het opnemen</dd></div>
         <div><dt><kbd>⌘F</kbd></dt><dd>Zoeken in het transcript</dd></div>
-        <div><dt><kbd>⇧⌘C</kbd></dt><dd>Alles kopiëren als Markdown</dd></div>
+        <div><dt><kbd>⇧⌘C</kbd></dt><dd>Alles kopiëren als platte tekst</dd></div>
         <div><dt><kbd>⇧⌘R</kbd></dt><dd>Bestanden tonen in Finder</dd></div>
       </dl>
     </div>
@@ -348,7 +360,7 @@
         <figure class="lr" data-reader>
         <div class="tabs" role="tablist" aria-label="Het transcript bekijken">
             <button type="button" role="tab" id="lr-tab-reader" aria-controls="lr-reader" aria-selected="true">In de app</button>
-            <button type="button" role="tab" id="lr-tab-file" aria-controls="lr-file" aria-selected="false" tabindex="-1">Als Markdown</button>
+            <button type="button" role="tab" id="lr-tab-file" aria-controls="lr-file" aria-selected="false" tabindex="-1">Als tekst</button>
             <button type="button" role="tab" id="lr-tab-folder" aria-controls="lr-folder" aria-selected="false" tabindex="-1">Op je Mac</button>
           </div>
 
@@ -468,8 +480,8 @@ Okay, let's start the weekly product review. The goal this week was to get the l
 <section class="faq" id="questions" aria-labelledby="questions-title">
   <div class="wrap faq-grid">
     <div>
-      <h2 id="questions-title">Nog vragen?</h2>
-      <p class="faq-more">Mail gerust: <a class="wave-link" href="mailto:info@wavesweb.nl">info@wavesweb.nl</a></p>
+      <h2 id="questions-title">Vragen?</h2>
+      <p class="faq-more">Een vraag over de app? <span>Mail naar <a class="wave-link" href="mailto:info@wavesweb.nl">info@wavesweb.nl</a>.</span></p>
     </div>
     <div class="faq-list">
       <details>
@@ -481,8 +493,8 @@ Okay, let's start the weekly product review. The goal this week was to get the l
         <p>Elke app die op je Mac openstaat, één tegelijk: Teams, Zoom, WhatsApp of je browser. Zet je eigen microfoon erbij aan en alles komt samen in één transcript. Je Mac neemt zelf op, dus er schuift geen bot aan als extra deelnemer. Vertel je gesprekspartners wel even dat je opneemt.</p>
       </details>
       <details>
-        <summary>Hoe goed zijn de transcripties, en welk model kies ik?</summary>
-        <p>Dat hangt af van je opname. Elk model kan woorden missen of verkeerd verstaan, dus luister belangrijke passages altijd na. Apple Speech werkt meteen. Voor lange gesprekken en voor Nederlands raden we Cohere Transcribe 2 aan, in 2B of het lichtere Nano. Whisper kent alle 17 talen. Je eigen opnames kun je altijd opnieuw laten transcriberen met een ander model. De audio, je notities en je bladwijzers blijven dan bewaard. Op <a href="/nl/modellen/">Modellen</a> zie je de verschillen.</p>
+        <summary>Hoe goed zijn de transcripties, en waarin verschillen de modellen?</summary>
+        <p>Dat hangt af van je opname. Elk model kan woorden missen of verkeerd verstaan, dus luister en lees belangrijke passages altijd mee. Voor Apple Speech hoef je niets te downloaden, maar in Nederlandse gesprekken kan het woorden missen. Cohere Transcribe 2 kent 14 talen, waaronder Nederlands, en is er in twee varianten: 2B vraagt het meeste geheugen, Nano is ongeveer een kwart zo groot. Whisper kent alle 17 talen. Je eigen opnames kun je altijd opnieuw laten transcriberen met een ander model. De audio, je notities en je bladwijzers blijven dan bewaard. Op <a href="/nl/modellen/">Modellen</a> zie je de verschillen.</p>
       </details>
       <details>
         <summary>Welke Macs en bestanden werken?</summary>
@@ -515,12 +527,12 @@ Okay, let's start the weekly product review. The goal this week was to get the l
   <div class="wrap footer-inner">
     <p>
       Wavesweb Transcribe is gemaakt door <a href="https://wavesweb.nl/">Wavesweb</a>.
-      Door Apple gecontroleerd op malware. Open source onder de <a href="https://github.com/loneborz/wavesweb-transcribe/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">MIT-licentie</a>.
+      Door Apple gecontroleerd op malware.
     </p>
     <nav aria-label="Voettekst">
       <a href="/nl/toepassingen/">Toepassingen</a>
       <a href="/nl/modellen/">Modellen</a>
-      <a href="/journal/" hreflang="en">Journal (Engels)</a>
+      <a href="/nl/journal/">Journal</a>
       <a href="/nl/faq/">FAQ</a>
       <a href="https://github.com/loneborz/wavesweb-transcribe" target="_blank" rel="noopener noreferrer">GitHub</a>
       <a href="/privacy/" hreflang="en">Privacy (Engels)</a>
@@ -529,7 +541,7 @@ Okay, let's start the weekly product review. The goal this week was to get the l
   </div>
 </footer>
 
-<script src="/site.js?v=2026-12-23-cases" defer></script>
+<script src="/site.js?v=2026-12-23-faqnav" defer></script>
 <script src="/reader.js?v=2026-12-22-nl" defer></script>
 
 </body>

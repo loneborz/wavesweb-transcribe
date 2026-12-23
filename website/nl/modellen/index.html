@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Modellen: lokaal transcriberen op je Mac - Wavesweb Transcribe</title>
-<meta name="description" content="De spraakmodellen achter lokaal transcriberen op je Mac: Cohere Transcribe 2, Whisper en Apple Speech. Welk model past bij jouw opname en jouw Mac?">
+<meta name="description" content="De spraakmodellen achter lokaal transcriberen op je Mac: Cohere Transcribe 2, Whisper en Apple Speech. De verschillen in talen, grootte en geheugengebruik.">
 <meta name="theme-color" content="#f3f0ea">
 <link rel="canonical" href="https://transcribe.wavesweb.nl/nl/modellen/">
 <link rel="alternate" hreflang="en" href="https://transcribe.wavesweb.nl/models/">
@@ -15,7 +15,7 @@
 <meta property="og:locale" content="nl_NL">
 <meta property="og:url" content="https://transcribe.wavesweb.nl/nl/modellen/">
 <meta property="og:title" content="Modellen: lokaal transcriberen op je Mac - Wavesweb Transcribe">
-<meta property="og:description" content="De spraakmodellen achter lokaal transcriberen op je Mac: Cohere Transcribe 2, Whisper en Apple Speech. Welk model past bij jouw opname en jouw Mac?">
+<meta property="og:description" content="De spraakmodellen achter lokaal transcriberen op je Mac: Cohere Transcribe 2, Whisper en Apple Speech. De verschillen in talen, grootte en geheugengebruik.">
 <meta property="og:image" content="https://transcribe.wavesweb.nl/share.png?v=2026-12-19">
 <meta property="og:image:type" content="image/png">
 <meta property="og:image:width" content="2400">
@@ -27,7 +27,7 @@
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preload" href="/fonts/cabinet-grotesk-800.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/styles.css?v=2026-12-23-faq">
+<link rel="stylesheet" href="/styles.css?v=2026-12-23-faqnav">
 <script>
   // Light unless the visitor explicitly saved dark. The OS appearance is ignored.
   (function () {
@@ -66,11 +66,11 @@
     </button>
     <div class="nav-menu" id="nav-menu"><div class="nav-menu-body">
         <nav class="nav-links" aria-label="Site">
-          <a class="nav-wide" href="/nl/toepassingen/">Toepassingen</a>
-          <a class="nav-wide" href="/nl/modellen/" aria-current="page">Modellen</a>
-          <a class="nav-wide" href="/journal/" hreflang="en" title="In het Engels">Journal<span class="nav-note">(Engels)</span></a>
-          <a class="nav-wide" href="https://github.com/loneborz/wavesweb-transcribe" target="_blank" rel="noopener noreferrer">GitHub</a>
-          <a class="nav-dl wave-link" href="https://github.com/loneborz/wavesweb-transcribe/releases/download/v0.12.0/WaveswebTranscribe-0.12.0.dmg">Download</a>
+          <a class="nav-wide" data-label="Toepassingen" href="/nl/toepassingen/">Toepassingen</a>
+          <a class="nav-wide" data-label="Modellen" href="/nl/modellen/" aria-current="page">Modellen</a>
+          <a class="nav-wide" data-label="Journal" href="/nl/journal/">Journal</a>
+          <a class="nav-wide" data-label="FAQ" href="/nl/faq/">FAQ</a>
+          <a class="nav-dl" href="https://github.com/loneborz/wavesweb-transcribe/releases/download/v0.12.0/WaveswebTranscribe-0.12.0.dmg"><svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true" focusable="false"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 19.5h14"/></svg>Download</a>
         </nav>
         <nav class="lang" aria-label="Taal">
           <a href="/models/" hreflang="en" lang="en" aria-label="EN, English">EN</a><span aria-hidden="true">/</span><a href="/nl/modellen/" hreflang="nl" lang="nl" aria-label="NL, Nederlands" aria-current="page">NL</a>
@@ -86,7 +86,7 @@
 <main id="main">
 
 <!-- The Dutch counterpart of /models/: the same cards and drawings, with its own copy
-     and one part more, the choice per situation. The pages per model are in English. -->
+     and one part more, the differences side by side. The pages per model are in English. -->
 <section class="cases" id="top" aria-labelledby="models-title">
   <div class="wrap">
     <h1 id="models-title">Modellen.</h1>
@@ -96,9 +96,9 @@
       <li>
         <a class="model-card" href="/models/cohere-transcribe-2/" hreflang="en" aria-labelledby="cohere-transcribe-2-name" aria-describedby="cohere-transcribe-2-text cohere-transcribe-2-facts">
           <h3 id="cohere-transcribe-2-name">Cohere Transcribe 2</h3>
-          <p id="cohere-transcribe-2-text">Onze aanrader als nauwkeurigheid telt, zeker voor Nederlands en voor lange gesprekken. Kies het volledige 2B-model, of 450M Nano als je Mac 16&nbsp;GB geheugen of minder heeft. Je downloadt het eenmalig in Settings.</p>
+          <p id="cohere-transcribe-2-text">Een open model van Cohere voor 14 talen, waaronder Nederlands, in twee varianten. Het volledige 2B-model vraagt van alle modellen in de app het meeste geheugen. 450M Nano is ongeveer een kwart zo groot en vraagt minder. Je downloadt het eenmalig in Settings.</p>
           <div class="model-foot">
-            <p class="model-facts" id="cohere-transcribe-2-facts">Aanbevolen · 14 talen · eenmalig 2,2 of 0,9&nbsp;GB</p>
+            <p class="model-facts" id="cohere-transcribe-2-facts">14 talen · eenmalig 2,2 of 0,9&nbsp;GB</p>
             <span class="wave-link" aria-hidden="true">Lees meer (Engels)</span>
           </div>
         </a>
@@ -106,7 +106,7 @@
       <li>
         <a class="model-card" href="/models/whisper/" hreflang="en" aria-labelledby="whisper-name" aria-describedby="whisper-text whisper-facts">
           <h3 id="whisper-name">Whisper Large V3 Turbo</h3>
-          <p id="whisper-text">Voor alle 17 talen in de app, dus ook Russisch, Turks en Zweeds, en voor lastige opnames met accenten of rumoer op de achtergrond. Je downloadt het eenmalig in Settings.</p>
+          <p id="whisper-text">Een open model van OpenAI voor alle 17 talen in de app, dus ook Russisch, Turks en Zweeds. De eerste keer heeft je Mac een minuut of langer nodig om het klaar te zetten. Je downloadt het eenmalig in Settings.</p>
           <div class="model-foot">
             <p class="model-facts" id="whisper-facts">17 talen · eenmalig 1,6&nbsp;GB</p>
             <span class="wave-link" aria-hidden="true">Lees meer (Engels)</span>
@@ -116,7 +116,7 @@
       <li>
         <a class="model-card" href="/models/apple-speech/" hreflang="en" aria-labelledby="apple-speech-name" aria-describedby="apple-speech-text apple-speech-facts">
           <h3 id="apple-speech-name">Apple Speech</h3>
-          <p id="apple-speech-text">Staat standaard aan en werkt meteen, zonder dat je in de app een model downloadt. Het vraagt ook weinig geheugen. Op zijn best in de negen talen van Apples nieuwste model. Nederlands zit daar niet bij: in Nederlandse gesprekken kan het woorden missen.</p>
+          <p id="apple-speech-text">Staat standaard aan, zonder dat je in de app een model downloadt, en vraagt weinig extra geheugen. Negen talen draaien op Apples nieuwste model, de andere op het dicteermodel. Nederlands hoort bij die laatste groep: in Nederlandse gesprekken kan het woorden missen.</p>
           <div class="model-foot">
             <p class="model-facts" id="apple-speech-facts">Standaard · tot 17 talen · onderdeel van macOS</p>
             <span class="wave-link" aria-hidden="true">Lees meer (Engels)</span>
@@ -129,12 +129,12 @@
 
 <section class="story" aria-labelledby="choose-title">
   <div class="wrap story-split">
-    <h2 id="choose-title">Welk model past bij jouw opname?</h2>
+    <h2 id="choose-title">Waarin de modellen verschillen.</h2>
     <dl class="choose">
-      <div><dt>Een Nederlands gesprek of interview</dt><dd><b>Cohere Transcribe 2 (2B).</b> Dit is het volledige model. Het vraagt van alle modellen het meeste geheugen, dus liefst op een Mac met meer dan 16&nbsp;GB.</dd></div>
-      <div><dt>Een Mac met 16&nbsp;GB geheugen of minder</dt><dd><b>Cohere Transcribe 2 Nano (450M).</b> Een stuk kleiner en lichter, met dezelfde 14 talen. Ook hiermee kun je Nederlands transcriberen.</dd></div>
-      <div><dt>Russisch, Turks of Zweeds, of veel rumoer</dt><dd><b>Whisper Large V3 Turbo.</b> Deze drie talen kent Cohere niet. De eerste keer heeft je Mac een minuut of langer nodig om Whisper klaar te zetten.</dd></div>
-      <div><dt>Meteen beginnen, of meelezen terwijl je praat</dt><dd><b>Apple Speech.</b> Live werkt altijd met dit model. Was het een Nederlandse opname en mis je woorden, laat die dan achteraf opnieuw transcriberen met Cohere Transcribe 2.</dd></div>
+      <div><dt>Nederlands</dt><dd>Alle modellen kennen Nederlands. Apple Speech gebruikt er het dicteermodel van Apple voor en kan in gesprekken woorden missen.</dd></div>
+      <div><dt>Russisch, Turks en Zweeds</dt><dd><b>Whisper Large V3 Turbo</b> en <b>Apple Speech</b> kennen deze drie talen. Cohere Transcribe 2 niet.</dd></div>
+      <div><dt>Grootte en geheugen</dt><dd><b>Cohere Transcribe 2 (2B)</b> is een download van 2,2&nbsp;GB en vraagt het meeste geheugen. <b>Nano (450M)</b> is 0,9&nbsp;GB, met dezelfde 14 talen. <b>Whisper</b> is 1,6&nbsp;GB. <b>Apple Speech</b> hoort bij macOS en vraagt weinig extra geheugen.</dd></div>
+      <div><dt>Meelezen terwijl je praat</dt><dd>Live werkt altijd met <b>Apple Speech</b>. De opname kun je achteraf opnieuw laten transcriberen met een ander model.</dd></div>
     </dl>
   </div>
 </section>
@@ -245,12 +245,12 @@
   <div class="wrap footer-inner">
     <p>
       Wavesweb Transcribe is gemaakt door <a href="https://wavesweb.nl/">Wavesweb</a>.
-      Door Apple gecontroleerd op malware. Open source onder de <a href="https://github.com/loneborz/wavesweb-transcribe/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">MIT-licentie</a>.
+      Door Apple gecontroleerd op malware.
     </p>
     <nav aria-label="Voettekst">
       <a href="/nl/toepassingen/">Toepassingen</a>
       <a href="/nl/modellen/">Modellen</a>
-      <a href="/journal/" hreflang="en">Journal (Engels)</a>
+      <a href="/nl/journal/">Journal</a>
       <a href="/nl/faq/">FAQ</a>
       <a href="https://github.com/loneborz/wavesweb-transcribe" target="_blank" rel="noopener noreferrer">GitHub</a>
       <a href="/privacy/" hreflang="en">Privacy (Engels)</a>
@@ -259,7 +259,7 @@
   </div>
 </footer>
 
-<script src="/site.js?v=2026-12-23-cases" defer></script>
+<script src="/site.js?v=2026-12-23-faqnav" defer></script>
 
 </body>
 </html>

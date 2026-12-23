@@ -156,7 +156,7 @@ code { font-size: 0.88em; }
 
 /* Navigation ------------------------------------------------------------
    The one glass surface, as on wavesweb.nl: a small floating pill with the mark, Use
-   cases, Models, Journal, GitHub, Download, EN / NL and the theme. Reading down moves it
+   cases, Models, Journal, FAQ, Download, EN / NL and the theme. Reading down moves it
    out of the way (site.js); reading up brings it back. Phones get a menu. */
 
 .nav {
@@ -194,36 +194,56 @@ code { font-size: 0.88em; }
   gap: 0.6rem;
   min-height: 44px;
   margin-right: 0.75rem;
-  font: 800 1.1rem/1 var(--display);
-  letter-spacing: -0.01em;
   text-decoration: none;
   white-space: nowrap;
 }
 .brand .mark { flex: none; fill: var(--wine); }
 
-.nav-links { display: flex; align-items: center; font-size: 0.86rem; }
+/* One system for the name and the links: the page you are on is bold and ink, the rest
+   is light and muted. On the homepage that page is the name. */
+.brand, .nav-links { color: var(--muted); font: 400 0.86rem/1.2 var(--sans); }
+.brand:hover { color: var(--wine); }
+.nav-inner :is(.brand, .nav-wide)[aria-current] { color: var(--ink); font: 800 1.1rem/1.2 var(--display); letter-spacing: -0.01em; }
+.nav-inner :is(.brand, .nav-wide)[aria-current]:hover { color: var(--wine); }
+/* The privacy policy is not in the bar: there the name stays light, in ink. */
+.nav-inner:not(:has(.brand[aria-current], .nav-wide[aria-current])) .brand:not(:hover) { color: var(--ink); }
+
+.nav-links { display: flex; align-items: center; }
 .nav-links a {
   display: inline-flex;
   align-items: center;
   min-height: 44px;
   padding: 0 0.7rem;
-  color: var(--muted);
   text-decoration: none;
   white-space: nowrap;
 }
 .nav-links a:hover { color: var(--ink); }
-.nav-links [aria-current] { color: var(--ink); font-weight: 700; }
-.nav-links [aria-current]:hover { color: var(--wine); }
 
-/* Download: the site's wave link (.wave-link below) at 60%. The wave hangs under
-   the baseline and takes no space, so the word stays in line with its neighbours. */
-.nav-links .nav-dl { font-weight: 600; }
-.nav-links .nav-dl, .nav-links .nav-dl:hover { color: var(--wine); }
-.nav-links .nav-dl::before, .nav-links .nav-dl::after { left: 0.7rem; right: 0.7rem; }
-.nav-links .nav-dl::after { bottom: 8px; height: 6px; -webkit-mask-size: 10.8px 6px; mask-size: 10.8px 6px; }
-.nav-links .nav-dl::before { bottom: 10px; height: 1.5px; }
-.nav-links .nav-dl:focus-visible::after { opacity: 0; }
-.nav-links .nav-dl:focus-visible::before { opacity: 1; }
+/* Download: wine, with an arrow on a light tint. Clear, but not a button. */
+.nav-links .nav-dl { position: relative; isolation: isolate; gap: 0.35rem; margin-left: 0.35rem; padding: 0 0.8rem; color: var(--wine); font-weight: 600; }
+.nav-links .nav-dl:hover { color: var(--wine); }
+.nav-dl::before {
+  content: "";
+  position: absolute;
+  inset: 6px 0;
+  z-index: -1;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--wine) 8%, transparent);
+  transition: background-color 0.15s ease;
+}
+.nav-dl:hover::before { background: color-mix(in srgb, var(--wine) 15%, transparent); }
+.nav-dl svg { flex: none; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+
+/* Every item keeps the width of its bold form, so the pill and what is in it stay put
+   from page to page: the name at every width, the links where they stand in the bar. */
+.brand span { display: inline-flex; flex-direction: column; justify-content: center; }
+.brand span::after, .nav-wide::after { height: 0; overflow: hidden; visibility: hidden; font: 800 1.1rem/1.2 var(--display); letter-spacing: -0.01em; }
+.brand span::after { content: "Wavesweb Transcribe"; }
+@media (min-width: 860px) {
+  .brand { margin-right: 0.25rem; }
+  .nav-links .nav-wide { flex-direction: column; justify-content: center; padding: 0 0.5rem; }
+  .nav-wide::after { content: attr(data-label); }
+}
 
 /* The toggle only exists once the inline script has run. */
 .theme-toggle { display: none; }
@@ -252,21 +272,19 @@ code { font-size: 0.88em; }
 :root[data-theme="dark"] .icon-sun { display: none; }
 :root[data-theme="dark"] .icon-moon { display: block; }
 
-/* EN / NL, on every page with a Dutch version: two plain links. */
+/* EN / NL, on every page: two plain links. Without a Dutch version, NL goes to the
+   nearest Dutch page. */
 .lang { display: flex; align-items: center; flex: none; font: 400 0.78rem/1 var(--mono); color: var(--muted); }
 .lang a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 0.3rem; text-decoration: none; }
 .lang a:hover { color: var(--wine); }
 .lang [aria-current] { color: var(--ink); font-weight: 500; }
-@media (min-width: 768px) and (max-width: 859px) {   /* room for them; GitHub is also in the footer */
-  .nav-inner:has(.lang) .nav-wide[href*="github.com"] { display: none; }
-}
 
 /* The menu, as on wavesweb.nl. On wide screens its two wrappers are not there and the
-   links are part of the bar. Below 768px the pill keeps the mark, the theme and a menu
+   links are part of the bar. Below 860px the pill keeps the mark, the theme and a menu
    button, and the same links open inside it. Without script they are always open. */
 .nav-menu, .nav-menu-body { display: contents; }
-.nav-toggle, .nav-note { display: none; }
-@media (max-width: 767px) {
+.nav-toggle { display: none; }
+@media (max-width: 859px) {
   .nav { align-items: flex-start; }
   .nav-inner { display: grid; grid-template-columns: repeat(3, auto); grid-template-rows: 52px; gap: 0 0.25rem; height: auto; border-radius: 27px; }
   .brand { margin-right: 0.25rem; }
@@ -303,9 +321,7 @@ code { font-size: 0.88em; }
 
   .nav-links { flex-direction: column; align-items: stretch; }
   .nav-links a { padding: 0 0.5rem; }
-  .nav-links .nav-dl { align-self: flex-start; }
-  .nav-links .nav-dl::before, .nav-links .nav-dl::after { left: 0.5rem; right: 0.5rem; }
-  .nav-note { display: inline; margin-left: 0.35em; font-weight: 400; }
+  .nav-links .nav-dl { align-self: flex-start; margin: 0.15rem 0 0; }
   .lang { padding-left: 0.2rem; }
   /* Inset, because the collapsing menu clips anything outside the link. */
   .nav-menu a:focus-visible { outline-offset: -2px; }
@@ -316,7 +332,8 @@ code { font-size: 0.88em; }
 @media (max-width: 374px) {
   .nav { padding-inline: 8px; }
   .nav-inner { padding-left: 0.85rem; }
-  .brand { gap: 0.45rem; margin-right: 0; font-size: 0.95rem; }
+  .brand { gap: 0.45rem; margin-right: 0; }
+  .nav-inner .brand[aria-current], .brand span::after { font-size: 0.95rem; }
 }
 /* Short landscape screens: the pill scrolls away with the page. */
 @media (orientation: landscape) and (max-height: 520px) {
@@ -409,7 +426,7 @@ body:has(.hero) h2 { font-size: clamp(2.15rem, 3.1vw, 2.9rem); line-height: 0.98
 .hero .lead { font-size: clamp(1.04rem, 0.3vw + 0.94rem, 1.1rem); line-height: 1.55; text-wrap: pretty; }
 .hero-copy .lead { max-width: 40rem; margin: 1.35rem auto 0; text-wrap: balance; }
 .hero-copy .actions { justify-content: center; margin-top: 1.4rem; }
-/* The way to the use cases: quieter than the two actions above it. */
+/* The way to the full FAQ: quieter than a wave link. */
 .quiet-link { display: inline-flex; align-items: center; gap: 0.4em; min-height: 44px; margin-top: 0.15rem; color: var(--wine); font-size: 0.95rem; font-weight: 600; text-decoration: none; }
 .quiet-link:hover { text-decoration: underline; text-decoration-thickness: 2px; }
 .quiet-link span { transition: transform 0.18s ease; }
@@ -545,8 +562,8 @@ body:has(.hero) h2 { font-size: clamp(2.15rem, 3.1vw, 2.9rem); line-height: 0.98
   .walk-rail button { min-height: 52px; padding: 0.75rem 1rem; }
 }
 
-/* Situations: a bento of four unequal tiles, each with something from the
-   app in it. One of them is wine. */
+/* Situations: a bento of unequal tiles, each with something from the app in it.
+   One of them is wine; two compact ones are stacked beside it. */
 
 .uses { padding: clamp(3.5rem, 7vw, 5.5rem) 0 clamp(4rem, 8vw, 6rem); }
 .uses-head { display: grid; gap: 0.9rem; margin-bottom: clamp(1.75rem, 3vw, 2.5rem); }
@@ -700,6 +717,25 @@ body:has(.hero) h2 { font-size: clamp(2.15rem, 3.1vw, 2.9rem); line-height: 0.98
   .talk-notes { flex: 0 0 37%; border-top: 0; border-left: 1px solid var(--card-line); }
 }
 
+/* Beside the wine tile: the bookmarks above Live, together as tall as the languages.
+   What is left of the height goes to both pictures. */
+.tile-stack { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1rem; min-width: 0; }
+.tile-stack > .tile { grid-column: auto; }
+.tile-stack .talk { min-height: 0; }
+@media (min-width: 1000px) { .tile-stack { grid-column: span 7; gap: 1.25rem; } }
+
+/* Live, after the app: settled words in ink, the newest ones lighter. site.js lets the
+   words come in once, when the tile is in view. */
+.live-bar { min-height: 48px; padding-block: 0.4rem; border-bottom: 1px solid var(--card-line); color: var(--muted); }
+.live-bar i { flex: none; width: 8px; height: 8px; border-radius: 50%; background: #d8342b; }
+.live-bar .rec-time { margin-left: 0; }
+.live-stop { margin-left: auto; padding: 0.25rem 0.8rem; border: 1px solid var(--card-line); border-radius: 8px; background: var(--card); color: var(--ink); font-weight: 600; }
+.live-text { margin-block: auto; padding: 1rem 1.1rem; font-size: clamp(1.1rem, 0.4vw + 0.85rem, 1.2rem); line-height: 1.5; text-wrap: pretty; }
+.live-new { color: var(--muted); }
+[data-live="wait"] .word { opacity: 0; }
+[data-live="on"] .word { animation: word 0.35s ease-out both; animation-delay: calc(var(--i) * 0.2s); }
+@keyframes word { from { opacity: 0; } }
+
 .tile-langs { background: var(--band); border-color: transparent; color: var(--band-ink); }
 .tile-langs > p { color: var(--band-muted); }
 .pills { display: flex; flex-wrap: wrap; gap: 0.45rem; margin: 1.5rem 0; padding: 0; list-style: none; }
@@ -754,12 +790,15 @@ kbd {
 @media (min-width: 768px) { .perk-list { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 @media (min-width: 1100px) { .perk-list { gap: 1.25rem; } }
 
-/* Questions: native details, rules only between them (Wavesweb's FaqList). */
+/* Questions: native details, rules only between them (Wavesweb's FaqList). The list is
+   as wide as an answer reads well, so the rules, the text and the plus end on one line. */
 
 .faq { padding: clamp(4rem, 8vw, 6rem) 0; }
 .faq-grid { display: grid; gap: 1.5rem; }
 .faq-more { margin-top: 0.8rem; color: var(--muted); }
-.faq-more a { margin-left: 0.3rem; color: var(--ink); }
+.faq-more span { display: inline-block; }
+.faq-more a { color: var(--ink); }
+.faq-list { max-width: 40rem; }
 .faq details + details { border-top: 1px solid var(--rule); }
 .faq summary {
   display: flex;
@@ -778,13 +817,12 @@ kbd {
   content: "";
   flex: none;
   width: 16px; height: 16px;
-  margin-right: 0.25rem;
   background: linear-gradient(var(--wine) 0 0) center / 16px 2px no-repeat, linear-gradient(var(--wine) 0 0) center / 2px 16px no-repeat;
   transition: transform 0.2s ease;
 }
 .faq details[open] summary::after { transform: rotate(45deg); }
 @media (hover: hover) { .faq summary:hover { color: var(--wine); } }
-.faq details p { max-width: 42rem; padding: 0 2.5rem 1.5rem 0; color: var(--muted); text-wrap: pretty; }
+.faq details p { padding: 0 0 1.5rem; color: var(--muted); text-wrap: pretty; }
 @media (min-width: 960px) {
   .faq-grid { grid-template-columns: minmax(0, 0.72fr) minmax(0, 1.28fr); gap: clamp(3rem, 5vw, 5rem); }
 }
@@ -847,6 +885,8 @@ body:has(.hero, .cases) .close h2 { font-size: clamp(1.65rem, 2.35vw, 2.15rem); 
   .find-bar { padding-top: 0; }
   .quotes.found { padding-inline: 0; }
   .take-bar { padding-bottom: 0; }
+  .live-bar { min-height: 44px; padding-top: 0; }
+  .live-text { padding: 0.8rem 0 0; }
   .tile :is(.pic-marks, .queue, .tree) { padding-inline: 0; padding-top: 0; }
   .talk-main { padding: 0 0 0.75rem; }
   .talk-notes { padding: 0.85rem 0 0; background: none; }
@@ -1042,7 +1082,7 @@ body:has(.hero, .cases) .close h2 { font-size: clamp(1.65rem, 2.35vw, 2.15rem); 
 
 /* Live Reader ------------------------------------------------------------
    The app's reader as a web demo: real audio, clickable timestamps and lines,
-   the playing line, follow-along, In the app / As Markdown / On your Mac. reader.js drives
+   the playing line, follow-along, In the app / As text / On your Mac. reader.js drives
    it; without script the transcript still reads, and the player and switch
    hide. Drawn after the 0.10 reader: title and metadata, a borderless player
    strip, then the transcript edge to edge under a hairline, quiet timestamps

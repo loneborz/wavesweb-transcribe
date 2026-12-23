@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>FAQ: local transcription for Mac - Wavesweb Transcribe</title>
-<meta name="description" content="Questions about local transcription for Mac: what stays on your Mac, which apps you can record, which speech model to pick, and what the app doesn’t do.">
+<meta name="description" content="Questions about local transcription for Mac: what stays on your Mac, which apps you can record, how the speech models differ, and what the app doesn’t do.">
 <meta name="theme-color" content="#f3f0ea">
 <link rel="canonical" href="https://transcribe.wavesweb.nl/faq/">
 <link rel="alternate" hreflang="en" href="https://transcribe.wavesweb.nl/faq/">
@@ -15,7 +15,7 @@
 <meta property="og:locale" content="en_US">
 <meta property="og:url" content="https://transcribe.wavesweb.nl/faq/">
 <meta property="og:title" content="FAQ: local transcription for Mac - Wavesweb Transcribe">
-<meta property="og:description" content="Questions about local transcription for Mac: what stays on your Mac, which apps you can record, which speech model to pick, and what the app doesn’t do.">
+<meta property="og:description" content="Questions about local transcription for Mac: what stays on your Mac, which apps you can record, how the speech models differ, and what the app doesn’t do.">
 <meta property="og:image" content="https://transcribe.wavesweb.nl/share.png?v=2026-12-19">
 <meta property="og:image:type" content="image/png">
 <meta property="og:image:width" content="2400">
@@ -27,7 +27,7 @@
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preload" href="/fonts/cabinet-grotesk-800.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/styles.css?v=2026-12-23-faq">
+<link rel="stylesheet" href="/styles.css?v=2026-12-23-faqnav">
 <script>
   // Light unless the visitor explicitly saved dark. The OS appearance is ignored.
   (function () {
@@ -87,7 +87,7 @@
      "name": "Can I read along while I speak?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "Yes, that’s Live. Choose a language, press Start, and your words appear as you say them. Stop saves them as a transcript, with the audio. Live listens to your microphone only and always uses Apple Speech, so it can miss words, especially in Dutch. For better text, run the recording again afterwards with Cohere Transcribe 2, in the 14 languages it knows: right-click it and choose Re-transcribe… If the text stops coming, the recording goes on and waits in the Queue, so you can transcribe it later."
+      "text": "Yes, that’s Live. Choose a language, press Start, and your words appear as you say them. Stop saves them as a transcript, with the audio. Live listens to your microphone only and always uses Apple Speech, so it can miss words, especially in Dutch. You can run the recording again afterwards with another model: right-click it and choose Re-transcribe… If the text stops coming, the recording goes on and waits in the Queue, so you can transcribe it later."
      }
     },
     {
@@ -100,10 +100,10 @@
     },
     {
      "@type": "Question",
-     "name": "Which model should I pick?",
+     "name": "How do the models differ?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "Apple Speech is the default, because it works right away with no model to download. For better text we recommend Cohere Transcribe 2, especially for long conversations and for Dutch, where Apple Speech can miss words. Choose the full 2B model, or 450M Nano if your Mac has 16 GB of memory or less. Cohere knows 14 languages, not Russian, Swedish or Turkish. Whisper Large V3 Turbo knows all 17; the first time, your Mac needs a minute or more to prepare it. All of them run on your Mac, and you choose the language yourself, one per file. On Models you can compare them."
+      "text": "In languages, size and memory use. Apple Speech is the default, because it needs no model to download; in Dutch conversations it can miss words. Cohere Transcribe 2 knows 14 languages, not Russian, Swedish or Turkish. It comes in two sizes: the full 2B model is a 2.2 GB download and uses the most memory, 450M Nano is 0.9 GB and uses less. Whisper Large V3 Turbo knows all 17 languages and is a 1.6 GB download; the first time, your Mac needs a minute or more to prepare it. All of them run on your Mac, and you choose the language yourself, one per file. On Models you can compare them."
      }
     },
     {
@@ -168,11 +168,11 @@
     </button>
     <div class="nav-menu" id="nav-menu"><div class="nav-menu-body">
         <nav class="nav-links" aria-label="Site">
-          <a class="nav-wide" href="/use-cases/">Use cases</a>
-          <a class="nav-wide" href="/models/">Models</a>
-          <a class="nav-wide" href="/journal/">Journal</a>
-          <a class="nav-wide" href="https://github.com/loneborz/wavesweb-transcribe" target="_blank" rel="noopener noreferrer">GitHub</a>
-          <a class="nav-dl wave-link" href="https://github.com/loneborz/wavesweb-transcribe/releases/download/v0.12.0/WaveswebTranscribe-0.12.0.dmg">Download</a>
+          <a class="nav-wide" data-label="Use cases" href="/use-cases/">Use cases</a>
+          <a class="nav-wide" data-label="Models" href="/models/">Models</a>
+          <a class="nav-wide" data-label="Journal" href="/journal/">Journal</a>
+          <a class="nav-wide" data-label="FAQ" href="/faq/" aria-current="page">FAQ</a>
+          <a class="nav-dl" href="https://github.com/loneborz/wavesweb-transcribe/releases/download/v0.12.0/WaveswebTranscribe-0.12.0.dmg"><svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true" focusable="false"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 19.5h14"/></svg>Download</a>
         </nav>
         <nav class="lang" aria-label="Language">
           <a href="/faq/" hreflang="en" lang="en" aria-label="EN, English" aria-current="page">EN</a><span aria-hidden="true">/</span><a href="/nl/faq/" hreflang="nl" lang="nl" aria-label="NL, Nederlands">NL</a>
@@ -226,7 +226,7 @@
       </details>
       <details>
         <summary>Can I read along while I speak?</summary>
-        <p>Yes, that’s Live. Choose a language, press Start, and your words appear as you say them. Stop saves them as a transcript, with the audio. Live listens to your microphone only and always uses Apple Speech, so it can miss words, especially in Dutch. For better text, run the recording again afterwards with Cohere Transcribe 2, in the 14 languages it knows: right-click it and choose Re-transcribe… If the text stops coming, the recording goes on and waits in the Queue, so you can transcribe it later.</p>
+        <p>Yes, that’s Live. Choose a language, press Start, and your words appear as you say them. Stop saves them as a transcript, with the audio. Live listens to your microphone only and always uses Apple Speech, so it can miss words, especially in Dutch. You can run the recording again afterwards with another model: right-click it and choose Re-transcribe… If the text stops coming, the recording goes on and waits in the Queue, so you can transcribe it later.</p>
       </details>
       <details>
         <summary>Do I have to name every recording?</summary>
@@ -241,8 +241,8 @@
     <h2 id="models-title">Models, quality &amp; limits</h2>
     <div class="faq-list">
       <details>
-        <summary>Which model should I pick?</summary>
-        <p>Apple Speech is the default, because it works right away with no model to download. For better text we recommend Cohere Transcribe 2, especially for long conversations and for Dutch, where Apple Speech can miss words. Choose the full 2B model, or 450M Nano if your Mac has 16&nbsp;GB of memory or less. Cohere knows 14 languages, not Russian, Swedish or Turkish. Whisper Large V3 Turbo knows all 17; the first time, your Mac needs a minute or more to prepare it. All of them run on your Mac, and you choose the language yourself, one per file. On <a href="/models/">Models</a> you can compare them.</p>
+        <summary>How do the models differ?</summary>
+        <p>In languages, size and memory use. Apple Speech is the default, because it needs no model to download; in Dutch conversations it can miss words. Cohere Transcribe 2 knows 14 languages, not Russian, Swedish or Turkish. It comes in two sizes: the full 2B model is a 2.2&nbsp;GB download and uses the most memory, 450M Nano is 0.9&nbsp;GB and uses less. Whisper Large V3 Turbo knows all 17 languages and is a 1.6&nbsp;GB download; the first time, your Mac needs a minute or more to prepare it. All of them run on your Mac, and you choose the language yourself, one per file. On <a href="/models/">Models</a> you can compare them.</p>
       </details>
       <details>
         <summary>What if a transcript isn’t good enough?</summary>
@@ -294,7 +294,7 @@
   <div class="wrap footer-inner">
     <p>
       Wavesweb Transcribe is made by <a href="https://wavesweb.nl/">Wavesweb</a>.
-      Notarized by Apple. Open source under the <a href="https://github.com/loneborz/wavesweb-transcribe/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">MIT License</a>.
+      Notarized by Apple.
     </p>
     <nav aria-label="Footer">
       <a href="/use-cases/">Use cases</a>
@@ -308,7 +308,7 @@
   </div>
 </footer>
 
-<script src="/site.js?v=2026-12-23-cases" defer></script>
+<script src="/site.js?v=2026-12-23-faqnav" defer></script>
 
 </body>
 </html>

@@ -5,33 +5,34 @@
 Wavesweb Transcribe is local transcription for Mac: a native app that turns recordings, calls and media files into timestamped text.
 
 - Records the microphone, the audio of one app, or both together. Transcribes M4A, MP3, WAV, MP4 and MOV files. It does not take links.
-- Speech models that run on the Mac: Cohere Transcribe 2 in two sizes, 2B and 450M Nano (recommended for accuracy, especially in Dutch and in long conversations), Whisper Large V3 Turbo (all 17 languages) and Apple Speech (the built-in default, with no model to download).
+- Speech models that run on the Mac: Cohere Transcribe 2 in two sizes, 2B (2.2 GB) and 450M Nano (0.9 GB), Whisper Large V3 Turbo (1.6 GB) and Apple Speech (the built-in default, with no model to download).
 - 17 languages, one chosen per file. Whisper supports all 17, Cohere 14 (not Russian, Swedish or Turkish), Apple Speech the ones macOS offers.
 - Audio and text are never uploaded, and there is no account. The app goes online only to download a speech model on request; macOS manages Apple's language files.
 - Every transcript is a Markdown file in a folder the user chooses, without a database. Bookmarks, notes and search in the open transcript are built in.
 - It does not label speakers, summarize, or edit the transcript.
-- Version 0.12.0. Needs macOS 26 or later on Apple silicon. The current version is a free download, a notarized DMG. Open source (MIT).
+- Version 0.12.0. Needs macOS 26 or later on Apple silicon. The current version is a free download, a notarized DMG.
 
 ## Pages
 
 - [Wavesweb Transcribe](https://transcribe.wavesweb.nl/): Local transcription for Mac. Record any app with your own mic or drop in a media file, and get clean, timestamped text. No upload, no account.
 - [Wavesweb Transcribe in Dutch (Nederlands)](https://transcribe.wavesweb.nl/nl/): Lokaal transcriberen op je Mac. Neem gesprekken op of voeg een audio- of videobestand toe en lees alles terug als tekst met tijden. Zonder upload of account.
 - [Toepassingen (Dutch)](https://transcribe.wavesweb.nl/nl/toepassingen/): Lokaal transcriberen op je Mac: klantgesprekken, interviews, coaching, adviesgesprekken en spraaknotities. Audio en tekst blijven op je eigen Mac.
-- [Modellen (Dutch)](https://transcribe.wavesweb.nl/nl/modellen/): De spraakmodellen achter lokaal transcriberen op je Mac: Cohere Transcribe 2, Whisper en Apple Speech. Welk model past bij jouw opname en jouw Mac?
-- [Veelgestelde vragen (Dutch)](https://transcribe.wavesweb.nl/nl/faq/): Veelgestelde vragen over lokaal transcriberen op je Mac: wat er op je Mac blijft, welke apps je opneemt, welk model je kiest en wat de app niet doet.
+- [Modellen (Dutch)](https://transcribe.wavesweb.nl/nl/modellen/): De spraakmodellen achter lokaal transcriberen op je Mac: Cohere Transcribe 2, Whisper en Apple Speech. De verschillen in talen, grootte en geheugengebruik.
+- [Journal (Dutch)](https://transcribe.wavesweb.nl/nl/journal/): Lokaal transcriberen op je Mac: wat er in elke versie van Wavesweb Transcribe veranderde, en waarom. De verslagen per versie zijn in het Engels.
+- [Veelgestelde vragen (Dutch)](https://transcribe.wavesweb.nl/nl/faq/): Veelgestelde vragen over lokaal transcriberen op je Mac: wat er op je Mac blijft, welke apps je opneemt, waarin de modellen verschillen en wat de app niet doet.
 - [Use cases](https://transcribe.wavesweb.nl/use-cases/): Local transcription for Mac for client calls, interviews, coaching, case files and voice memos. The audio and the text stay on your own Mac.
 - [Models](https://transcribe.wavesweb.nl/models/): The speech models behind local transcription for Mac: Cohere Transcribe 2, Whisper and Apple Speech, and why your Mac can run them without the cloud.
 - [Cohere Transcribe 2](https://transcribe.wavesweb.nl/models/cohere-transcribe-2/): Cohere Transcribe 2 for local transcription on a Mac: the 2B and Nano sizes, 14 languages, what stands out, and where the limits still sit.
 - [Whisper](https://transcribe.wavesweb.nl/models/whisper/): Whisper Large V3 Turbo for local transcription on a Mac: the open speech model from OpenAI that made accurate transcription on a laptop possible.
 - [Apple Speech](https://transcribe.wavesweb.nl/models/apple-speech/): Apple Speech for local transcription on a Mac: the on-device engine in macOS 26, managed by the system, with no model to download in the app.
-- [Frequently asked questions](https://transcribe.wavesweb.nl/faq/): Questions about local transcription for Mac: what stays on your Mac, which apps you can record, which speech model to pick, and what the app doesn’t do.
+- [Frequently asked questions](https://transcribe.wavesweb.nl/faq/): Questions about local transcription for Mac: what stays on your Mac, which apps you can record, how the speech models differ, and what the app doesn’t do.
 - [Journal](https://transcribe.wavesweb.nl/journal/): Release notes of Wavesweb Transcribe, local transcription for Mac: what changed in each version, and why.
 - [Privacy policy](https://transcribe.wavesweb.nl/privacy/): Privacy policy of Wavesweb Transcribe, local transcription for Mac: audio and text stay on your Mac, with no account, no tracking and no analytics.
 
 ## Download and source
 
 - [Download for Mac](https://github.com/loneborz/wavesweb-transcribe/releases/download/v0.12.0/WaveswebTranscribe-0.12.0.dmg): version 0.12.0, notarized DMG
-- [Source code](https://github.com/loneborz/wavesweb-transcribe): GitHub, MIT License
+- [GitHub](https://github.com/loneborz/wavesweb-transcribe): the releases and this website
 - [Full text of this website](https://transcribe.wavesweb.nl/llms-full.txt): every page in one file
 
 ## Optional

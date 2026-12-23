@@ -23,7 +23,7 @@
 <link rel="icon" href="/favicon.png" type="image/png" sizes="32x32">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/styles.css?v=2026-12-23-faq">
+<link rel="stylesheet" href="/styles.css?v=2026-12-23-faqnav">
 <script>
   // Light unless the visitor explicitly saved dark. The OS appearance is ignored.
   (function () {
@@ -62,11 +62,14 @@
     </button>
     <div class="nav-menu" id="nav-menu"><div class="nav-menu-body">
         <nav class="nav-links" aria-label="Site">
-          <a class="nav-wide" href="/use-cases/">Use cases</a>
-          <a class="nav-wide" href="/models/" aria-current="page">Models</a>
-          <a class="nav-wide" href="/journal/">Journal</a>
-          <a class="nav-wide" href="https://github.com/loneborz/wavesweb-transcribe" target="_blank" rel="noopener noreferrer">GitHub</a>
-          <a class="nav-dl wave-link" href="https://github.com/loneborz/wavesweb-transcribe/releases/download/v0.12.0/WaveswebTranscribe-0.12.0.dmg">Download</a>
+          <a class="nav-wide" data-label="Use cases" href="/use-cases/">Use cases</a>
+          <a class="nav-wide" data-label="Models" href="/models/" aria-current="page">Models</a>
+          <a class="nav-wide" data-label="Journal" href="/journal/">Journal</a>
+          <a class="nav-wide" data-label="FAQ" href="/faq/">FAQ</a>
+          <a class="nav-dl" href="https://github.com/loneborz/wavesweb-transcribe/releases/download/v0.12.0/WaveswebTranscribe-0.12.0.dmg"><svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true" focusable="false"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 19.5h14"/></svg>Download</a>
+        </nav>
+        <nav class="lang" aria-label="Language">
+          <a href="/models/cohere-transcribe-2/" hreflang="en" lang="en" aria-label="EN, English" aria-current="page">EN</a><span aria-hidden="true">/</span><a href="/nl/modellen/" hreflang="nl" lang="nl" aria-label="NL, Nederlands, naar de Nederlandse modellenpagina" title="Naar de Nederlandse modellenpagina">NL</a>
         </nav>
     </div></div>
     <button class="theme-toggle" type="button" data-theme-toggle aria-pressed="false" aria-label="Dark theme">
@@ -85,19 +88,19 @@
       </div>
       <div>
         <h1>Cohere Transcribe 2</h1>
-        <p class="lead">Why this open-weight speech model is such a big step forward for local transcription on a Mac, and where its limits still sit.</p>
+        <p class="lead">An open-weight speech model in two sizes: what it does on a Mac, what its makers report, and where its limits still sit.</p>
         <div class="prose">
           <h2>Two sizes, both in Wavesweb Transcribe</h2>
-          <p>Released in December 2026 by Cohere and Cohere Labs under the Apache 2.0 open-weight license, Cohere Transcribe 2 comes in two versions. Both are in Wavesweb Transcribe since version 0.12.0. They are optional: you download one in Settings, once, and the app checks every file before it installs the model. After that, transcribing works offline. Pick the right balance for your Mac:</p>
+          <p>Released in December 2026 by Cohere and Cohere Labs under the Apache 2.0 open-weight license, Cohere Transcribe 2 comes in two versions. Both are in Wavesweb Transcribe since version 0.12.0. They are optional: you download one in Settings, once, and the app checks every file before it installs the model. After that, transcribing works offline. They differ in size and memory use:</p>
           <ul>
             <li><strong>Cohere Transcribe 2 (2B):</strong> The full model, for long calls, difficult acoustics, accents, and multilingual talks. A download of about 2.2&nbsp;GB, and it needs the most memory of all the engines in the app.</li>
-            <li><strong>Cohere Transcribe 2 Nano (450M):</strong> A quarter of the size, built for speed and lighter memory use on everyday laptops while staying close to the accuracy of Cohere's first-generation 2B model. A download of about 0.9&nbsp;GB, and our advice for a Mac with 16&nbsp;GB of memory or less.</li>
+            <li><strong>Cohere Transcribe 2 Nano (450M):</strong> A quarter of the size, built for speed and lighter memory use on everyday laptops while staying close to the accuracy of Cohere's first-generation 2B model. A download of about 0.9&nbsp;GB, and it needs less memory than the full model.</li>
           </ul>
           <h2>What stands out in real-world use</h2>
-          <p>Benchmarks only tell part of the story, so here is what actually makes day-to-day transcription noticeably better:</p>
+          <p>These are the properties that matter in day-to-day transcription, with the figures Cohere publishes:</p>
           <ul>
-            <li><strong>14 languages with automatic detection:</strong> The model supports Arabic, Chinese (Mandarin), Dutch, English, French, German, Greek, Italian, Japanese, Korean, Polish, Portuguese, Spanish, and Vietnamese. Automatic language detection changes the error rate by at most 0.37 percentage points across Cohere's multilingual tests. Wavesweb Transcribe offers all 14, but does not use the detection: you choose the language for each file. For Russian, Swedish, and Turkish, use another engine.</li>
-            <li><strong>Handles language switching:</strong> When people mix English with another language in the same sentence, Transcribe 2 is a clear step ahead of older open models. On the SwitchLingua code-switching benchmark, Cohere reports 64% fewer errors than NVIDIA Nemotron 3.5 Transcribe.</li>
+            <li><strong>14 languages with automatic detection:</strong> The model supports Arabic, Chinese (Mandarin), Dutch, English, French, German, Greek, Italian, Japanese, Korean, Polish, Portuguese, Spanish, and Vietnamese. Automatic language detection changes the error rate by at most 0.37 percentage points across Cohere's multilingual tests. Wavesweb Transcribe offers all 14, but does not use the detection: you choose the language for each file. Russian, Swedish, and Turkish are not covered.</li>
+            <li><strong>Handles language switching:</strong> When people mix English with another language in the same sentence, the model follows both. On the SwitchLingua code-switching benchmark, Cohere reports 64% fewer errors than NVIDIA Nemotron 3.5 Transcribe.</li>
             <li><strong>Stops inventing text during silence:</strong> Older speech models often hallucinate phantom phrases on quiet stretches or background noise. On HushBench (a non-speech audio test), Cohere's model card reports 0.00% hallucinations for the 2B model and 0.61% for Nano, down from 48.71% on their March 2026 model.</li>
             <li><strong>Word-level timestamps and Clean or Verbatim output:</strong> Accurate word timing makes jumping back to a moment reliable. The model can write in Clean mode (removing fillers like "um" and "uh") or Verbatim mode. Wavesweb Transcribe uses Verbatim, so the text stays as it was spoken.</li>
           </ul>
@@ -133,7 +136,7 @@
   <div class="wrap footer-inner">
     <p>
       Wavesweb Transcribe is made by <a href="https://wavesweb.nl/">Wavesweb</a>.
-      Notarized by Apple. Open source under the <a href="https://github.com/loneborz/wavesweb-transcribe/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">MIT License</a>.
+      Notarized by Apple.
     </p>
     <nav aria-label="Footer">
       <a href="/use-cases/">Use cases</a>
@@ -147,7 +150,7 @@
   </div>
 </footer>
 
-<script src="/site.js?v=2026-12-23-cases" defer></script>
+<script src="/site.js?v=2026-12-23-faqnav" defer></script>
 
 </body>
 </html>

@@ -27,7 +27,7 @@
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preload" href="/fonts/cabinet-grotesk-800.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/styles.css?v=2026-12-23-faq">
+<link rel="stylesheet" href="/styles.css?v=2026-12-23-faqnav">
 <script>
   // Light unless the visitor explicitly saved dark. The OS appearance is ignored.
   (function () {
@@ -66,11 +66,11 @@
     </button>
     <div class="nav-menu" id="nav-menu"><div class="nav-menu-body">
         <nav class="nav-links" aria-label="Site">
-          <a class="nav-wide" href="/nl/toepassingen/" aria-current="page">Toepassingen</a>
-          <a class="nav-wide" href="/nl/modellen/">Modellen</a>
-          <a class="nav-wide" href="/journal/" hreflang="en" title="In het Engels">Journal<span class="nav-note">(Engels)</span></a>
-          <a class="nav-wide" href="https://github.com/loneborz/wavesweb-transcribe" target="_blank" rel="noopener noreferrer">GitHub</a>
-          <a class="nav-dl wave-link" href="https://github.com/loneborz/wavesweb-transcribe/releases/download/v0.12.0/WaveswebTranscribe-0.12.0.dmg">Download</a>
+          <a class="nav-wide" data-label="Toepassingen" href="/nl/toepassingen/" aria-current="page">Toepassingen</a>
+          <a class="nav-wide" data-label="Modellen" href="/nl/modellen/">Modellen</a>
+          <a class="nav-wide" data-label="Journal" href="/nl/journal/">Journal</a>
+          <a class="nav-wide" data-label="FAQ" href="/nl/faq/">FAQ</a>
+          <a class="nav-dl" href="https://github.com/loneborz/wavesweb-transcribe/releases/download/v0.12.0/WaveswebTranscribe-0.12.0.dmg"><svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true" focusable="false"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 19.5h14"/></svg>Download</a>
         </nav>
         <nav class="lang" aria-label="Taal">
           <a href="/use-cases/" hreflang="en" lang="en" aria-label="EN, English">EN</a><span aria-hidden="true">/</span><a href="/nl/toepassingen/" hreflang="nl" lang="nl" aria-label="NL, Nederlands" aria-current="page">NL</a>
@@ -225,12 +225,12 @@
   <div class="wrap footer-inner">
     <p>
       Wavesweb Transcribe is gemaakt door <a href="https://wavesweb.nl/">Wavesweb</a>.
-      Door Apple gecontroleerd op malware. Open source onder de <a href="https://github.com/loneborz/wavesweb-transcribe/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">MIT-licentie</a>.
+      Door Apple gecontroleerd op malware.
     </p>
     <nav aria-label="Voettekst">
       <a href="/nl/toepassingen/">Toepassingen</a>
       <a href="/nl/modellen/">Modellen</a>
-      <a href="/journal/" hreflang="en">Journal (Engels)</a>
+      <a href="/nl/journal/">Journal</a>
       <a href="/nl/faq/">FAQ</a>
       <a href="https://github.com/loneborz/wavesweb-transcribe" target="_blank" rel="noopener noreferrer">GitHub</a>
       <a href="/privacy/" hreflang="en">Privacy (Engels)</a>
@@ -239,7 +239,7 @@
   </div>
 </footer>
 
-<script src="/site.js?v=2026-12-23-cases" defer></script>
+<script src="/site.js?v=2026-12-23-faqnav" defer></script>
 
 </body>
 </html>

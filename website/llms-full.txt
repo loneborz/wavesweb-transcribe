@@ -5,12 +5,12 @@
 Wavesweb Transcribe is local transcription for Mac: a native app that turns recordings, calls and media files into timestamped text.
 
 - Records the microphone, the audio of one app, or both together. Transcribes M4A, MP3, WAV, MP4 and MOV files. It does not take links.
-- Speech models that run on the Mac: Cohere Transcribe 2 in two sizes, 2B and 450M Nano (recommended for accuracy, especially in Dutch and in long conversations), Whisper Large V3 Turbo (all 17 languages) and Apple Speech (the built-in default, with no model to download).
+- Speech models that run on the Mac: Cohere Transcribe 2 in two sizes, 2B (2.2 GB) and 450M Nano (0.9 GB), Whisper Large V3 Turbo (1.6 GB) and Apple Speech (the built-in default, with no model to download).
 - 17 languages, one chosen per file. Whisper supports all 17, Cohere 14 (not Russian, Swedish or Turkish), Apple Speech the ones macOS offers.
 - Audio and text are never uploaded, and there is no account. The app goes online only to download a speech model on request; macOS manages Apple's language files.
 - Every transcript is a Markdown file in a folder the user chooses, without a database. Bookmarks, notes and search in the open transcript are built in.
 - It does not label speakers, summarize, or edit the transcript.
-- Version 0.12.0. Needs macOS 26 or later on Apple silicon. The current version is a free download, a notarized DMG. Open source (MIT).
+- Version 0.12.0. Needs macOS 26 or later on Apple silicon. The current version is a free download, a notarized DMG.
 
 ---
 
@@ -19,8 +19,6 @@ Source: https://transcribe.wavesweb.nl/
 ## Everything that was said. Turned into text.
 
 For client calls, interviews and coaching sessions that should stay private. Record any conversation on your Mac or drop in a media file, and get clean, searchable text in your own folders. Nothing is uploaded.
-
-[See real-world use cases](https://transcribe.wavesweb.nl/use-cases/)
 
 Record: Pick any app on your Mac, add your own mic, and press Record. You see both of them move.
 
@@ -36,19 +34,23 @@ Note: Write down what you noticed, right beside what was said. Your notes stay i
 
 ### Calls, interviews, lectures.
 
-Things people say once, and you need again later.
+Stay in the conversation. Keep every word.
 
 #### Any app on your Mac, and your own mic
 
 A call in Teams, a voice message in WhatsApp, a talk in Chrome. Pick the app, add your mic and record both. Two live lines show you that they’re coming in.
 
-#### What exactly did the client say?
+#### Find the exact word in seconds
 
 Out of an hour of conversation you often need one agreement or one quote. Search for a word you remember, read what was said around it, and click the line to hear it again. The recording and the text stay on your Mac.
 
 #### The sentence you know you heard
 
 Press ⌘B when it happens and you’ll find it again later, to the second. Click the line to hear how it was said, and keep your own notes beside it.
+
+#### Read along as you speak
+
+Live puts your words on screen as you say them into your microphone. Stop keeps the text with its audio, so you can listen back later or transcribe the recording again with another model.
 
 #### 17 languages, written down on your Mac
 
@@ -71,17 +73,17 @@ Say which one is spoken and you get the raw transcript, as the engine heard it. 
 - Swedish
 - Turkish
 - Vietnamese
-- Cohere Transcribe 2: Recommended for accuracy. 14 languages, in two sizes: 2B (2.2 GB) or 450M Nano (0.9 GB), downloaded once.
-- Whisper Large V3 Turbo: All 17 languages, and messy audio. 1.6 GB, downloaded once.
-- Apple Speech: The built-in default. Works right away, with no model to download.
+- Cohere Transcribe 2: 14 languages. Downloaded once, in two sizes: 2B (2.2 GB) or 450M Nano (0.9 GB), which uses less memory.
+- Whisper Large V3 Turbo: All 17 languages. 1.6 GB, downloaded once. The first run takes a minute or more to prepare.
+- Apple Speech: The built-in default, with no model to download. In Dutch conversations it can miss words.
 
 ### Click a line, hear it again.
 
-Every recording keeps its sound. Go on, this one works: click any line, open the Markdown behind it, or see the files it leaves on your Mac.
+Every recording keeps its sound. Go on, this one works: click any line, read it as plain text, or see the files it leaves on your Mac.
 
 - ⌘B: Bookmark this moment, while you record
 - ⌘F: Find a word in the transcript
-- ⇧⌘C: Copy it all as Markdown
+- ⇧⌘C: Copy it all as plain text
 - ⇧⌘R: Show the files in Finder
 
 ### Fast, local, and yours.
@@ -98,9 +100,9 @@ The full transcript, with your bookmarks and notes, as plain text that works eve
 
 Audio and text stay on your Mac, in ordinary folders you can open, back up and move. No cloud and no subscription. You only need a connection to download a speech model.
 
-### Any questions?
+### Questions?
 
-Let me know! [info@wavesweb.nl](mailto:info@wavesweb.nl)
+Questions about the app? Write to [info@wavesweb.nl](mailto:info@wavesweb.nl).
 
 #### Does anything ever leave my Mac?
 
@@ -110,9 +112,9 @@ Not through the app: it never uploads your recordings or your text. There is no 
 
 Any app that is open on your Mac, one at a time: Teams, Zoom, WhatsApp, your browser. Turn on your own microphone as well, and both go into one transcript. Your Mac does the recording, so no bot joins as an extra participant. Do tell people yourself that you’re recording.
 
-#### How accurate is it, and which model should I pick?
+#### How accurate is it, and how do the models differ?
 
-That depends on the recording. Every model can miss or mishear words, so check anything important against the audio. Apple Speech works right away. For long conversations and for Dutch we recommend Cohere Transcribe 2, in 2B or the lighter Nano. Whisper covers all 17 languages. You can always run your own recordings again with another model, and the audio, notes and bookmarks stay. On [Models](https://transcribe.wavesweb.nl/models/) you can compare them.
+That depends on the recording. Every model can miss or mishear words, so read important passages along with the audio. Apple Speech needs no download, but can miss words in Dutch conversations. Cohere Transcribe 2 knows 14 languages and comes in two sizes: 2B uses the most memory, Nano is about a quarter of its size. Whisper covers all 17 languages. You can always run your own recordings again with another model, and the audio, notes and bookmarks stay. On [Models](https://transcribe.wavesweb.nl/models/) you can compare them.
 
 #### Which Macs and files work?
 
@@ -129,8 +131,6 @@ Language: Dutch, the counterpart of the English page
 
 Voor klantgesprekken, interviews en coachsessies die vertrouwelijk moeten blijven. Neem een gesprek op je Mac op of voeg een audio- of videobestand toe. Je krijgt er doorzoekbare tekst van, gewoon in je eigen mappen. Er wordt niets geüpload.
 
-[Voorbeelden uit de praktijk](https://transcribe.wavesweb.nl/nl/toepassingen/)
-
 Opnemen: Kies een app op je Mac, zet je microfoon aan en druk op Record. Je ziet direct dat beide kanalen binnenkomen.
 
 Nakijken: Luister terug, geef de opname een naam en kies de taal. Er wordt pas getranscribeerd als jij daarvoor kiest.
@@ -146,19 +146,23 @@ Noteren: Zet je eigen observaties naast wat er gezegd is. Je notities blijven lo
 
 ### Gesprekken, interviews, lezingen.
 
-Voor alles wat je later nog eens wilt terugvinden.
+Blijf in het gesprek. Bewaar elk woord.
 
 #### Neem elke app én je microfoon tegelijk op
 
 Een overleg in Teams, een spraakbericht in WhatsApp of een lezing in Chrome: kies de app, zet je microfoon aan en neem op. Aan de twee lijnen zie je dat het geluid binnenkomt.
 
-#### Wat zei de klant ook alweer precies?
+#### Vind elk woord in seconden terug
 
 Van een uur praten heb je vaak maar één afspraak of citaat nodig. Zoek op een woord dat je je herinnert, lees de zinnen eromheen en klik op een regel om die terug te luisteren. De opname en de tekst blijven op je Mac.
 
 #### Dat ene moment direct terugvinden
 
 Druk tijdens de opname op ⌘B en je zet een bladwijzer, op de seconde nauwkeurig. Klik later op de regel om te horen hoe het gezegd werd, met je eigen notities ernaast.
+
+#### Meelezen terwijl je spreekt
+
+Live zet je woorden op het scherm terwijl je in je microfoon praat. Met Stop bewaar je de tekst samen met de audio. Zo kun je later terugluisteren, of de opname opnieuw laten transcriberen met een ander model.
 
 #### Transcriberen in 17 talen, op je eigen Mac
 
@@ -181,17 +185,17 @@ Kies de gesproken taal en je leest precies wat het spraakmodel heeft verstaan. E
 - Turks
 - Vietnamees
 - Zweeds
-- Cohere Transcribe 2: Aanbevolen, zeker voor Nederlands en lange gesprekken. 14 talen, in twee varianten: 2B (2,2 GB) en 450M Nano (0,9 GB). Eenmalig downloaden.
-- Whisper Large V3 Turbo: Voor alle 17 talen en voor rumoerige opnames. Eenmalige download van 1,6 GB.
-- Apple Speech: Standaard ingebouwd: je kunt meteen aan de slag, zonder een model te downloaden. Kan in Nederlandse gesprekken wel woorden missen.
+- Cohere Transcribe 2: 14 talen, waaronder Nederlands. Eenmalig downloaden, in twee varianten: 2B (2,2 GB) of 450M Nano (0,9 GB), die minder geheugen vraagt.
+- Whisper Large V3 Turbo: Alle 17 talen. Eenmalige download van 1,6 GB. De eerste keer duurt het klaarzetten een minuut of langer.
+- Apple Speech: Standaard ingebouwd, zonder een model te downloaden. Kan in Nederlandse gesprekken woorden missen.
 
 ### Klik op een regel en luister terug.
 
-De app bewaart bij elke opname ook het geluid. Probeer het maar: klik op een regel, bekijk het Markdown-bestand of kijk welke bestanden er op je Mac staan. De app en dit voorbeeld zijn in het Engels.
+De app bewaart bij elke opname ook het geluid. Probeer het maar: klik op een regel, lees alles als platte tekst of kijk welke bestanden er op je Mac staan. De app en dit voorbeeld zijn in het Engels.
 
 - ⌘B: Bladwijzer zetten tijdens het opnemen
 - ⌘F: Zoeken in het transcript
-- ⇧⌘C: Alles kopiëren als Markdown
+- ⇧⌘C: Alles kopiëren als platte tekst
 - ⇧⌘R: Bestanden tonen in Finder
 
 ### Snel, lokaal en in eigen beheer.
@@ -208,9 +212,9 @@ Het hele transcript staat op je klembord, met je bladwijzers en notities erbij. 
 
 Audio en tekst staan in gewone mappen op je Mac, die je zelf opent, verplaatst en back-upt. Geen cloud, geen abonnement. Je hebt alleen internet nodig om een spraakmodel te downloaden.
 
-### Nog vragen?
+### Vragen?
 
-Mail gerust: [info@wavesweb.nl](mailto:info@wavesweb.nl)
+Een vraag over de app? Mail naar [info@wavesweb.nl](mailto:info@wavesweb.nl).
 
 #### Blijft alles echt op mijn Mac?
 
@@ -220,9 +224,9 @@ Ja, de app uploadt je opnames en teksten nooit. Er is geen account en geen cloud
 
 Elke app die op je Mac openstaat, één tegelijk: Teams, Zoom, WhatsApp of je browser. Zet je eigen microfoon erbij aan en alles komt samen in één transcript. Je Mac neemt zelf op, dus er schuift geen bot aan als extra deelnemer. Vertel je gesprekspartners wel even dat je opneemt.
 
-#### Hoe goed zijn de transcripties, en welk model kies ik?
+#### Hoe goed zijn de transcripties, en waarin verschillen de modellen?
 
-Dat hangt af van je opname. Elk model kan woorden missen of verkeerd verstaan, dus luister belangrijke passages altijd na. Apple Speech werkt meteen. Voor lange gesprekken en voor Nederlands raden we Cohere Transcribe 2 aan, in 2B of het lichtere Nano. Whisper kent alle 17 talen. Je eigen opnames kun je altijd opnieuw laten transcriberen met een ander model. De audio, je notities en je bladwijzers blijven dan bewaard. Op [Modellen](https://transcribe.wavesweb.nl/nl/modellen/) zie je de verschillen.
+Dat hangt af van je opname. Elk model kan woorden missen of verkeerd verstaan, dus luister en lees belangrijke passages altijd mee. Voor Apple Speech hoef je niets te downloaden, maar in Nederlandse gesprekken kan het woorden missen. Cohere Transcribe 2 kent 14 talen, waaronder Nederlands, en is er in twee varianten: 2B vraagt het meeste geheugen, Nano is ongeveer een kwart zo groot. Whisper kent alle 17 talen. Je eigen opnames kun je altijd opnieuw laten transcriberen met een ander model. De audio, je notities en je bladwijzers blijven dan bewaard. Op [Modellen](https://transcribe.wavesweb.nl/nl/modellen/) zie je de verschillen.
 
 #### Welke Macs en bestanden werken?
 
@@ -276,28 +280,28 @@ De spraakmodellen achter Wavesweb Transcribe, en waarom je Mac daar geen cloud v
 
 #### Cohere Transcribe 2
 
-Onze aanrader als nauwkeurigheid telt, zeker voor Nederlands en voor lange gesprekken. Kies het volledige 2B-model, of 450M Nano als je Mac 16 GB geheugen of minder heeft. Je downloadt het eenmalig in Settings.
+Een open model van Cohere voor 14 talen, waaronder Nederlands, in twee varianten. Het volledige 2B-model vraagt van alle modellen in de app het meeste geheugen. 450M Nano is ongeveer een kwart zo groot en vraagt minder. Je downloadt het eenmalig in Settings.
 
-Aanbevolen · 14 talen · eenmalig 2,2 of 0,9 GB
+14 talen · eenmalig 2,2 of 0,9 GB
 
 #### Whisper Large V3 Turbo
 
-Voor alle 17 talen in de app, dus ook Russisch, Turks en Zweeds, en voor lastige opnames met accenten of rumoer op de achtergrond. Je downloadt het eenmalig in Settings.
+Een open model van OpenAI voor alle 17 talen in de app, dus ook Russisch, Turks en Zweeds. De eerste keer heeft je Mac een minuut of langer nodig om het klaar te zetten. Je downloadt het eenmalig in Settings.
 
 17 talen · eenmalig 1,6 GB
 
 #### Apple Speech
 
-Staat standaard aan en werkt meteen, zonder dat je in de app een model downloadt. Het vraagt ook weinig geheugen. Op zijn best in de negen talen van Apples nieuwste model. Nederlands zit daar niet bij: in Nederlandse gesprekken kan het woorden missen.
+Staat standaard aan, zonder dat je in de app een model downloadt, en vraagt weinig extra geheugen. Negen talen draaien op Apples nieuwste model, de andere op het dicteermodel. Nederlands hoort bij die laatste groep: in Nederlandse gesprekken kan het woorden missen.
 
 Standaard · tot 17 talen · onderdeel van macOS
 
-### Welk model past bij jouw opname?
+### Waarin de modellen verschillen.
 
-- Een Nederlands gesprek of interview: **Cohere Transcribe 2 (2B).** Dit is het volledige model. Het vraagt van alle modellen het meeste geheugen, dus liefst op een Mac met meer dan 16 GB.
-- Een Mac met 16 GB geheugen of minder: **Cohere Transcribe 2 Nano (450M).** Een stuk kleiner en lichter, met dezelfde 14 talen. Ook hiermee kun je Nederlands transcriberen.
-- Russisch, Turks of Zweeds, of veel rumoer: **Whisper Large V3 Turbo.** Deze drie talen kent Cohere niet. De eerste keer heeft je Mac een minuut of langer nodig om Whisper klaar te zetten.
-- Meteen beginnen, of meelezen terwijl je praat: **Apple Speech.** Live werkt altijd met dit model. Was het een Nederlandse opname en mis je woorden, laat die dan achteraf opnieuw transcriberen met Cohere Transcribe 2.
+- Nederlands: Alle modellen kennen Nederlands. Apple Speech gebruikt er het dicteermodel van Apple voor en kan in gesprekken woorden missen.
+- Russisch, Turks en Zweeds: **Whisper Large V3 Turbo** en **Apple Speech** kennen deze drie talen. Cohere Transcribe 2 niet.
+- Grootte en geheugen: **Cohere Transcribe 2 (2B)** is een download van 2,2 GB en vraagt het meeste geheugen. **Nano (450M)** is 0,9 GB, met dezelfde 14 talen. **Whisper** is 1,6 GB. **Apple Speech** hoort bij macOS en vraagt weinig extra geheugen.
+- Meelezen terwijl je praat: Live werkt altijd met **Apple Speech**. De opname kun je achteraf opnieuw laten transcriberen met een ander model.
 
 ### Waarom het model ertoe doet.
 
@@ -326,6 +330,87 @@ De GPU en de Neural Engine doen het rekenwerk zuinig. Een overleg van een uur tr
 Spraakmodellen voor je eigen Mac ontwikkelen zich snel. Apple Speech wordt door Apple zelf bijgewerkt, via macOS en in Apples eigen tempo. Bij open modellen als Whisper en Cohere Transcribe 2, en de alternatieven die er steeds bij komen, gaat het anders. De makers brengen een nieuwe versie uit, en jij krijgt die zodra wij hem in de app zetten.
 
 We volgen dit op de voet en testen modellen met echte opnames. Een nieuw model komt in de app als het daar merkbaar beter uit komt. We beloven geen vast schema en nemen niet elke versie over. Zo blijft de keuze klein en heeft elk model een reden om erin te zitten.
+
+---
+
+Source: https://transcribe.wavesweb.nl/nl/journal/
+Language: Dutch, the counterpart of the English page
+
+## Journal.
+
+Wat er per versie van Wavesweb Transcribe veranderde, en waarom. De changelog en de verslagen per versie zijn in het Engels.
+
+- **0.12.0** 19 dec 2026
+
+### [Reading along](https://transcribe.wavesweb.nl/journal/0.12.0/)
+
+0.11.0 made recordings safer. 0.12.0 adds Live, where the words appear while you speak, two Cohere models and seven more languages, a way to transcribe a recording again, and short titles for recordings without a name.
+
+- **0.11.0** 16 dec 2026
+
+### [Keep what was recorded](https://transcribe.wavesweb.nl/journal/0.11.0/)
+
+0.10.0 added a lot to look at. 0.11.0 is about the recording underneath: short hiccups no longer end it, what was captured is kept when something goes wrong, quiet audio plays louder, and the recording and Queue pages are calmer.
+
+- **0.10.0** 7 dec 2026
+
+### [A new name and a second engine](https://transcribe.wavesweb.nl/journal/0.10.0/)
+
+0.9.0 asked which language is spoken. 0.10.0 adds Whisper beside Apple's speech recognition, search, bookmarks and notes in the transcript, and a Queue where every waiting file has its own waveform. It no longer takes YouTube links, and it has a new name: Wavesweb Transcribe.
+
+- **0.9.0** 25 okt 2026
+
+### [Transcription, in your language](https://transcribe.wavesweb.nl/journal/0.9.0/)
+
+0.8.0 kept recordings safe on the way out. 0.9.0 asks which language is spoken in every file, link and recording, keeps a recording until it has one, opens the transcript when it is done, and tidies the place where it all starts.
+
+- **0.8.0** 17–25 okt 2026
+
+### [Nothing lost on the way out](https://transcribe.wavesweb.nl/journal/0.8.0/)
+
+0.7.0 gave transcripts a place to live. 0.8.0 makes sure a recording survives closing the window, lets you drag transcripts into folders, adds an optional YAML header for Obsidian and stops the idle window from keeping a CPU core busy.
+
+- **0.7.0** 15–17 okt 2026
+
+### [Where transcripts live](https://transcribe.wavesweb.nl/journal/0.7.0/)
+
+0.6.0 could read and play a transcript but not keep transcripts in order. 0.7.0 gives each one its own folder in a library you can organize, and starts a transcription as soon as you add something. The recognition is the same.
+
+- **0.6.0** 12–15 okt 2026
+
+### [Listening back](https://transcribe.wavesweb.nl/journal/0.6.0/)
+
+A Dutch transcript that came back almost empty turned into a different question: how do you check any transcript against the recording? 0.6.0 adds a library, a viewer and playback from the timestamps. The recognition is the same.
+
+- **0.5.0** 7–8 okt 2026
+
+### [The same tool, finished](https://transcribe.wavesweb.nl/journal/0.5.0/)
+
+0.5.0 keeps everything Local Transcriber could already do and refines how it looks, reads and is operated: the look and voice of the site it comes from, with the Mac's own controls.
+
+- **0.4.0** 6–7 okt 2026
+
+### [Making its own media](https://transcribe.wavesweb.nl/journal/0.4.0/)
+
+Local Transcriber used to transcribe media that already existed. 0.4.0 lets it record its own and hands the recording to the same queue as everything else.
+
+- **0.3.0** 2–6 okt 2026
+
+### [Leaving the development machine](https://transcribe.wavesweb.nl/journal/0.3.0/)
+
+Signing, notarization, a DMG and a test as a new user: the work that took Local Transcriber from the Mac it was built on to a download other people can run.
+
+- **0.2.0** 30 sep – 1 okt 2026
+
+### [One file was no longer enough](https://transcribe.wavesweb.nl/journal/0.2.0/)
+
+Several recordings meant choosing the language, saving and starting over every time. 0.2 turned that routine into a queue that runs without me.
+
+- **0.1.0** 27–28 sep 2026
+
+### [It started with one file](https://transcribe.wavesweb.nl/journal/0.1.0/)
+
+The smallest version that worked: drop in a recording, pick a language and get timestamped Markdown back, all on the Mac.
 
 ---
 
@@ -358,7 +443,7 @@ Elke app die op je Mac openstaat, één tegelijk, met of zonder je microfoon. De
 
 #### Kan ik meelezen terwijl ik praat?
 
-Ja, met Live. Kies een taal, druk op Start en je ziet je woorden verschijnen terwijl je praat. Met Stop sla je ze op als transcript, samen met de audio. Live luistert alleen naar je microfoon en werkt altijd met Apple Speech, waardoor het woorden kan missen, vooral in het Nederlands. Wil je een betere tekst, laat de opname dan achteraf opnieuw transcriberen met Cohere Transcribe 2, in de 14 talen die dat model kent: klik er met de rechtermuisknop op en kies Re-transcribe… Valt de tekst onderweg stil, dan loopt de opname gewoon door. Je vindt die daarna in de wachtrij (Queue) en kunt hem later alsnog laten transcriberen.
+Ja, met Live. Kies een taal, druk op Start en je ziet je woorden verschijnen terwijl je praat. Met Stop sla je ze op als transcript, samen met de audio. Live luistert alleen naar je microfoon en werkt altijd met Apple Speech, waardoor het woorden kan missen, vooral in het Nederlands. Je kunt de opname achteraf opnieuw laten transcriberen met een ander model: klik er met de rechtermuisknop op en kies Re-transcribe… Valt de tekst onderweg stil, dan loopt de opname gewoon door. Je vindt die daarna in de wachtrij (Queue) en kunt hem later alsnog laten transcriberen.
 
 #### Moet ik elke opname een naam geven?
 
@@ -366,9 +451,9 @@ Nee. Geef je een nieuwe opname in het Nederlands of Engels geen naam, dan krijgt
 
 ### Modellen, kwaliteit en grenzen
 
-#### Welk model kies ik?
+#### Waarin verschillen de modellen?
 
-Apple Speech staat standaard aan, omdat je daarvoor geen model hoeft te downloaden. In Nederlandse gesprekken kan het wel woorden missen. Voor betere tekst raden we Cohere Transcribe 2 aan, zeker voor Nederlands en voor lange gesprekken. Kies het volledige 2B-model, of 450M Nano als je Mac 16 GB geheugen of minder heeft. Cohere kent 14 talen; Russisch, Turks en Zweeds zitten er niet bij. Whisper Large V3 Turbo kent alle 17 talen. De eerste keer heeft je Mac een minuut of langer nodig om Whisper klaar te zetten. Alle modellen draaien op je Mac, en je kiest per bestand zelf één taal. Op [Modellen](https://transcribe.wavesweb.nl/nl/modellen/) zie je de verschillen.
+In talen, grootte en geheugengebruik. Apple Speech staat standaard aan, omdat je daarvoor geen model hoeft te downloaden. In Nederlandse gesprekken kan het woorden missen. Cohere Transcribe 2 kent 14 talen, waaronder Nederlands. Russisch, Turks en Zweeds zitten er niet bij. Er zijn twee varianten: het volledige 2B-model is een download van 2,2 GB en vraagt het meeste geheugen, 450M Nano is 0,9 GB en vraagt minder. Whisper Large V3 Turbo kent alle 17 talen en is een download van 1,6 GB. De eerste keer heeft je Mac een minuut of langer nodig om Whisper klaar te zetten. Alle modellen draaien op je Mac, en je kiest per bestand zelf één taal. Op [Modellen](https://transcribe.wavesweb.nl/nl/modellen/) zie je de verschillen.
 
 #### Wat als het transcript tegenvalt?
 
@@ -432,19 +517,19 @@ The local engines behind Wavesweb Transcribe, and why your Mac can run them with
 
 #### Cohere Transcribe 2
 
-Our recommendation when accuracy matters, especially in Dutch and in long conversations. Choose the full 2B model, or 450M Nano on a Mac with 16 GB of memory or less. Download it once in Settings.
+An open-weight model from Cohere for 14 languages, in two sizes. The full 2B model uses the most memory of all engines in the app. 450M Nano is about a quarter of its size and uses less. Download it once in Settings.
 
-Recommended · 14 languages · 2.2 or 0.9 GB once
+14 languages · 2.2 or 0.9 GB once
 
 #### Whisper Large V3 Turbo
 
-For all 17 app languages, including Russian, Swedish and Turkish, and for messy audio with accents or a noisy room. Download it once in Settings.
+An open-weight model from OpenAI for all 17 app languages, including Russian, Swedish and Turkish. The first time, your Mac needs a minute or more to prepare it. Download it once in Settings.
 
 17 languages · 1.6 GB once
 
 #### Apple Speech
 
-The built-in default. It works right away, with no model to download in the app, and is light on memory. Strongest in the nine languages on Apple's newest model; in Dutch conversations it can miss words.
+The built-in default, with no model to download in the app and little extra memory use. Nine languages run on Apple's newest model, the others on its dictation model. In Dutch conversations it can miss words.
 
 Default · Up to 17 languages · Part of macOS
 
@@ -482,21 +567,21 @@ Source: https://transcribe.wavesweb.nl/models/cohere-transcribe-2/
 
 ## Cohere Transcribe 2
 
-Why this open-weight speech model is such a big step forward for local transcription on a Mac, and where its limits still sit.
+An open-weight speech model in two sizes: what it does on a Mac, what its makers report, and where its limits still sit.
 
 ### Two sizes, both in Wavesweb Transcribe
 
-Released in December 2026 by Cohere and Cohere Labs under the Apache 2.0 open-weight license, Cohere Transcribe 2 comes in two versions. Both are in Wavesweb Transcribe since version 0.12.0. They are optional: you download one in Settings, once, and the app checks every file before it installs the model. After that, transcribing works offline. Pick the right balance for your Mac:
+Released in December 2026 by Cohere and Cohere Labs under the Apache 2.0 open-weight license, Cohere Transcribe 2 comes in two versions. Both are in Wavesweb Transcribe since version 0.12.0. They are optional: you download one in Settings, once, and the app checks every file before it installs the model. After that, transcribing works offline. They differ in size and memory use:
 
 - **Cohere Transcribe 2 (2B):** The full model, for long calls, difficult acoustics, accents, and multilingual talks. A download of about 2.2 GB, and it needs the most memory of all the engines in the app.
-- **Cohere Transcribe 2 Nano (450M):** A quarter of the size, built for speed and lighter memory use on everyday laptops while staying close to the accuracy of Cohere's first-generation 2B model. A download of about 0.9 GB, and our advice for a Mac with 16 GB of memory or less.
+- **Cohere Transcribe 2 Nano (450M):** A quarter of the size, built for speed and lighter memory use on everyday laptops while staying close to the accuracy of Cohere's first-generation 2B model. A download of about 0.9 GB, and it needs less memory than the full model.
 
 ### What stands out in real-world use
 
-Benchmarks only tell part of the story, so here is what actually makes day-to-day transcription noticeably better:
+These are the properties that matter in day-to-day transcription, with the figures Cohere publishes:
 
-- **14 languages with automatic detection:** The model supports Arabic, Chinese (Mandarin), Dutch, English, French, German, Greek, Italian, Japanese, Korean, Polish, Portuguese, Spanish, and Vietnamese. Automatic language detection changes the error rate by at most 0.37 percentage points across Cohere's multilingual tests. Wavesweb Transcribe offers all 14, but does not use the detection: you choose the language for each file. For Russian, Swedish, and Turkish, use another engine.
-- **Handles language switching:** When people mix English with another language in the same sentence, Transcribe 2 is a clear step ahead of older open models. On the SwitchLingua code-switching benchmark, Cohere reports 64% fewer errors than NVIDIA Nemotron 3.5 Transcribe.
+- **14 languages with automatic detection:** The model supports Arabic, Chinese (Mandarin), Dutch, English, French, German, Greek, Italian, Japanese, Korean, Polish, Portuguese, Spanish, and Vietnamese. Automatic language detection changes the error rate by at most 0.37 percentage points across Cohere's multilingual tests. Wavesweb Transcribe offers all 14, but does not use the detection: you choose the language for each file. Russian, Swedish, and Turkish are not covered.
+- **Handles language switching:** When people mix English with another language in the same sentence, the model follows both. On the SwitchLingua code-switching benchmark, Cohere reports 64% fewer errors than NVIDIA Nemotron 3.5 Transcribe.
 - **Stops inventing text during silence:** Older speech models often hallucinate phantom phrases on quiet stretches or background noise. On HushBench (a non-speech audio test), Cohere's model card reports 0.00% hallucinations for the 2B model and 0.61% for Nano, down from 48.71% on their March 2026 model.
 - **Word-level timestamps and Clean or Verbatim output:** Accurate word timing makes jumping back to a moment reliable. The model can write in Clean mode (removing fillers like "um" and "uh") or Verbatim mode. Wavesweb Transcribe uses Verbatim, so the text stays as it was spoken.
 
@@ -543,7 +628,7 @@ In late September 2024, OpenAI released `large-v3-turbo`, with about 809 million
 
 ### Where it shines
 
-- **Broad language coverage:** The model knows about a hundred languages. Wavesweb Transcribe offers 17 of them: Arabic, Chinese (Mandarin), Dutch, English, French, German, Greek, Italian, Japanese, Korean, Polish, Portuguese, Russian, Spanish, Swedish, Turkish, and Vietnamese. You choose the language for each file. That makes Whisper a good choice for languages that Cohere Transcribe 2 does not cover, such as Russian, Swedish, and Turkish.
+- **Broad language coverage:** The model knows about a hundred languages. Wavesweb Transcribe offers 17 of them: Arabic, Chinese (Mandarin), Dutch, English, French, German, Greek, Italian, Japanese, Korean, Polish, Portuguese, Russian, Spanish, Swedish, Turkish, and Vietnamese. You choose the language for each file. Three of them, Russian, Swedish, and Turkish, are not covered by Cohere Transcribe 2.
 - **Battle-tested on real audio:** Years of use on noisy rooms, accents, and mixed recordings have shown what it handles well and where it slips.
 - **A well-understood, open ecosystem:** Code and model weights are available under the MIT license, with years of public research and tools around them.
 
@@ -580,12 +665,12 @@ That new model does not cover every language yet. On macOS 27.2 it handles nine 
 
 - **Fast and light:** Quick turnaround on Apple Silicon, and the model runs outside the app, so the app itself needs very little extra memory.
 - **No model to download in the app:** macOS stores the language files, shares them between apps, and keeps them up to date.
-- **Works out of the box:** A good start for clear recordings, especially in the nine languages the new model covers.
+- **Works out of the box:** You can transcribe right after installing the app, once macOS has the files for your language.
 - **Text while you speak:** Live, the page where your words appear as you say them, always uses Apple Speech. It listens to your microphone only.
 
 ### Honest limits
 
-- **Apple decides the language list:** Which languages are available, and which model they get, can differ per version of macOS. On macOS 27.2 all 17 app languages work, but eight of them do not get Apple's newest model. In Dutch conversations it can miss words. For those we recommend [Cohere Transcribe 2](https://transcribe.wavesweb.nl/models/cohere-transcribe-2/); [Whisper](https://transcribe.wavesweb.nl/models/whisper/) covers all 17 languages.
+- **Apple decides the language list:** Which languages are available, and which model they get, can differ per version of macOS. On macOS 27.2 all 17 app languages work, but eight of them do not get Apple's newest model. In Dutch conversations it can miss words. [Cohere Transcribe 2](https://transcribe.wavesweb.nl/models/cohere-transcribe-2/) covers 14 of the 17 languages, Dutch included; [Whisper](https://transcribe.wavesweb.nl/models/whisper/) covers all 17.
 - **Less is published about it:** We have not found a parameter count or official word error rates from Apple. Model updates also arrive on Apple's schedule, not ours.
 - **No speaker labels:** In Wavesweb Transcribe, it does not tell you who said what.
 - **macOS 26 or newer:** `SpeechAnalyzer` does not exist on older versions. Wavesweb Transcribe itself needs macOS 26 too.
@@ -622,7 +707,7 @@ Any app that is open on your Mac, one at a time, with or without your microphone
 
 #### Can I read along while I speak?
 
-Yes, that’s Live. Choose a language, press Start, and your words appear as you say them. Stop saves them as a transcript, with the audio. Live listens to your microphone only and always uses Apple Speech, so it can miss words, especially in Dutch. For better text, run the recording again afterwards with Cohere Transcribe 2, in the 14 languages it knows: right-click it and choose Re-transcribe… If the text stops coming, the recording goes on and waits in the Queue, so you can transcribe it later.
+Yes, that’s Live. Choose a language, press Start, and your words appear as you say them. Stop saves them as a transcript, with the audio. Live listens to your microphone only and always uses Apple Speech, so it can miss words, especially in Dutch. You can run the recording again afterwards with another model: right-click it and choose Re-transcribe… If the text stops coming, the recording goes on and waits in the Queue, so you can transcribe it later.
 
 #### Do I have to name every recording?
 
@@ -630,9 +715,9 @@ No. A new recording in Dutch or English that you didn’t name gets a short titl
 
 ### Models, quality & limits
 
-#### Which model should I pick?
+#### How do the models differ?
 
-Apple Speech is the default, because it works right away with no model to download. For better text we recommend Cohere Transcribe 2, especially for long conversations and for Dutch, where Apple Speech can miss words. Choose the full 2B model, or 450M Nano if your Mac has 16 GB of memory or less. Cohere knows 14 languages, not Russian, Swedish or Turkish. Whisper Large V3 Turbo knows all 17; the first time, your Mac needs a minute or more to prepare it. All of them run on your Mac, and you choose the language yourself, one per file. On [Models](https://transcribe.wavesweb.nl/models/) you can compare them.
+In languages, size and memory use. Apple Speech is the default, because it needs no model to download; in Dutch conversations it can miss words. Cohere Transcribe 2 knows 14 languages, not Russian, Swedish or Turkish. It comes in two sizes: the full 2B model is a 2.2 GB download and uses the most memory, 450M Nano is 0.9 GB and uses less. Whisper Large V3 Turbo knows all 17 languages and is a 1.6 GB download; the first time, your Mac needs a minute or more to prepare it. All of them run on your Mac, and you choose the language yourself, one per file. On [Models](https://transcribe.wavesweb.nl/models/) you can compare them.
 
 #### What if a transcript isn’t good enough?
 
