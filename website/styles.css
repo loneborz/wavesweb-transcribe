@@ -758,10 +758,9 @@ kbd {
 @media (min-width: 768px) { .perk-list { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 @media (min-width: 1100px) { .perk-list { gap: 1.25rem; } }
 
-/* Questions: cards in one quiet container (Wavesweb's FaqList, here with the plus on the
-   right). One component for both homepages and both FAQ pages: a heading with a button, and
-   under it the answer, which opens by growing its grid row. site.js only flips aria-expanded.
-   The radii are concentric: 8px of container around cards of 16px. */
+/* Questions: a card each, straight on the canvas (Wavesweb's FaqList, here with the plus on
+   the right). One component for both homepages and both FAQ pages: a heading with a button, and
+   under it the answer, which opens by growing its grid row. site.js only flips aria-expanded. */
 
 .faq { padding: clamp(4rem, 8vw, 6rem) 0; }
 .faq-grid { display: grid; gap: 1.5rem; }
@@ -771,10 +770,6 @@ kbd {
   --faq-pad: clamp(1.1rem, 1.7vw, 1.6rem);
   display: grid;
   gap: 8px;
-  padding: 8px;
-  border: 1px solid var(--card-line);
-  border-radius: 24px;
-  background: var(--pane);
 }
 .faq-item { min-width: 0; border: 1px solid var(--card-line); border-radius: 16px; background: var(--card); transition: border-color 0.22s ease, box-shadow 0.22s ease; }
 .faq-item h3 { margin: 0; font: 700 clamp(1.15rem, 0.8vw + 0.9rem, 1.35rem)/1.25 var(--display); letter-spacing: -0.01em; }
@@ -829,7 +824,7 @@ kbd {
 }
 @media (min-width: 960px) {
   .faq-grid { grid-template-columns: minmax(0, 0.72fr) minmax(0, 1.28fr); gap: clamp(3rem, 5vw, 5rem); }
-  /* The capitals of the title start level with the top of the container. */
+  /* The capitals of the title start level with the top of the first card. */
   .faq-grid h2 { text-box: trim-start cap alphabetic; }
 }
 
