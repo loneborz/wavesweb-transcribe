@@ -758,51 +758,89 @@ kbd {
 @media (min-width: 768px) { .perk-list { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 @media (min-width: 1100px) { .perk-list { gap: 1.25rem; } }
 
-/* Questions: native details, rules only between them (Wavesweb's FaqList). The list is
-   as wide as an answer reads well, so the rules, the text and the plus end on one line. */
+/* Questions: cards in one quiet container (Wavesweb's FaqList, here with the plus on the
+   right). One component for both homepages and both FAQ pages: a heading with a button, and
+   under it the answer, which opens by growing its grid row. site.js only flips aria-expanded.
+   The radii are concentric: 8px of container around cards of 16px. */
 
 .faq { padding: clamp(4rem, 8vw, 6rem) 0; }
 .faq-grid { display: grid; gap: 1.5rem; }
 .faq-more { margin-top: 0.8rem; color: var(--muted); }
 .faq-more a { color: var(--ink); }
-.faq-list { max-width: 40rem; }
-.faq details + details { border-top: 1px solid var(--rule); }
-.faq summary {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1rem;
-  min-height: 60px;
-  padding: 0.8rem 0;
-  font: 700 clamp(1.15rem, 0.8vw + 0.9rem, 1.35rem)/1.25 var(--display);
-  letter-spacing: -0.01em;
-  list-style: none;
-  cursor: pointer;
+.faq-list {
+  --faq-pad: clamp(1.1rem, 1.7vw, 1.6rem);
+  display: grid;
+  gap: 8px;
+  padding: 8px;
+  border: 1px solid var(--card-line);
+  border-radius: 24px;
+  background: var(--pane);
 }
-.faq summary::-webkit-details-marker { display: none; }
-.faq summary::after {
+.faq-item { min-width: 0; border: 1px solid var(--card-line); border-radius: 16px; background: var(--card); transition: border-color 0.22s ease, box-shadow 0.22s ease; }
+.faq-item h3 { margin: 0; font: 700 clamp(1.15rem, 0.8vw + 0.9rem, 1.35rem)/1.25 var(--display); letter-spacing: -0.01em; }
+.faq-question {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1.25rem;
+  width: 100%;
+  margin: 0;
+  padding: var(--faq-pad);
+  border: 0;
+  border-radius: 15px;
+  background: none;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  text-align: left;
+  text-wrap: pretty;
+  cursor: pointer;
+  transition: color 0.18s ease, padding-bottom 0.26s ease;
+}
+/* Drawn inside the card, so the ring stays clear of the next card and an open answer. */
+.faq-question:focus-visible { outline-offset: -5px; border-radius: 15px; }
+/* The plus turns an eighth into a cross, level with the first line of the question. */
+.faq-question::after {
   content: "";
   flex: none;
   width: 16px; height: 16px;
+  margin-top: calc((1.25em - 16px) / 2);
   background: linear-gradient(var(--wine) 0 0) center / 16px 2px no-repeat, linear-gradient(var(--wine) 0 0) center / 2px 16px no-repeat;
-  transition: transform 0.2s ease;
+  transition: transform 0.26s ease;
 }
-.faq details[open] summary::after { transform: rotate(45deg); }
-@media (hover: hover) { .faq summary:hover { color: var(--wine); } }
-.faq details p { padding: 0 0 1.5rem; color: var(--muted); text-wrap: pretty; }
+.faq-question[aria-expanded="true"] { padding-bottom: 0.75rem; }
+.faq-question[aria-expanded="true"]::after { transform: rotate(45deg); }
+.faq-answer { display: grid; grid-template-rows: 0fr; transition: grid-template-rows 0.26s ease; }
+/* Closed, the answer is out of the tab order and hidden from screen readers. */
+.faq-answer > div { min-height: 0; overflow: hidden; visibility: hidden; transition: visibility 0.26s; }
+.faq-item:has([aria-expanded="true"]) .faq-answer { grid-template-rows: 1fr; }
+.faq-item:has([aria-expanded="true"]) .faq-answer > div { visibility: visible; }
+.faq-answer p { max-width: calc(40rem + 2 * var(--faq-pad)); padding: 0 var(--faq-pad) var(--faq-pad); color: var(--muted); text-wrap: pretty; }
+@media (hover: hover) {
+  .faq-item:hover { border-color: color-mix(in srgb, var(--wine) 45%, var(--card)); box-shadow: var(--card-shadow); }
+  .faq-question:hover { color: var(--wine); }
+}
+/* Without JavaScript every answer is open and there is nothing to press. */
+@media (scripting: none) {
+  .faq-answer { grid-template-rows: 1fr; }
+  .faq-answer > div { visibility: visible; }
+  .faq-question { cursor: auto; }
+  .faq-question::after { display: none; }
+}
 @media (min-width: 960px) {
   .faq-grid { grid-template-columns: minmax(0, 0.72fr) minmax(0, 1.28fr); gap: clamp(3rem, 5vw, 5rem); }
+  /* The capitals of the title start level with the top of the container. */
+  .faq-grid h2 { text-box: trim-start cap alphabetic; }
 }
 
 /* The way to the full FAQ, under the homepage's four. */
 .faq-all { margin-top: 0.75rem; }
 
-/* /faq/ and /nl/faq/: the same list in four groups, each with its title on the left. */
+/* /faq/ and /nl/faq/: the same component in four groups, each with its title on the left. */
 .cases.faq-intro { padding-bottom: 0; }
 .faq-group { padding-bottom: 0; }
 .faq-group h2 { font-size: clamp(1.65rem, 2.35vw, 2.15rem); line-height: 1.05; }
 @media (min-width: 768px) { .faq-intro + .faq-group { padding-top: clamp(2.5rem, 5vw, 4rem); } }
-@media (min-width: 960px) { .faq-group h2 { padding-top: 0.75rem; } }
 .faq-group + .close { padding-top: clamp(4.5rem, 8vw, 6rem); }
 
 /* Closing: one line, one action, on the wine. */

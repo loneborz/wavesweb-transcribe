@@ -27,7 +27,7 @@
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preload" href="/fonts/cabinet-grotesk-800.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/styles.css?v=2026-12-23-nav">
+<link rel="stylesheet" href="/styles.css?v=2026-12-24-faq">
 <script>
   // Light unless the visitor explicitly saved dark. The OS appearance is ignored.
   (function () {
@@ -199,18 +199,18 @@
   <div class="wrap faq-grid">
     <h2 id="privacy-title">Privacy &amp; files</h2>
     <div class="faq-list">
-      <details>
-        <summary>What goes over the network?</summary>
-        <p>Two kinds of downloads, and never your recordings or your text. A speech model comes from Hugging Face once, when you click Download in Settings: about 2.2&nbsp;GB for the full Cohere Transcribe 2, 0.9&nbsp;GB for Nano and 1.6&nbsp;GB for Whisper. The language files for Apple Speech come through macOS. After that, transcribing works offline. There is no account and no cloud server. The <a href="/privacy/">privacy policy</a> lists every connection, and shows how you can check it yourself.</p>
-      </details>
-      <details>
-        <summary>Where are my files, and can I use them in Word or Obsidian?</summary>
-        <p>In ordinary folders on your Mac, in a place you choose. Every transcript is a readable Markdown file: plain text with simple formatting, which opens in any text editor. For Word, one click on Copy puts the whole transcript on your clipboard, followed by your bookmarks and notes if you made any. For Obsidian, Settings can add a YAML block to the top of new transcripts. If you choose a folder that syncs with iCloud Drive, Dropbox or a similar service, your files go there too.</p>
-      </details>
-      <details>
-        <summary>What happens to my recordings, and to files I add?</summary>
-        <p>A recording is saved as an M4A beside its transcript and stays there until you remove it. Files you add stay where they are and aren’t copied, so playing from a line works for your own recordings only. How long you keep a conversation is up to you. Wavesweb has no copy, so what you delete can’t be restored by us.</p>
-      </details>
+      <div class="faq-item">
+        <h3><button class="faq-question" type="button" aria-expanded="false" aria-controls="answer-1">What goes over the network?</button></h3>
+        <div class="faq-answer" id="answer-1"><div><p>Two kinds of downloads, and never your recordings or your text. A speech model comes from Hugging Face once, when you click Download in Settings: about 2.2&nbsp;GB for the full Cohere Transcribe 2, 0.9&nbsp;GB for Nano and 1.6&nbsp;GB for Whisper. The language files for Apple Speech come through macOS. After that, transcribing works offline. There is no account and no cloud server. The <a href="/privacy/">privacy policy</a> lists every connection, and shows how you can check it yourself.</p></div></div>
+      </div>
+      <div class="faq-item">
+        <h3><button class="faq-question" type="button" aria-expanded="false" aria-controls="answer-2">Where are my files, and can I use them in Word or Obsidian?</button></h3>
+        <div class="faq-answer" id="answer-2"><div><p>In ordinary folders on your Mac, in a place you choose. Every transcript is a readable Markdown file: plain text with simple formatting, which opens in any text editor. For Word, one click on Copy puts the whole transcript on your clipboard, followed by your bookmarks and notes if you made any. For Obsidian, Settings can add a YAML block to the top of new transcripts. If you choose a folder that syncs with iCloud Drive, Dropbox or a similar service, your files go there too.</p></div></div>
+      </div>
+      <div class="faq-item">
+        <h3><button class="faq-question" type="button" aria-expanded="false" aria-controls="answer-3">What happens to my recordings, and to files I add?</button></h3>
+        <div class="faq-answer" id="answer-3"><div><p>A recording is saved as an M4A beside its transcript and stays there until you remove it. Files you add stay where they are and aren’t copied, so playing from a line works for your own recordings only. How long you keep a conversation is up to you. Wavesweb has no copy, so what you delete can’t be restored by us.</p></div></div>
+      </div>
     </div>
   </div>
 </section>
@@ -219,18 +219,18 @@
   <div class="wrap faq-grid">
     <h2 id="recording-title">Recording &amp; workflow</h2>
     <div class="faq-list">
-      <details>
-        <summary>Which apps can I record, and does a bot join my call?</summary>
-        <p>Any app that is open on your Mac, one at a time, with or without your microphone. That can be a call in Teams or Zoom, a voice message in WhatsApp or a talk in your browser. Both sources go into one recording and one transcript. Your Mac does the recording, so no bot joins as an extra participant. Do tell people yourself that you’re recording, and ask for their consent where the law requires it.</p>
-      </details>
-      <details>
-        <summary>Can I read along while I speak?</summary>
-        <p>Yes, that’s Live. Choose a language, press Start, and your words appear as you say them. Stop saves them as a transcript, with the audio. Live listens to your microphone only and always uses Apple Speech. You can run the recording again afterwards with another model: right-click it and choose Re-transcribe… If the text stops coming, the recording goes on and waits in the Queue, so you can transcribe it later.</p>
-      </details>
-      <details>
-        <summary>Do I have to name every recording?</summary>
-        <p>No. A new recording in Dutch or English that you didn’t name gets a short title, made from its transcript by Apple’s model on your Mac. That needs Apple Intelligence. Without it, or when there is too little to go on, the date and time stay. The words in the transcript never change, and one switch in Settings turns it off.</p>
-      </details>
+      <div class="faq-item">
+        <h3><button class="faq-question" type="button" aria-expanded="false" aria-controls="answer-4">Which apps can I record, and does a bot join my call?</button></h3>
+        <div class="faq-answer" id="answer-4"><div><p>Any app that is open on your Mac, one at a time, with or without your microphone. That can be a call in Teams or Zoom, a voice message in WhatsApp or a talk in your browser. Both sources go into one recording and one transcript. Your Mac does the recording, so no bot joins as an extra participant. Do tell people yourself that you’re recording, and ask for their consent where the law requires it.</p></div></div>
+      </div>
+      <div class="faq-item">
+        <h3><button class="faq-question" type="button" aria-expanded="false" aria-controls="answer-5">Can I read along while I speak?</button></h3>
+        <div class="faq-answer" id="answer-5"><div><p>Yes, that’s Live. Choose a language, press Start, and your words appear as you say them. Stop saves them as a transcript, with the audio. Live listens to your microphone only and always uses Apple Speech. You can run the recording again afterwards with another model: right-click it and choose Re-transcribe… If the text stops coming, the recording goes on and waits in the Queue, so you can transcribe it later.</p></div></div>
+      </div>
+      <div class="faq-item">
+        <h3><button class="faq-question" type="button" aria-expanded="false" aria-controls="answer-6">Do I have to name every recording?</button></h3>
+        <div class="faq-answer" id="answer-6"><div><p>No. A new recording in Dutch or English that you didn’t name gets a short title, made from its transcript by Apple’s model on your Mac. That needs Apple Intelligence. Without it, or when there is too little to go on, the date and time stay. The words in the transcript never change, and one switch in Settings turns it off.</p></div></div>
+      </div>
     </div>
   </div>
 </section>
@@ -239,22 +239,22 @@
   <div class="wrap faq-grid">
     <h2 id="models-title">Models, quality &amp; limits</h2>
     <div class="faq-list">
-      <details>
-        <summary>How do the models differ?</summary>
-        <p>In languages, size and memory use. Apple Speech is the default, because it needs no model to download. Cohere Transcribe 2 knows 14 languages, not Russian, Swedish or Turkish. It comes in two sizes: the full 2B model is a 2.2&nbsp;GB download and uses the most memory, 450M Nano is 0.9&nbsp;GB and uses less. Whisper Large V3 Turbo knows all 17 languages and is a 1.6&nbsp;GB download; the first time, your Mac needs a minute or more to prepare it. All of them run on your Mac, and you choose the language yourself, one per file. Every model can make mistakes or miss words, so read important passages along with the audio. Independent benchmarks, such as the <a href="https://huggingface.co/spaces/hf-audio/open_asr_leaderboard" target="_blank" rel="noopener noreferrer">Open ASR Leaderboard</a>, test and compare speech models online, and you can consult them alongside your own recordings. On <a href="/models/">Models</a> you can compare the models in the app.</p>
-      </details>
-      <details>
-        <summary>What if a transcript isn’t good enough?</summary>
-        <p>If it came from your own recording, run it again: right-click it, choose Re-transcribe… and pick another model or language for that one run. The new text takes the place of the old, which goes to the Trash. Title, audio, notes and bookmarks stay. For a file you added, add it again.</p>
-      </details>
-      <details>
-        <summary>Which files, and which Macs?</summary>
-        <p>M4A, MP3, WAV, MP4 and MOV, as files on your Mac. It doesn’t take links. You need a Mac with Apple silicon and macOS&nbsp;26 or later.</p>
-      </details>
-      <details>
-        <summary>What doesn’t it do?</summary>
-        <p>It doesn’t let you edit the transcript: the text is read-only in the app, and your own remarks go in the notes beside it. Speech recognition can miss or mishear words, whichever model you choose, so check important quotes against the audio. Recording an app’s audio stops when you lock the screen or close the lid.</p>
-      </details>
+      <div class="faq-item">
+        <h3><button class="faq-question" type="button" aria-expanded="false" aria-controls="answer-7">How do the models differ?</button></h3>
+        <div class="faq-answer" id="answer-7"><div><p>In languages, size and memory use. Apple Speech is the default, because it needs no model to download. Cohere Transcribe 2 knows 14 languages, not Russian, Swedish or Turkish. It comes in two sizes: the full 2B model is a 2.2&nbsp;GB download and uses the most memory, 450M Nano is 0.9&nbsp;GB and uses less. Whisper Large V3 Turbo knows all 17 languages and is a 1.6&nbsp;GB download; the first time, your Mac needs a minute or more to prepare it. All of them run on your Mac, and you choose the language yourself, one per file. Every model can make mistakes or miss words, so read important passages along with the audio. Independent benchmarks, such as the <a href="https://huggingface.co/spaces/hf-audio/open_asr_leaderboard" target="_blank" rel="noopener noreferrer">Open ASR Leaderboard</a>, test and compare speech models online, and you can consult them alongside your own recordings. On <a href="/models/">Models</a> you can compare the models in the app.</p></div></div>
+      </div>
+      <div class="faq-item">
+        <h3><button class="faq-question" type="button" aria-expanded="false" aria-controls="answer-8">What if a transcript isn’t good enough?</button></h3>
+        <div class="faq-answer" id="answer-8"><div><p>If it came from your own recording, run it again: right-click it, choose Re-transcribe… and pick another model or language for that one run. The new text takes the place of the old, which goes to the Trash. Title, audio, notes and bookmarks stay. For a file you added, add it again.</p></div></div>
+      </div>
+      <div class="faq-item">
+        <h3><button class="faq-question" type="button" aria-expanded="false" aria-controls="answer-9">Which files, and which Macs?</button></h3>
+        <div class="faq-answer" id="answer-9"><div><p>M4A, MP3, WAV, MP4 and MOV, as files on your Mac. It doesn’t take links. You need a Mac with Apple silicon and macOS&nbsp;26 or later.</p></div></div>
+      </div>
+      <div class="faq-item">
+        <h3><button class="faq-question" type="button" aria-expanded="false" aria-controls="answer-10">What doesn’t it do?</button></h3>
+        <div class="faq-answer" id="answer-10"><div><p>It doesn’t let you edit the transcript: the text is read-only in the app, and your own remarks go in the notes beside it. Speech recognition can miss or mishear words, whichever model you choose, so check important quotes against the audio. Recording an app’s audio stops when you lock the screen or close the lid.</p></div></div>
+      </div>
     </div>
   </div>
 </section>
@@ -263,10 +263,10 @@
   <div class="wrap faq-grid">
     <h2 id="support-title">Support</h2>
     <div class="faq-list">
-      <details>
-        <summary>Where can I get help?</summary>
-        <p>Wavesweb builds and maintains the app independently. Email <a href="mailto:info@wavesweb.nl">info@wavesweb.nl</a>, also with an idea or a question that isn’t here. If something doesn’t work, tell us what you did, what happened, and which versions of the app and macOS you use. Please don’t send confidential recordings or transcripts. A description is enough.</p>
-      </details>
+      <div class="faq-item">
+        <h3><button class="faq-question" type="button" aria-expanded="false" aria-controls="answer-11">Where can I get help?</button></h3>
+        <div class="faq-answer" id="answer-11"><div><p>Wavesweb builds and maintains the app independently. Email <a href="mailto:info@wavesweb.nl">info@wavesweb.nl</a>, also with an idea or a question that isn’t here. If something doesn’t work, tell us what you did, what happened, and which versions of the app and macOS you use. Please don’t send confidential recordings or transcripts. A description is enough.</p></div></div>
+      </div>
     </div>
   </div>
 </section>
@@ -307,7 +307,7 @@
   </div>
 </footer>
 
-<script src="/site.js?v=2026-12-23-faqnav" defer></script>
+<script src="/site.js?v=2026-12-24-faq" defer></script>
 
 </body>
 </html>

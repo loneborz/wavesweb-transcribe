@@ -27,7 +27,7 @@
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preload" href="/fonts/cabinet-grotesk-800.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/styles.css?v=2026-12-23-nav">
+<link rel="stylesheet" href="/styles.css?v=2026-12-24-faq">
 <script>
   // Light unless the visitor explicitly saved dark. The OS appearance is ignored.
   (function () {
@@ -199,18 +199,18 @@
   <div class="wrap faq-grid">
     <h2 id="privacy-title">Privacy en bestanden</h2>
     <div class="faq-list">
-      <details>
-        <summary>Wat gaat er over het internet?</summary>
-        <p>Alleen downloads, nooit je opnames of teksten. Een spraakmodel haal je eenmalig op bij Hugging Face, met de knop Download in Settings: ongeveer 2,2&nbsp;GB voor de volledige Cohere Transcribe 2, 0,9&nbsp;GB voor Nano en 1,6&nbsp;GB voor Whisper. De taalbestanden voor Apple Speech regelt macOS. Daarna kun je ook offline transcriberen. Er is geen account en geen cloudserver. In het <a href="/privacy/" hreflang="en">privacybeleid (Engels)</a> staat elke verbinding op een rij, en ook hoe je dat zelf controleert.</p>
-      </details>
-      <details>
-        <summary>Waar staan mijn bestanden, en kan ik er verder mee in Word of Obsidian?</summary>
-        <p>In gewone mappen op je Mac, op een plek die je zelf kiest. Elk transcript is een leesbaar Markdown-bestand: platte tekst met eenvoudige opmaak, die je in elke teksteditor opent. Voor Word klik je op Copy. Dan staat het hele transcript op je klembord, met je bladwijzers en notities eronder als je die hebt. Voor Obsidian kun je in Settings aanzetten dat nieuwe transcripten bovenaan een YAML-blok krijgen. Kies je een map die synchroniseert met iCloud Drive, Dropbox of iets vergelijkbaars, dan komen je bestanden daar ook terecht.</p>
-      </details>
-      <details>
-        <summary>Wat gebeurt er met mijn opnames, en met bestanden die ik toevoeg?</summary>
-        <p>Een opname staat als M4A naast het transcript, totdat je hem zelf verwijdert. Bestanden die je toevoegt, blijven op hun eigen plek en worden niet gekopieerd. Daarom kun je alleen bij je eigen opnames vanaf een regel terugluisteren. Hoe lang je een gesprek bewaart, bepaal je zelf. Wavesweb heeft geen kopie en kan een verwijderde opname dus ook niet terughalen.</p>
-      </details>
+      <div class="faq-item">
+        <h3><button class="faq-question" type="button" aria-expanded="false" aria-controls="answer-1">Wat gaat er over het internet?</button></h3>
+        <div class="faq-answer" id="answer-1"><div><p>Alleen downloads, nooit je opnames of teksten. Een spraakmodel haal je eenmalig op bij Hugging Face, met de knop Download in Settings: ongeveer 2,2&nbsp;GB voor de volledige Cohere Transcribe 2, 0,9&nbsp;GB voor Nano en 1,6&nbsp;GB voor Whisper. De taalbestanden voor Apple Speech regelt macOS. Daarna kun je ook offline transcriberen. Er is geen account en geen cloudserver. In het <a href="/privacy/" hreflang="en">privacybeleid (Engels)</a> staat elke verbinding op een rij, en ook hoe je dat zelf controleert.</p></div></div>
+      </div>
+      <div class="faq-item">
+        <h3><button class="faq-question" type="button" aria-expanded="false" aria-controls="answer-2">Waar staan mijn bestanden, en kan ik er verder mee in Word of Obsidian?</button></h3>
+        <div class="faq-answer" id="answer-2"><div><p>In gewone mappen op je Mac, op een plek die je zelf kiest. Elk transcript is een leesbaar Markdown-bestand: platte tekst met eenvoudige opmaak, die je in elke teksteditor opent. Voor Word klik je op Copy. Dan staat het hele transcript op je klembord, met je bladwijzers en notities eronder als je die hebt. Voor Obsidian kun je in Settings aanzetten dat nieuwe transcripten bovenaan een YAML-blok krijgen. Kies je een map die synchroniseert met iCloud Drive, Dropbox of iets vergelijkbaars, dan komen je bestanden daar ook terecht.</p></div></div>
+      </div>
+      <div class="faq-item">
+        <h3><button class="faq-question" type="button" aria-expanded="false" aria-controls="answer-3">Wat gebeurt er met mijn opnames, en met bestanden die ik toevoeg?</button></h3>
+        <div class="faq-answer" id="answer-3"><div><p>Een opname staat als M4A naast het transcript, totdat je hem zelf verwijdert. Bestanden die je toevoegt, blijven op hun eigen plek en worden niet gekopieerd. Daarom kun je alleen bij je eigen opnames vanaf een regel terugluisteren. Hoe lang je een gesprek bewaart, bepaal je zelf. Wavesweb heeft geen kopie en kan een verwijderde opname dus ook niet terughalen.</p></div></div>
+      </div>
     </div>
   </div>
 </section>
@@ -219,18 +219,18 @@
   <div class="wrap faq-grid">
     <h2 id="recording-title">Opnemen en werken met de app</h2>
     <div class="faq-list">
-      <details>
-        <summary>Welke apps kan ik opnemen, en schuift er een bot aan?</summary>
-        <p>Elke app die op je Mac openstaat, één tegelijk, met of zonder je microfoon. Denk aan een overleg in Teams of Zoom, een spraakbericht in WhatsApp of een lezing in je browser. Alles komt samen in één opname en één transcript. Je Mac neemt zelf op, dus er schuift geen bot aan als extra deelnemer. Vertel je gesprekspartners wel zelf dat je opneemt, en vraag om toestemming als dat wettelijk nodig is.</p>
-      </details>
-      <details>
-        <summary>Kan ik meelezen terwijl ik praat?</summary>
-        <p>Ja, met Live. Kies een taal, druk op Start en je ziet je woorden verschijnen terwijl je praat. Met Stop sla je ze op als transcript, samen met de audio. Live luistert alleen naar je microfoon en werkt altijd met Apple Speech. Je kunt de opname achteraf opnieuw laten transcriberen met een ander model: klik er met de rechtermuisknop op en kies Re-transcribe… Valt de tekst onderweg stil, dan loopt de opname gewoon door. Je vindt die daarna in de wachtrij (Queue) en kunt hem later alsnog laten transcriberen.</p>
-      </details>
-      <details>
-        <summary>Moet ik elke opname een naam geven?</summary>
-        <p>Nee. Geef je een nieuwe opname in het Nederlands of Engels geen naam, dan krijgt die vanzelf een korte titel op basis van het transcript. Dat doet het taalmodel van Apple, op je eigen Mac. Je hebt er Apple Intelligence voor nodig. Zonder Apple Intelligence, of als er te weinig gezegd is, blijven de datum en tijd staan. Het transcript zelf verandert niet, en in Settings kun je de automatische titels uitzetten.</p>
-      </details>
+      <div class="faq-item">
+        <h3><button class="faq-question" type="button" aria-expanded="false" aria-controls="answer-4">Welke apps kan ik opnemen, en schuift er een bot aan?</button></h3>
+        <div class="faq-answer" id="answer-4"><div><p>Elke app die op je Mac openstaat, één tegelijk, met of zonder je microfoon. Denk aan een overleg in Teams of Zoom, een spraakbericht in WhatsApp of een lezing in je browser. Alles komt samen in één opname en één transcript. Je Mac neemt zelf op, dus er schuift geen bot aan als extra deelnemer. Vertel je gesprekspartners wel zelf dat je opneemt, en vraag om toestemming als dat wettelijk nodig is.</p></div></div>
+      </div>
+      <div class="faq-item">
+        <h3><button class="faq-question" type="button" aria-expanded="false" aria-controls="answer-5">Kan ik meelezen terwijl ik praat?</button></h3>
+        <div class="faq-answer" id="answer-5"><div><p>Ja, met Live. Kies een taal, druk op Start en je ziet je woorden verschijnen terwijl je praat. Met Stop sla je ze op als transcript, samen met de audio. Live luistert alleen naar je microfoon en werkt altijd met Apple Speech. Je kunt de opname achteraf opnieuw laten transcriberen met een ander model: klik er met de rechtermuisknop op en kies Re-transcribe… Valt de tekst onderweg stil, dan loopt de opname gewoon door. Je vindt die daarna in de wachtrij (Queue) en kunt hem later alsnog laten transcriberen.</p></div></div>
+      </div>
+      <div class="faq-item">
+        <h3><button class="faq-question" type="button" aria-expanded="false" aria-controls="answer-6">Moet ik elke opname een naam geven?</button></h3>
+        <div class="faq-answer" id="answer-6"><div><p>Nee. Geef je een nieuwe opname in het Nederlands of Engels geen naam, dan krijgt die vanzelf een korte titel op basis van het transcript. Dat doet het taalmodel van Apple, op je eigen Mac. Je hebt er Apple Intelligence voor nodig. Zonder Apple Intelligence, of als er te weinig gezegd is, blijven de datum en tijd staan. Het transcript zelf verandert niet, en in Settings kun je de automatische titels uitzetten.</p></div></div>
+      </div>
     </div>
   </div>
 </section>
@@ -239,22 +239,22 @@
   <div class="wrap faq-grid">
     <h2 id="models-title">Modellen, kwaliteit en grenzen</h2>
     <div class="faq-list">
-      <details>
-        <summary>Waarin verschillen de modellen?</summary>
-        <p>In talen, grootte en geheugengebruik. Apple Speech staat standaard aan, omdat je daarvoor geen model hoeft te downloaden. Cohere Transcribe 2 kent 14 talen, waaronder Nederlands. Russisch, Turks en Zweeds zitten er niet bij. Er zijn twee varianten: het volledige 2B-model is een download van 2,2&nbsp;GB en vraagt het meeste geheugen, 450M Nano is 0,9&nbsp;GB en vraagt minder. Whisper Large V3 Turbo kent alle 17 talen en is een download van 1,6&nbsp;GB. De eerste keer heeft je Mac een minuut of langer nodig om Whisper klaar te zetten. Alle modellen draaien op je Mac, en je kiest per bestand zelf één taal. Elk model kan fouten maken of woorden missen, dus lees belangrijke passages mee met de audio. Onafhankelijke benchmarks, zoals het <a href="https://huggingface.co/spaces/hf-audio/open_asr_leaderboard" hreflang="en" target="_blank" rel="noopener noreferrer">Open ASR Leaderboard (Engels)</a>, testen en vergelijken spraakmodellen online. Die kun je gerust naast je eigen opnames leggen. Op <a href="/nl/modellen/">Modellen</a> zie je de verschillen tussen de modellen in de app.</p>
-      </details>
-      <details>
-        <summary>Wat als het transcript tegenvalt?</summary>
-        <p>Een eigen opname kun je opnieuw laten transcriberen: klik er met de rechtermuisknop op, kies Re-transcribe… en probeer een ander model of een andere taal. De nieuwe tekst vervangt de oude, die naar de prullenmand gaat. Titel, audio, notities en bladwijzers blijven bewaard. Een bestand dat je zelf hebt toegevoegd, voeg je gewoon nog een keer toe.</p>
-      </details>
-      <details>
-        <summary>Welke bestanden en welke Macs?</summary>
-        <p>M4A, MP3, WAV, MP4 en MOV, vanaf je eigen Mac. Een link plakken kan niet. Je hebt een Mac met Apple silicon nodig en macOS&nbsp;26 of nieuwer. De app zelf is Engelstalig, maar Nederlandse gesprekken transcriberen kan met alle modellen.</p>
-      </details>
-      <details>
-        <summary>Wat doet de app niet?</summary>
-        <p>Je kunt het transcript in de app zelf niet bewerken. Eigen opmerkingen zet je in de notities ernaast. Spraakherkenning kan woorden missen of verkeerd verstaan, welk model je ook kiest. Luister belangrijke citaten dus altijd na. Neem je het geluid van een app op, dan stopt de opname als je het scherm vergrendelt of je MacBook dichtklapt.</p>
-      </details>
+      <div class="faq-item">
+        <h3><button class="faq-question" type="button" aria-expanded="false" aria-controls="answer-7">Waarin verschillen de modellen?</button></h3>
+        <div class="faq-answer" id="answer-7"><div><p>In talen, grootte en geheugengebruik. Apple Speech staat standaard aan, omdat je daarvoor geen model hoeft te downloaden. Cohere Transcribe 2 kent 14 talen, waaronder Nederlands. Russisch, Turks en Zweeds zitten er niet bij. Er zijn twee varianten: het volledige 2B-model is een download van 2,2&nbsp;GB en vraagt het meeste geheugen, 450M Nano is 0,9&nbsp;GB en vraagt minder. Whisper Large V3 Turbo kent alle 17 talen en is een download van 1,6&nbsp;GB. De eerste keer heeft je Mac een minuut of langer nodig om Whisper klaar te zetten. Alle modellen draaien op je Mac, en je kiest per bestand zelf één taal. Elk model kan fouten maken of woorden missen, dus lees belangrijke passages mee met de audio. Onafhankelijke benchmarks, zoals het <a href="https://huggingface.co/spaces/hf-audio/open_asr_leaderboard" hreflang="en" target="_blank" rel="noopener noreferrer">Open ASR Leaderboard (Engels)</a>, testen en vergelijken spraakmodellen online. Die kun je gerust naast je eigen opnames leggen. Op <a href="/nl/modellen/">Modellen</a> zie je de verschillen tussen de modellen in de app.</p></div></div>
+      </div>
+      <div class="faq-item">
+        <h3><button class="faq-question" type="button" aria-expanded="false" aria-controls="answer-8">Wat als het transcript tegenvalt?</button></h3>
+        <div class="faq-answer" id="answer-8"><div><p>Een eigen opname kun je opnieuw laten transcriberen: klik er met de rechtermuisknop op, kies Re-transcribe… en probeer een ander model of een andere taal. De nieuwe tekst vervangt de oude, die naar de prullenmand gaat. Titel, audio, notities en bladwijzers blijven bewaard. Een bestand dat je zelf hebt toegevoegd, voeg je gewoon nog een keer toe.</p></div></div>
+      </div>
+      <div class="faq-item">
+        <h3><button class="faq-question" type="button" aria-expanded="false" aria-controls="answer-9">Welke bestanden en welke Macs?</button></h3>
+        <div class="faq-answer" id="answer-9"><div><p>M4A, MP3, WAV, MP4 en MOV, vanaf je eigen Mac. Een link plakken kan niet. Je hebt een Mac met Apple silicon nodig en macOS&nbsp;26 of nieuwer. De app zelf is Engelstalig, maar Nederlandse gesprekken transcriberen kan met alle modellen.</p></div></div>
+      </div>
+      <div class="faq-item">
+        <h3><button class="faq-question" type="button" aria-expanded="false" aria-controls="answer-10">Wat doet de app niet?</button></h3>
+        <div class="faq-answer" id="answer-10"><div><p>Je kunt het transcript in de app zelf niet bewerken. Eigen opmerkingen zet je in de notities ernaast. Spraakherkenning kan woorden missen of verkeerd verstaan, welk model je ook kiest. Luister belangrijke citaten dus altijd na. Neem je het geluid van een app op, dan stopt de opname als je het scherm vergrendelt of je MacBook dichtklapt.</p></div></div>
+      </div>
     </div>
   </div>
 </section>
@@ -263,10 +263,10 @@
   <div class="wrap faq-grid">
     <h2 id="support-title">Ondersteuning</h2>
     <div class="faq-list">
-      <details>
-        <summary>Waar kan ik terecht met een vraag?</summary>
-        <p>Wavesweb ontwikkelt en onderhoudt de app onafhankelijk. Mail naar <a href="mailto:info@wavesweb.nl">info@wavesweb.nl</a>, ook met een idee of een vraag die hier niet bij staat. Werkt er iets niet? Schrijf dan wat je deed, wat er gebeurde en welke versie van de app en van macOS je gebruikt. Stuur geen vertrouwelijke opnames of transcripten mee. Een beschrijving is genoeg.</p>
-      </details>
+      <div class="faq-item">
+        <h3><button class="faq-question" type="button" aria-expanded="false" aria-controls="answer-11">Waar kan ik terecht met een vraag?</button></h3>
+        <div class="faq-answer" id="answer-11"><div><p>Wavesweb ontwikkelt en onderhoudt de app onafhankelijk. Mail naar <a href="mailto:info@wavesweb.nl">info@wavesweb.nl</a>, ook met een idee of een vraag die hier niet bij staat. Werkt er iets niet? Schrijf dan wat je deed, wat er gebeurde en welke versie van de app en van macOS je gebruikt. Stuur geen vertrouwelijke opnames of transcripten mee. Een beschrijving is genoeg.</p></div></div>
+      </div>
     </div>
   </div>
 </section>
@@ -306,7 +306,7 @@
   </div>
 </footer>
 
-<script src="/site.js?v=2026-12-23-faqnav" defer></script>
+<script src="/site.js?v=2026-12-24-faq" defer></script>
 
 </body>
 </html>

@@ -31,7 +31,7 @@
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preload" href="/fonts/cabinet-grotesk-800.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/styles.css?v=2026-12-23-nav">
+<link rel="stylesheet" href="/styles.css?v=2026-12-24-faq">
 <script>
   // Light unless the visitor explicitly saved dark. The OS appearance is ignored.
   (function () {
@@ -476,23 +476,25 @@ Okay, let's start the weekly product review. The goal this week was to get the l
       <h2 id="questions-title">Vragen?</h2>
       <p class="faq-more">Mail naar <a class="wave-link" href="mailto:info@wavesweb.nl">info@wavesweb.nl</a></p>
     </div>
-    <div class="faq-list">
-      <details>
-        <summary>Blijft alles echt op mijn Mac?</summary>
-        <p>Ja, de app uploadt je opnames en teksten nooit. Er is geen account en geen cloudserver, en zodra een model op je Mac staat, transcribeer je ook offline. Alleen twee soorten downloads gaan over het internet: de spraakmodellen van Hugging Face, als je die wilt gebruiken, en de taalbestanden die macOS ophaalt voor Apple Speech. In het <a href="/privacy/" hreflang="en">privacybeleid (Engels)</a> staat elke verbinding op een rij.</p>
-      </details>
-      <details>
-        <summary>Welke apps kan ik opnemen, en schuift er een bot aan?</summary>
-        <p>Elke app die op je Mac openstaat, één tegelijk: Teams, Zoom, WhatsApp of je browser. Zet je eigen microfoon erbij aan en alles komt samen in één transcript. Je Mac neemt zelf op, dus er schuift geen bot aan als extra deelnemer. Vertel je gesprekspartners wel even dat je opneemt.</p>
-      </details>
-      <details>
-        <summary>Hoe goed zijn de transcripties, en waarin verschillen de modellen?</summary>
-        <p>Dat hangt af van je opname. Elk model kan woorden missen of verkeerd verstaan, dus luister en lees belangrijke passages altijd mee. Apple Speech is standaard ingebouwd, zonder een model te downloaden. Cohere Transcribe 2 kent 14 talen, waaronder Nederlands, en is er in twee varianten: 2B vraagt het meeste geheugen, Nano is ongeveer een kwart zo groot. Whisper kent alle 17 talen. Je eigen opnames kun je altijd opnieuw laten transcriberen met een ander model. De audio, je notities en je bladwijzers blijven dan bewaard. Op <a href="/nl/modellen/">Modellen</a> zie je de verschillen.</p>
-      </details>
-      <details>
-        <summary>Welke Macs en bestanden werken?</summary>
-        <p>Elke Mac met Apple silicon en macOS&nbsp;26 of nieuwer. Je voegt een M4A-, MP3-, WAV-, MP4- of MOV-bestand toe dat op je Mac staat, en het transcriberen gebeurt ook daar. Een weblink plakken kan niet.</p>
-      </details>
+    <div>
+      <div class="faq-list">
+        <div class="faq-item">
+          <h3><button class="faq-question" type="button" aria-expanded="false" aria-controls="answer-1">Blijft alles echt op mijn Mac?</button></h3>
+          <div class="faq-answer" id="answer-1"><div><p>Ja, de app uploadt je opnames en teksten nooit. Er is geen account en geen cloudserver, en zodra een model op je Mac staat, transcribeer je ook offline. Alleen twee soorten downloads gaan over het internet: de spraakmodellen van Hugging Face, als je die wilt gebruiken, en de taalbestanden die macOS ophaalt voor Apple Speech. In het <a href="/privacy/" hreflang="en">privacybeleid (Engels)</a> staat elke verbinding op een rij.</p></div></div>
+        </div>
+        <div class="faq-item">
+          <h3><button class="faq-question" type="button" aria-expanded="false" aria-controls="answer-2">Welke apps kan ik opnemen, en schuift er een bot aan?</button></h3>
+          <div class="faq-answer" id="answer-2"><div><p>Elke app die op je Mac openstaat, één tegelijk: Teams, Zoom, WhatsApp of je browser. Zet je eigen microfoon erbij aan en alles komt samen in één transcript. Je Mac neemt zelf op, dus er schuift geen bot aan als extra deelnemer. Vertel je gesprekspartners wel even dat je opneemt.</p></div></div>
+        </div>
+        <div class="faq-item">
+          <h3><button class="faq-question" type="button" aria-expanded="false" aria-controls="answer-3">Hoe goed zijn de transcripties, en waarin verschillen de modellen?</button></h3>
+          <div class="faq-answer" id="answer-3"><div><p>Dat hangt af van je opname. Elk model kan woorden missen of verkeerd verstaan, dus luister en lees belangrijke passages altijd mee. Apple Speech is standaard ingebouwd, zonder een model te downloaden. Cohere Transcribe 2 kent 14 talen, waaronder Nederlands, en is er in twee varianten: 2B vraagt het meeste geheugen, Nano is ongeveer een kwart zo groot. Whisper kent alle 17 talen. Je eigen opnames kun je altijd opnieuw laten transcriberen met een ander model. De audio, je notities en je bladwijzers blijven dan bewaard. Op <a href="/nl/modellen/">Modellen</a> zie je de verschillen.</p></div></div>
+        </div>
+        <div class="faq-item">
+          <h3><button class="faq-question" type="button" aria-expanded="false" aria-controls="answer-4">Welke Macs en bestanden werken?</button></h3>
+          <div class="faq-answer" id="answer-4"><div><p>Elke Mac met Apple silicon en macOS&nbsp;26 of nieuwer. Je voegt een M4A-, MP3-, WAV-, MP4- of MOV-bestand toe dat op je Mac staat, en het transcriberen gebeurt ook daar. Een weblink plakken kan niet.</p></div></div>
+        </div>
+      </div>
       <p class="faq-all"><a class="quiet-link" href="/nl/faq/">Bekijk alle veelgestelde vragen <span aria-hidden="true">→</span></a></p>
     </div>
   </div>
@@ -534,7 +536,7 @@ Okay, let's start the weekly product review. The goal this week was to get the l
   </div>
 </footer>
 
-<script src="/site.js?v=2026-12-23-faqnav" defer></script>
+<script src="/site.js?v=2026-12-24-faq" defer></script>
 <script src="/reader.js?v=2026-12-22-nl" defer></script>
 
 </body>

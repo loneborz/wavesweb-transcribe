@@ -50,8 +50,8 @@ class Markdown(HTMLParser):
     SKIP_TAGS = {"svg", "script", "style", "figure", "fieldset", "nav", "audio"}
     SKIP_CLASSES = {"pane", "actions", "back", "close", "kind"}
     VOID = {"img", "br", "input", "hr", "meta", "link"}
-    HEADINGS = {"h1": "## ", "h2": "### ", "summary": "#### ", "h3": "#### "}
-    BLOCKS = {"p", "div", "li", "ul", "ol", "dl", "section", "article", "button", "details", "pre", *HEADINGS}
+    HEADINGS = {"h1": "## ", "h2": "### ", "h3": "#### "}
+    BLOCKS = {"p", "div", "li", "ul", "ol", "dl", "section", "article", "button", "pre", *HEADINGS}
 
     def __init__(self, url):
         super().__init__()
@@ -88,7 +88,7 @@ class Markdown(HTMLParser):
             if tag == "br" and not skip:
                 self.text += " "
             return
-        inline = tag == "button" and "term" in classes
+        inline = tag == "button" and bool(classes & {"term", "faq-question"})
         self.stack.append((tag, skip, inline, classes))
         if skip:
             return
@@ -163,9 +163,9 @@ def order(path):
 
 
 def faq_ld(page, lang):
-    questions = re.findall(r"<details>\s*<summary>(.*?)</summary>\s*<p>(.*?)</p>\s*</details>", page["source"], re.S)
-    if not questions or len(questions) != page["source"].count("<details"):
-        sys.exit(f"website/{page['path']}index.html: a question in the FAQ has another form than <summary> and one <p>")
+    questions = re.findall(r'<h3><button class="faq-question"[^>]*>(.*?)</button></h3>\s*<div class="faq-answer"[^>]*><div><p>(.*?)</p></div></div>', page["source"], re.S)
+    if not questions or len(questions) != page["source"].count('class="faq-item"'):
+        sys.exit(f"website/{page['path']}index.html: a question in the FAQ has another form than one button and one <p>")
     return {
         "@type": "FAQPage",
         "@id": page["url"] + "#questions",

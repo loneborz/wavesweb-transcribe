@@ -63,6 +63,14 @@
   nav.addEventListener("focusin", function () { root.classList.remove("nav-away"); });
 })();
 
+// The questions on both homepages and both FAQ pages: a button opens and closes its own
+// answer. The state is aria-expanded; styles.css does the rest.
+document.querySelectorAll(".faq-question").forEach(function (button) {
+  button.addEventListener("click", function () {
+    button.setAttribute("aria-expanded", button.getAttribute("aria-expanded") === "true" ? "false" : "true");
+  });
+});
+
 // Homepage: the four steps in the hero and the bookmarks in the interview card.
 // Tabs with the arrow keys, Home and End.
 document.querySelectorAll("[data-steps]").forEach(function (root) {

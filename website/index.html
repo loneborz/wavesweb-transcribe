@@ -31,7 +31,7 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preload" href="/fonts/cabinet-grotesk-800.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="styles.css?v=2026-12-23-nav">
+<link rel="stylesheet" href="styles.css?v=2026-12-24-faq">
 <script>
   // Light unless the visitor explicitly saved dark. The OS appearance is ignored.
   (function () {
@@ -473,23 +473,25 @@ Okay, let's start the weekly product review. The goal this week was to get the l
       <h2 id="questions-title">Questions?</h2>
       <p class="faq-more">Write to <a class="wave-link" href="mailto:info@wavesweb.nl">info@wavesweb.nl</a></p>
     </div>
-    <div class="faq-list">
-      <details>
-        <summary>Does anything ever leave my Mac?</summary>
-        <p>Not through the app: it never uploads your recordings or your text. There is no account and no cloud server, and once a model is on your Mac, transcribing works offline. Only two kinds of downloads use the network: the optional speech models, from Hugging Face, and the language files that macOS fetches for Apple Speech. The <a href="/privacy/">privacy policy</a> lists every connection.</p>
-      </details>
-      <details>
-        <summary>Which apps work, and does a bot join my call?</summary>
-        <p>Any app that is open on your Mac, one at a time: Teams, Zoom, WhatsApp, your browser. Turn on your own microphone as well, and both go into one transcript. Your Mac does the recording, so no bot joins as an extra participant. Do tell people yourself that you’re recording.</p>
-      </details>
-      <details>
-        <summary>How accurate is it, and how do the models differ?</summary>
-        <p>That depends on the recording. Every model can miss or mishear words, so read important passages along with the audio. Apple Speech is the built-in default, with no model to download. Cohere Transcribe 2 knows 14 languages and comes in two sizes: 2B uses the most memory, Nano is about a quarter of its size. Whisper covers all 17 languages. You can always run your own recordings again with another model, and the audio, notes and bookmarks stay. On <a href="/models/">Models</a> you can compare them.</p>
-      </details>
-      <details>
-        <summary>Which Macs and files work?</summary>
-        <p>Any Mac with Apple silicon and macOS&nbsp;26 or later. Add an M4A, MP3, WAV, MP4 or MOV file that is on your Mac, and it is transcribed right there. The app doesn’t take web links.</p>
-      </details>
+    <div>
+      <div class="faq-list">
+        <div class="faq-item">
+          <h3><button class="faq-question" type="button" aria-expanded="false" aria-controls="answer-1">Does anything ever leave my Mac?</button></h3>
+          <div class="faq-answer" id="answer-1"><div><p>Not through the app: it never uploads your recordings or your text. There is no account and no cloud server, and once a model is on your Mac, transcribing works offline. Only two kinds of downloads use the network: the optional speech models, from Hugging Face, and the language files that macOS fetches for Apple Speech. The <a href="/privacy/">privacy policy</a> lists every connection.</p></div></div>
+        </div>
+        <div class="faq-item">
+          <h3><button class="faq-question" type="button" aria-expanded="false" aria-controls="answer-2">Which apps work, and does a bot join my call?</button></h3>
+          <div class="faq-answer" id="answer-2"><div><p>Any app that is open on your Mac, one at a time: Teams, Zoom, WhatsApp, your browser. Turn on your own microphone as well, and both go into one transcript. Your Mac does the recording, so no bot joins as an extra participant. Do tell people yourself that you’re recording.</p></div></div>
+        </div>
+        <div class="faq-item">
+          <h3><button class="faq-question" type="button" aria-expanded="false" aria-controls="answer-3">How accurate is it, and how do the models differ?</button></h3>
+          <div class="faq-answer" id="answer-3"><div><p>That depends on the recording. Every model can miss or mishear words, so read important passages along with the audio. Apple Speech is the built-in default, with no model to download. Cohere Transcribe 2 knows 14 languages and comes in two sizes: 2B uses the most memory, Nano is about a quarter of its size. Whisper covers all 17 languages. You can always run your own recordings again with another model, and the audio, notes and bookmarks stay. On <a href="/models/">Models</a> you can compare them.</p></div></div>
+        </div>
+        <div class="faq-item">
+          <h3><button class="faq-question" type="button" aria-expanded="false" aria-controls="answer-4">Which Macs and files work?</button></h3>
+          <div class="faq-answer" id="answer-4"><div><p>Any Mac with Apple silicon and macOS&nbsp;26 or later. Add an M4A, MP3, WAV, MP4 or MOV file that is on your Mac, and it is transcribed right there. The app doesn’t take web links.</p></div></div>
+        </div>
+      </div>
       <p class="faq-all"><a class="quiet-link" href="/faq/">Read all frequently asked questions <span aria-hidden="true">→</span></a></p>
     </div>
   </div>
@@ -531,7 +533,7 @@ Okay, let's start the weekly product review. The goal this week was to get the l
   </div>
 </footer>
 
-<script src="site.js?v=2026-12-23-faqnav" defer></script>
+<script src="site.js?v=2026-12-24-faq" defer></script>
 <script src="reader.js?v=2026-12-22-nl" defer></script>
 
 </body>
